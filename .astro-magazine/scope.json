@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "full_publication",
+  "included": [
+    "js/magazine-ux.js",
+    "src/components/MagazineLayout.astro",
+    "src/lib/site-pages.ts",
+    "src/pages/[...slug].astro",
+    "src/pages/404.astro",
+    ".astro-magazine/commission.json",
+    ".astro-magazine/checkpoint.json",
+    ".astro-magazine/adoption",
+    "scripts/generate-editorial-studio.mjs",
+    "scripts/build-editorial-pdfs.mjs",
+    "src/data/editorial-corpus.json",
+    "src/lib/editorial.ts",
+    "src/styles/editorial-publication.css",
+    "src/pages/insights",
+    "src/pages/topics",
+    "src/pages/reports",
+    "src/pages/authors",
+    "src/pages/methodology.astro",
+    "src/pages/sitemap.astro",
+    "src/pages/briefs"
+  ],
+  "excluded": [
+    "node_modules",
+    "proxy",
+    "test-results",
+    "build"
+  ],
+  "approved_changes": [],
+  "protected_paths": [],
+  "constraints": [],
+  "accepted_exceptions": [],
+  "updated_at": "2026-08-23T06:55:00.000Z"
+}

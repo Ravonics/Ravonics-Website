@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D8-A06",
+  "unit_id": "D8-A06",
+  "statement": "Digital engineering becomes consequential when models and evidence travel across design, test, delivery, and sustainment.",
+  "source_ids": [
+    "SRC-NIST-AIRM",
+    "SRC-NIST-FIPS203",
+    "SRC-NIST-CSF2",
+    "SRC-NIST-218",
+    "SRC-NSA-CNSA2",
+    "SRC-DOD-JADC2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

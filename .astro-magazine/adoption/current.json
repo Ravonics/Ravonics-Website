@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "current_adoption_pointer",
+  "updated_at": "2026-08-23T02:57:35.222Z",
+  "adoption_id": "adoption-20260823T025735222Z-2599868-d1651aa513a4",
+  "mode": "reconcile_existing_state",
+  "record_path": ".astro-magazine/adoption/adoption-20260823T025735222Z-2599868-d1651aa513a4.json",
+  "record_sha256": "bb5c191639b3301873d45f8e5c1b13f750f06cc8555c08adf8d986d75c415107",
+  "immutable_record": true
+}

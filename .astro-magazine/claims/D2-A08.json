@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D2-A08",
+  "unit_id": "D2-A08",
+  "statement": "Container security depends on provenance, build controls, runtime policy, and response paths working as one chain.",
+  "source_ids": [
+    "SRC-NIST-ZTA",
+    "SRC-NIST-ZTA-CLOUD",
+    "SRC-NIST-190",
+    "SRC-NIST-218",
+    "SRC-NIST-160"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

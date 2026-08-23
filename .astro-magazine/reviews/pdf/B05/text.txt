@@ -1,0 +1,701 @@
+0 1 · CONTENTS
+
+Open with the decision this edition helps a team make. Edition focus: JADC2 Interoperability by
+Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+0 2 · EXECUTIVE-SUMMARY
+
+Give the reader a map of the edition and its evidence burden. Edition focus: JADC2
+Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+0 3 · METHODOLOGY
+
+Define terms, boundaries, and what this edition does not claim. Edition focus: JADC2
+Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+0 4 · ANALYSIS
+
+Establish the first system relationship the reader must inspect. Edition focus: JADC2
+Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+0 5 · COUNTERPOINTS-AND-LIMITATIONS
+
+Show the operating context that changes the decision. Edition focus: JADC2 Interoperability
+by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+0 6 · RECOMMENDATIONS-OR-DECISION-TOOLS
+
+Trace the data, identity, or authority flow. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+0 7 · DATA-APPENDIX
+
+Name the first failure mode and its observable signal. Edition focus: JADC2 Interoperability by
+Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+0 8 · CITATIONS
+
+Compare two architecture choices with the same decision lens. Edition focus: JADC2
+Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+0 9 · GLOSSARY
+
+Translate a standard into an engineering question. Edition focus: JADC2 Interoperability by
+Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+1 0 · COVER
+
+Translate an engineering question into a review artifact. Edition focus: JADC2 Interoperability
+by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+1 1 · CONTENTS
+
+Show how evidence changes across the lifecycle. Edition focus: JADC2 Interoperability by
+Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+1 2 · EXECUTIVE-SUMMARY
+
+Make uncertainty visible and useful. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+1 3 · METHODOLOGY
+
+Describe the operator or maintainer perspective. Edition focus: JADC2 Interoperability by
+Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+1 4 · ANALYSIS
+
+Describe the security and privacy boundary. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+1 5 · COUNTERPOINTS-AND-LIMITATIONS
+
+Describe the acquisition or sustainment implication. Edition focus: JADC2 Interoperability by
+Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+1 6 · RECOMMENDATIONS-OR-DECISION-TOOLS
+
+Offer a bounded test or experiment. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+1 7 · DATA-APPENDIX
+
+Show what can be measured now. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+1 8 · CITATIONS
+
+Show what cannot yet be concluded. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+1 9 · GLOSSARY
+
+Present the strongest supporting case. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+2 0 · COVER
+
+Present a credible counterpoint. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+2 1 · CONTENTS
+
+State what evidence would change the conclusion. Edition focus: JADC2 Interoperability by
+Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+2 2 · EXECUTIVE-SUMMARY
+
+Connect the issue to a neighboring system. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+2 3 · METHODOLOGY
+
+Connect the issue to a neighboring desk. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+2 4 · ANALYSIS
+
+Name the owner who can move the decision. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+2 5 · COUNTERPOINTS-AND-LIMITATIONS
+
+List the dependencies that could invalidate the plan. Edition focus: JADC2 Interoperability by
+Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+2 6 · RECOMMENDATIONS-OR-DECISION-TOOLS
+
+Describe a graceful degradation path. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+2 7 · DATA-APPENDIX
+
+Describe recovery and learning after failure. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+2 8 · CITATIONS
+
+Turn the analysis into a decision sequence. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+2 9 · GLOSSARY
+
+Turn the sequence into a review agenda. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+3 0 · COVER
+
+Turn the agenda into an evidence request. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+3 1 · CONTENTS
+
+Turn the evidence request into a next action. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+3 2 · EXECUTIVE-SUMMARY
+
+Summarize limitations and unresolved questions. Edition focus: JADC2 Interoperability by
+Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+3 3 · METHODOLOGY
+
+Collect source and method notes. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+3 4 · ANALYSIS
+
+Provide the data and visual appendix path. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+3 5 · COUNTERPOINTS-AND-LIMITATIONS
+
+Close with the decision and the route forward. Edition focus: JADC2 Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+3 6 · RECOMMENDATIONS-OR-DECISION-TOOLS
+
+Record ownership, corrections, and the next review cadence. Edition focus: JADC2
+Interoperability by Design.
+This page advances the edition thesis by isolating one inspectable relationship. It keeps the reader decision visible, names the
+evidence boundary, and records what a reviewer should challenge before treating the analysis as operational guidance.
+
+SOURCE
+
+CHOICE
+
+NEXT TEST
+
+Semantic heading, ordered reading sequence, visible text equivalent, and print page label. Visual source set: SRC-DOD-JADC2, SRC-NIST-ZTA,
+SRC-NIST-160, SRC-NIST-CSF2.
+
+Source trail: DoD JADC2 Implementation Plan · SP 800-207 Zero Trust Architecture · SP 800-160 Systems Security Engineering
+Related decision path: Which interface experiment can retire the most interoperability uncertainty next? The HTML edition remains
+the accessible representative; the PDF is a print-oriented companion.
+
+

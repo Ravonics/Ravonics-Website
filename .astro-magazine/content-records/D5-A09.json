@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "id": "D5-A09",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "Graph fusion for multi-source decision support",
+  "slug": "science-and-technology/graph-fusion-for-multi-source-decision-support",
+  "canonical": "https://ravonics.com/insights/science-and-technology/graph-fusion-for-multi-source-decision-support.html",
+  "cluster": "science-and-technology",
+  "parent_hub": "/topics/science-and-technology.html",
+  "reader_job": "Explain when graph representations add value.",
+  "thesis": "Graph structures help when relationships, provenance, and change matter to the question being asked.",
+  "novelty": "Defines a reason to use graphs instead of treating them as visual garnish.",
+  "differentiation": "This science and technology assignment answers a distinct question about graph fusion for multi-source decision support and is not a renamed capability page.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-AIRM",
+    "SRC-NIST-AIRCP",
+    "SRC-NIST-FIPS203",
+    "SRC-NIST-FIPS204",
+    "SRC-NIST-FIPS205",
+    "SRC-NIST-154"
+  ],
+  "claims_file": ".astro-magazine/claims/D5-A09.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-D5-A09-01",
+      "VIS-D5-A09-02"
+    ],
+    "infographic": {
+      "id": "VIS-D5-A09-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-AIRM",
+        "SRC-NIST-AIRCP",
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NIST-154"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-D5-A09-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-D5-A09-01",
+    "interaction": "INT-D5-A09-evidence",
+    "action": "/insights/science-and-technology/evaluating-ai-under-distribution-shift.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/topics/science-and-technology.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/science-and-technology/evaluating-ai-under-distribution-shift.html",
+      "/insights/science-and-technology/inference-latency-is-a-systems-property.html",
+      "/insights/science-and-technology/quantization-tradeoffs-at-the-tactical-edge.html"
+    ],
+    "brief": "/reports/ai-risk-in-mission-decision-systems.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "Graph fusion for multi-source decision support",
+    "query_family": "science-and-technology",
+    "title": "Graph fusion for multi-source decision support | Ravonics Insights",
+    "description": "Graph structures help when relationships, provenance, and change matter to the question being asked.",
+    "h1": "Graph fusion for multi-source decision support",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-53",
+  "title": "SP 800-53 Rev. 5 Security and Privacy Controls",
+  "publisher": "NIST",
+  "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+  "notes": "Control catalog for security and privacy engineering.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

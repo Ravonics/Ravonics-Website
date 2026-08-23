@@ -1,0 +1,587 @@
+---
+import type { RouteSection, RouteSectionNavItem } from '../lib/site-pages';
+import '../styles/editorial-publication.css';
+
+interface Props {
+  pageTitle: string;
+  pageDescription: string;
+  canonical: string;
+  kind: string;
+  kindLabel: string;
+  readerJob: string;
+  route: string;
+  socialImage: string;
+  navigation: RouteSection[];
+  related: RouteSectionNavItem[];
+  headMarkup?: string;
+  schemaMarkup?: string;
+  scriptsMarkup?: string;
+  heroImage?: string | null;
+  mediaCount?: number;
+  hasInteraction?: boolean;
+}
+
+const {
+  pageTitle,
+  pageDescription,
+  canonical,
+  kind,
+  kindLabel,
+  readerJob,
+  route,
+  socialImage,
+  navigation,
+  related,
+  headMarkup = '',
+  schemaMarkup = '',
+  scriptsMarkup = '',
+  heroImage,
+  mediaCount = 0,
+  hasInteraction = false
+} = Astro.props;
+
+const year = new Date().getFullYear();
+const quickLinks = [
+  { label: 'Home', route: '/' },
+  ...navigation
+    .filter((section) => section.kind !== 'home')
+    .map((section) => ({ label: section.label, route: section.pages.at(0)?.route ?? '/' })),
+  { label: 'Contact', route: '/contact.html' }
+];
+
+const primaryAction = kind === 'legal' ? '/privacy.html' : '/contact.html';
+const secondaryAction = kind === 'conversion' ? '/booking.html' : '/insights/blog.html';
+const shellPath = route === '/' ? 'home' : route.replace(/^\//, '').replace(/\.html$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content="Ravonics LLC" />
+    <meta property="og:site_name" content="Ravonics" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={socialImage} />
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href="/css/bootstrap.min.css" as="style" />
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/plugins.css" />
+    <link rel="stylesheet" href="/css/coloring.css" />
+    <link rel="stylesheet" href="/css/swiper.css" />
+    <link id="colors" href="/css/colors/scheme-01.css" rel="stylesheet" type="text/css" />
+    <Fragment set:html={headMarkup} />
+    <script is:inline type="application/ld+json">
+      {`{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": ${JSON.stringify(pageTitle)},
+        "description": ${JSON.stringify(pageDescription)},
+        "url": ${JSON.stringify(canonical)},
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Ravonics",
+          "url": "https://ravonics.com"
+        }
+      }`}
+    </script>
+    <Fragment set:html={schemaMarkup} />
+    <style>
+      :global(*) {
+        box-sizing: border-box;
+      }
+
+      :global(html),
+      :global(body) {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      :global(:root) {
+        --bg: radial-gradient(140% 160% at 8% 0%, #1b2a53 0%, #070d1b 58%, #040816 100%);
+        --panel: rgb(8 16 38 / 0.9);
+        --panel-soft: rgb(13 24 53 / 0.7);
+        --line: rgb(160 182 255 / 0.28);
+        --ink: #e7f0ff;
+        --ink-soft: rgb(215 228 255 / 0.82);
+        --ink-muted: rgb(178 193 229 / 0.74);
+        --accent: #77a4ff;
+        --accent-strong: #9dcbff;
+        --focus: #8cd3ff;
+      }
+
+      :global(body) {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      .magazine-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 0;
+        background: #e9f2ff;
+        color: #07101f;
+        z-index: 100;
+        padding: 0.6rem 0.9rem;
+        border-radius: 6px;
+      }
+
+      .skip-link:focus {
+        left: 1rem;
+      }
+
+      .shell-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        border-bottom: 1px solid var(--line);
+        background: rgb(5 12 26 / 0.95);
+        backdrop-filter: blur(8px);
+      }
+
+      .shell-header-inner {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0.8rem 1rem;
+        display: grid;
+        grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr) minmax(120px, 1fr);
+        gap: 0.9rem;
+        align-items: center;
+      }
+
+      .brand-block {
+        font-size: 1rem;
+        line-height: 1.2;
+      }
+
+      .brand-logo {
+        color: white;
+        text-decoration: none;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-sub {
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--ink-soft);
+      }
+
+      .inline-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .inline-nav a {
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.89rem;
+        padding: 0.25rem 0.65rem;
+        border: 1px solid rgb(255 255 255 / 0.16);
+        border-radius: 999px;
+      }
+
+      .inline-nav a[aria-current='page'] {
+        border-color: var(--accent);
+        color: white;
+      }
+
+      .actions {
+        justify-self: end;
+        display: inline-flex;
+        gap: 0.5rem;
+      }
+
+      .cta {
+        color: #081228;
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 700;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #93bdff, #6ea3ff);
+        padding: 0.44rem 0.85rem;
+      }
+
+      .cta-secondary {
+        color: var(--ink-soft);
+        border-color: var(--line);
+        background: rgb(7 12 22 / 0.58);
+      }
+
+      .mega-shell {
+        border-top: 1px solid var(--line);
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0.5rem 1rem 0.7rem;
+      }
+
+      .section-nav {
+        display: flex;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .section {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0.6rem;
+        width: min(260px, calc(100% - 0.5rem));
+        background: var(--panel-soft);
+      }
+
+      .section summary {
+        cursor: pointer;
+        list-style: none;
+        color: var(--ink-soft);
+        font-weight: 700;
+        font-size: 0.88rem;
+      }
+
+      .section summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .section-list {
+        list-style: none;
+        margin: 0.5rem 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .section-list a {
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.84rem;
+      }
+
+      .hero {
+        width: min(1300px, calc(100vw - 2rem));
+        margin: 0.95rem auto;
+        padding: 1.1rem;
+        display: grid;
+        gap: 1rem;
+        background: linear-gradient(170deg, rgb(10 14 32 / 0.82), rgb(11 22 46 / 0.82));
+        border: 1px solid var(--line);
+        border-radius: 16px;
+      }
+
+      .hero-kicker {
+        margin: 0;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+      }
+
+      .hero-title {
+        margin: 0.2rem 0;
+        line-height: 1.05;
+        font-size: clamp(1.6rem, 2.8vw, 2.7rem);
+      }
+
+      .hero-summary {
+        max-width: 65ch;
+        color: var(--ink-soft);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .hero-canvas {
+        width: min(100%, 860px);
+        min-height: 220px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: radial-gradient(circle at 10% 10%, rgb(118 151 255 / 0.22), rgb(8 12 26 / 0.12));
+      }
+
+      #magazine-surface {
+        width: 100%;
+        min-height: 220px;
+        border: 0;
+      }
+
+      .workspace {
+        width: min(1300px, calc(100vw - 2rem));
+        margin: 0 auto 2rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 1rem;
+        align-items: start;
+      }
+
+      .content-slot {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 16px;
+        padding: 1.3rem;
+      }
+
+      .rail {
+        border: 1px solid var(--line);
+        background: var(--panel-soft);
+        border-radius: 16px;
+        padding: 1rem;
+        position: sticky;
+        top: 95px;
+      }
+
+      .rail-title {
+        margin: 0 0 0.5rem;
+        font-size: 0.98rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .rail-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .rail-list li + li {
+        margin-top: 0.4rem;
+      }
+
+      .rail-list a {
+        color: var(--ink-soft);
+        text-decoration: none;
+        display: block;
+        padding: 0.15rem 0.3rem;
+        border-radius: 8px;
+      }
+
+      .rail-list a:hover {
+        color: white;
+        background: rgb(255 255 255 / 0.06);
+      }
+
+      .shell-footer {
+        margin-top: auto;
+        border-top: 1px solid var(--line);
+        background: rgb(4 10 22 / 0.9);
+      }
+
+      .shell-footer-inner {
+        width: min(1300px, calc(100vw - 2rem));
+        margin: 0 auto;
+        padding: 0.8rem 0.9rem 1.6rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 0.6rem;
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+
+      .shell-footer a {
+        color: var(--ink-soft);
+        text-decoration: none;
+      }
+
+      :global(.content-slot h1),
+      :global(.content-slot h2),
+      :global(.content-slot h3) {
+        color: var(--ink);
+        scroll-margin-top: 88px;
+      }
+
+      :global(.content-slot a) {
+        color: var(--accent-strong);
+      }
+
+      :global(.content-slot p),
+      :global(.content-slot li),
+      :global(.content-slot td),
+      :global(.content-slot th) {
+        color: var(--ink-soft);
+        line-height: 1.58;
+      }
+
+      :global(.content-slot img[data-media-id]) {
+        border: 1px solid rgb(255 255 255 / 0.12);
+        cursor: zoom-in;
+      }
+
+      @media (max-width: 1000px) {
+        .shell-header-inner {
+          grid-template-columns: 1fr;
+          gap: 0.5rem;
+        }
+
+        .actions,
+        .inline-nav {
+          justify-content: center;
+          width: 100%;
+        }
+
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+
+        .rail {
+          position: static;
+        }
+
+        .shell-footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .section {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <div class="magazine-shell">
+      <header class="shell-header">
+        <div class="shell-header-inner">
+          <p class="brand-block">
+            <a class="brand-logo" href="/">Ravonics</a>
+            <span class="brand-sub">{kindLabel} · {shellPath}</span>
+          </p>
+
+          <ul class="inline-nav" aria-label="Primary navigation links">
+            {quickLinks.map((item) => (
+              <li>
+                <a href={item.route} aria-current={item.route === route ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div class="actions" aria-label="Primary actions">
+            <a class="cta" href={primaryAction}>Start a conversation</a>
+            <a class="cta cta-secondary" href={secondaryAction}>Explore route family</a>
+          </div>
+        </div>
+
+        <div class="mega-shell" aria-label="Section map">
+          <nav class="section-nav">
+            {navigation.map((section) => (
+              <details class="section" open={section.kind === kind}>
+                <summary>{section.label}</summary>
+                <p style="font-size: 0.75rem; margin: 0.35rem 0 0; color: rgb(180 194 231 / 0.74);">
+                  {section.summary}
+                </p>
+                <ul class="section-list">
+                  {section.pages.map((item) => (
+                    <li>
+                      <a href={item.route} aria-current={item.route === route ? 'page' : undefined}>
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <main id="content" tabindex="-1" class="shell-main">
+        <section class="hero" aria-label="Route hero">
+          <p class="hero-kicker">{readerJob}</p>
+          <h1 class="hero-title">{pageTitle}</h1>
+          <p class="hero-summary">{pageDescription}</p>
+          <div class="hero-actions">
+            <a class="cta" href={secondaryAction}>Read related work</a>
+            <a class="cta cta-secondary" href={primaryAction}>Engage with team</a>
+          </div>
+
+          <div class="hero-canvas" role="img" aria-label="Dynamic publication surface visualizing route intelligence">
+            <canvas
+              id="magazine-surface"
+              data-route={route}
+              data-kind={kind}
+              data-media-count={mediaCount}
+              data-has-interaction={String(hasInteraction)}
+              data-webgl="operational-flow"
+              aria-label={`Dynamic surface for ${route}`}
+            ></canvas>
+            <noscript>
+              <div>
+                <p>
+                  Dynamic scene available with JavaScript. This route includes {mediaCount} media asset
+                  {mediaCount === 1 ? ' reference' : ' references'}.
+                </p>
+                {heroImage ? <img src={heroImage} alt="Route hero image" width="1200" height="630" sizes="(max-width: 700px) calc(100vw - 2rem), 860px" style="max-width:100%;height:auto;border-radius:8px;" /> : null}
+              </div>
+            </noscript>
+          </div>
+        </section>
+
+        <div class="workspace">
+          <section class="content-slot" aria-label="Route content">
+            <slot />
+          </section>
+
+          <aside class="rail" aria-label="Related routes and actions">
+            <h2 class="rail-title">Contextual routes</h2>
+            <ul class="rail-list">
+              {related.map((item) => (
+                <li><a href={item.route}>{item.label}</a></li>
+              ))}
+            </ul>
+
+            <div style="margin-top: 1rem; padding-top: 0.7rem; border-top: 1px solid var(--line);">
+              <h2 class="rail-title">Trust signals</h2>
+              <p style="color: var(--ink-soft); font-size: 0.85rem; margin: 0.4rem 0;">
+                Publication shell with route metadata, source-backed extraction, and interactive proof points.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="shell-footer">
+        <div class="shell-footer-inner">
+          <span>© {year} Ravonics LLC. Publication system generated route {route}.</span>
+          <span>
+            <a href="/privacy.html">Privacy</a> ·
+            <a href="/terms.html">Terms</a> ·
+            <a href="/insights/blog.html">Insights</a> ·
+            <a href="/contact.html">Contact</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <script is:inline src="/js/magazine-ux.js" defer></script>
+    <Fragment set:html={scriptsMarkup} />
+  </body>
+</html>

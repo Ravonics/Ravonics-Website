@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D1-A03",
+  "unit_id": "D1-A03",
+  "statement": "The most consequential zero-trust shift is moving protection from a trusted location to an explicitly evaluated resource and session.",
+  "source_ids": [
+    "SRC-NIST-CSF2",
+    "SRC-NIST-160",
+    "SRC-DOD-JADC2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

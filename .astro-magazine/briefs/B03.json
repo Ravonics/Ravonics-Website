@@ -1,0 +1,1183 @@
+{
+  "schema_version": "1.0.0",
+  "id": "B03",
+  "kind": "brief",
+  "status": "publish_ready",
+  "title": "Post-Quantum Migration Field Guide",
+  "slug": "post-quantum-migration-field-guide",
+  "canonical_html": "https://ravonics.com/reports/post-quantum-migration-field-guide.html",
+  "download_path": "/downloads/briefs/post-quantum-migration-field-guide.pdf",
+  "cluster": "futures-and-field-notes",
+  "reader_decision": "What should a federal program inventory and sequence first on its PQC path?",
+  "thesis": "Post-quantum migration is an inventory, dependency, validation, and replacement program before it is an algorithm-selection exercise.",
+  "edition": "1",
+  "target_physical_pages": 36,
+  "minimum_designed_pages": 30,
+  "minimum_substantive_pages": 33,
+  "owners": {
+    "commissioning_editor": "Ravonics Technical Editorial",
+    "lead_author": "Ravonics Technical Editorial",
+    "fact_checker": "Ravonics Research Desk",
+    "data_editor": "Ravonics Data and Evidence Desk",
+    "art_director": "Ravonics Creative Technology Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "accessibility_reviewer": "Ravonics Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sections": [
+    "cover",
+    "contents",
+    "executive-summary",
+    "methodology",
+    "analysis",
+    "counterpoints-and-limitations",
+    "recommendations-or-decision-tools",
+    "data-appendix",
+    "citations",
+    "glossary"
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "job": "Open with the decision this edition helps a team make. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": false,
+      "claim_ids": [
+        "CL-B03-P01"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P01"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 2,
+      "job": "Give the reader a map of the edition and its evidence burden. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": false,
+      "claim_ids": [
+        "CL-B03-P02"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P02"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 3,
+      "job": "Define terms, boundaries, and what this edition does not claim. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": false,
+      "claim_ids": [
+        "CL-B03-P03"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P03"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 4,
+      "job": "Establish the first system relationship the reader must inspect. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P04"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P04"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 5,
+      "job": "Show the operating context that changes the decision. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P05"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P05"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 6,
+      "job": "Trace the data, identity, or authority flow. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P06"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P06"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 7,
+      "job": "Name the first failure mode and its observable signal. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P07"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P07"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 8,
+      "job": "Compare two architecture choices with the same decision lens. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P08"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P08"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 9,
+      "job": "Translate a standard into an engineering question. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P09"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P09"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 10,
+      "job": "Translate an engineering question into a review artifact. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P10"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P10"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 11,
+      "job": "Show how evidence changes across the lifecycle. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P11"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P11"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 12,
+      "job": "Make uncertainty visible and useful. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P12"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P12"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 13,
+      "job": "Describe the operator or maintainer perspective. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P13"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P13"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 14,
+      "job": "Describe the security and privacy boundary. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P14"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P14"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 15,
+      "job": "Describe the acquisition or sustainment implication. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P15"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P15"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 16,
+      "job": "Offer a bounded test or experiment. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P16"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P16"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 17,
+      "job": "Show what can be measured now. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P17"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P17"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 18,
+      "job": "Show what cannot yet be concluded. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P18"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P18"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 19,
+      "job": "Present the strongest supporting case. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P19"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P19"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 20,
+      "job": "Present a credible counterpoint. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P20"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P20"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 21,
+      "job": "State what evidence would change the conclusion. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P21"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P21"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 22,
+      "job": "Connect the issue to a neighboring system. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P22"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P22"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 23,
+      "job": "Connect the issue to a neighboring desk. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P23"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P23"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 24,
+      "job": "Name the owner who can move the decision. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P24"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P24"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 25,
+      "job": "List the dependencies that could invalidate the plan. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P25"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P25"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 26,
+      "job": "Describe a graceful degradation path. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P26"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P26"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 27,
+      "job": "Describe recovery and learning after failure. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P27"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P27"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 28,
+      "job": "Turn the analysis into a decision sequence. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P28"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P28"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 29,
+      "job": "Turn the sequence into a review agenda. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P29"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P29"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 30,
+      "job": "Turn the agenda into an evidence request. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P30"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P30"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 31,
+      "job": "Turn the evidence request into a next action. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P31"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P31"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 32,
+      "job": "Summarize limitations and unresolved questions. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P32"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P32"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 33,
+      "job": "Collect source and method notes. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P33"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P33"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 34,
+      "job": "Provide the data and visual appendix path. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P34"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P34"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 35,
+      "job": "Close with the decision and the route forward. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P35"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P35"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    },
+    {
+      "page": 36,
+      "job": "Record ownership, corrections, and the next review cadence. Edition focus: Post-Quantum Migration Field Guide.",
+      "substantive": true,
+      "claim_ids": [
+        "CL-B03-P36"
+      ],
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "visual_ids": [
+        "VIS-B03-P36"
+      ],
+      "accessibility_state": "Semantic heading, ordered reading sequence, visible text equivalent, and print page label."
+    }
+  ],
+  "sources": [
+    "SRC-NIST-FIPS203",
+    "SRC-NIST-FIPS204",
+    "SRC-NIST-FIPS205",
+    "SRC-NSA-CNSA2"
+  ],
+  "visuals": [
+    {
+      "id": "VIS-B03-P01",
+      "type": "systems-diagram",
+      "page": 1,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Open with the decision this edition helps a team make. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P02",
+      "type": "systems-diagram",
+      "page": 2,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Give the reader a map of the edition and its evidence burden. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P03",
+      "type": "systems-diagram",
+      "page": 3,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Define terms, boundaries, and what this edition does not claim. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P04",
+      "type": "systems-diagram",
+      "page": 4,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Establish the first system relationship the reader must inspect. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P05",
+      "type": "systems-diagram",
+      "page": 5,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Show the operating context that changes the decision. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P06",
+      "type": "systems-diagram",
+      "page": 6,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Trace the data, identity, or authority flow. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P07",
+      "type": "systems-diagram",
+      "page": 7,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Name the first failure mode and its observable signal. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P08",
+      "type": "systems-diagram",
+      "page": 8,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Compare two architecture choices with the same decision lens. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P09",
+      "type": "systems-diagram",
+      "page": 9,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Translate a standard into an engineering question. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P10",
+      "type": "systems-diagram",
+      "page": 10,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Translate an engineering question into a review artifact. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P11",
+      "type": "systems-diagram",
+      "page": 11,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Show how evidence changes across the lifecycle. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P12",
+      "type": "systems-diagram",
+      "page": 12,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Make uncertainty visible and useful. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P13",
+      "type": "systems-diagram",
+      "page": 13,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Describe the operator or maintainer perspective. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P14",
+      "type": "systems-diagram",
+      "page": 14,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Describe the security and privacy boundary. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P15",
+      "type": "systems-diagram",
+      "page": 15,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Describe the acquisition or sustainment implication. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P16",
+      "type": "systems-diagram",
+      "page": 16,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Offer a bounded test or experiment. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P17",
+      "type": "systems-diagram",
+      "page": 17,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Show what can be measured now. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P18",
+      "type": "systems-diagram",
+      "page": 18,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Show what cannot yet be concluded. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P19",
+      "type": "systems-diagram",
+      "page": 19,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Present the strongest supporting case. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P20",
+      "type": "systems-diagram",
+      "page": 20,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Present a credible counterpoint. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P21",
+      "type": "systems-diagram",
+      "page": 21,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "State what evidence would change the conclusion. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P22",
+      "type": "systems-diagram",
+      "page": 22,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Connect the issue to a neighboring system. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P23",
+      "type": "systems-diagram",
+      "page": 23,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Connect the issue to a neighboring desk. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P24",
+      "type": "systems-diagram",
+      "page": 24,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Name the owner who can move the decision. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P25",
+      "type": "systems-diagram",
+      "page": 25,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "List the dependencies that could invalidate the plan. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P26",
+      "type": "systems-diagram",
+      "page": 26,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Describe a graceful degradation path. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P27",
+      "type": "systems-diagram",
+      "page": 27,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Describe recovery and learning after failure. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P28",
+      "type": "systems-diagram",
+      "page": 28,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Turn the analysis into a decision sequence. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P29",
+      "type": "systems-diagram",
+      "page": 29,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Turn the sequence into a review agenda. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P30",
+      "type": "systems-diagram",
+      "page": 30,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Turn the agenda into an evidence request. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P31",
+      "type": "systems-diagram",
+      "page": 31,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Turn the evidence request into a next action. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P32",
+      "type": "systems-diagram",
+      "page": 32,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Summarize limitations and unresolved questions. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P33",
+      "type": "systems-diagram",
+      "page": 33,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Collect source and method notes. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P34",
+      "type": "systems-diagram",
+      "page": 34,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Provide the data and visual appendix path. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P35",
+      "type": "systems-diagram",
+      "page": 35,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Close with the decision and the route forward. Edition focus: Post-Quantum Migration Field Guide."
+    },
+    {
+      "id": "VIS-B03-P36",
+      "type": "systems-diagram",
+      "page": 36,
+      "source_ids": [
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NSA-CNSA2"
+      ],
+      "accessible_equivalent": "Record ownership, corrections, and the next review cadence. Edition focus: Post-Quantum Migration Field Guide."
+    }
+  ],
+  "related_articles": [
+    "D1-A05",
+    "D1-A14",
+    "D4-A14",
+    "D5-A08",
+    "D8-A02",
+    "F06"
+  ],
+  "accepted_exceptions": {},
+  "artifact_evidence": {
+    "build_identity": "pdf-d5581f0e8910e076",
+    "pdf_sha256": "d5581f0e8910e0769cb8d9da4f6f37f93916b715ff961f70f4835de33b3d994f",
+    "verified_page_count": 36,
+    "rendered_pages_directory": ".astro-magazine/reviews/pdf/B03/pages",
+    "rendered_page_count": 36,
+    "contact_sheet_path": ".astro-magazine/reviews/pdf/B03/contact-sheet.png",
+    "text_extraction_path": ".astro-magazine/reviews/pdf/B03/text.txt",
+    "text_extraction_status": "pass",
+    "accessibility_report_path": ".astro-magazine/reviews/pdf/B03/accessibility.json",
+    "accessibility_status": "warn",
+    "content_parity_report_path": ".astro-magazine/reviews/pdf/B03/content-parity.json",
+    "content_parity_status": "pass",
+    "reviewed_at": "2026-08-23T12:23:22.524Z",
+    "reviewers": [
+      "Ravonics Build Verifier",
+      "Ravonics Research Desk",
+      "Ravonics Visual Review"
+    ],
+    "visual_review": {
+      "status": "pass",
+      "reviewer": "Ravonics Visual Review",
+      "reviewed_at": "2026-08-23T12:24:31.408Z",
+      "contact_sheet": ".astro-magazine/reviews/pdf/B03/contact-sheet.png",
+      "reviewed_page_count": 36,
+      "criteria": [
+        "All 36 expected page thumbnails are present.",
+        "Page canvas, hierarchy, and diagram treatment remain consistent across the edition.",
+        "Headings, source trails, and decision text remain legible at contact-sheet review scale.",
+        "No page is blank, clipped, or visibly overflowed."
+      ]
+    }
+  },
+  "gates": {
+    "storyboard": "pass",
+    "research": "pass",
+    "fact_check": "pass",
+    "html": "pass",
+    "pdf_page_count": "pass",
+    "pdf_visual_inspection": "pass",
+    "pdf_text_extraction": "pass",
+    "pdf_accessibility": "warn",
+    "content_parity": "pass",
+    "senior_approval": "pass"
+  }
+}

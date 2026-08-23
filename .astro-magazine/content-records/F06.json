@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "id": "F06",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "The Mission Readiness Toolkit",
+  "slug": "flagships/mission-readiness-toolkit",
+  "canonical": "https://ravonics.com/insights/flagships/mission-readiness-toolkit.html",
+  "cluster": "cross-desk",
+  "parent_hub": "/insights.html",
+  "reader_job": "Turn a broad technology ambition into a bounded next action.",
+  "thesis": "Readiness improves when a team can name its reader, evidence, owner, test, fallback, and next decision.",
+  "novelty": "A practical toolkit that connects editorial, technical, and acquisition readiness.",
+  "differentiation": "Cross-desk flagship with its own thesis, evidence trail, visual grammar, and decision path.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-218",
+    "SRC-NIST-61",
+    "SRC-CISA-SBD"
+  ],
+  "claims_file": ".astro-magazine/claims/F06.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-F06-01",
+      "VIS-F06-02"
+    ],
+    "infographic": {
+      "id": "VIS-F06-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-218",
+        "SRC-NIST-61",
+        "SRC-CISA-SBD"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-F06-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-F06-01",
+    "interaction": "INT-F06-evidence",
+    "action": "/insights/flagships/mission-technology-atlas.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/insights.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/flagships/mission-technology-atlas.html",
+      "/insights/flagships/annotated-mission-system.html",
+      "/insights/flagships/lab-signal-to-field-confidence.html"
+    ],
+    "brief": "/reports/ai-risk-in-mission-decision-systems.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "The Mission Readiness Toolkit",
+    "query_family": "cross-desk",
+    "title": "The Mission Readiness Toolkit | Ravonics Insights",
+    "description": "Readiness improves when a team can name its reader, evidence, owner, test, fallback, and next decision.",
+    "h1": "The Mission Readiness Toolkit",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

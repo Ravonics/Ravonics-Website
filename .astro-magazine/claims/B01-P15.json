@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-B01-P15",
+  "unit_id": "B01",
+  "statement": "Describe the acquisition or sustainment implication. Edition focus: AI Risk in Mission Decision Systems.",
+  "source_ids": [
+    "SRC-NIST-AIRM",
+    "SRC-NIST-AIRCP",
+    "SRC-NIST-CSF2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Page-level framing is editorial analysis; source notes and limitations remain visible in the HTML edition."
+}

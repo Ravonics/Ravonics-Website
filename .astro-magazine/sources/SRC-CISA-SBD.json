@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-CISA-SBD",
+  "title": "Secure by Design",
+  "publisher": "CISA",
+  "url": "https://www.cisa.gov/securebydesign",
+  "notes": "Security outcomes treated as core product requirements.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

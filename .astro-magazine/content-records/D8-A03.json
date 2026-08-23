@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "id": "D8-A03",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "Tactical edge AI after the benchmark",
+  "slug": "futures-and-field-notes/tactical-edge-ai-after-the-benchmark",
+  "canonical": "https://ravonics.com/insights/futures-and-field-notes/tactical-edge-ai-after-the-benchmark.html",
+  "cluster": "futures-and-field-notes",
+  "parent_hub": "/topics/futures-and-field-notes.html",
+  "reader_job": "Frame what to test after a model looks good in a lab.",
+  "thesis": "The next edge AI advantage comes from dependable behavior under power, bandwidth, thermal, and maintenance constraints.",
+  "novelty": "Moves the future conversation toward operational evidence.",
+  "differentiation": "This futures and field notes assignment answers a distinct question about tactical edge ai after the benchmark and is not a renamed capability page.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-AIRM",
+    "SRC-NIST-FIPS203",
+    "SRC-NIST-CSF2",
+    "SRC-NIST-218",
+    "SRC-NSA-CNSA2",
+    "SRC-DOD-JADC2"
+  ],
+  "claims_file": ".astro-magazine/claims/D8-A03.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-D8-A03-01",
+      "VIS-D8-A03-02"
+    ],
+    "infographic": {
+      "id": "VIS-D8-A03-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-AIRM",
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-CSF2",
+        "SRC-NIST-218",
+        "SRC-NSA-CNSA2",
+        "SRC-DOD-JADC2"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-D8-A03-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-D8-A03-01",
+    "interaction": "INT-D8-A03-evidence",
+    "action": "/insights/futures-and-field-notes/the-2026-ai-rmf-signal-from-framework-to-operational-profile.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/topics/futures-and-field-notes.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/futures-and-field-notes/the-2026-ai-rmf-signal-from-framework-to-operational-profile.html",
+      "/insights/futures-and-field-notes/post-quantum-migration-as-a-horizon-program.html",
+      "/insights/futures-and-field-notes/jadc2-interoperability-and-the-next-interface.html"
+    ],
+    "brief": "/reports/post-quantum-migration-field-guide.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "Tactical edge AI after the benchmark",
+    "query_family": "futures-and-field-notes",
+    "title": "Tactical edge AI after the benchmark | Ravonics Insights",
+    "description": "The next edge AI advantage comes from dependable behavior under power, bandwidth, thermal, and maintenance constraints.",
+    "h1": "Tactical edge AI after the benchmark",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

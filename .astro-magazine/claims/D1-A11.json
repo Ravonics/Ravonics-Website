@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D1-A11",
+  "unit_id": "D1-A11",
+  "statement": "Integration is a systems engineering problem when interfaces, hazards, authority, and lifecycle behavior matter beyond a one-time connection.",
+  "source_ids": [
+    "SRC-NIST-CSF2",
+    "SRC-NIST-160",
+    "SRC-DOD-JADC2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

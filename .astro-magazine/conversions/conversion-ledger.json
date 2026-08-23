@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-08-23",
+  "conversions": [
+    {
+      "id": "CONTACT",
+      "route": "/contact.html",
+      "promise": "Start a federal technology conversation",
+      "endpoint": "Deploy-time proxy injection only",
+      "no_js_fallback": "mailto:contact@ravonics.com",
+      "consent": "Unclassified contact details only",
+      "owner": "Ravonics Web Engineering"
+    },
+    {
+      "id": "BOOKING",
+      "route": "/booking.html",
+      "promise": "Submit an RFP or RFI intake",
+      "endpoint": "Deploy-time proxy injection only",
+      "no_js_fallback": "mailto:contact@ravonics.com",
+      "consent": "Do not submit classified or sensitive mission information",
+      "owner": "Ravonics Web Engineering"
+    },
+    {
+      "id": "BRIEF-ACCESS",
+      "route": "/briefs/access.html",
+      "promise": "Request a specific technical brief",
+      "endpoint": "Routes to contact intake without PII submission in this publication build",
+      "no_js_fallback": "mailto:contact@ravonics.com",
+      "consent": "Unclassified request context only",
+      "owner": "Ravonics Technical Editorial"
+    }
+  ]
+}

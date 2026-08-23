@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-CISA-ZTMM",
+  "title": "Zero Trust Maturity Model",
+  "publisher": "CISA",
+  "url": "https://www.cisa.gov/resources-tools/resources/zero-trust-maturity-model",
+  "notes": "Federal maturity model covering pillars and cross-cutting capabilities.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

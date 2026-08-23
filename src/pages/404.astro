@@ -1,23 +1,67 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Page not found | Ravonics</title>
-    <meta name="description" content="The requested Ravonics page could not be found." />
-    <link rel="canonical" href="https://ravonics.com/404.html" />
-    <link rel="stylesheet" href="/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="/css/style.css" />
-  </head>
-  <body>
-    <main id="content" class="container py-5 text-center" tabindex="-1">
-      <p class="id-color text-uppercase">Ravonics</p>
-      <h1>Page not found</h1>
-      <p class="lead">The page may have moved. Return to the Ravonics home page or contact our team.</p>
-      <p>
-        <a class="btn-main" href="/">Return home</a>
-        <a class="btn-main btn-line" href="/contact.html">Contact us</a>
-      </p>
-    </main>
-  </body>
-</html>
+---
+import { getLivePages, getPublicationRouteGroups, type PageMetadata } from '../lib/site-pages';
+import { getEditorialNavItems } from '../lib/editorial';
+import MagazineLayout from '../components/MagazineLayout.astro';
+
+const livePages = getLivePages();
+const routeSections = getPublicationRouteGroups(livePages, getEditorialNavItems());
+
+const notFoundRecord: PageMetadata = {
+  route: '/404.html',
+  source: '/dev/null',
+  slug: '404',
+  kind: 'conversion',
+  kindLabel: '404',
+  sectionSummary: 'Route not found and reroute path',
+  readerJob: 'Redirect users toward valid publication routes.',
+  title: 'Page not found | Ravonics',
+  description: 'The requested page could not be found. Return to the Ravonics hub for active solutions, capabilities, and insights.',
+  canonical: 'https://ravonics.com/404.html',
+  hasJsonLd: false,
+  hasMain: false,
+  hasArticle: false,
+  sourceImage: '/images/og-image.avif',
+  mediaCount: 0,
+  navOrder: 6,
+  hasVideo: false,
+  hasCarousel: false,
+  hasCarouselImage: false
+};
+
+const related = livePages
+  .filter((page) => page.kind === 'insight')
+  .slice(0, 6)
+  .map((page) => ({ label: page.title, route: page.route }));
+
+---
+<MagazineLayout
+  pageTitle={notFoundRecord.title}
+  pageDescription={notFoundRecord.description}
+  canonical={notFoundRecord.canonical}
+  kind={notFoundRecord.kind}
+  kindLabel={notFoundRecord.kindLabel}
+  readerJob={notFoundRecord.readerJob}
+  route={notFoundRecord.route}
+  socialImage={notFoundRecord.sourceImage || '/images/og-image.avif'}
+  navigation={routeSections}
+  related={related}
+>
+  <article>
+    <h2>404</h2>
+    <p>
+      The page you requested does not exist. This often happens if a route moved or was retired.
+      Explore an insight path or jump directly to one of our core pathways.
+    </p>
+    <p>
+      <a href="/">Return home</a> · <a href="/insights/blog.html">Read the latest publication</a> ·
+      <a href="/contact.html">Contact our team</a>
+    </p>
+    <ul>
+      <li><a href="/capabilities/ai.html">Core capabilities</a></li>
+      <li><a href="/solutions/zero-trust.html">Zero Trust solution</a></li>
+      <li><a href="/industries/defense.html">Defense and DoW sector</a></li>
+      <li><a href="/company/about.html">Company context</a></li>
+      <li><a href="/privacy.html">Privacy and legal commitments</a></li>
+    </ul>
+  </article>
+</MagazineLayout>

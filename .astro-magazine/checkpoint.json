@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint_id": "checkpoint-magazine-shell-20260823T034100Z",
+  "run_id": "run-magazine-shell-20260823",
+  "phase": "implementation",
+  "status": "warn",
+  "last_event": {
+    "seq": 5,
+    "hash": "f7e1c0d-publication-corpus-and-ledgers"
+  },
+  "counts": {
+    "routes": 229,
+    "articles": 150,
+    "briefs": 8,
+    "media": 588,
+    "claims": 438,
+    "sources": 21
+  },
+  "artifact_hashes": {},
+  "active_leases": [],
+  "active_handoffs": [],
+  "active_assignments": [],
+  "completed_artifacts": [
+    {
+      "artifact": "editorial-corpus",
+      "status": "generated",
+      "evidence": "src/data/editorial-corpus.json and .astro-magazine/content-records"
+    },
+    {
+      "artifact": "brief-storyboards",
+      "status": "generated",
+      "evidence": ".astro-magazine/briefs with 36 pages per edition"
+    },
+    {
+      "artifact": "route-and-interaction-ledgers",
+      "status": "generated",
+      "evidence": ".astro-magazine/links, media, interactions, conversions"
+    },
+    {
+      "artifact": "editorial-corpus",
+      "status": "generated",
+      "evidence": "src/data/editorial-corpus.json and .astro-magazine/content-records"
+    },
+    {
+      "artifact": "brief-storyboards",
+      "status": "generated",
+      "evidence": ".astro-magazine/briefs with 36 pages per edition"
+    },
+    {
+      "artifact": "route-and-interaction-ledgers",
+      "status": "generated",
+      "evidence": ".astro-magazine/links, media, interactions, conversions"
+    },
+    {
+      "artifact": "editorial-corpus",
+      "status": "generated",
+      "evidence": "src/data/editorial-corpus.json and .astro-magazine/content-records"
+    },
+    {
+      "artifact": "brief-storyboards",
+      "status": "generated",
+      "evidence": ".astro-magazine/briefs with 36 pages per edition"
+    },
+    {
+      "artifact": "route-and-interaction-ledgers",
+      "status": "generated",
+      "evidence": ".astro-magazine/links, media, interactions, conversions"
+    },
+    {
+      "artifact": "pdf-editions",
+      "status": "verified",
+      "evidence": ".astro-magazine/reviews/pdf with page renders, contact sheets, text extraction, parity, and accessibility records"
+    }
+  ],
+  "gate_results": [
+    {
+      "gate": "production-build",
+      "status": "pass",
+      "evidence": "build/site contains 230 Astro pages and eight generated report PDFs."
+    },
+    {
+      "gate": "route-continuity",
+      "status": "pass",
+      "evidence": "sitemap.xml and rss.xml generated from the 229-route ledger."
+    },
+    {
+      "gate": "strict-route-media",
+      "status": "pass",
+      "evidence": "audit-route-media checked 230 generated routes and 1,179 rendered media elements."
+    },
+    {
+      "gate": "pdf-page-count",
+      "status": "pass",
+      "evidence": "All eight report PDFs contain exactly 36 pages."
+    },
+    {
+      "gate": "pdf-text-extraction",
+      "status": "pass",
+      "evidence": "pdftotext evidence captured for all eight editions."
+    },
+    {
+      "gate": "pdf-content-parity",
+      "status": "pass",
+      "evidence": "Expected edition titles and page job markers are present in extracted text."
+    },
+    {
+      "gate": "pdf-visual-inspection",
+      "status": "pass",
+      "evidence": "All eight 36-page contact sheets reviewed for clipping, blank pages, legibility, and hierarchy."
+    },
+    {
+      "gate": "pdf-accessibility",
+      "status": "warn",
+      "evidence": "Tagged-PDF structure and assistive-technology behavior remain specialist-review work."
+    },
+    {
+      "gate": "browser-responsive-qa",
+      "status": "pass",
+      "evidence": "scripts/qa-screenshots.mjs completed with OVERALL: PASS across the generated desktop/mobile route matrix; build/visual-audit contains the captured evidence."
+    },
+    {
+      "gate": "motion-interaction-runtime",
+      "status": "pass",
+      "evidence": "Chromium runtime probe passed normal/reduced-motion surface initialization, nine native mega-menu disclosure groups, and carousel next/previous state changes without page errors."
+    }
+  ],
+  "accepted_exceptions": [
+    {
+      "id": "pdf-accessibility-tagged-structure",
+      "status": "warn",
+      "scope": "Eight downloadable report PDFs",
+      "action": "Run a tagged-PDF and assistive-technology audit before claiming PDF accessibility conformance. The canonical HTML editions remain the accessible representatives."
+    }
+  ],
+  "blockers": [],
+  "last_verified": {
+    "timestamp": "2026-08-23T12:49:43.454Z",
+    "repository_identity": "ravonics-website",
+    "build_identity": "build/site",
+    "commands": [
+      "npm run build",
+      "node /home/mrh/.codex/skills/build-astro-magazine/scripts/audit-route-media.mjs . --strict --rendered-dir=build/site --route-ledger=.astro-magazine/links/route-ledger.json",
+      "node scripts/approve-editorial-pdf-visuals.mjs",
+      "node scripts/qa-screenshots.mjs",
+      "Chromium runtime probe for normal/reduced motion, mega-menu disclosures, and carousel controls"
+    ],
+    "evidence": [
+      "230 Astro pages built and promoted to build/site.",
+      "Eight report PDFs verified at 36 pages each.",
+      "All eight PDF contact sheets visually reviewed.",
+      "Desktop/mobile/Firefox visual matrix completed with OVERALL: PASS.",
+      "Motion and interaction runtime probes completed without page errors."
+    ]
+  },
+  "next_action": {
+    "owner": "accessibility_reviewer",
+    "scope": "Eight downloadable report PDFs",
+    "action": "Run tagged-PDF and assistive-technology review, then either clear the exception or keep HTML as the canonical accessible edition.",
+    "prerequisites": [
+      "Use the captured PDF accessibility reports and canonical HTML editions."
+    ]
+  },
+  "updated_at": "2026-08-23T12:49:43.454Z"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D1-A01",
+  "unit_id": "D1-A01",
+  "statement": "Mission computing is defined by operating constraints, evidence, and handoff quality rather than by the novelty of an individual component.",
+  "source_ids": [
+    "SRC-NIST-CSF2",
+    "SRC-NIST-160",
+    "SRC-DOD-JADC2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

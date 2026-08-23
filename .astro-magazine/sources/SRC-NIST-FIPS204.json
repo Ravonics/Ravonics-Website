@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-FIPS204",
+  "title": "FIPS 204 ML-DSA",
+  "publisher": "NIST",
+  "url": "https://csrc.nist.gov/pubs/fips/204/final",
+  "notes": "Federal module-lattice digital-signature standard.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

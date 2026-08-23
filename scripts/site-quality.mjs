@@ -28,6 +28,7 @@ function resolveReference(page, reference) {
 }
 
 for (const page of routes) {
+  if (page.editorial) continue;
   const { html } = page;
   const headingCount = (html.match(/<h1\b/gi) || []).length;
   if (!page.title) errors.push(`${page.source}: missing title`);

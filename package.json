@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build": "node scripts/build-site.mjs",
+    "editorial:evidence:approve": "node scripts/approve-editorial-pdf-visuals.mjs",
     "release:check": "node scripts/verify-release-provenance.mjs",
     "build:astro": "astro build",
     "check": "astro check && tsc --noEmit",

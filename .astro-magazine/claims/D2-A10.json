@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D2-A10",
+  "unit_id": "D2-A10",
+  "statement": "When observations are combined, timing quality becomes an input to confidence, correlation, and incident reconstruction.",
+  "source_ids": [
+    "SRC-NIST-ZTA",
+    "SRC-NIST-ZTA-CLOUD",
+    "SRC-NIST-190",
+    "SRC-NIST-218",
+    "SRC-NIST-160"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

@@ -7,6 +7,16 @@ export const SITE_ORIGIN = 'https://ravonics.com';
 const ROOT_PAGES = new Set(['index.html', 'contact.html', 'booking.html', 'privacy.html', 'terms.html']);
 const LIVE_DIRECTORIES = ['capabilities', 'solutions', 'industries', 'company', 'insights'];
 
+function editorialCorpus() {
+  const file = path.join(ROOT, 'src/data/editorial-corpus.json');
+  if (!fs.existsSync(file)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 function htmlFiles(directory, rootOnly) {
   const absolute = path.join(ROOT, directory);
   if (!fs.existsSync(absolute)) return [];
@@ -42,7 +52,7 @@ export function routeFor(relative) {
 }
 
 export function collectLiveRoutes() {
-  return [...htmlFiles('', true), ...LIVE_DIRECTORIES.flatMap((directory) => htmlFiles(directory, false))]
+  const legacyRoutes = [...htmlFiles('', true), ...LIVE_DIRECTORIES.flatMap((directory) => htmlFiles(directory, false))]
     .sort()
     .map((source) => {
       const absolute = path.join(ROOT, source);
@@ -59,6 +69,19 @@ export function collectLiveRoutes() {
         html
       };
     });
+  const corpus = editorialCorpus();
+  const editorialRoutes = (corpus?.editorialRoutes || []).map((page) => ({
+    source: 'src/data/editorial-corpus.json',
+    route: page.route,
+    kind: page.kind,
+    title: page.title,
+    description: page.description,
+    canonical: `${SITE_ORIGIN}${page.route}`,
+    html: '',
+    editorial: true,
+    feed: page.feed
+  }));
+  return [...legacyRoutes, ...editorialRoutes].sort((left, right) => left.route.localeCompare(right.route));
 }
 
 export function xmlEscape(value) {
@@ -84,7 +107,7 @@ export function sitemapXml(routes = collectLiveRoutes()) {
 
 export function rssXml(routes = collectLiveRoutes()) {
   const items = routes
-    .filter((page) => page.kind === 'insight')
+    .filter((page) => page.kind === 'insight' && page.feed !== false)
     .map(
       (page) =>
         `    <item>\n      <title>${xmlEscape(page.title)}</title>\n      <link>${xmlEscape(`${SITE_ORIGIN}${page.route}`)}</link>\n      <guid isPermaLink="true">${xmlEscape(`${SITE_ORIGIN}${page.route}`)}</guid>\n      <description>${xmlEscape(page.description)}</description>\n    </item>`

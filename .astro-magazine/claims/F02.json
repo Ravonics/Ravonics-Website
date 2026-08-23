@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-F02",
+  "unit_id": "F02",
+  "statement": "A system becomes inspectable when data, authority, timing, failure, and evidence are visible on one route.",
+  "source_ids": [
+    "SRC-NIST-ZTA",
+    "SRC-NIST-160",
+    "SRC-NIST-AIRM"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

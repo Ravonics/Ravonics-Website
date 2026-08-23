@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-190",
+  "title": "SP 800-190 Application Container Security Guide",
+  "publisher": "NIST",
+  "url": "https://csrc.nist.gov/pubs/sp/800/190/final",
+  "notes": "Container-specific security considerations.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-F01",
+  "unit_id": "F01",
+  "statement": "Mission technology is best understood as a connected system of evidence, people, interfaces, controls, and outcomes.",
+  "source_ids": [
+    "SRC-NIST-CSF2",
+    "SRC-NIST-160",
+    "SRC-DOD-JADC2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

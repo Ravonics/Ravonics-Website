@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D3-A13",
+  "unit_id": "D3-A13",
+  "statement": "Incident response needs engineering, operations, security, communications, and decision owners to share one timeline and one definition of recovery.",
+  "source_ids": [
+    "SRC-NIST-AIRM",
+    "SRC-NIST-AIRCP",
+    "SRC-NIST-61",
+    "SRC-NIST-CSF2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D4-A06",
+  "unit_id": "D4-A06",
+  "statement": "Resilience cost is better understood across prevention, absorption, recovery, and learning than as one premium line item.",
+  "source_ids": [
+    "SRC-NIST-171R3",
+    "SRC-NIST-CSF2",
+    "SRC-CISA-SBD",
+    "SRC-NIST-218"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

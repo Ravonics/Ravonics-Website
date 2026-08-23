@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D7-A05",
+  "unit_id": "D7-A05",
+  "statement": "Privacy is shaped by collection, purpose, access, retention, linkage, and deletion decisions.",
+  "source_ids": [
+    "SRC-NIST-AIRM",
+    "SRC-NIST-171R3",
+    "SRC-NIST-171A",
+    "SRC-NIST-53",
+    "SRC-CISA-ZTMM"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

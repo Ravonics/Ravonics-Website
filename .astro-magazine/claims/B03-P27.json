@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-B03-P27",
+  "unit_id": "B03",
+  "statement": "Describe recovery and learning after failure. Edition focus: Post-Quantum Migration Field Guide.",
+  "source_ids": [
+    "SRC-NIST-FIPS203",
+    "SRC-NIST-FIPS204",
+    "SRC-NIST-FIPS205",
+    "SRC-NSA-CNSA2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Page-level framing is editorial analysis; source notes and limitations remain visible in the HTML edition."
+}

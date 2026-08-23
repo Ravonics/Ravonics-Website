@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-ZTA-CLOUD",
+  "title": "SP 800-207A Cloud-Native Zero Trust Model",
+  "publisher": "NIST",
+  "url": "https://csrc.nist.gov/pubs/sp/800/207/a/final",
+  "notes": "Identity-tier and network-tier policy for cloud-native multi-cloud systems.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

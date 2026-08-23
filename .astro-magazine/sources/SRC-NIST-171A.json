@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-171A",
+  "title": "SP 800-171A Rev. 3 Assessment Procedures",
+  "publisher": "NIST",
+  "url": "https://csrc.nist.gov/pubs/sp/800/171/a/r3/final",
+  "notes": "Assessment procedures paired with SP 800-171 Rev. 3.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

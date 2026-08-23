@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-218",
+  "title": "SP 800-218 Secure Software Development Framework",
+  "publisher": "NIST",
+  "url": "https://csrc.nist.gov/pubs/sp/800/218/r1/final",
+  "notes": "Secure software development practices.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

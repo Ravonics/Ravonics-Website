@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "id": "D4-A10",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "Data as a program asset, not a byproduct",
+  "slug": "markets-and-economics/data-as-a-program-asset-not-a-byproduct",
+  "canonical": "https://ravonics.com/insights/markets-and-economics/data-as-a-program-asset-not-a-byproduct.html",
+  "cluster": "markets-and-economics",
+  "parent_hub": "/topics/markets-and-economics.html",
+  "reader_job": "Give decision makers a way to value data work.",
+  "thesis": "Data creates durable program value when provenance, access, quality, stewardship, and reuse are planned.",
+  "novelty": "Connects data governance to future capability.",
+  "differentiation": "This markets and economics assignment answers a distinct question about data as a program asset, not a byproduct and is not a renamed capability page.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-171R3",
+    "SRC-NIST-CSF2",
+    "SRC-CISA-SBD",
+    "SRC-NIST-218"
+  ],
+  "claims_file": ".astro-magazine/claims/D4-A10.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-D4-A10-01",
+      "VIS-D4-A10-02"
+    ],
+    "infographic": {
+      "id": "VIS-D4-A10-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-171R3",
+        "SRC-NIST-CSF2",
+        "SRC-CISA-SBD",
+        "SRC-NIST-218"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-D4-A10-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-D4-A10-01",
+    "interaction": "INT-D4-A10-evidence",
+    "action": "/insights/markets-and-economics/total-cost-of-ownership-for-edge-ai.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/topics/markets-and-economics.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/markets-and-economics/total-cost-of-ownership-for-edge-ai.html",
+      "/insights/markets-and-economics/what-a-procurement-signal-can-and-cannot-tell-you.html",
+      "/insights/markets-and-economics/vendor-lock-in-as-a-decision-surface.html"
+    ],
+    "brief": "/reports/acquisition-evidence-for-mission-technology.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "Data as a program asset, not a byproduct",
+    "query_family": "markets-and-economics",
+    "title": "Data as a program asset, not a byproduct | Ravonics Insights",
+    "description": "Data creates durable program value when provenance, access, quality, stewardship, and reuse are planned.",
+    "h1": "Data as a program asset, not a byproduct",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

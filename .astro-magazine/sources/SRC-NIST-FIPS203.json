@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-FIPS203",
+  "title": "FIPS 203 ML-KEM",
+  "publisher": "NIST",
+  "url": "https://csrc.nist.gov/pubs/fips/203/final",
+  "notes": "Federal key-encapsulation standard for post-quantum migration planning.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

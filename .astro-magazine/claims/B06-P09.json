@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-B06-P09",
+  "unit_id": "B06",
+  "statement": "Translate a standard into an engineering question. Edition focus: Responsible Autonomy and Human Authority.",
+  "source_ids": [
+    "SRC-NIST-AIRM",
+    "SRC-NIST-AIRCP",
+    "SRC-NIST-160",
+    "SRC-NIST-61"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Page-level framing is editorial analysis; source notes and limitations remain visible in the HTML edition."
+}

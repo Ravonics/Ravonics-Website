@@ -1,0 +1,51 @@
+---
+import MagazineLayout from '../../components/MagazineLayout.astro';
+import { editorialArticles, editorialDesks, getEditorialNavItems } from '../../lib/editorial';
+import { getLivePages, getPublicationRouteGroups } from '../../lib/site-pages';
+
+const livePages = getLivePages();
+const navigation = getPublicationRouteGroups(livePages, getEditorialNavItems());
+const related = editorialArticles.slice(0, 8).map((article) => ({ label: article.title, route: article.route }));
+---
+<MagazineLayout
+  pageTitle="Ravonics Technical Publication"
+  pageDescription="Evidence-first technical articles, desk hubs, and reports for federal mission technology readers."
+  canonical="https://ravonics.com/insights.html"
+  kind="insight"
+  kindLabel="Publication index"
+  readerJob="Choose a desk, follow a system question, and leave with a better next decision."
+  route="/insights.html"
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  heroImage="/images/og-image.avif"
+  mediaCount={editorialArticles.length}
+  hasInteraction={true}
+>
+  <article class="hub-content">
+    <p class="editorial-kicker">Eight desks · 150 articles · eight reports</p>
+    <h2>A publication for the decisions behind mission technology</h2>
+    <p>Ravonics Technical Publication connects capabilities, systems, people, evidence, governance, and future signals. Every route names a reader job, a thesis, a source trail, a visual explanation, and a next action.</p>
+    <div class="editorial-carousel" data-carousel="INT-publication-index" data-interaction-id="INT-publication-index" tabindex="0" aria-label="Publication navigation prompts">
+      <div class="carousel-track">
+        <div data-slide="0" class="carousel-slide"><h2>Start with the question</h2><p>Choose the desk that matches the decision you need to make, not the technology noun you already have.</p></div>
+        <div data-slide="1" class="carousel-slide"><h2>Follow the evidence</h2><p>Every article and report exposes sources, uncertainty, ownership, and the evidence still required before operational use.</p></div>
+      </div>
+      <div class="carousel-controls"><button type="button" data-carousel-prev="INT-publication-index">Previous prompt</button><span data-carousel-status="INT-publication-index" aria-live="polite">Prompt 1 of 2</span><button type="button" data-carousel-next="INT-publication-index">Next prompt</button></div>
+    </div>
+    <ul class="hub-grid">
+      {editorialDesks.map((desk) => {
+        const firstArticle = editorialArticles.find((article) => article.cluster === desk.slug);
+        const count = editorialArticles.filter((article) => article.cluster === desk.slug).length;
+        return <li class="hub-card"><p class="editorial-kicker">{desk.id} · {count} routes</p><h2><a href={`/topics/${desk.slug}.html`}>{desk.label}</a></h2><p>{desk.lens}</p>{firstArticle ? <p><a href={firstArticle.route}>Read the opening route</a></p> : null}</li>;
+      })}
+    </ul>
+    <section>
+      <p class="editorial-kicker">Flagship dossiers</p>
+      <h2>Cross-desk routes for the whole system</h2>
+      <ul class="hub-grid">
+        {editorialArticles.filter((article) => article.id.startsWith('F')).map((article) => <li class="hub-card"><h2><a href={article.route}>{article.title}</a></h2><p>{article.thesis}</p></li>)}
+      </ul>
+    </section>
+  </article>
+</MagazineLayout>

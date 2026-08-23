@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D6-A13",
+  "unit_id": "D6-A13",
+  "statement": "A system's maintainability depends partly on where the skills, training paths, and support relationships live.",
+  "source_ids": [
+    "SRC-NIST-160",
+    "SRC-NIST-CSF2",
+    "SRC-NIST-AIRM",
+    "SRC-DOD-JADC2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

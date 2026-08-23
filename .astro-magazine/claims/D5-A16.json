@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D5-A16",
+  "unit_id": "D5-A16",
+  "statement": "Hardware evaluation should combine workload, power, thermal, connectivity, security, maintainability, and evidence repeatability.",
+  "source_ids": [
+    "SRC-NIST-AIRM",
+    "SRC-NIST-AIRCP",
+    "SRC-NIST-FIPS203",
+    "SRC-NIST-FIPS204",
+    "SRC-NIST-FIPS205",
+    "SRC-NIST-154"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

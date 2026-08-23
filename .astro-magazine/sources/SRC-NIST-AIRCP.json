@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-AIRCP",
+  "title": "NIST AI RMF Playbook",
+  "publisher": "NIST AI Resource Center",
+  "url": "https://airc.nist.gov/airmf-resources/playbook/",
+  "notes": "Suggested actions aligned to Govern, Map, Measure, and Manage.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

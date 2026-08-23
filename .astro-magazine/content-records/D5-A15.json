@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "id": "D5-A15",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "Formal methods where failure cost is high",
+  "slug": "science-and-technology/formal-methods-where-failure-cost-is-high",
+  "canonical": "https://ravonics.com/insights/science-and-technology/formal-methods-where-failure-cost-is-high.html",
+  "cluster": "science-and-technology",
+  "parent_hub": "/topics/science-and-technology.html",
+  "reader_job": "Explain where formal verification earns its cost.",
+  "thesis": "Formal methods are most useful when the property, boundary, and failure consequence are precise enough to prove or bound.",
+  "novelty": "Avoids the idea that formal means every behavior is proven.",
+  "differentiation": "This science and technology assignment answers a distinct question about formal methods where failure cost is high and is not a renamed capability page.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-AIRM",
+    "SRC-NIST-AIRCP",
+    "SRC-NIST-FIPS203",
+    "SRC-NIST-FIPS204",
+    "SRC-NIST-FIPS205",
+    "SRC-NIST-154"
+  ],
+  "claims_file": ".astro-magazine/claims/D5-A15.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-D5-A15-01",
+      "VIS-D5-A15-02"
+    ],
+    "infographic": {
+      "id": "VIS-D5-A15-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-AIRM",
+        "SRC-NIST-AIRCP",
+        "SRC-NIST-FIPS203",
+        "SRC-NIST-FIPS204",
+        "SRC-NIST-FIPS205",
+        "SRC-NIST-154"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-D5-A15-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-D5-A15-01",
+    "interaction": "INT-D5-A15-evidence",
+    "action": "/insights/science-and-technology/evaluating-ai-under-distribution-shift.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/topics/science-and-technology.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/science-and-technology/evaluating-ai-under-distribution-shift.html",
+      "/insights/science-and-technology/inference-latency-is-a-systems-property.html",
+      "/insights/science-and-technology/quantization-tradeoffs-at-the-tactical-edge.html"
+    ],
+    "brief": "/reports/ai-risk-in-mission-decision-systems.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "Formal methods where failure cost is high",
+    "query_family": "science-and-technology",
+    "title": "Formal methods where failure cost is high | Ravonics Insights",
+    "description": "Formal methods are most useful when the property, boundary, and failure consequence are precise enough to prove or bound.",
+    "h1": "Formal methods where failure cost is high",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

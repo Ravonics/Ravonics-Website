@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "full_publication",
+  "publication": {
+    "title": "Ravonics Corporate Technical Publication",
+    "audience": [
+      "federal acquisition teams",
+      "defense mission stakeholders",
+      "intelligence and operations technology teams",
+      "federal compliance and program leaders"
+    ],
+    "thesis": "The web publication demonstrates clear, sourced federal-technology insight and practical implementation guidance.",
+    "editorial_promise": "Evidence-first, design-clean, and trust-first communication for defense-oriented readers.",
+    "jurisdiction": "United States",
+    "risk_profile": "security_sensitive",
+    "canonical_origin": "https://ravonics.com"
+  },
+  "targets": {
+    "minimum_articles": 150,
+    "briefs": 8,
+    "minimum_designed_pages_per_brief": 30,
+    "target_physical_pages_per_brief": 36,
+    "minimum_substantive_pages_per_brief": 33,
+    "minimum_active_production_hours": 8
+  },
+  "creative_direction": {
+    "selected_thesis": "Design a systems engineering-first publication that explains mission impact before listing capabilities.",
+    "motion_metaphor": "Operational flow and mission chain-of-trust",
+    "recurring_motifs": [
+      "evidence-first route cards",
+      "compact editorial grid",
+      "continuous conversion trail"
+    ],
+    "deliberate_refusal": "Do not publish unverifiable operational or mission-sensitive claims.",
+    "reference_teardowns": []
+  },
+  "desks": [
+    {
+      "id": "D1",
+      "slug": "foundations",
+      "label": "Foundations and history",
+      "reader_question": "Origins, definitions, and the conceptual moves that change how mission technology is read.",
+      "article_count": 18
+    },
+    {
+      "id": "D2",
+      "slug": "systems",
+      "label": "Systems and infrastructure",
+      "reader_question": "Flows, interfaces, control planes, failure modes, and the infrastructure that makes mission work repeatable.",
+      "article_count": 18
+    },
+    {
+      "id": "D3",
+      "slug": "people-and-practice",
+      "label": "People and practice",
+      "reader_question": "Operators, analysts, maintainers, acquisition teams, and the human practices that make technology usable.",
+      "article_count": 18
+    },
+    {
+      "id": "D4",
+      "slug": "markets-and-economics",
+      "label": "Markets and economics",
+      "reader_question": "Incentives, cost, acquisition, sustainment, and the value decisions behind mission technology.",
+      "article_count": 18
+    },
+    {
+      "id": "D5",
+      "slug": "science-and-technology",
+      "label": "Science and technology",
+      "reader_question": "Mechanisms, evaluation, uncertainty, experiments, and the technical limits behind ambitious systems.",
+      "article_count": 18
+    },
+    {
+      "id": "D6",
+      "slug": "places-and-culture",
+      "label": "Places and culture",
+      "reader_question": "Geography, field context, institutional memory, language, and the places where mission systems are actually used.",
+      "article_count": 18
+    },
+    {
+      "id": "D7",
+      "slug": "policy-ethics-and-governance",
+      "label": "Policy, ethics, and governance",
+      "reader_question": "Rules, accountability, rights, safeguards, auditability, and the people who can challenge a system decision.",
+      "article_count": 18
+    },
+    {
+      "id": "D8",
+      "slug": "futures-and-field-notes",
+      "label": "Futures and field notes",
+      "reader_question": "Signals, scenarios, prototypes, experiments, and the next decision a mission team can make without pretending to know the future.",
+      "article_count": 18
+    }
+  ],
+  "owners": {
+    "publisher": "Ravonics LLC",
+    "editor_in_chief": "Ravonics Technical Editorial",
+    "senior_editor": "Ravonics Technical Editorial",
+    "creative_director": "Ravonics Technical Editorial",
+    "managing_editor": "Ravonics Technical Editorial",
+    "engineering_lead": "Ravonics Web Engineering",
+    "seo_lead": "Ravonics SEO Lead",
+    "research_lead": "Ravonics Technical Content",
+    "accessibility_lead": "Ravonics Accessibility"
+  },
+  "authority": {
+    "may_edit_local_repository": true,
+    "may_research_public_sources": true,
+    "may_deploy": false,
+    "may_publish": false,
+    "may_purchase": false,
+    "may_submit_personal_data": false,
+    "may_contact_external_parties": false
+  },
+  "created_at": "2026-08-23T02:50:01.878Z",
+  "updated_at": "2026-08-23T06:55:00.000Z"
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-B02-P20",
+  "unit_id": "B02",
+  "statement": "Present a credible counterpoint. Edition focus: Zero Trust and CUI Boundaries.",
+  "source_ids": [
+    "SRC-NIST-ZTA",
+    "SRC-NIST-ZTA-CLOUD",
+    "SRC-NIST-171R3",
+    "SRC-NIST-171A",
+    "SRC-CISA-ZTMM"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Page-level framing is editorial analysis; source notes and limitations remain visible in the HTML edition."
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "id": "F05",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "The Counterpoint Dossier",
+  "slug": "flagships/counterpoint-dossier",
+  "canonical": "https://ravonics.com/insights/flagships/counterpoint-dossier.html",
+  "cluster": "cross-desk",
+  "parent_hub": "/insights.html",
+  "reader_job": "Evaluate competing approaches and identify what evidence would change the choice.",
+  "thesis": "A credible technical position makes tradeoffs and disconfirming evidence visible instead of hiding behind certainty.",
+  "novelty": "A debate format with explicit boundaries, counterpoints, and decision tests.",
+  "differentiation": "Cross-desk flagship with its own thesis, evidence trail, visual grammar, and decision path.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-171R3",
+    "SRC-NIST-ZTA",
+    "SRC-NIST-FIPS203"
+  ],
+  "claims_file": ".astro-magazine/claims/F05.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-F05-01",
+      "VIS-F05-02"
+    ],
+    "infographic": {
+      "id": "VIS-F05-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-171R3",
+        "SRC-NIST-ZTA",
+        "SRC-NIST-FIPS203"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-F05-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-F05-01",
+    "interaction": "INT-F05-evidence",
+    "action": "/insights/flagships/mission-technology-atlas.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/insights.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/flagships/mission-technology-atlas.html",
+      "/insights/flagships/annotated-mission-system.html",
+      "/insights/flagships/lab-signal-to-field-confidence.html"
+    ],
+    "brief": "/reports/ai-risk-in-mission-decision-systems.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "The Counterpoint Dossier",
+    "query_family": "cross-desk",
+    "title": "The Counterpoint Dossier | Ravonics Insights",
+    "description": "A credible technical position makes tradeoffs and disconfirming evidence visible instead of hiding behind certainty.",
+    "h1": "The Counterpoint Dossier",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

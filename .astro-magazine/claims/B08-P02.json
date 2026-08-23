@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-B08-P02",
+  "unit_id": "B08",
+  "statement": "Give the reader a map of the edition and its evidence burden. Edition focus: Acquisition Evidence for Mission Technology.",
+  "source_ids": [
+    "SRC-NIST-218",
+    "SRC-NIST-171R3",
+    "SRC-CISA-SBD",
+    "SRC-NIST-CSF2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Page-level framing is editorial analysis; source notes and limitations remain visible in the HTML edition."
+}

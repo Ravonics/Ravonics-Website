@@ -1,0 +1,758 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "existing_site_adoption",
+  "adoption_id": "adoption-20260823T025735222Z-2599868-d1651aa513a4",
+  "recorded_at": "2026-08-23T02:57:35.222Z",
+  "mode": "reconcile_existing_state",
+  "status": "unknown",
+  "site_root": "/home/mrh/repos/ravonics/Ravonics-Website",
+  "state_before": {
+    "path": ".astro-magazine",
+    "exists": true,
+    "meaningful": true,
+    "entries": [
+      {
+        "name": "adoption",
+        "kind": "directory"
+      },
+      {
+        "name": "authority-policy.md",
+        "kind": "file"
+      },
+      {
+        "name": "briefs",
+        "kind": "directory"
+      },
+      {
+        "name": "checkpoint.json",
+        "kind": "file"
+      },
+      {
+        "name": "checkpoints",
+        "kind": "directory"
+      },
+      {
+        "name": "claims",
+        "kind": "directory"
+      },
+      {
+        "name": "commission.json",
+        "kind": "file"
+      },
+      {
+        "name": "content-records",
+        "kind": "directory"
+      },
+      {
+        "name": "conversions",
+        "kind": "directory"
+      },
+      {
+        "name": "decisions.md",
+        "kind": "file"
+      },
+      {
+        "name": "events.ndjson",
+        "kind": "file"
+      },
+      {
+        "name": "interactions",
+        "kind": "directory"
+      },
+      {
+        "name": "links",
+        "kind": "directory"
+      },
+      {
+        "name": "locks",
+        "kind": "directory"
+      },
+      {
+        "name": "media",
+        "kind": "directory"
+      },
+      {
+        "name": "ownership.json",
+        "kind": "file"
+      },
+      {
+        "name": "priorities",
+        "kind": "directory"
+      },
+      {
+        "name": "README.md",
+        "kind": "file"
+      },
+      {
+        "name": "reviews",
+        "kind": "directory"
+      },
+      {
+        "name": "schemas",
+        "kind": "directory"
+      },
+      {
+        "name": "scope.json",
+        "kind": "file"
+      },
+      {
+        "name": "sources",
+        "kind": "directory"
+      },
+      {
+        "name": "templates",
+        "kind": "directory"
+      }
+    ],
+    "meaningful_entries": [
+      "adoption",
+      "authority-policy.md",
+      "briefs",
+      "checkpoint.json",
+      "checkpoints",
+      "claims",
+      "commission.json",
+      "content-records",
+      "conversions",
+      "decisions.md",
+      "events.ndjson",
+      "interactions",
+      "links",
+      "media",
+      "ownership.json",
+      "priorities",
+      "README.md",
+      "reviews",
+      "schemas",
+      "scope.json",
+      "sources",
+      "templates"
+    ]
+  },
+  "state_after_initialization": {
+    "path": ".astro-magazine",
+    "exists": true,
+    "meaningful": true,
+    "entries": [
+      {
+        "name": "adoption",
+        "kind": "directory"
+      },
+      {
+        "name": "authority-policy.md",
+        "kind": "file"
+      },
+      {
+        "name": "briefs",
+        "kind": "directory"
+      },
+      {
+        "name": "checkpoint.json",
+        "kind": "file"
+      },
+      {
+        "name": "checkpoints",
+        "kind": "directory"
+      },
+      {
+        "name": "claims",
+        "kind": "directory"
+      },
+      {
+        "name": "commission.json",
+        "kind": "file"
+      },
+      {
+        "name": "content-records",
+        "kind": "directory"
+      },
+      {
+        "name": "conversions",
+        "kind": "directory"
+      },
+      {
+        "name": "decisions.md",
+        "kind": "file"
+      },
+      {
+        "name": "events.ndjson",
+        "kind": "file"
+      },
+      {
+        "name": "interactions",
+        "kind": "directory"
+      },
+      {
+        "name": "links",
+        "kind": "directory"
+      },
+      {
+        "name": "locks",
+        "kind": "directory"
+      },
+      {
+        "name": "media",
+        "kind": "directory"
+      },
+      {
+        "name": "ownership.json",
+        "kind": "file"
+      },
+      {
+        "name": "priorities",
+        "kind": "directory"
+      },
+      {
+        "name": "README.md",
+        "kind": "file"
+      },
+      {
+        "name": "reviews",
+        "kind": "directory"
+      },
+      {
+        "name": "schemas",
+        "kind": "directory"
+      },
+      {
+        "name": "scope.json",
+        "kind": "file"
+      },
+      {
+        "name": "sources",
+        "kind": "directory"
+      },
+      {
+        "name": "templates",
+        "kind": "directory"
+      }
+    ],
+    "meaningful_entries": [
+      "adoption",
+      "authority-policy.md",
+      "briefs",
+      "checkpoint.json",
+      "checkpoints",
+      "claims",
+      "commission.json",
+      "content-records",
+      "conversions",
+      "decisions.md",
+      "events.ndjson",
+      "interactions",
+      "links",
+      "media",
+      "ownership.json",
+      "priorities",
+      "README.md",
+      "reviews",
+      "schemas",
+      "scope.json",
+      "sources",
+      "templates"
+    ]
+  },
+  "initialization": {
+    "invoked": true,
+    "script": "init-editorial-studio.mjs",
+    "result": "reconciled_missing_state",
+    "report": {
+      "schema_version": "1.0.0",
+      "studio_directory": "/home/mrh/repos/ravonics/Ravonics-Website/.astro-magazine",
+      "created": [],
+      "preserved": [
+        "commission.json",
+        "scope.json",
+        "ownership.json",
+        "authority-policy.md",
+        "checkpoint.json",
+        "README.md",
+        "templates/content-record.example.json",
+        "templates/brief-storyboard.example.json",
+        "templates/route-record.example.json",
+        "templates/source-record.example.json",
+        "templates/claim-record.example.json",
+        "templates/media-record.example.json",
+        "templates/interaction-record.example.json",
+        "templates/conversion-record.example.json",
+        "templates/adoption-record.example.json",
+        "templates/rice-backlog.example.json",
+        "templates/baseline-build-evidence.example.json",
+        "templates/visual-evidence-manifest.example.json",
+        "templates/route-lifecycle.example.json",
+        "templates/seo-resolution.example.json",
+        "schemas/commission.schema.json",
+        "schemas/content-record.schema.json",
+        "schemas/brief-storyboard.schema.json",
+        "schemas/checkpoint.schema.json",
+        "schemas/route-lifecycle.schema.json",
+        "events.ndjson",
+        "decisions.md"
+      ],
+      "destructive_reset": false
+    }
+  },
+  "inventory": {
+    "captured_at": "2026-08-23T02:57:35.196Z",
+    "package": {
+      "path": "package.json",
+      "present": true,
+      "file": {
+        "path": "package.json",
+        "kind": "package_manifest",
+        "bytes": 1855,
+        "sha256": "c80fbb142bfbe2bca67ff1384018f113df1b3eb089b5df8dcfa09f1a53c1daed"
+      },
+      "parse": "parsed",
+      "parse_error": null,
+      "name": "ravonics-website",
+      "version": "2026.08.22",
+      "scripts": [
+        "build",
+        "build:astro",
+        "check",
+        "format:check",
+        "lint",
+        "media:check",
+        "proxy:smoke",
+        "qa:visual",
+        "release:check",
+        "routes:check",
+        "routes:generate",
+        "site:check",
+        "test",
+        "test:all",
+        "test:browser",
+        "test:journeys",
+        "test:proxy"
+      ],
+      "dependency_signals": [
+        {
+          "name": "@astrojs/rss",
+          "section": "dependencies",
+          "declared_version": "4.0.19"
+        },
+        {
+          "name": "astro",
+          "section": "dependencies",
+          "declared_version": "7.2.4"
+        },
+        {
+          "name": "@astrojs/check",
+          "section": "devDependencies",
+          "declared_version": "0.9.10"
+        }
+      ],
+      "package_manager_files": [
+        {
+          "path": "package-lock.json",
+          "kind": "package_manager",
+          "bytes": 235816,
+          "sha256": "99ef8c4ddb75e69eda4261a705cc4cb84ac310be385e7965cb2bb6492a6a607b"
+        }
+      ]
+    },
+    "astro": {
+      "detected": true,
+      "dependency_signals": [
+        {
+          "name": "@astrojs/rss",
+          "section": "dependencies",
+          "declared_version": "4.0.19"
+        },
+        {
+          "name": "astro",
+          "section": "dependencies",
+          "declared_version": "7.2.4"
+        },
+        {
+          "name": "@astrojs/check",
+          "section": "devDependencies",
+          "declared_version": "0.9.10"
+        }
+      ],
+      "config_files": [
+        {
+          "path": "astro.config.mjs",
+          "kind": "astro_config",
+          "bytes": 269,
+          "sha256": "4bf8ffb0c4de6c2dc837a1ff08b80d0a396fc2eb65c390a8112a20c7951a1476"
+        }
+      ],
+      "source_signals": [
+        {
+          "path": "src/pages",
+          "kind": "source_directory"
+        }
+      ],
+      "script_signals": [
+        {
+          "name": "build:astro",
+          "command": "astro build"
+        },
+        {
+          "name": "check",
+          "command": "astro check && tsc --noEmit"
+        },
+        {
+          "name": "format:check",
+          "command": "prettier --check \"astro.config.mjs\" \"eslint.config.mjs\" \"scripts/**/*.mjs\" \"src/**/*.astro\" \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{json,mjs,ts}\""
+        },
+        {
+          "name": "lint",
+          "command": "eslint astro.config.mjs eslint.config.mjs scripts src tests"
+        }
+      ],
+      "signals": [
+        {
+          "kind": "package_dependency",
+          "name": "@astrojs/rss",
+          "section": "dependencies",
+          "declared_version": "4.0.19"
+        },
+        {
+          "kind": "package_dependency",
+          "name": "astro",
+          "section": "dependencies",
+          "declared_version": "7.2.4"
+        },
+        {
+          "kind": "package_dependency",
+          "name": "@astrojs/check",
+          "section": "devDependencies",
+          "declared_version": "0.9.10"
+        },
+        {
+          "kind": "astro_config",
+          "path": "astro.config.mjs"
+        },
+        {
+          "path": "src/pages",
+          "kind": "source_directory"
+        },
+        {
+          "kind": "package_script",
+          "name": "build:astro",
+          "command": "astro build"
+        },
+        {
+          "kind": "package_script",
+          "name": "check",
+          "command": "astro check && tsc --noEmit"
+        },
+        {
+          "kind": "package_script",
+          "name": "format:check",
+          "command": "prettier --check \"astro.config.mjs\" \"eslint.config.mjs\" \"scripts/**/*.mjs\" \"src/**/*.astro\" \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{json,mjs,ts}\""
+        },
+        {
+          "kind": "package_script",
+          "name": "lint",
+          "command": "eslint astro.config.mjs eslint.config.mjs scripts src tests"
+        }
+      ]
+    },
+    "routes": {
+      "root": "src/pages",
+      "present": true,
+      "count": 3,
+      "file_count": 3,
+      "files": [
+        {
+          "path": "src/pages/[...slug].astro",
+          "kind": "route_source",
+          "bytes": 1546,
+          "sha256": "5e8ba9a3a87a8ae86ddc81bf179077d620ef7f355685f7d594aa659f0d33d1d9",
+          "extension": ".astro",
+          "route": "/*slug",
+          "route_source": true
+        },
+        {
+          "path": "src/pages/404.astro",
+          "kind": "route_source",
+          "bytes": 2266,
+          "sha256": "a5505d4f970fc05bd512febda63254d0ae7b78d67f43938edb4872d80689bb35",
+          "extension": ".astro",
+          "route": "/404",
+          "route_source": true
+        },
+        {
+          "path": "src/pages/rss.xml.ts",
+          "kind": "route_source",
+          "bytes": 557,
+          "sha256": "1a9da843199a7604ea83961d6d3fbfda32e86836b51893053e44f4200c8c8092",
+          "extension": ".ts",
+          "route": "/rss.xml",
+          "route_source": true
+        }
+      ],
+      "symlinks": [],
+      "errors": []
+    },
+    "content": {
+      "root": "src/content",
+      "present": false,
+      "count": 0,
+      "editorial_file_count": 0,
+      "file_count": 0,
+      "files": [],
+      "other_files": [],
+      "symlinks": [],
+      "errors": []
+    },
+    "media": {
+      "public": {
+        "root": "public",
+        "present": true,
+        "count": 0,
+        "file_count": 0,
+        "by_type": {},
+        "files": [],
+        "symlinks": [],
+        "errors": []
+      },
+      "src_assets": {
+        "root": "src/assets",
+        "present": false,
+        "count": 0,
+        "file_count": 0,
+        "by_type": {},
+        "files": [],
+        "symlinks": [],
+        "errors": []
+      },
+      "count": 0,
+      "file_count": 0
+    },
+    "rendered_html": {
+      "root": "dist",
+      "present": true,
+      "count": 2,
+      "html_file_count": 2,
+      "files": [
+        {
+          "path": "dist/visual-sitemap/compact.html",
+          "kind": "rendered_html",
+          "bytes": 11781,
+          "sha256": "4db87ff3a771a3c83c808cdc0ce8581590b56d4a6436888802ea99e7565a090f",
+          "extension": ".html"
+        },
+        {
+          "path": "dist/visual-sitemap/index.html",
+          "kind": "rendered_html",
+          "bytes": 38875,
+          "sha256": "47b8fac6c82f32dd40b67b12cfaa309aefa1e26a967a9c8593a4d4fcd12474ce",
+          "extension": ".html"
+        }
+      ],
+      "symlinks": [],
+      "errors": []
+    },
+    "counts": {
+      "routes": 3,
+      "editorial_files": 0,
+      "content_files_total": 0,
+      "media_public": 0,
+      "media_src_assets": 0,
+      "media_total": 0,
+      "rendered_html": 2
+    },
+    "gaps": [
+      {
+        "id": "editorial-inventory",
+        "category": "editorial",
+        "status": "unknown",
+        "reason": "No recognized editorial files were found under src/content.",
+        "paths": [
+          "src/content/"
+        ]
+      },
+      {
+        "id": "media-inventory",
+        "category": "media",
+        "status": "unknown",
+        "reason": "No recognized image, audio, or video files were found in public or src/assets.",
+        "paths": [
+          "public/",
+          "src/assets/"
+        ]
+      },
+      {
+        "id": "editorial-workflow-state",
+        "category": "editorial",
+        "status": "unknown",
+        "reason": "Source files do not prove assignment, review, approval, or current workflow state.",
+        "paths": [
+          "src/content/",
+          "src/pages/"
+        ]
+      },
+      {
+        "id": "provenance-rights-and-alt-text",
+        "category": "media",
+        "status": "unknown",
+        "reason": "Inventory hashes media but cannot verify provenance, rights, focal-point decisions, captions, or accessibility treatment.",
+        "paths": [
+          "public/",
+          "src/assets/"
+        ]
+      },
+      {
+        "id": "content-schemas-and-claims",
+        "category": "evidence",
+        "status": "unknown",
+        "reason": "Inventory cannot establish content schemas, claim registers, source records, or fact-check evidence.",
+        "paths": [
+          "src/content/",
+          ".astro-magazine/"
+        ]
+      },
+      {
+        "id": "current-astro-contract-audit",
+        "category": "modernization",
+        "status": "unknown",
+        "reason": "Signals identify the implementation surface but do not prove current Astro contracts or identify every deprecated pattern.",
+        "paths": [
+          "package.json",
+          "astro.config.*",
+          "src/"
+        ]
+      },
+      {
+        "id": "url-authority-review",
+        "category": "routing",
+        "status": "unknown",
+        "reason": "Route files are inventoried, but canonical, redirect, locale, and URL ownership decisions require editorial review.",
+        "paths": [
+          "src/pages/",
+          "dist/"
+        ]
+      }
+    ],
+    "unknown_gap_count": 7
+  },
+  "imported_work": {
+    "status": "unknown",
+    "workflow_state": "unknown",
+    "publication_state": "unknown",
+    "records_created": 0,
+    "note": "The command records evidence and boundaries only; existing work is not promoted into an editorial or release state."
+  },
+  "gaps": [
+    {
+      "id": "editorial-inventory",
+      "category": "editorial",
+      "status": "unknown",
+      "reason": "No recognized editorial files were found under src/content.",
+      "paths": [
+        "src/content/"
+      ]
+    },
+    {
+      "id": "media-inventory",
+      "category": "media",
+      "status": "unknown",
+      "reason": "No recognized image, audio, or video files were found in public or src/assets.",
+      "paths": [
+        "public/",
+        "src/assets/"
+      ]
+    },
+    {
+      "id": "editorial-workflow-state",
+      "category": "editorial",
+      "status": "unknown",
+      "reason": "Source files do not prove assignment, review, approval, or current workflow state.",
+      "paths": [
+        "src/content/",
+        "src/pages/"
+      ]
+    },
+    {
+      "id": "provenance-rights-and-alt-text",
+      "category": "media",
+      "status": "unknown",
+      "reason": "Inventory hashes media but cannot verify provenance, rights, focal-point decisions, captions, or accessibility treatment.",
+      "paths": [
+        "public/",
+        "src/assets/"
+      ]
+    },
+    {
+      "id": "content-schemas-and-claims",
+      "category": "evidence",
+      "status": "unknown",
+      "reason": "Inventory cannot establish content schemas, claim registers, source records, or fact-check evidence.",
+      "paths": [
+        "src/content/",
+        ".astro-magazine/"
+      ]
+    },
+    {
+      "id": "current-astro-contract-audit",
+      "category": "modernization",
+      "status": "unknown",
+      "reason": "Signals identify the implementation surface but do not prove current Astro contracts or identify every deprecated pattern.",
+      "paths": [
+        "package.json",
+        "astro.config.*",
+        "src/"
+      ]
+    },
+    {
+      "id": "url-authority-review",
+      "category": "routing",
+      "status": "unknown",
+      "reason": "Route files are inventoried, but canonical, redirect, locale, and URL ownership decisions require editorial review.",
+      "paths": [
+        "src/pages/",
+        "dist/"
+      ]
+    }
+  ],
+  "preservation_constraints": [
+    {
+      "id": "approved-repository-material",
+      "paths": [
+        "package.json",
+        "astro.config.*",
+        "src/pages/**",
+        "src/content/**",
+        "public/**",
+        "src/assets/**",
+        "dist/**"
+      ],
+      "constraint": "Read and hash existing content, brand, media, routes, and rendered evidence only; do not overwrite, delete, or rewrite these paths."
+    },
+    {
+      "id": "studio-history",
+      "paths": [
+        ".astro-magazine/**"
+      ],
+      "constraint": "Preserve existing studio files and event history; only missing initializer artifacts, a new immutable adoption record, the current pointer, and one appended event may be written."
+    },
+    {
+      "id": "evidence-honesty",
+      "paths": [
+        ".astro-magazine/adoption/**"
+      ],
+      "constraint": "Imported work remains unknown until current editorial, evidence, accessibility, rights, and release gates establish its state."
+    },
+    {
+      "id": "forward-modernization",
+      "paths": [
+        "src/**",
+        "astro.config.*",
+        "package.json"
+      ],
+      "constraint": "Use the inventory as an upgrade baseline for current contracts; do not add compatibility shims or retain deprecated patterns without an explicit requirement."
+    }
+  ],
+  "evidence": {
+    "source_files_hashed": 5,
+    "source_inventory_read_only": true,
+    "existing_studio_history_preserved": true,
+    "no_source_paths_written": true,
+    "record_path": ".astro-magazine/adoption/adoption-20260823T025735222Z-2599868-d1651aa513a4.json"
+  }
+}

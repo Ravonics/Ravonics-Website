@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-171R3",
+  "title": "SP 800-171 Rev. 3 Protecting CUI",
+  "publisher": "NIST",
+  "url": "https://csrc.nist.gov/pubs/sp/800/171/r3/final",
+  "notes": "Security requirements for protecting CUI in nonfederal systems.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

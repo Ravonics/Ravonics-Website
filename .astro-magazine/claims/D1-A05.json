@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D1-A05",
+  "unit_id": "D1-A05",
+  "statement": "KEMs, signatures, inventories, and crypto-agility describe different migration jobs and should not be collapsed into a single PQC checklist.",
+  "source_ids": [
+    "SRC-NIST-CSF2",
+    "SRC-NIST-160",
+    "SRC-DOD-JADC2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

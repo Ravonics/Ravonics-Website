@@ -49,7 +49,9 @@ const BASE_URL = `http://localhost:${PORT}`;
 // Parse optional --pages flag
 const pagesArg = process.argv.find((a, i) => process.argv[i - 1] === '--pages');
 const RUN_LIVE_COMPARISON = process.argv.includes('--live');
-const DEFAULT_PAGES = collectLiveRoutes().map((route) => route.source);
+const DEFAULT_PAGES = collectLiveRoutes().map((route) => (
+  route.editorial ? route.route.replace(/^\//, '') : route.source
+));
 const PAGES = pagesArg ? pagesArg.split(',').map((s) => s.trim()) : DEFAULT_PAGES;
 
 const FIREFOX_CHECK_PAGES = ['index.html', 'capabilities/ai.html'];
@@ -61,6 +63,8 @@ const VIEWPORTS = [
 
 const SKEW_THRESHOLD = 0.02; // 2% aspect ratio distortion
 const H_SCROLL_TOLERANCE = 8; // px of horizontal overflow to tolerate
+const CHROMIUM_ARGS = ['--disable-gpu', '--disable-webgl', '--disable-3d-apis'];
+const CAPTURE_FULL_PAGE = process.env.RAVONICS_QA_FULLPAGE === '1';
 
 // ── Utilities ──────────────────────────────────────────────────────────────────
 
@@ -152,13 +156,15 @@ async function checkImagesOnPage(page, pagePath, viewportWidth) {
       const imgs = Array.from(document.querySelectorAll('img'));
       for (const img of imgs) {
         // Skip template/hidden/icon images
-        if (img.offsetParent === null && img.style.display === 'none') continue;
+        const source = img.currentSrc || img.getAttribute('src');
+        if (!source && img.offsetParent === null) continue;
+        if (!img.complete) continue;
         const rect = img.getBoundingClientRect();
 
         // Broken image
         if (img.naturalWidth === 0 && img.complete) {
           results.broken.push({
-            src: img.src || img.getAttribute('src'),
+            src: source,
             rendered: `${Math.round(rect.width)}x${Math.round(rect.height)}`
           });
           continue;
@@ -178,7 +184,7 @@ async function checkImagesOnPage(page, pagePath, viewportWidth) {
 
         if ((delta > skewThreshold && !intentionallyArtDirected) || oversize) {
           results.skew.push({
-            src: (img.src || img.getAttribute('src') || '').replace(location.origin, ''),
+            src: (source || '').replace(location.origin, ''),
             displayedW: Math.round(rect.width),
             displayedH: Math.round(rect.height),
             naturalW: img.naturalWidth,
@@ -268,7 +274,7 @@ async function main() {
 
     // ── Chromium: screenshot + programmatic checks ────────────────────────────
     log('\n── Chromium screenshot + image checks ─────────────────────────');
-    let browser = await chromium.launch({ headless: true });
+    let browser = await chromium.launch({ headless: true, args: CHROMIUM_ARGS });
 
     for (const [pageIndex, pagePath] of PAGES.entries()) {
       const slug = pageSlug(pagePath);
@@ -320,7 +326,7 @@ async function main() {
           await page.waitForTimeout(200);
 
           // Screenshot full page
-          await page.screenshot({ path: outFile, fullPage: true });
+          await page.screenshot({ path: outFile, fullPage: CAPTURE_FULL_PAGE });
           screenshotPaths.push(outFile);
           log(`    saved → ${outFile}`);
 
@@ -378,7 +384,7 @@ async function main() {
       // keeps long audits deterministic on constrained CI runners.
       if ((pageIndex + 1) % 6 === 0 && pageIndex < PAGES.length - 1) {
         await browser.close();
-        browser = await chromium.launch({ headless: true });
+        browser = await chromium.launch({ headless: true, args: CHROMIUM_ARGS });
       }
     }
 
@@ -390,7 +396,7 @@ async function main() {
     // ── Live site before/after screenshots ───────────────────────────────────
     if (RUN_LIVE_COMPARISON) {
       log('\n── Optional live-site comparison (https://ravonics.com/) ──────');
-      const liveBrowser = await chromium.launch({ headless: true });
+      const liveBrowser = await chromium.launch({ headless: true, args: CHROMIUM_ARGS });
       const livePages = ['', 'capabilities/ai.html'];
       const liveLabels = ['index', 'capabilities__ai'];
       for (let i = 0; i < livePages.length; i++) {

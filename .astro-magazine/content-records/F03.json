@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "id": "F03",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "From Lab Signal to Field Confidence",
+  "slug": "flagships/lab-signal-to-field-confidence",
+  "canonical": "https://ravonics.com/insights/flagships/lab-signal-to-field-confidence.html",
+  "cluster": "cross-desk",
+  "parent_hub": "/insights.html",
+  "reader_job": "Decide what evidence a prototype still needs before a field conversation.",
+  "thesis": "Field confidence is earned through explicit assumptions, independent tests, maintainability evidence, and bounded claims.",
+  "novelty": "A transition dossier that treats handoff as an engineering artifact.",
+  "differentiation": "Cross-desk flagship with its own thesis, evidence trail, visual grammar, and decision path.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-160",
+    "SRC-NIST-AIRM",
+    "SRC-NIST-61"
+  ],
+  "claims_file": ".astro-magazine/claims/F03.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-F03-01",
+      "VIS-F03-02"
+    ],
+    "infographic": {
+      "id": "VIS-F03-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-160",
+        "SRC-NIST-AIRM",
+        "SRC-NIST-61"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-F03-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-F03-01",
+    "interaction": "INT-F03-evidence",
+    "action": "/insights/flagships/mission-technology-atlas.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/insights.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/flagships/mission-technology-atlas.html",
+      "/insights/flagships/annotated-mission-system.html",
+      "/insights/flagships/federal-decision-systems-index.html"
+    ],
+    "brief": "/reports/ai-risk-in-mission-decision-systems.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "From Lab Signal to Field Confidence",
+    "query_family": "cross-desk",
+    "title": "From Lab Signal to Field Confidence | Ravonics Insights",
+    "description": "Field confidence is earned through explicit assumptions, independent tests, maintainability evidence, and bounded claims.",
+    "h1": "From Lab Signal to Field Confidence",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

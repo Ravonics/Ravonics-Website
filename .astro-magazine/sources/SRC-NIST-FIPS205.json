@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-FIPS205",
+  "title": "FIPS 205 SLH-DSA",
+  "publisher": "NIST",
+  "url": "https://csrc.nist.gov/pubs/fips/205/final",
+  "notes": "Federal stateless hash-based digital-signature standard.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

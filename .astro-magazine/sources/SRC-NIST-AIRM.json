@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-AIRM",
+  "title": "Artificial Intelligence Risk Management Framework 1.0",
+  "publisher": "NIST",
+  "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10",
+  "notes": "Voluntary, rights-preserving framework for managing AI risk.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

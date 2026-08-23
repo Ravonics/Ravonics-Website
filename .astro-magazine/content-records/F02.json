@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "id": "F02",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "The Annotated Mission System",
+  "slug": "flagships/annotated-mission-system",
+  "canonical": "https://ravonics.com/insights/flagships/annotated-mission-system.html",
+  "cluster": "cross-desk",
+  "parent_hub": "/insights.html",
+  "reader_job": "Inspect a mission system from sensing through decision and recovery.",
+  "thesis": "A system becomes inspectable when data, authority, timing, failure, and evidence are visible on one route.",
+  "novelty": "A layered walkthrough connecting infrastructure to operator practice.",
+  "differentiation": "Cross-desk flagship with its own thesis, evidence trail, visual grammar, and decision path.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-ZTA",
+    "SRC-NIST-160",
+    "SRC-NIST-AIRM"
+  ],
+  "claims_file": ".astro-magazine/claims/F02.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-F02-01",
+      "VIS-F02-02"
+    ],
+    "infographic": {
+      "id": "VIS-F02-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-ZTA",
+        "SRC-NIST-160",
+        "SRC-NIST-AIRM"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-F02-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-F02-01",
+    "interaction": "INT-F02-evidence",
+    "action": "/insights/flagships/mission-technology-atlas.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/insights.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/flagships/mission-technology-atlas.html",
+      "/insights/flagships/lab-signal-to-field-confidence.html",
+      "/insights/flagships/federal-decision-systems-index.html"
+    ],
+    "brief": "/reports/ai-risk-in-mission-decision-systems.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "The Annotated Mission System",
+    "query_family": "cross-desk",
+    "title": "The Annotated Mission System | Ravonics Insights",
+    "description": "A system becomes inspectable when data, authority, timing, failure, and evidence are visible on one route.",
+    "h1": "The Annotated Mission System",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

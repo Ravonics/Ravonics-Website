@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "id": "D1-A10",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "CUI boundary thinking for technical teams",
+  "slug": "foundations/cui-boundary-thinking-for-technical-teams",
+  "canonical": "https://ravonics.com/insights/foundations/cui-boundary-thinking-for-technical-teams.html",
+  "cluster": "foundations",
+  "parent_hub": "/topics/foundations.html",
+  "reader_job": "Help engineers identify what must be protected before choosing controls.",
+  "thesis": "CUI protection begins with system and information boundaries; control selection without boundary clarity creates both gaps and waste.",
+  "novelty": "Connects technical scoping to the language of SP 800-171 Rev. 3.",
+  "differentiation": "This foundations and history assignment answers a distinct question about cui boundary thinking for technical teams and is not a renamed capability page.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-CSF2",
+    "SRC-NIST-160",
+    "SRC-DOD-JADC2"
+  ],
+  "claims_file": ".astro-magazine/claims/D1-A10.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-D1-A10-01",
+      "VIS-D1-A10-02"
+    ],
+    "infographic": {
+      "id": "VIS-D1-A10-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-CSF2",
+        "SRC-NIST-160",
+        "SRC-DOD-JADC2"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-D1-A10-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-D1-A10-01",
+    "interaction": "INT-D1-A10-evidence",
+    "action": "/insights/foundations/why-mission-computing-is-an-engineering-discipline-not-a-feature-list.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/topics/foundations.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/foundations/why-mission-computing-is-an-engineering-discipline-not-a-feature-list.html",
+      "/insights/foundations/jadc2-vocabulary-the-words-that-change-the-architecture-discussion.html",
+      "/insights/foundations/from-network-perimeter-to-protected-resource.html"
+    ],
+    "brief": "/reports/digital-engineering-and-mission-twins.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "CUI boundary thinking for technical teams",
+    "query_family": "foundations",
+    "title": "CUI boundary thinking for technical teams | Ravonics Insights",
+    "description": "CUI protection begins with system and information boundaries; control selection without boundary clarity creates both gaps and waste.",
+    "h1": "CUI boundary thinking for technical teams",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

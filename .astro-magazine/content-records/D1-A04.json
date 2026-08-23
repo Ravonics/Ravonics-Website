@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0.0",
+  "id": "D1-A04",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "Responsible AI vocabulary for acquisition teams",
+  "slug": "foundations/responsible-ai-vocabulary-for-acquisition-teams",
+  "canonical": "https://ravonics.com/insights/foundations/responsible-ai-vocabulary-for-acquisition-teams.html",
+  "cluster": "foundations",
+  "parent_hub": "/topics/foundations.html",
+  "reader_job": "Help acquisition and engineering readers ask better AI risk questions.",
+  "thesis": "Responsible AI language is useful when it names lifecycle evidence, affected people, and decision authority instead of offering a values-only statement.",
+  "novelty": "Provides a procurement-ready translation of governance language.",
+  "differentiation": "This foundations and history assignment answers a distinct question about responsible ai vocabulary for acquisition teams and is not a renamed capability page.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-CSF2",
+    "SRC-NIST-160",
+    "SRC-DOD-JADC2"
+  ],
+  "claims_file": ".astro-magazine/claims/D1-A04.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-D1-A04-01",
+      "VIS-D1-A04-02"
+    ],
+    "infographic": {
+      "id": "VIS-D1-A04-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-CSF2",
+        "SRC-NIST-160",
+        "SRC-DOD-JADC2"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-D1-A04-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-D1-A04-01",
+    "interaction": "INT-D1-A04-evidence",
+    "action": "/insights/foundations/why-mission-computing-is-an-engineering-discipline-not-a-feature-list.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/topics/foundations.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/foundations/why-mission-computing-is-an-engineering-discipline-not-a-feature-list.html",
+      "/insights/foundations/jadc2-vocabulary-the-words-that-change-the-architecture-discussion.html",
+      "/insights/foundations/from-network-perimeter-to-protected-resource.html"
+    ],
+    "brief": "/reports/digital-engineering-and-mission-twins.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "Responsible AI vocabulary for acquisition teams",
+    "query_family": "foundations",
+    "title": "Responsible AI vocabulary for acquisition teams | Ravonics Insights",
+    "description": "Responsible AI language is useful when it names lifecycle evidence, affected people, and decision authority instead of offering a values-only statement.",
+    "h1": "Responsible AI vocabulary for acquisition teams",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

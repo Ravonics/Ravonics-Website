@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "id": "D2-A12",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "Latency budgets for real-time decision systems",
+  "slug": "systems/latency-budgets-for-real-time-decision-systems",
+  "canonical": "https://ravonics.com/insights/systems/latency-budgets-for-real-time-decision-systems.html",
+  "cluster": "systems",
+  "parent_hub": "/topics/systems.html",
+  "reader_job": "Give a program a way to find where time is spent.",
+  "thesis": "Latency should be budgeted across sensing, transport, transformation, inference, human review, and action rather than reported as one headline number.",
+  "novelty": "Makes end-to-end timing testable.",
+  "differentiation": "This systems and infrastructure assignment answers a distinct question about latency budgets for real-time decision systems and is not a renamed capability page.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-ZTA",
+    "SRC-NIST-ZTA-CLOUD",
+    "SRC-NIST-190",
+    "SRC-NIST-218",
+    "SRC-NIST-160"
+  ],
+  "claims_file": ".astro-magazine/claims/D2-A12.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-D2-A12-01",
+      "VIS-D2-A12-02"
+    ],
+    "infographic": {
+      "id": "VIS-D2-A12-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-ZTA",
+        "SRC-NIST-ZTA-CLOUD",
+        "SRC-NIST-190",
+        "SRC-NIST-218",
+        "SRC-NIST-160"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-D2-A12-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-D2-A12-01",
+    "interaction": "INT-D2-A12-evidence",
+    "action": "/insights/systems/control-plane-and-data-plane-in-multi-domain-systems.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/topics/systems.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/systems/control-plane-and-data-plane-in-multi-domain-systems.html",
+      "/insights/systems/identity-tier-policy-in-a-cloud-native-mission-stack.html",
+      "/insights/systems/what-useful-event-logging-actually-looks-like.html"
+    ],
+    "brief": "/reports/tactical-edge-ai-evaluation.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "Latency budgets for real-time decision systems",
+    "query_family": "systems",
+    "title": "Latency budgets for real-time decision systems | Ravonics Insights",
+    "description": "Latency should be budgeted across sensing, transport, transformation, inference, human review, and action rather than reported as one headline number.",
+    "h1": "Latency budgets for real-time decision systems",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

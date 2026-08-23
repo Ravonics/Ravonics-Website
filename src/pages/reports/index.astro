@@ -1,0 +1,33 @@
+---
+import MagazineLayout from '../../components/MagazineLayout.astro';
+import { editorialBriefs, getEditorialNavItems } from '../../lib/editorial';
+import { getLivePages, getPublicationRouteGroups } from '../../lib/site-pages';
+
+const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItems());
+const related = editorialBriefs.map((brief) => ({ label: brief.title, route: `/reports/${brief.slug}.html` }));
+---
+<MagazineLayout
+  pageTitle="Research reports"
+  pageDescription="Long-form technical briefs with canonical HTML editions and downloadable artifacts."
+  canonical="https://ravonics.com/reports.html"
+  kind="insight"
+  kindLabel="Reports"
+  readerJob="Choose a decision, inspect the full evidence cadence, and take the edition with you."
+  route="/reports.html"
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  heroImage="/images/og-image.avif"
+  mediaCount={editorialBriefs.length}
+  hasInteraction={true}
+>
+  <article class="hub-content">
+    <p class="editorial-kicker">Eight editions · 36 designed pages each</p>
+    <h2>Reports built for a decision, not a download counter</h2>
+    <p>Each edition has a reader decision, methodology, counterpoints, visual cadence, accessible HTML, and a downloadable print artifact. The HTML edition remains canonical.</p>
+    <ul class="report-grid">
+      {editorialBriefs.map((brief) => <li class="report-card"><p class="editorial-kicker">{brief.id} · {brief.pages.length} pages</p><h2><a href={`/reports/${brief.slug}.html`}>{brief.title}</a></h2><p>{brief.thesis}</p><p><a href={`/reports/${brief.slug}.html`}>Read HTML edition</a> · <a href={brief.download_path} download>Download PDF</a></p></li>)}
+    </ul>
+    <p><a class="cta" href="/briefs/access.html">Request a specific brief</a></p>
+  </article>
+</MagazineLayout>

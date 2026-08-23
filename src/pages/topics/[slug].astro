@@ -1,0 +1,38 @@
+---
+import MagazineLayout from '../../components/MagazineLayout.astro';
+import { editorialArticles, editorialDesks, getEditorialNavItems } from '../../lib/editorial';
+import { getLivePages, getPublicationRouteGroups } from '../../lib/site-pages';
+
+export function getStaticPaths() {
+  return editorialDesks.map((desk) => ({ params: { slug: desk.slug }, props: { desk } }));
+}
+
+const { desk } = Astro.props;
+const articles = editorialArticles.filter((article) => article.cluster === desk.slug);
+const related = articles.slice(0, 6).map((article) => ({ label: article.title, route: article.route }));
+const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItems());
+---
+<MagazineLayout
+  pageTitle={desk.label}
+  pageDescription={desk.lens}
+  canonical={`https://ravonics.com/topics/${desk.slug}.html`}
+  kind="insight"
+  kindLabel="Topic desk"
+  readerJob={`Read the ${desk.label.toLowerCase()} question through distinct articles and a connected report path.`}
+  route={`/topics/${desk.slug}.html`}
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  heroImage="/images/og-image.avif"
+  mediaCount={articles.length}
+  hasInteraction={true}
+>
+  <article class="topic-hub">
+    <p class="editorial-kicker">{desk.id} · Topic desk</p>
+    <h2>{desk.lens}</h2>
+    <p>These assignments share a desk but not an intent. Follow the route that matches your reader job, then use the report connection to compare evidence and tradeoffs.</p>
+    <ul class="hub-grid">
+      {articles.map((article, index) => <li class="hub-card"><p class="editorial-kicker">{String(index + 1).padStart(2, '0')} · {article.format}</p><h2><a href={article.route}>{article.title}</a></h2><p>{article.thesis}</p><p><a href={article.route}>Read the route</a></p></li>)}
+    </ul>
+  </article>
+</MagazineLayout>

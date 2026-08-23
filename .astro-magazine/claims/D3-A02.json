@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-D3-A02",
+  "unit_id": "D3-A02",
+  "statement": "When analyst workload rises, the root cause may be data quality, workflow friction, or weak prioritization rather than insufficient automation.",
+  "source_ids": [
+    "SRC-NIST-AIRM",
+    "SRC-NIST-AIRCP",
+    "SRC-NIST-61",
+    "SRC-NIST-CSF2"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Interpretation is bounded by the cited public source set and should be rechecked before operational use."
+}

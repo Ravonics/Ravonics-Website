@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "id": "D2-A07",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "Resilient tactical communications under degraded connectivity",
+  "slug": "systems/resilient-tactical-communications-under-degraded-connectivity",
+  "canonical": "https://ravonics.com/insights/systems/resilient-tactical-communications-under-degraded-connectivity.html",
+  "cluster": "systems",
+  "parent_hub": "/topics/systems.html",
+  "reader_job": "Frame resilience as a set of graceful degradation choices.",
+  "thesis": "Tactical communications resilience is an explicit trade between throughput, timeliness, survivability, and recoverability.",
+  "novelty": "Gives operators and engineers a shared failure-mode vocabulary.",
+  "differentiation": "This systems and infrastructure assignment answers a distinct question about resilient tactical communications under degraded connectivity and is not a renamed capability page.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-ZTA",
+    "SRC-NIST-ZTA-CLOUD",
+    "SRC-NIST-190",
+    "SRC-NIST-218",
+    "SRC-NIST-160"
+  ],
+  "claims_file": ".astro-magazine/claims/D2-A07.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-D2-A07-01",
+      "VIS-D2-A07-02"
+    ],
+    "infographic": {
+      "id": "VIS-D2-A07-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-ZTA",
+        "SRC-NIST-ZTA-CLOUD",
+        "SRC-NIST-190",
+        "SRC-NIST-218",
+        "SRC-NIST-160"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-D2-A07-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-D2-A07-01",
+    "interaction": "INT-D2-A07-evidence",
+    "action": "/insights/systems/control-plane-and-data-plane-in-multi-domain-systems.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/topics/systems.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/systems/control-plane-and-data-plane-in-multi-domain-systems.html",
+      "/insights/systems/identity-tier-policy-in-a-cloud-native-mission-stack.html",
+      "/insights/systems/what-useful-event-logging-actually-looks-like.html"
+    ],
+    "brief": "/reports/tactical-edge-ai-evaluation.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "Resilient tactical communications under degraded connectivity",
+    "query_family": "systems",
+    "title": "Resilient tactical communications under degraded connectivity | Ravonics Insights",
+    "description": "Tactical communications resilience is an explicit trade between throughput, timeliness, survivability, and recoverability.",
+    "h1": "Resilient tactical communications under degraded connectivity",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

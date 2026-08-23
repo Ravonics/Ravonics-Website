@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-160",
+  "title": "SP 800-160 Systems Security Engineering",
+  "publisher": "NIST",
+  "url": "https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final",
+  "notes": "Engineering discipline for trustworthy and resilient systems.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

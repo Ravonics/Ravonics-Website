@@ -1,0 +1,2441 @@
+{
+  "schema_version": "1.0.0",
+  "routes": [
+    {
+      "route": "/",
+      "url": "https://ravonics.com/",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/contact.html",
+      "url": "https://ravonics.com/contact.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/booking.html",
+      "url": "https://ravonics.com/booking.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/privacy.html",
+      "url": "https://ravonics.com/privacy.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/terms.html",
+      "url": "https://ravonics.com/terms.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/capabilities/ai.html",
+      "url": "https://ravonics.com/capabilities/ai.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/capabilities/autonomous-systems.html",
+      "url": "https://ravonics.com/capabilities/autonomous-systems.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/capabilities/computer-vision.html",
+      "url": "https://ravonics.com/capabilities/computer-vision.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/capabilities/computing.html",
+      "url": "https://ravonics.com/capabilities/computing.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/capabilities/cryptography.html",
+      "url": "https://ravonics.com/capabilities/cryptography.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/capabilities/integration.html",
+      "url": "https://ravonics.com/capabilities/integration.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/capabilities/intelligence.html",
+      "url": "https://ravonics.com/capabilities/intelligence.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/capabilities/quantum.html",
+      "url": "https://ravonics.com/capabilities/quantum.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/capabilities/robotics.html",
+      "url": "https://ravonics.com/capabilities/robotics.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/capabilities/tactical-comms.html",
+      "url": "https://ravonics.com/capabilities/tactical-comms.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/solutions/ai-platforms.html",
+      "url": "https://ravonics.com/solutions/ai-platforms.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/solutions/cloud-native.html",
+      "url": "https://ravonics.com/solutions/cloud-native.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/solutions/cloud.html",
+      "url": "https://ravonics.com/solutions/cloud.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/solutions/digital-transformation.html",
+      "url": "https://ravonics.com/solutions/digital-transformation.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/solutions/hud-systems.html",
+      "url": "https://ravonics.com/solutions/hud-systems.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/solutions/jadc2.html",
+      "url": "https://ravonics.com/solutions/jadc2.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/solutions/zero-trust.html",
+      "url": "https://ravonics.com/solutions/zero-trust.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/industries/defense.html",
+      "url": "https://ravonics.com/industries/defense.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/industries/federal.html",
+      "url": "https://ravonics.com/industries/federal.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/industries/intelligence.html",
+      "url": "https://ravonics.com/industries/intelligence.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/industries/research.html",
+      "url": "https://ravonics.com/industries/research.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/company/about.html",
+      "url": "https://ravonics.com/company/about.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/company/careers.html",
+      "url": "https://ravonics.com/company/careers.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/company/certifications.html",
+      "url": "https://ravonics.com/company/certifications.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/company/doing-business.html",
+      "url": "https://ravonics.com/company/doing-business.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/company/partnerships.html",
+      "url": "https://ravonics.com/company/partnerships.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/company/team.html",
+      "url": "https://ravonics.com/company/team.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/ai-ethics-defense.html",
+      "url": "https://ravonics.com/insights/ai-ethics-defense.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/autonomous-swarm.html",
+      "url": "https://ravonics.com/insights/autonomous-swarm.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/blog-single.html",
+      "url": "https://ravonics.com/insights/blog-single.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/blog.html",
+      "url": "https://ravonics.com/insights/blog.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/cmmc-first-award.html",
+      "url": "https://ravonics.com/insights/cmmc-first-award.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/digital-twin-multidomain.html",
+      "url": "https://ravonics.com/insights/digital-twin-multidomain.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/edge-ai-hardware-evaluation.html",
+      "url": "https://ravonics.com/insights/edge-ai-hardware-evaluation.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/edge-computing-tactical.html",
+      "url": "https://ravonics.com/insights/edge-computing-tactical.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/federal-cloud-fedramp.html",
+      "url": "https://ravonics.com/insights/federal-cloud-fedramp.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/gallery.html",
+      "url": "https://ravonics.com/insights/gallery.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/hyperspectral-sensor-fusion.html",
+      "url": "https://ravonics.com/insights/hyperspectral-sensor-fusion.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/innovation.html",
+      "url": "https://ravonics.com/insights/innovation.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/jadc2-integration.html",
+      "url": "https://ravonics.com/insights/jadc2-integration.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/jadc2-interoperability-perspective.html",
+      "url": "https://ravonics.com/insights/jadc2-interoperability-perspective.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/perspectives.html",
+      "url": "https://ravonics.com/insights/perspectives.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/post-quantum-cryptography.html",
+      "url": "https://ravonics.com/insights/post-quantum-cryptography.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/pqc-federal-architecture.html",
+      "url": "https://ravonics.com/insights/pqc-federal-architecture.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/quantum-defense-optimization.html",
+      "url": "https://ravonics.com/insights/quantum-defense-optimization.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/quantum-threat-pqc-migration.html",
+      "url": "https://ravonics.com/insights/quantum-threat-pqc-migration.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/swarm-coordination-concepts.html",
+      "url": "https://ravonics.com/insights/swarm-coordination-concepts.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/tactical-edge-ai.html",
+      "url": "https://ravonics.com/insights/tactical-edge-ai.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/testimonials.html",
+      "url": "https://ravonics.com/insights/testimonials.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/zero-trust-federal.html",
+      "url": "https://ravonics.com/insights/zero-trust-federal.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/zero-trust-mandates-perspective.html",
+      "url": "https://ravonics.com/insights/zero-trust-mandates-perspective.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights.html",
+      "url": "https://ravonics.com/insights.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/topics.html",
+      "url": "https://ravonics.com/topics.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/reports.html",
+      "url": "https://ravonics.com/reports.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/authors.html",
+      "url": "https://ravonics.com/authors.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/methodology.html",
+      "url": "https://ravonics.com/methodology.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/sitemap.html",
+      "url": "https://ravonics.com/sitemap.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/briefs/access.html",
+      "url": "https://ravonics.com/briefs/access.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/topics/foundations.html",
+      "url": "https://ravonics.com/topics/foundations.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/topics/systems.html",
+      "url": "https://ravonics.com/topics/systems.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/topics/people-and-practice.html",
+      "url": "https://ravonics.com/topics/people-and-practice.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/topics/markets-and-economics.html",
+      "url": "https://ravonics.com/topics/markets-and-economics.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/topics/science-and-technology.html",
+      "url": "https://ravonics.com/topics/science-and-technology.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/topics/places-and-culture.html",
+      "url": "https://ravonics.com/topics/places-and-culture.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/topics/policy-ethics-and-governance.html",
+      "url": "https://ravonics.com/topics/policy-ethics-and-governance.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/topics/futures-and-field-notes.html",
+      "url": "https://ravonics.com/topics/futures-and-field-notes.html",
+      "media_ids": [],
+      "interaction_ids": []
+    },
+    {
+      "route": "/insights/foundations/why-mission-computing-is-an-engineering-discipline-not-a-feature-list.html",
+      "url": "https://ravonics.com/insights/foundations/why-mission-computing-is-an-engineering-discipline-not-a-feature-list.html",
+      "media_ids": [
+        "VIS-D1-A01-01",
+        "VIS-D1-A01-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A01-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/jadc2-vocabulary-the-words-that-change-the-architecture-discussion.html",
+      "url": "https://ravonics.com/insights/foundations/jadc2-vocabulary-the-words-that-change-the-architecture-discussion.html",
+      "media_ids": [
+        "VIS-D1-A02-01",
+        "VIS-D1-A02-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A02-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/from-network-perimeter-to-protected-resource.html",
+      "url": "https://ravonics.com/insights/foundations/from-network-perimeter-to-protected-resource.html",
+      "media_ids": [
+        "VIS-D1-A03-01",
+        "VIS-D1-A03-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A03-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/responsible-ai-vocabulary-for-acquisition-teams.html",
+      "url": "https://ravonics.com/insights/foundations/responsible-ai-vocabulary-for-acquisition-teams.html",
+      "media_ids": [
+        "VIS-D1-A04-01",
+        "VIS-D1-A04-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A04-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/post-quantum-cryptography-a-field-guide-to-the-nouns.html",
+      "url": "https://ravonics.com/insights/foundations/post-quantum-cryptography-a-field-guide-to-the-nouns.html",
+      "media_ids": [
+        "VIS-D1-A05-01",
+        "VIS-D1-A05-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A05-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/digital-engineering-before-the-digital-twin.html",
+      "url": "https://ravonics.com/insights/foundations/digital-engineering-before-the-digital-twin.html",
+      "media_ids": [
+        "VIS-D1-A06-01",
+        "VIS-D1-A06-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A06-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/sensor-fusion-is-a-relationship-not-a-bigger-pile-of-data.html",
+      "url": "https://ravonics.com/insights/foundations/sensor-fusion-is-a-relationship-not-a-bigger-pile-of-data.html",
+      "media_ids": [
+        "VIS-D1-A07-01",
+        "VIS-D1-A07-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A07-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/the-edge-to-cloud-continuum-in-plain-language.html",
+      "url": "https://ravonics.com/insights/foundations/the-edge-to-cloud-continuum-in-plain-language.html",
+      "media_ids": [
+        "VIS-D1-A08-01",
+        "VIS-D1-A08-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A08-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/autonomy-levels-and-the-location-of-human-authority.html",
+      "url": "https://ravonics.com/insights/foundations/autonomy-levels-and-the-location-of-human-authority.html",
+      "media_ids": [
+        "VIS-D1-A09-01",
+        "VIS-D1-A09-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A09-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/cui-boundary-thinking-for-technical-teams.html",
+      "url": "https://ravonics.com/insights/foundations/cui-boundary-thinking-for-technical-teams.html",
+      "media_ids": [
+        "VIS-D1-A10-01",
+        "VIS-D1-A10-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A10-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/systems-engineering-versus-product-integration.html",
+      "url": "https://ravonics.com/insights/foundations/systems-engineering-versus-product-integration.html",
+      "media_ids": [
+        "VIS-D1-A11-01",
+        "VIS-D1-A11-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A11-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/how-a-federal-acquisition-pathway-shapes-technical-evidence.html",
+      "url": "https://ravonics.com/insights/foundations/how-a-federal-acquisition-pathway-shapes-technical-evidence.html",
+      "media_ids": [
+        "VIS-D1-A12-01",
+        "VIS-D1-A12-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A12-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/interoperability-is-a-relationship-between-systems.html",
+      "url": "https://ravonics.com/insights/foundations/interoperability-is-a-relationship-between-systems.html",
+      "media_ids": [
+        "VIS-D1-A13-01",
+        "VIS-D1-A13-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A13-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/the-cryptographic-inventory-as-an-architectural-artifact.html",
+      "url": "https://ravonics.com/insights/foundations/the-cryptographic-inventory-as-an-architectural-artifact.html",
+      "media_ids": [
+        "VIS-D1-A14-01",
+        "VIS-D1-A14-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A14-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/decision-support-is-not-automation-by-another-name.html",
+      "url": "https://ravonics.com/insights/foundations/decision-support-is-not-automation-by-another-name.html",
+      "media_ids": [
+        "VIS-D1-A15-01",
+        "VIS-D1-A15-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A15-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/the-research-to-program-handoff.html",
+      "url": "https://ravonics.com/insights/foundations/the-research-to-program-handoff.html",
+      "media_ids": [
+        "VIS-D1-A16-01",
+        "VIS-D1-A16-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A16-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/evidence-chains-for-technical-claims.html",
+      "url": "https://ravonics.com/insights/foundations/evidence-chains-for-technical-claims.html",
+      "media_ids": [
+        "VIS-D1-A17-01",
+        "VIS-D1-A17-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A17-evidence"
+      ]
+    },
+    {
+      "route": "/insights/foundations/a-map-of-the-federal-mission-architecture-conversation.html",
+      "url": "https://ravonics.com/insights/foundations/a-map-of-the-federal-mission-architecture-conversation.html",
+      "media_ids": [
+        "VIS-D1-A18-01",
+        "VIS-D1-A18-02"
+      ],
+      "interaction_ids": [
+        "INT-D1-A18-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/control-plane-and-data-plane-in-multi-domain-systems.html",
+      "url": "https://ravonics.com/insights/systems/control-plane-and-data-plane-in-multi-domain-systems.html",
+      "media_ids": [
+        "VIS-D2-A01-01",
+        "VIS-D2-A01-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A01-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/identity-tier-policy-in-a-cloud-native-mission-stack.html",
+      "url": "https://ravonics.com/insights/systems/identity-tier-policy-in-a-cloud-native-mission-stack.html",
+      "media_ids": [
+        "VIS-D2-A02-01",
+        "VIS-D2-A02-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A02-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/what-useful-event-logging-actually-looks-like.html",
+      "url": "https://ravonics.com/insights/systems/what-useful-event-logging-actually-looks-like.html",
+      "media_ids": [
+        "VIS-D2-A03-01",
+        "VIS-D2-A03-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A03-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/designing-an-edge-to-cloud-data-pipeline.html",
+      "url": "https://ravonics.com/insights/systems/designing-an-edge-to-cloud-data-pipeline.html",
+      "media_ids": [
+        "VIS-D2-A04-01",
+        "VIS-D2-A04-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A04-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/service-mesh-as-policy-plumbing-not-magic-security.html",
+      "url": "https://ravonics.com/insights/systems/service-mesh-as-policy-plumbing-not-magic-security.html",
+      "media_ids": [
+        "VIS-D2-A05-01",
+        "VIS-D2-A05-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A05-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/cross-domain-constraints-before-interface-design.html",
+      "url": "https://ravonics.com/insights/systems/cross-domain-constraints-before-interface-design.html",
+      "media_ids": [
+        "VIS-D2-A06-01",
+        "VIS-D2-A06-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A06-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/resilient-tactical-communications-under-degraded-connectivity.html",
+      "url": "https://ravonics.com/insights/systems/resilient-tactical-communications-under-degraded-connectivity.html",
+      "media_ids": [
+        "VIS-D2-A07-01",
+        "VIS-D2-A07-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A07-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/container-supply-chain-evidence-that-a-program-can-inspect.html",
+      "url": "https://ravonics.com/insights/systems/container-supply-chain-evidence-that-a-program-can-inspect.html",
+      "media_ids": [
+        "VIS-D2-A08-01",
+        "VIS-D2-A08-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A08-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/a-model-deployment-pipeline-with-a-real-rollback-path.html",
+      "url": "https://ravonics.com/insights/systems/a-model-deployment-pipeline-with-a-real-rollback-path.html",
+      "media_ids": [
+        "VIS-D2-A09-01",
+        "VIS-D2-A09-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A09-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/time-synchronization-as-a-fusion-dependency.html",
+      "url": "https://ravonics.com/insights/systems/time-synchronization-as-a-fusion-dependency.html",
+      "media_ids": [
+        "VIS-D2-A10-01",
+        "VIS-D2-A10-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A10-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/data-retention-that-serves-both-mission-and-accountability.html",
+      "url": "https://ravonics.com/insights/systems/data-retention-that-serves-both-mission-and-accountability.html",
+      "media_ids": [
+        "VIS-D2-A11-01",
+        "VIS-D2-A11-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A11-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/latency-budgets-for-real-time-decision-systems.html",
+      "url": "https://ravonics.com/insights/systems/latency-budgets-for-real-time-decision-systems.html",
+      "media_ids": [
+        "VIS-D2-A12-01",
+        "VIS-D2-A12-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A12-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/api-gateways-and-the-limits-of-a-front-door.html",
+      "url": "https://ravonics.com/insights/systems/api-gateways-and-the-limits-of-a-front-door.html",
+      "media_ids": [
+        "VIS-D2-A13-01",
+        "VIS-D2-A13-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A13-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/mission-network-segmentation-with-an-explicit-purpose.html",
+      "url": "https://ravonics.com/insights/systems/mission-network-segmentation-with-an-explicit-purpose.html",
+      "media_ids": [
+        "VIS-D2-A14-01",
+        "VIS-D2-A14-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A14-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/failover-that-preserves-meaning-not-just-uptime.html",
+      "url": "https://ravonics.com/insights/systems/failover-that-preserves-meaning-not-just-uptime.html",
+      "media_ids": [
+        "VIS-D2-A15-01",
+        "VIS-D2-A15-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A15-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/observability-for-systems-whose-outcomes-matter.html",
+      "url": "https://ravonics.com/insights/systems/observability-for-systems-whose-outcomes-matter.html",
+      "media_ids": [
+        "VIS-D2-A16-01",
+        "VIS-D2-A16-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A16-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/authorization-boundaries-as-design-artifacts.html",
+      "url": "https://ravonics.com/insights/systems/authorization-boundaries-as-design-artifacts.html",
+      "media_ids": [
+        "VIS-D2-A17-01",
+        "VIS-D2-A17-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A17-evidence"
+      ]
+    },
+    {
+      "route": "/insights/systems/the-integration-test-environment-as-a-product.html",
+      "url": "https://ravonics.com/insights/systems/the-integration-test-environment-as-a-product.html",
+      "media_ids": [
+        "VIS-D2-A18-01",
+        "VIS-D2-A18-02"
+      ],
+      "interaction_ids": [
+        "INT-D2-A18-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/how-operators-learn-to-trust-an-ai-system.html",
+      "url": "https://ravonics.com/insights/people-and-practice/how-operators-learn-to-trust-an-ai-system.html",
+      "media_ids": [
+        "VIS-D3-A01-01",
+        "VIS-D3-A01-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A01-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/analyst-workload-is-an-architecture-signal.html",
+      "url": "https://ravonics.com/insights/people-and-practice/analyst-workload-is-an-architecture-signal.html",
+      "media_ids": [
+        "VIS-D3-A02-01",
+        "VIS-D3-A02-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A02-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/human-machine-teaming-under-time-pressure.html",
+      "url": "https://ravonics.com/insights/people-and-practice/human-machine-teaming-under-time-pressure.html",
+      "media_ids": [
+        "VIS-D3-A03-01",
+        "VIS-D3-A03-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A03-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/field-maintenance-as-a-first-class-design-input.html",
+      "url": "https://ravonics.com/insights/people-and-practice/field-maintenance-as-a-first-class-design-input.html",
+      "media_ids": [
+        "VIS-D3-A04-01",
+        "VIS-D3-A04-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A04-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/training-data-stewardship-in-a-mission-program.html",
+      "url": "https://ravonics.com/insights/people-and-practice/training-data-stewardship-in-a-mission-program.html",
+      "media_ids": [
+        "VIS-D3-A05-01",
+        "VIS-D3-A05-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A05-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/mission-rehearsal-as-a-design-instrument.html",
+      "url": "https://ravonics.com/insights/people-and-practice/mission-rehearsal-as-a-design-instrument.html",
+      "media_ids": [
+        "VIS-D3-A06-01",
+        "VIS-D3-A06-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A06-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/red-teams-that-teach-the-system-something.html",
+      "url": "https://ravonics.com/insights/people-and-practice/red-teams-that-teach-the-system-something.html",
+      "media_ids": [
+        "VIS-D3-A07-01",
+        "VIS-D3-A07-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A07-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/explainability-that-an-operator-can-use.html",
+      "url": "https://ravonics.com/insights/people-and-practice/explainability-that-an-operator-can-use.html",
+      "media_ids": [
+        "VIS-D3-A08-01",
+        "VIS-D3-A08-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A08-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/acquisition-collaboration-without-premature-promises.html",
+      "url": "https://ravonics.com/insights/people-and-practice/acquisition-collaboration-without-premature-promises.html",
+      "media_ids": [
+        "VIS-D3-A09-01",
+        "VIS-D3-A09-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A09-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/small-business-teaming-as-an-interface-problem.html",
+      "url": "https://ravonics.com/insights/people-and-practice/small-business-teaming-as-an-interface-problem.html",
+      "media_ids": [
+        "VIS-D3-A10-01",
+        "VIS-D3-A10-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A10-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/clearance-and-export-boundaries-in-technical-communication.html",
+      "url": "https://ravonics.com/insights/people-and-practice/clearance-and-export-boundaries-in-technical-communication.html",
+      "media_ids": [
+        "VIS-D3-A11-01",
+        "VIS-D3-A11-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A11-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/the-engineering-review-that-catches-the-expensive-assumption.html",
+      "url": "https://ravonics.com/insights/people-and-practice/the-engineering-review-that-catches-the-expensive-assumption.html",
+      "media_ids": [
+        "VIS-D3-A12-01",
+        "VIS-D3-A12-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A12-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/cross-functional-incident-response-in-a-mission-program.html",
+      "url": "https://ravonics.com/insights/people-and-practice/cross-functional-incident-response-in-a-mission-program.html",
+      "media_ids": [
+        "VIS-D3-A13-01",
+        "VIS-D3-A13-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A13-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/operator-feedback-loops-that-improve-systems.html",
+      "url": "https://ravonics.com/insights/people-and-practice/operator-feedback-loops-that-improve-systems.html",
+      "media_ids": [
+        "VIS-D3-A14-01",
+        "VIS-D3-A14-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A14-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/field-ux-when-bandwidth-and-attention-are-scarce.html",
+      "url": "https://ravonics.com/insights/people-and-practice/field-ux-when-bandwidth-and-attention-are-scarce.html",
+      "media_ids": [
+        "VIS-D3-A15-01",
+        "VIS-D3-A15-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A15-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/accessibility-in-mission-tools.html",
+      "url": "https://ravonics.com/insights/people-and-practice/accessibility-in-mission-tools.html",
+      "media_ids": [
+        "VIS-D3-A16-01",
+        "VIS-D3-A16-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A16-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/cognitive-load-as-a-measurable-engineering-concern.html",
+      "url": "https://ravonics.com/insights/people-and-practice/cognitive-load-as-a-measurable-engineering-concern.html",
+      "media_ids": [
+        "VIS-D3-A17-01",
+        "VIS-D3-A17-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A17-evidence"
+      ]
+    },
+    {
+      "route": "/insights/people-and-practice/documentation-culture-as-a-security-control.html",
+      "url": "https://ravonics.com/insights/people-and-practice/documentation-culture-as-a-security-control.html",
+      "media_ids": [
+        "VIS-D3-A18-01",
+        "VIS-D3-A18-02"
+      ],
+      "interaction_ids": [
+        "INT-D3-A18-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/total-cost-of-ownership-for-edge-ai.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/total-cost-of-ownership-for-edge-ai.html",
+      "media_ids": [
+        "VIS-D4-A01-01",
+        "VIS-D4-A01-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A01-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/what-a-procurement-signal-can-and-cannot-tell-you.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/what-a-procurement-signal-can-and-cannot-tell-you.html",
+      "media_ids": [
+        "VIS-D4-A02-01",
+        "VIS-D4-A02-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A02-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/vendor-lock-in-as-a-decision-surface.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/vendor-lock-in-as-a-decision-surface.html",
+      "media_ids": [
+        "VIS-D4-A03-01",
+        "VIS-D4-A03-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A03-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/small-business-acquisition-readiness.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/small-business-acquisition-readiness.html",
+      "media_ids": [
+        "VIS-D4-A04-01",
+        "VIS-D4-A04-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A04-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/cloud-cost-governance-for-mission-workloads.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/cloud-cost-governance-for-mission-workloads.html",
+      "media_ids": [
+        "VIS-D4-A05-01",
+        "VIS-D4-A05-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A05-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/lifecycle-economics-of-a-resilient-system.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/lifecycle-economics-of-a-resilient-system.html",
+      "media_ids": [
+        "VIS-D4-A06-01",
+        "VIS-D4-A06-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A06-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/workforce-scarcity-and-architecture-choices.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/workforce-scarcity-and-architecture-choices.html",
+      "media_ids": [
+        "VIS-D4-A07-01",
+        "VIS-D4-A07-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A07-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/the-economics-of-open-standards.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/the-economics-of-open-standards.html",
+      "media_ids": [
+        "VIS-D4-A08-01",
+        "VIS-D4-A08-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A08-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/sustainment-contracts-as-product-architecture.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/sustainment-contracts-as-product-architecture.html",
+      "media_ids": [
+        "VIS-D4-A09-01",
+        "VIS-D4-A09-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A09-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/data-as-a-program-asset-not-a-byproduct.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/data-as-a-program-asset-not-a-byproduct.html",
+      "media_ids": [
+        "VIS-D4-A10-01",
+        "VIS-D4-A10-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A10-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/supply-chain-due-diligence-for-mission-software.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/supply-chain-due-diligence-for-mission-software.html",
+      "media_ids": [
+        "VIS-D4-A11-01",
+        "VIS-D4-A11-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A11-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/how-to-speak-honestly-about-technical-uncertainty-in-a-budget-narrative.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/how-to-speak-honestly-about-technical-uncertainty-in-a-budget-narrative.html",
+      "media_ids": [
+        "VIS-D4-A12-01",
+        "VIS-D4-A12-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A12-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/integration-economics-the-hidden-work-behind-a-capability.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/integration-economics-the-hidden-work-behind-a-capability.html",
+      "media_ids": [
+        "VIS-D4-A13-01",
+        "VIS-D4-A13-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A13-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/the-cost-of-delay-in-post-quantum-migration.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/the-cost-of-delay-in-post-quantum-migration.html",
+      "media_ids": [
+        "VIS-D4-A14-01",
+        "VIS-D4-A14-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A14-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/compliance-investment-that-improves-engineering.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/compliance-investment-that-improves-engineering.html",
+      "media_ids": [
+        "VIS-D4-A15-01",
+        "VIS-D4-A15-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A15-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/public-private-teaming-and-the-cost-of-unclear-ownership.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/public-private-teaming-and-the-cost-of-unclear-ownership.html",
+      "media_ids": [
+        "VIS-D4-A16-01",
+        "VIS-D4-A16-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A16-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/mission-value-metrics-for-ai-enabled-systems.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/mission-value-metrics-for-ai-enabled-systems.html",
+      "media_ids": [
+        "VIS-D4-A17-01",
+        "VIS-D4-A17-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A17-evidence"
+      ]
+    },
+    {
+      "route": "/insights/markets-and-economics/the-budget-narrative-as-an-architecture-test.html",
+      "url": "https://ravonics.com/insights/markets-and-economics/the-budget-narrative-as-an-architecture-test.html",
+      "media_ids": [
+        "VIS-D4-A18-01",
+        "VIS-D4-A18-02"
+      ],
+      "interaction_ids": [
+        "INT-D4-A18-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/evaluating-ai-under-distribution-shift.html",
+      "url": "https://ravonics.com/insights/science-and-technology/evaluating-ai-under-distribution-shift.html",
+      "media_ids": [
+        "VIS-D5-A01-01",
+        "VIS-D5-A01-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A01-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/inference-latency-is-a-systems-property.html",
+      "url": "https://ravonics.com/insights/science-and-technology/inference-latency-is-a-systems-property.html",
+      "media_ids": [
+        "VIS-D5-A02-01",
+        "VIS-D5-A02-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A02-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/quantization-tradeoffs-at-the-tactical-edge.html",
+      "url": "https://ravonics.com/insights/science-and-technology/quantization-tradeoffs-at-the-tactical-edge.html",
+      "media_ids": [
+        "VIS-D5-A03-01",
+        "VIS-D5-A03-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A03-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/uncertainty-that-can-change-a-decision.html",
+      "url": "https://ravonics.com/insights/science-and-technology/uncertainty-that-can-change-a-decision.html",
+      "media_ids": [
+        "VIS-D5-A04-01",
+        "VIS-D5-A04-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A04-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/hyperspectral-sensing-from-cube-to-decision.html",
+      "url": "https://ravonics.com/insights/science-and-technology/hyperspectral-sensing-from-cube-to-decision.html",
+      "media_ids": [
+        "VIS-D5-A05-01",
+        "VIS-D5-A05-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A05-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/digital-twins-as-hypothesis-engines.html",
+      "url": "https://ravonics.com/insights/science-and-technology/digital-twins-as-hypothesis-engines.html",
+      "media_ids": [
+        "VIS-D5-A06-01",
+        "VIS-D5-A06-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A06-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/quantum-sensing-where-the-promise-meets-the-interface.html",
+      "url": "https://ravonics.com/insights/science-and-technology/quantum-sensing-where-the-promise-meets-the-interface.html",
+      "media_ids": [
+        "VIS-D5-A07-01",
+        "VIS-D5-A07-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A07-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/pqc-performance-is-a-migration-variable.html",
+      "url": "https://ravonics.com/insights/science-and-technology/pqc-performance-is-a-migration-variable.html",
+      "media_ids": [
+        "VIS-D5-A08-01",
+        "VIS-D5-A08-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A08-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/graph-fusion-for-multi-source-decision-support.html",
+      "url": "https://ravonics.com/insights/science-and-technology/graph-fusion-for-multi-source-decision-support.html",
+      "media_ids": [
+        "VIS-D5-A09-01",
+        "VIS-D5-A09-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A09-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/swarm-coordination-under-incomplete-information.html",
+      "url": "https://ravonics.com/insights/science-and-technology/swarm-coordination-under-incomplete-information.html",
+      "media_ids": [
+        "VIS-D5-A10-01",
+        "VIS-D5-A10-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A10-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/adversarial-machine-learning-as-an-evaluation-discipline.html",
+      "url": "https://ravonics.com/insights/science-and-technology/adversarial-machine-learning-as-an-evaluation-discipline.html",
+      "media_ids": [
+        "VIS-D5-A11-01",
+        "VIS-D5-A11-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A11-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/synthetic-data-with-a-provenance-trail.html",
+      "url": "https://ravonics.com/insights/science-and-technology/synthetic-data-with-a-provenance-trail.html",
+      "media_ids": [
+        "VIS-D5-A12-01",
+        "VIS-D5-A12-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A12-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/federated-learning-when-data-cannot-move.html",
+      "url": "https://ravonics.com/insights/science-and-technology/federated-learning-when-data-cannot-move.html",
+      "media_ids": [
+        "VIS-D5-A13-01",
+        "VIS-D5-A13-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A13-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/model-drift-as-a-change-management-problem.html",
+      "url": "https://ravonics.com/insights/science-and-technology/model-drift-as-a-change-management-problem.html",
+      "media_ids": [
+        "VIS-D5-A14-01",
+        "VIS-D5-A14-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A14-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/formal-methods-where-failure-cost-is-high.html",
+      "url": "https://ravonics.com/insights/science-and-technology/formal-methods-where-failure-cost-is-high.html",
+      "media_ids": [
+        "VIS-D5-A15-01",
+        "VIS-D5-A15-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A15-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/a-tactical-edge-hardware-evaluation-that-survives-procurement.html",
+      "url": "https://ravonics.com/insights/science-and-technology/a-tactical-edge-hardware-evaluation-that-survives-procurement.html",
+      "media_ids": [
+        "VIS-D5-A16-01",
+        "VIS-D5-A16-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A16-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/simulation-validation-before-field-confidence.html",
+      "url": "https://ravonics.com/insights/science-and-technology/simulation-validation-before-field-confidence.html",
+      "media_ids": [
+        "VIS-D5-A17-01",
+        "VIS-D5-A17-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A17-evidence"
+      ]
+    },
+    {
+      "route": "/insights/science-and-technology/reproducibility-in-mission-technology-experiments.html",
+      "url": "https://ravonics.com/insights/science-and-technology/reproducibility-in-mission-technology-experiments.html",
+      "media_ids": [
+        "VIS-D5-A18-01",
+        "VIS-D5-A18-02"
+      ],
+      "interaction_ids": [
+        "INT-D5-A18-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/why-place-changes-the-meaning-of-mission-technology.html",
+      "url": "https://ravonics.com/insights/places-and-culture/why-place-changes-the-meaning-of-mission-technology.html",
+      "media_ids": [
+        "VIS-D6-A01-01",
+        "VIS-D6-A01-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A01-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/resilience-in-distributed-and-remote-operations.html",
+      "url": "https://ravonics.com/insights/places-and-culture/resilience-in-distributed-and-remote-operations.html",
+      "media_ids": [
+        "VIS-D6-A02-01",
+        "VIS-D6-A02-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A02-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/rural-innovation-ecosystems-and-federal-technology-work.html",
+      "url": "https://ravonics.com/insights/places-and-culture/rural-innovation-ecosystems-and-federal-technology-work.html",
+      "media_ids": [
+        "VIS-D6-A03-01",
+        "VIS-D6-A03-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A03-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/field-conditions-as-a-systems-requirement.html",
+      "url": "https://ravonics.com/insights/places-and-culture/field-conditions-as-a-systems-requirement.html",
+      "media_ids": [
+        "VIS-D6-A04-01",
+        "VIS-D6-A04-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A04-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/spectrum-geography-why-the-rf-environment-is-local.html",
+      "url": "https://ravonics.com/insights/places-and-culture/spectrum-geography-why-the-rf-environment-is-local.html",
+      "media_ids": [
+        "VIS-D6-A05-01",
+        "VIS-D6-A05-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A05-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/air-land-maritime-and-space-contexts-are-not-interchangeable.html",
+      "url": "https://ravonics.com/insights/places-and-culture/air-land-maritime-and-space-contexts-are-not-interchangeable.html",
+      "media_ids": [
+        "VIS-D6-A06-01",
+        "VIS-D6-A06-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A06-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/the-culture-of-federal-operators-and-technical-systems.html",
+      "url": "https://ravonics.com/insights/places-and-culture/the-culture-of-federal-operators-and-technical-systems.html",
+      "media_ids": [
+        "VIS-D6-A07-01",
+        "VIS-D6-A07-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A07-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/language-and-taxonomies-in-multi-organization-programs.html",
+      "url": "https://ravonics.com/insights/places-and-culture/language-and-taxonomies-in-multi-organization-programs.html",
+      "media_ids": [
+        "VIS-D6-A08-01",
+        "VIS-D6-A08-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A08-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/base-and-remote-site-architecture-patterns.html",
+      "url": "https://ravonics.com/insights/places-and-culture/base-and-remote-site-architecture-patterns.html",
+      "media_ids": [
+        "VIS-D6-A09-01",
+        "VIS-D6-A09-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A09-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/climate-conditions-and-sensing-quality.html",
+      "url": "https://ravonics.com/insights/places-and-culture/climate-conditions-and-sensing-quality.html",
+      "media_ids": [
+        "VIS-D6-A10-01",
+        "VIS-D6-A10-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A10-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/the-lab-to-field-distance-is-an-engineering-variable.html",
+      "url": "https://ravonics.com/insights/places-and-culture/the-lab-to-field-distance-is-an-engineering-variable.html",
+      "media_ids": [
+        "VIS-D6-A11-01",
+        "VIS-D6-A11-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A11-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/coalition-interoperability-is-also-a-culture-problem.html",
+      "url": "https://ravonics.com/insights/places-and-culture/coalition-interoperability-is-also-a-culture-problem.html",
+      "media_ids": [
+        "VIS-D6-A12-01",
+        "VIS-D6-A12-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A12-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/regional-workforce-as-a-mission-system-dependency.html",
+      "url": "https://ravonics.com/insights/places-and-culture/regional-workforce-as-a-mission-system-dependency.html",
+      "media_ids": [
+        "VIS-D6-A13-01",
+        "VIS-D6-A13-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A13-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/classified-and-unclassified-collaboration-boundaries.html",
+      "url": "https://ravonics.com/insights/places-and-culture/classified-and-unclassified-collaboration-boundaries.html",
+      "media_ids": [
+        "VIS-D6-A14-01",
+        "VIS-D6-A14-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A14-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/place-based-procurement-and-the-reality-of-delivery.html",
+      "url": "https://ravonics.com/insights/places-and-culture/place-based-procurement-and-the-reality-of-delivery.html",
+      "media_ids": [
+        "VIS-D6-A15-01",
+        "VIS-D6-A15-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A15-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/community-impact-around-mission-technology-programs.html",
+      "url": "https://ravonics.com/insights/places-and-culture/community-impact-around-mission-technology-programs.html",
+      "media_ids": [
+        "VIS-D6-A16-01",
+        "VIS-D6-A16-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A16-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/design-language-that-earns-trust-in-technical-interfaces.html",
+      "url": "https://ravonics.com/insights/places-and-culture/design-language-that-earns-trust-in-technical-interfaces.html",
+      "media_ids": [
+        "VIS-D6-A17-01",
+        "VIS-D6-A17-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A17-evidence"
+      ]
+    },
+    {
+      "route": "/insights/places-and-culture/historical-memory-in-mission-systems.html",
+      "url": "https://ravonics.com/insights/places-and-culture/historical-memory-in-mission-systems.html",
+      "media_ids": [
+        "VIS-D6-A18-01",
+        "VIS-D6-A18-02"
+      ],
+      "interaction_ids": [
+        "INT-D6-A18-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/ai-accountability-with-a-named-decision-owner.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/ai-accountability-with-a-named-decision-owner.html",
+      "media_ids": [
+        "VIS-D7-A01-01",
+        "VIS-D7-A01-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A01-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/where-human-judgment-belongs-in-an-ai-workflow.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/where-human-judgment-belongs-in-an-ai-workflow.html",
+      "media_ids": [
+        "VIS-D7-A02-01",
+        "VIS-D7-A02-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A02-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/model-cards-as-a-decision-boundary.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/model-cards-as-a-decision-boundary.html",
+      "media_ids": [
+        "VIS-D7-A03-01",
+        "VIS-D7-A03-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A03-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/procurement-ethics-for-emerging-technology.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/procurement-ethics-for-emerging-technology.html",
+      "media_ids": [
+        "VIS-D7-A04-01",
+        "VIS-D7-A04-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A04-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/privacy-as-architecture-in-mission-data-systems.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/privacy-as-architecture-in-mission-data-systems.html",
+      "media_ids": [
+        "VIS-D7-A05-01",
+        "VIS-D7-A05-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A05-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/cui-governance-beyond-the-boundary-diagram.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/cui-governance-beyond-the-boundary-diagram.html",
+      "media_ids": [
+        "VIS-D7-A06-01",
+        "VIS-D7-A06-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A06-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/zero-trust-policy-as-a-set-of-target-outcomes.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/zero-trust-policy-as-a-set-of-target-outcomes.html",
+      "media_ids": [
+        "VIS-D7-A07-01",
+        "VIS-D7-A07-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A07-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/pqc-mandates-and-the-difference-between-direction-and-implementation.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/pqc-mandates-and-the-difference-between-direction-and-implementation.html",
+      "media_ids": [
+        "VIS-D7-A08-01",
+        "VIS-D7-A08-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A08-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/export-control-awareness-in-public-technical-writing.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/export-control-awareness-in-public-technical-writing.html",
+      "media_ids": [
+        "VIS-D7-A09-01",
+        "VIS-D7-A09-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A09-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/testing-and-authorization-as-a-continuous-relationship.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/testing-and-authorization-as-a-continuous-relationship.html",
+      "media_ids": [
+        "VIS-D7-A10-01",
+        "VIS-D7-A10-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A10-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/responsible-autonomy-and-the-right-to-intervene.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/responsible-autonomy-and-the-right-to-intervene.html",
+      "media_ids": [
+        "VIS-D7-A11-01",
+        "VIS-D7-A11-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A11-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/supply-chain-assurance-as-shared-governance.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/supply-chain-assurance-as-shared-governance.html",
+      "media_ids": [
+        "VIS-D7-A12-01",
+        "VIS-D7-A12-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A12-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/incident-disclosure-without-operational-oversharing.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/incident-disclosure-without-operational-oversharing.html",
+      "media_ids": [
+        "VIS-D7-A13-01",
+        "VIS-D7-A13-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A13-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/accessibility-as-a-governance-commitment.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/accessibility-as-a-governance-commitment.html",
+      "media_ids": [
+        "VIS-D7-A14-01",
+        "VIS-D7-A14-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A14-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/data-governance-for-model-and-mission-workflows.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/data-governance-for-model-and-mission-workflows.html",
+      "media_ids": [
+        "VIS-D7-A15-01",
+        "VIS-D7-A15-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A15-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/auditability-that-helps-people-challenge-a-result.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/auditability-that-helps-people-challenge-a-result.html",
+      "media_ids": [
+        "VIS-D7-A16-01",
+        "VIS-D7-A16-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A16-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/why-standards-matter-when-systems-cross-organizations.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/why-standards-matter-when-systems-cross-organizations.html",
+      "media_ids": [
+        "VIS-D7-A17-01",
+        "VIS-D7-A17-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A17-evidence"
+      ]
+    },
+    {
+      "route": "/insights/policy-ethics-and-governance/challenge-and-appeal-paths-for-automated-decisions.html",
+      "url": "https://ravonics.com/insights/policy-ethics-and-governance/challenge-and-appeal-paths-for-automated-decisions.html",
+      "media_ids": [
+        "VIS-D7-A18-01",
+        "VIS-D7-A18-02"
+      ],
+      "interaction_ids": [
+        "INT-D7-A18-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/the-2026-ai-rmf-signal-from-framework-to-operational-profile.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/the-2026-ai-rmf-signal-from-framework-to-operational-profile.html",
+      "media_ids": [
+        "VIS-D8-A01-01",
+        "VIS-D8-A01-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A01-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/post-quantum-migration-as-a-horizon-program.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/post-quantum-migration-as-a-horizon-program.html",
+      "media_ids": [
+        "VIS-D8-A02-01",
+        "VIS-D8-A02-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A02-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/tactical-edge-ai-after-the-benchmark.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/tactical-edge-ai-after-the-benchmark.html",
+      "media_ids": [
+        "VIS-D8-A03-01",
+        "VIS-D8-A03-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A03-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/jadc2-interoperability-and-the-next-interface.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/jadc2-interoperability-and-the-next-interface.html",
+      "media_ids": [
+        "VIS-D8-A04-01",
+        "VIS-D8-A04-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A04-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/autonomous-team-prototypes-that-preserve-human-authority.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/autonomous-team-prototypes-that-preserve-human-authority.html",
+      "media_ids": [
+        "VIS-D8-A05-01",
+        "VIS-D8-A05-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A05-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/digital-engineering-as-the-next-acquisition-language.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/digital-engineering-as-the-next-acquisition-language.html",
+      "media_ids": [
+        "VIS-D8-A06-01",
+        "VIS-D8-A06-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A06-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/computing-at-the-edge-as-a-portfolio-decision.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/computing-at-the-edge-as-a-portfolio-decision.html",
+      "media_ids": [
+        "VIS-D8-A07-01",
+        "VIS-D8-A07-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A07-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/resilient-communications-in-a-more-contested-environment.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/resilient-communications-in-a-more-contested-environment.html",
+      "media_ids": [
+        "VIS-D8-A08-01",
+        "VIS-D8-A08-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A08-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/machine-readable-evidence-for-technical-programs.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/machine-readable-evidence-for-technical-programs.html",
+      "media_ids": [
+        "VIS-D8-A09-01",
+        "VIS-D8-A09-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A09-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/continuous-authorization-without-continuous-ceremony.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/continuous-authorization-without-continuous-ceremony.html",
+      "media_ids": [
+        "VIS-D8-A10-01",
+        "VIS-D8-A10-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A10-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/cross-domain-data-products-with-explicit-release-logic.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/cross-domain-data-products-with-explicit-release-logic.html",
+      "media_ids": [
+        "VIS-D8-A11-01",
+        "VIS-D8-A11-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A11-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/mission-digital-twins-as-shared-decision-spaces.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/mission-digital-twins-as-shared-decision-spaces.html",
+      "media_ids": [
+        "VIS-D8-A12-01",
+        "VIS-D8-A12-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A12-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/adaptive-cyber-defense-with-bounded-autonomy.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/adaptive-cyber-defense-with-bounded-autonomy.html",
+      "media_ids": [
+        "VIS-D8-A13-01",
+        "VIS-D8-A13-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A13-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/human-centered-autonomy-beyond-the-interface.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/human-centered-autonomy-beyond-the-interface.html",
+      "media_ids": [
+        "VIS-D8-A14-01",
+        "VIS-D8-A14-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A14-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/open-architecture-as-an-option-on-future-change.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/open-architecture-as-an-option-on-future-change.html",
+      "media_ids": [
+        "VIS-D8-A15-01",
+        "VIS-D8-A15-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A15-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/acquisition-experiments-that-lower-uncertainty.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/acquisition-experiments-that-lower-uncertainty.html",
+      "media_ids": [
+        "VIS-D8-A16-01",
+        "VIS-D8-A16-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A16-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/the-capability-statement-after-the-brochure-era.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/the-capability-statement-after-the-brochure-era.html",
+      "media_ids": [
+        "VIS-D8-A17-01",
+        "VIS-D8-A17-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A17-evidence"
+      ]
+    },
+    {
+      "route": "/insights/futures-and-field-notes/a-2030-field-note-written-from-today.html",
+      "url": "https://ravonics.com/insights/futures-and-field-notes/a-2030-field-note-written-from-today.html",
+      "media_ids": [
+        "VIS-D8-A18-01",
+        "VIS-D8-A18-02"
+      ],
+      "interaction_ids": [
+        "INT-D8-A18-evidence"
+      ]
+    },
+    {
+      "route": "/insights/flagships/mission-technology-atlas.html",
+      "url": "https://ravonics.com/insights/flagships/mission-technology-atlas.html",
+      "media_ids": [
+        "VIS-F01-01",
+        "VIS-F01-02"
+      ],
+      "interaction_ids": [
+        "INT-F01-evidence"
+      ]
+    },
+    {
+      "route": "/insights/flagships/annotated-mission-system.html",
+      "url": "https://ravonics.com/insights/flagships/annotated-mission-system.html",
+      "media_ids": [
+        "VIS-F02-01",
+        "VIS-F02-02"
+      ],
+      "interaction_ids": [
+        "INT-F02-evidence"
+      ]
+    },
+    {
+      "route": "/insights/flagships/lab-signal-to-field-confidence.html",
+      "url": "https://ravonics.com/insights/flagships/lab-signal-to-field-confidence.html",
+      "media_ids": [
+        "VIS-F03-01",
+        "VIS-F03-02"
+      ],
+      "interaction_ids": [
+        "INT-F03-evidence"
+      ]
+    },
+    {
+      "route": "/insights/flagships/federal-decision-systems-index.html",
+      "url": "https://ravonics.com/insights/flagships/federal-decision-systems-index.html",
+      "media_ids": [
+        "VIS-F04-01",
+        "VIS-F04-02"
+      ],
+      "interaction_ids": [
+        "INT-F04-evidence"
+      ]
+    },
+    {
+      "route": "/insights/flagships/counterpoint-dossier.html",
+      "url": "https://ravonics.com/insights/flagships/counterpoint-dossier.html",
+      "media_ids": [
+        "VIS-F05-01",
+        "VIS-F05-02"
+      ],
+      "interaction_ids": [
+        "INT-F05-evidence"
+      ]
+    },
+    {
+      "route": "/insights/flagships/mission-readiness-toolkit.html",
+      "url": "https://ravonics.com/insights/flagships/mission-readiness-toolkit.html",
+      "media_ids": [
+        "VIS-F06-01",
+        "VIS-F06-02"
+      ],
+      "interaction_ids": [
+        "INT-F06-evidence"
+      ]
+    },
+    {
+      "route": "/reports/ai-risk-in-mission-decision-systems.html",
+      "url": "https://ravonics.com/reports/ai-risk-in-mission-decision-systems.html",
+      "media_ids": [
+        "VIS-B01-P01",
+        "VIS-B01-P02",
+        "VIS-B01-P03",
+        "VIS-B01-P04",
+        "VIS-B01-P05",
+        "VIS-B01-P06",
+        "VIS-B01-P07",
+        "VIS-B01-P08",
+        "VIS-B01-P09",
+        "VIS-B01-P10",
+        "VIS-B01-P11",
+        "VIS-B01-P12",
+        "VIS-B01-P13",
+        "VIS-B01-P14",
+        "VIS-B01-P15",
+        "VIS-B01-P16",
+        "VIS-B01-P17",
+        "VIS-B01-P18",
+        "VIS-B01-P19",
+        "VIS-B01-P20",
+        "VIS-B01-P21",
+        "VIS-B01-P22",
+        "VIS-B01-P23",
+        "VIS-B01-P24",
+        "VIS-B01-P25",
+        "VIS-B01-P26",
+        "VIS-B01-P27",
+        "VIS-B01-P28",
+        "VIS-B01-P29",
+        "VIS-B01-P30",
+        "VIS-B01-P31",
+        "VIS-B01-P32",
+        "VIS-B01-P33",
+        "VIS-B01-P34",
+        "VIS-B01-P35",
+        "VIS-B01-P36"
+      ],
+      "interaction_ids": [
+        "INT-B01-edition"
+      ]
+    },
+    {
+      "route": "/reports/zero-trust-and-cui-boundaries.html",
+      "url": "https://ravonics.com/reports/zero-trust-and-cui-boundaries.html",
+      "media_ids": [
+        "VIS-B02-P01",
+        "VIS-B02-P02",
+        "VIS-B02-P03",
+        "VIS-B02-P04",
+        "VIS-B02-P05",
+        "VIS-B02-P06",
+        "VIS-B02-P07",
+        "VIS-B02-P08",
+        "VIS-B02-P09",
+        "VIS-B02-P10",
+        "VIS-B02-P11",
+        "VIS-B02-P12",
+        "VIS-B02-P13",
+        "VIS-B02-P14",
+        "VIS-B02-P15",
+        "VIS-B02-P16",
+        "VIS-B02-P17",
+        "VIS-B02-P18",
+        "VIS-B02-P19",
+        "VIS-B02-P20",
+        "VIS-B02-P21",
+        "VIS-B02-P22",
+        "VIS-B02-P23",
+        "VIS-B02-P24",
+        "VIS-B02-P25",
+        "VIS-B02-P26",
+        "VIS-B02-P27",
+        "VIS-B02-P28",
+        "VIS-B02-P29",
+        "VIS-B02-P30",
+        "VIS-B02-P31",
+        "VIS-B02-P32",
+        "VIS-B02-P33",
+        "VIS-B02-P34",
+        "VIS-B02-P35",
+        "VIS-B02-P36"
+      ],
+      "interaction_ids": [
+        "INT-B02-edition"
+      ]
+    },
+    {
+      "route": "/reports/post-quantum-migration-field-guide.html",
+      "url": "https://ravonics.com/reports/post-quantum-migration-field-guide.html",
+      "media_ids": [
+        "VIS-B03-P01",
+        "VIS-B03-P02",
+        "VIS-B03-P03",
+        "VIS-B03-P04",
+        "VIS-B03-P05",
+        "VIS-B03-P06",
+        "VIS-B03-P07",
+        "VIS-B03-P08",
+        "VIS-B03-P09",
+        "VIS-B03-P10",
+        "VIS-B03-P11",
+        "VIS-B03-P12",
+        "VIS-B03-P13",
+        "VIS-B03-P14",
+        "VIS-B03-P15",
+        "VIS-B03-P16",
+        "VIS-B03-P17",
+        "VIS-B03-P18",
+        "VIS-B03-P19",
+        "VIS-B03-P20",
+        "VIS-B03-P21",
+        "VIS-B03-P22",
+        "VIS-B03-P23",
+        "VIS-B03-P24",
+        "VIS-B03-P25",
+        "VIS-B03-P26",
+        "VIS-B03-P27",
+        "VIS-B03-P28",
+        "VIS-B03-P29",
+        "VIS-B03-P30",
+        "VIS-B03-P31",
+        "VIS-B03-P32",
+        "VIS-B03-P33",
+        "VIS-B03-P34",
+        "VIS-B03-P35",
+        "VIS-B03-P36"
+      ],
+      "interaction_ids": [
+        "INT-B03-edition"
+      ]
+    },
+    {
+      "route": "/reports/tactical-edge-ai-evaluation.html",
+      "url": "https://ravonics.com/reports/tactical-edge-ai-evaluation.html",
+      "media_ids": [
+        "VIS-B04-P01",
+        "VIS-B04-P02",
+        "VIS-B04-P03",
+        "VIS-B04-P04",
+        "VIS-B04-P05",
+        "VIS-B04-P06",
+        "VIS-B04-P07",
+        "VIS-B04-P08",
+        "VIS-B04-P09",
+        "VIS-B04-P10",
+        "VIS-B04-P11",
+        "VIS-B04-P12",
+        "VIS-B04-P13",
+        "VIS-B04-P14",
+        "VIS-B04-P15",
+        "VIS-B04-P16",
+        "VIS-B04-P17",
+        "VIS-B04-P18",
+        "VIS-B04-P19",
+        "VIS-B04-P20",
+        "VIS-B04-P21",
+        "VIS-B04-P22",
+        "VIS-B04-P23",
+        "VIS-B04-P24",
+        "VIS-B04-P25",
+        "VIS-B04-P26",
+        "VIS-B04-P27",
+        "VIS-B04-P28",
+        "VIS-B04-P29",
+        "VIS-B04-P30",
+        "VIS-B04-P31",
+        "VIS-B04-P32",
+        "VIS-B04-P33",
+        "VIS-B04-P34",
+        "VIS-B04-P35",
+        "VIS-B04-P36"
+      ],
+      "interaction_ids": [
+        "INT-B04-edition"
+      ]
+    },
+    {
+      "route": "/reports/jadc2-interoperability-by-design.html",
+      "url": "https://ravonics.com/reports/jadc2-interoperability-by-design.html",
+      "media_ids": [
+        "VIS-B05-P01",
+        "VIS-B05-P02",
+        "VIS-B05-P03",
+        "VIS-B05-P04",
+        "VIS-B05-P05",
+        "VIS-B05-P06",
+        "VIS-B05-P07",
+        "VIS-B05-P08",
+        "VIS-B05-P09",
+        "VIS-B05-P10",
+        "VIS-B05-P11",
+        "VIS-B05-P12",
+        "VIS-B05-P13",
+        "VIS-B05-P14",
+        "VIS-B05-P15",
+        "VIS-B05-P16",
+        "VIS-B05-P17",
+        "VIS-B05-P18",
+        "VIS-B05-P19",
+        "VIS-B05-P20",
+        "VIS-B05-P21",
+        "VIS-B05-P22",
+        "VIS-B05-P23",
+        "VIS-B05-P24",
+        "VIS-B05-P25",
+        "VIS-B05-P26",
+        "VIS-B05-P27",
+        "VIS-B05-P28",
+        "VIS-B05-P29",
+        "VIS-B05-P30",
+        "VIS-B05-P31",
+        "VIS-B05-P32",
+        "VIS-B05-P33",
+        "VIS-B05-P34",
+        "VIS-B05-P35",
+        "VIS-B05-P36"
+      ],
+      "interaction_ids": [
+        "INT-B05-edition"
+      ]
+    },
+    {
+      "route": "/reports/responsible-autonomy-and-human-authority.html",
+      "url": "https://ravonics.com/reports/responsible-autonomy-and-human-authority.html",
+      "media_ids": [
+        "VIS-B06-P01",
+        "VIS-B06-P02",
+        "VIS-B06-P03",
+        "VIS-B06-P04",
+        "VIS-B06-P05",
+        "VIS-B06-P06",
+        "VIS-B06-P07",
+        "VIS-B06-P08",
+        "VIS-B06-P09",
+        "VIS-B06-P10",
+        "VIS-B06-P11",
+        "VIS-B06-P12",
+        "VIS-B06-P13",
+        "VIS-B06-P14",
+        "VIS-B06-P15",
+        "VIS-B06-P16",
+        "VIS-B06-P17",
+        "VIS-B06-P18",
+        "VIS-B06-P19",
+        "VIS-B06-P20",
+        "VIS-B06-P21",
+        "VIS-B06-P22",
+        "VIS-B06-P23",
+        "VIS-B06-P24",
+        "VIS-B06-P25",
+        "VIS-B06-P26",
+        "VIS-B06-P27",
+        "VIS-B06-P28",
+        "VIS-B06-P29",
+        "VIS-B06-P30",
+        "VIS-B06-P31",
+        "VIS-B06-P32",
+        "VIS-B06-P33",
+        "VIS-B06-P34",
+        "VIS-B06-P35",
+        "VIS-B06-P36"
+      ],
+      "interaction_ids": [
+        "INT-B06-edition"
+      ]
+    },
+    {
+      "route": "/reports/digital-engineering-and-mission-twins.html",
+      "url": "https://ravonics.com/reports/digital-engineering-and-mission-twins.html",
+      "media_ids": [
+        "VIS-B07-P01",
+        "VIS-B07-P02",
+        "VIS-B07-P03",
+        "VIS-B07-P04",
+        "VIS-B07-P05",
+        "VIS-B07-P06",
+        "VIS-B07-P07",
+        "VIS-B07-P08",
+        "VIS-B07-P09",
+        "VIS-B07-P10",
+        "VIS-B07-P11",
+        "VIS-B07-P12",
+        "VIS-B07-P13",
+        "VIS-B07-P14",
+        "VIS-B07-P15",
+        "VIS-B07-P16",
+        "VIS-B07-P17",
+        "VIS-B07-P18",
+        "VIS-B07-P19",
+        "VIS-B07-P20",
+        "VIS-B07-P21",
+        "VIS-B07-P22",
+        "VIS-B07-P23",
+        "VIS-B07-P24",
+        "VIS-B07-P25",
+        "VIS-B07-P26",
+        "VIS-B07-P27",
+        "VIS-B07-P28",
+        "VIS-B07-P29",
+        "VIS-B07-P30",
+        "VIS-B07-P31",
+        "VIS-B07-P32",
+        "VIS-B07-P33",
+        "VIS-B07-P34",
+        "VIS-B07-P35",
+        "VIS-B07-P36"
+      ],
+      "interaction_ids": [
+        "INT-B07-edition"
+      ]
+    },
+    {
+      "route": "/reports/acquisition-evidence-for-mission-technology.html",
+      "url": "https://ravonics.com/reports/acquisition-evidence-for-mission-technology.html",
+      "media_ids": [
+        "VIS-B08-P01",
+        "VIS-B08-P02",
+        "VIS-B08-P03",
+        "VIS-B08-P04",
+        "VIS-B08-P05",
+        "VIS-B08-P06",
+        "VIS-B08-P07",
+        "VIS-B08-P08",
+        "VIS-B08-P09",
+        "VIS-B08-P10",
+        "VIS-B08-P11",
+        "VIS-B08-P12",
+        "VIS-B08-P13",
+        "VIS-B08-P14",
+        "VIS-B08-P15",
+        "VIS-B08-P16",
+        "VIS-B08-P17",
+        "VIS-B08-P18",
+        "VIS-B08-P19",
+        "VIS-B08-P20",
+        "VIS-B08-P21",
+        "VIS-B08-P22",
+        "VIS-B08-P23",
+        "VIS-B08-P24",
+        "VIS-B08-P25",
+        "VIS-B08-P26",
+        "VIS-B08-P27",
+        "VIS-B08-P28",
+        "VIS-B08-P29",
+        "VIS-B08-P30",
+        "VIS-B08-P31",
+        "VIS-B08-P32",
+        "VIS-B08-P33",
+        "VIS-B08-P34",
+        "VIS-B08-P35",
+        "VIS-B08-P36"
+      ],
+      "interaction_ids": [
+        "INT-B08-edition"
+      ]
+    }
+  ]
+}

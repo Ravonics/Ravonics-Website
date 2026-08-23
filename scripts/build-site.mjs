@@ -113,6 +113,9 @@ let previous = null;
 
 try {
   lockHandle = await acquireBuildLock();
+  // Reconcile generated route indexes before Astro builds so the promoted
+  // artifact always ships the same sitemap/RSS graph that the build used.
+  run('node', ['scripts/generate-site-index.mjs', '--write']);
   staging = await fs.mkdtemp(path.join(buildRoot, '.site-staging-'));
   // Build into an invocation-specific directory so another build cannot delete
   // the tree currently being served by Playwright or a local preview process.
@@ -143,6 +146,9 @@ try {
         process.env.RAVONICS_PROXY_BASE || 'https://ravonicsapi-adcah9bdahb4hca0.z02.azurefd.net/api'
     }
   });
+  // Render editions only after the staging tree has the same CSS, images,
+  // fonts, and endpoint-injected HTML that will be promoted to production.
+  run('node', ['scripts/build-editorial-pdfs.mjs', staging], { stdio: 'inherit' });
   await fs.writeFile(path.join(staging, '.nojekyll'), '');
 
   const releaseManifest = {

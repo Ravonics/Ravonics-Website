@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "id": "D3-A10",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "Small-business teaming as an interface problem",
+  "slug": "people-and-practice/small-business-teaming-as-an-interface-problem",
+  "canonical": "https://ravonics.com/insights/people-and-practice/small-business-teaming-as-an-interface-problem.html",
+  "cluster": "people-and-practice",
+  "parent_hub": "/topics/people-and-practice.html",
+  "reader_job": "Help partners define productive boundaries.",
+  "thesis": "A teaming relationship becomes durable when ownership, interfaces, evidence, security, and sustainment are explicit.",
+  "novelty": "Applies systems thinking to collaboration.",
+  "differentiation": "This people and practice assignment answers a distinct question about small-business teaming as an interface problem and is not a renamed capability page.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-AIRM",
+    "SRC-NIST-AIRCP",
+    "SRC-NIST-61",
+    "SRC-NIST-CSF2"
+  ],
+  "claims_file": ".astro-magazine/claims/D3-A10.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-D3-A10-01",
+      "VIS-D3-A10-02"
+    ],
+    "infographic": {
+      "id": "VIS-D3-A10-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-AIRM",
+        "SRC-NIST-AIRCP",
+        "SRC-NIST-61",
+        "SRC-NIST-CSF2"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-D3-A10-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-D3-A10-01",
+    "interaction": "INT-D3-A10-evidence",
+    "action": "/insights/people-and-practice/how-operators-learn-to-trust-an-ai-system.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/topics/people-and-practice.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/people-and-practice/how-operators-learn-to-trust-an-ai-system.html",
+      "/insights/people-and-practice/analyst-workload-is-an-architecture-signal.html",
+      "/insights/people-and-practice/human-machine-teaming-under-time-pressure.html"
+    ],
+    "brief": "/reports/ai-risk-in-mission-decision-systems.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "Small-business teaming as an interface problem",
+    "query_family": "people-and-practice",
+    "title": "Small-business teaming as an interface problem | Ravonics Insights",
+    "description": "A teaming relationship becomes durable when ownership, interfaces, evidence, security, and sustainment are explicit.",
+    "h1": "Small-business teaming as an interface problem",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}

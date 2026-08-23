@@ -1,0 +1,45 @@
+---
+import MagazineLayout from '../../components/MagazineLayout.astro';
+import { getEditorialNavItems, editorialArticles } from '../../lib/editorial';
+import { getLivePages, getPublicationRouteGroups } from '../../lib/site-pages';
+
+export function getStaticPaths() {
+  return editorialArticles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article }
+  }));
+}
+
+const { article } = Astro.props;
+const livePages = getLivePages();
+const navigation = getPublicationRouteGroups(livePages, getEditorialNavItems());
+const related = article.relatedRoutes;
+const schemaMarkup = `<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.thesis,
+  url: article.canonical,
+  author: { '@type': 'Organization', name: 'Ravonics Technical Editorial' },
+  publisher: { '@type': 'Organization', name: 'Ravonics LLC', url: 'https://ravonics.com' },
+  isPartOf: { '@type': 'CollectionPage', name: 'Ravonics Insights', url: 'https://ravonics.com/insights.html' }
+})}</script>`;
+---
+<MagazineLayout
+  pageTitle={article.title}
+  pageDescription={article.thesis}
+  canonical={article.canonical}
+  kind="insight"
+  kindLabel="Insights"
+  readerJob={article.reader_job}
+  route={article.route}
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  schemaMarkup={schemaMarkup}
+  heroImage="/images/og-image.avif"
+  mediaCount={article.mediaIds.length}
+  hasInteraction={true}
+>
+  <Fragment set:html={article.bodyHtml} />
+</MagazineLayout>

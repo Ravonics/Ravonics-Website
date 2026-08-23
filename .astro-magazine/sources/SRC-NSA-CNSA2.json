@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NSA-CNSA2",
+  "title": "CNSA 2.0 Algorithms",
+  "publisher": "NSA",
+  "url": "https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CNSA_2.0_ALGORITHMS.PDF",
+  "notes": "National Security Systems algorithm transition direction.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

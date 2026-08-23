@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "id": "SRC-NIST-61",
+  "title": "SP 800-61 Rev. 3 Incident Response",
+  "publisher": "NIST",
+  "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+  "notes": "Incident-response recommendations aligned with CSF 2.0.",
+  "retrieved_at": "2026-08-23",
+  "authority": "primary"
+}

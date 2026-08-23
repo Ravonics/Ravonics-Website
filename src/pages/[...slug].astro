@@ -1,16 +1,53 @@
 ---
-import fs from 'node:fs/promises';
-import { getLivePages, type PageMetadata } from '../lib/site-pages';
+import {
+  getLivePages,
+  getPublicationRouteGroups,
+  getRelatedPages,
+  parseRouteDocument,
+  type PageMetadata
+} from '../lib/site-pages';
+import { getEditorialNavItems } from '../lib/editorial';
+import MagazineLayout from '../components/MagazineLayout.astro';
+
+const livePages = getLivePages();
+const routeSections = getPublicationRouteGroups(livePages, getEditorialNavItems());
 
 export async function getStaticPaths() {
-  return getLivePages().map((page: PageMetadata) => ({
+  const pages = getLivePages();
+
+  return pages.map((page: PageMetadata) => ({
     params: { slug: page.route === '/' ? undefined : page.route.slice(1).replace(/\.html$/, '') },
     props: { page }
   }));
 }
 
 const { page } = Astro.props as { page: PageMetadata };
-const legacyDocument = await fs.readFile(page.source, 'utf8');
----
+const parsed = parseRouteDocument(page);
+const canonical = page.canonical || (page.route === '/' ? 'https://ravonics.com/' : `https://ravonics.com${page.route}`);
+const related = getRelatedPages(page, livePages, 7);
+const heroImage = parsed.heroImage || page.sourceImage || '/images/og-image.avif';
+const socialImage = parsed.heroImage || page.sourceImage || '/images/og-image.avif';
 
-<Fragment set:html={legacyDocument} />
+---
+<MagazineLayout
+  pageTitle={page.title}
+  pageDescription={page.description}
+  canonical={canonical}
+  kind={page.kind}
+  kindLabel={page.kindLabel}
+  readerJob={page.readerJob}
+  route={page.route}
+  socialImage={socialImage}
+  navigation={routeSections}
+  related={related}
+  headMarkup={parsed.headMarkup}
+  schemaMarkup={parsed.schemaMarkup}
+  scriptsMarkup={parsed.scriptsMarkup}
+  heroImage={heroImage}
+  mediaCount={parsed.mediaCount}
+  hasInteraction={parsed.hasInteraction}
+>
+  <div id={`route-shell-${page.slug}`}>
+    <Fragment set:html={parsed.mainContent} />
+  </div>
+</MagazineLayout>

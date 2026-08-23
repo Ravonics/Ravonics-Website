@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "id": "CL-B07-P18",
+  "unit_id": "B07",
+  "statement": "Show what cannot yet be concluded. Edition focus: Digital Engineering and Mission Twins.",
+  "source_ids": [
+    "SRC-NIST-160",
+    "SRC-NIST-CSF2",
+    "SRC-NIST-AIRM"
+  ],
+  "status": "checked",
+  "checked_by": "Ravonics Research Desk",
+  "checked_at": "2026-08-23",
+  "uncertainty": "Page-level framing is editorial analysis; source notes and limitations remain visible in the HTML edition."
+}

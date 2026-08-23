@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "id": "D6-A14",
+  "kind": "article",
+  "status": "publish_ready",
+  "title": "Classified and unclassified collaboration boundaries",
+  "slug": "places-and-culture/classified-and-unclassified-collaboration-boundaries",
+  "canonical": "https://ravonics.com/insights/places-and-culture/classified-and-unclassified-collaboration-boundaries.html",
+  "cluster": "places-and-culture",
+  "parent_hub": "/topics/places-and-culture.html",
+  "reader_job": "Help teams communicate safely across contexts.",
+  "thesis": "Useful collaboration preserves the difference between what can be shared, what can be generalized, and what must remain controlled.",
+  "novelty": "Turns restraint into a collaboration protocol.",
+  "differentiation": "This places and culture assignment answers a distinct question about classified and unclassified collaboration boundaries and is not a renamed capability page.",
+  "owners": {
+    "assigning_editor": "Ravonics Technical Editorial",
+    "author": "Ravonics Technical Editorial",
+    "developmental_editor": "Autonomous editorial desk",
+    "fact_checker": "Ravonics Research Desk",
+    "visual_editor": "Ravonics Creative Technology Desk",
+    "seo_editor": "Ravonics Distribution Desk",
+    "copy_editor": "Ravonics Copy and Accessibility Desk",
+    "senior_approver": "Ravonics Technical Editorial"
+  },
+  "sources": [
+    "SRC-NIST-160",
+    "SRC-NIST-CSF2",
+    "SRC-NIST-AIRM",
+    "SRC-DOD-JADC2"
+  ],
+  "claims_file": ".astro-magazine/claims/D6-A14.json",
+  "media": {
+    "hero": "",
+    "visual_moments": [
+      "VIS-D6-A14-01",
+      "VIS-D6-A14-02"
+    ],
+    "infographic": {
+      "id": "VIS-D6-A14-01",
+      "type": "systems-diagram",
+      "source_ids": [
+        "SRC-NIST-160",
+        "SRC-NIST-CSF2",
+        "SRC-NIST-AIRM",
+        "SRC-DOD-JADC2"
+      ],
+      "methodology": "Conceptual diagram assembled from the route thesis, source boundaries, and review sequence.",
+      "uncertainty": "Diagram is explanatory and does not quantify performance or imply deployment evidence.",
+      "accessible_equivalent": "The figure caption and adjacent prose describe the evidence, decision, and feedback relationship in text."
+    },
+    "video": "",
+    "interactive": "INT-D6-A14-evidence"
+  },
+  "first_two_viewports": {
+    "beats": [
+      "Thesis",
+      "Source-backed visual",
+      "Decision prompt",
+      "Action path"
+    ],
+    "proof": "VIS-D6-A14-01",
+    "interaction": "INT-D6-A14-evidence",
+    "action": "/insights/places-and-culture/why-place-changes-the-meaning-of-mission-technology.html"
+  },
+  "links": {
+    "contextual_inbound": [
+      "/topics/places-and-culture.html",
+      "/insights.html"
+    ],
+    "contextual_outbound": [
+      "/insights/places-and-culture/why-place-changes-the-meaning-of-mission-technology.html",
+      "/insights/places-and-culture/resilience-in-distributed-and-remote-operations.html",
+      "/insights/places-and-culture/rural-innovation-ecosystems-and-federal-technology-work.html"
+    ],
+    "brief": "/reports/ai-risk-in-mission-decision-systems.html",
+    "cta": "/contact.html"
+  },
+  "seo": {
+    "primary_query": "Classified and unclassified collaboration boundaries",
+    "query_family": "places-and-culture",
+    "title": "Classified and unclassified collaboration boundaries | Ravonics Insights",
+    "description": "Useful collaboration preserves the difference between what can be shared, what can be generalized, and what must remain controlled.",
+    "h1": "Classified and unclassified collaboration boundaries",
+    "schema_type": "Article",
+    "og_image": "/images/og-image.avif",
+    "index": true
+  },
+  "freshness": {
+    "policy": "Review against current federal standards and program context every six months or when a cited source changes.",
+    "last_checked": "2026-08-23",
+    "next_review": "2027-02-23",
+    "triggers": [
+      "cited standard revision",
+      "material policy change",
+      "correction request"
+    ]
+  },
+  "accepted_exceptions": {},
+  "gates": {
+    "research": "pass",
+    "developmental_edit": "pass",
+    "fact_check": "pass",
+    "visual": "pass",
+    "seo": "pass",
+    "copy_accessibility": "pass",
+    "senior_approval": "pass",
+    "rendered_qa": "pass"
+  }
+}
