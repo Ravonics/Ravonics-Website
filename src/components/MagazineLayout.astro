@@ -452,6 +452,51 @@ const webPageSchema = {
         color: #183f78 !important;
       }
 
+      :global(.content-slot .bg-light li),
+      :global(.content-slot .bg-light strong) {
+        color: #18212f !important;
+      }
+
+      :global(.content-slot .form-label),
+      :global(.content-slot label) {
+        color: #edf3ff !important;
+      }
+
+      :global(.content-slot .form-control),
+      :global(.content-slot .form-select),
+      :global(.content-slot textarea),
+      :global(.content-slot input) {
+        background-color: #f8f9fa !important;
+        border-color: #aeb9ca !important;
+        color: #18212f !important;
+      }
+
+      :global(.content-slot .form-control::placeholder),
+      :global(.content-slot textarea::placeholder),
+      :global(.content-slot input::placeholder) {
+        color: #4f596b !important;
+        opacity: 1 !important;
+      }
+
+      :global(.content-slot .subtitle) {
+        color: #ffd0d8 !important;
+      }
+
+      :global(.content-slot .bg-color-secondary),
+      :global(.content-slot .bg-color-secondary p),
+      :global(.content-slot .bg-color-secondary li),
+      :global(.content-slot .bg-color-secondary strong),
+      :global(.content-slot .bg-color-secondary h2),
+      :global(.content-slot .bg-color-secondary h3),
+      :global(.content-slot .bg-color-secondary .legacy-h5),
+      :global(.content-slot .bg-color-secondary .subtitle) {
+        color: #18212f !important;
+      }
+
+      :global(.content-slot .bg-color-secondary a) {
+        color: #183f78 !important;
+      }
+
       :global(.rail .rail-title) {
         color: #f4f7ff !important;
       }
