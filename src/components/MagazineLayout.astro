@@ -722,7 +722,7 @@ const webPageSchema = {
           <nav class="section-nav">
             {
               navigation.map((section) => (
-                <details class="section" open={section.kind === kind}>
+                <details class="section">
                   <summary>{section.label}</summary>
                   <p style="font-size: 0.75rem; margin: 0.35rem 0 0; color: rgb(180 194 231 / 0.74);">
                     {section.summary}
