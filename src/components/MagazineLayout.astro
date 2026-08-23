@@ -579,6 +579,14 @@ const webPageSchema = {
         .section {
           transition: none;
         }
+
+        :global(.content-slot .split .char),
+        :global(.content-slot .wow) {
+          visibility: visible !important;
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
       }
     </style>
   </head>
