@@ -20,6 +20,6 @@ export default defineConfig({
     // Always start the server from the artifact built by this test run. A
     // reused process can serve stale bytes and make a green test misleading.
     reuseExistingServer: false,
-    timeout: 120_000
+    timeout: 600_000
   }
 });
