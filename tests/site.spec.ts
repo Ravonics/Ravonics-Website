@@ -10,7 +10,7 @@ test.describe('published route contract', () => {
       // Accessibility assertions should inspect the settled document, not a
       // partially transparent animation frame from the legacy theme.
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      const response = await page.goto(route.route, { waitUntil: 'domcontentloaded' });
+      const response = await page.goto(route.route, { waitUntil: 'load' });
       expect(response?.status(), `${route.route} response`).toBe(200);
       await expect(page).toHaveTitle(/\S+/);
       await expect(page.locator('main')).toHaveCount(1);
