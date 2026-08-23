@@ -4,20 +4,70 @@ import { getEditorialNavItems, editorialSources } from '../lib/editorial';
 import { getLivePages, getPublicationRouteGroups } from '../lib/site-pages';
 
 const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItems());
-const related = [{ label: 'Authors and reviewers', route: '/authors/' }, { label: 'Research reports', route: '/reports/' }, { label: 'Privacy', route: '/privacy.html' }];
+const related = [
+  { label: 'Authors and reviewers', route: '/authors/' },
+  { label: 'Research reports', route: '/reports/' },
+  { label: 'Privacy', route: '/privacy.html' }
+];
 ---
-<MagazineLayout pageTitle="Editorial methodology" pageDescription="Source, claim, correction, accessibility, and freshness practices for the publication." canonical="https://ravonics.com/methodology.html" kind="legal" kindLabel="Methodology" readerJob="Understand how a route earns trust and how to challenge it." route="/methodology.html" socialImage="/images/og-image.avif" navigation={navigation} related={related} heroImage="/images/og-image.avif" mediaCount={editorialSources.length} hasInteraction={true}>
+
+<MagazineLayout
+  pageTitle="Editorial methodology"
+  pageDescription="Source, claim, correction, accessibility, and freshness practices for the publication."
+  canonical="https://ravonics.com/methodology.html"
+  kind="legal"
+  kindLabel="Methodology"
+  readerJob="Understand how a route earns trust and how to challenge it."
+  route="/methodology.html"
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  heroImage="/images/og-image.avif"
+  mediaCount={editorialSources.length}
+  hasInteraction={true}
+>
   <article class="publication-utility">
     <p class="editorial-kicker">Trust contract · August 23, 2026</p>
     <h2>Evidence before polish</h2>
-    <p>Each article and report has a reader job, thesis, novelty statement, source IDs, claim IDs, visual IDs, internal links, metadata, freshness policy, and named review roles. The publication distinguishes public source fact from Ravonics interpretation.</p>
+    <p>
+      Each article and report has a reader job, thesis, novelty statement, source IDs, claim IDs, visual IDs,
+      internal links, metadata, freshness policy, and named review roles. The publication distinguishes public
+      source fact from Ravonics interpretation.
+    </p>
     <h2>Research and corrections</h2>
-    <p>Primary public standards and agency guidance are preferred. Retrieval dates and source notes travel with the record. If a source changes or a reader identifies a material error, the route is rechecked, corrected, and given a visible revision note.</p>
+    <p>
+      Primary public standards and agency guidance are preferred. Retrieval dates and source notes travel with
+      the record. If a source changes or a reader identifies a material error, the route is rechecked,
+      corrected, and given a visible revision note.
+    </p>
     <h2>Visual and interaction rules</h2>
-    <p>Every substantial editorial route receives an explanatory visual with a text equivalent. Interactive prompts keep all essential prose in the DOM, support keyboard controls, provide native fallbacks, and honor reduced motion.</p>
+    <p>
+      Every substantial editorial route receives an explanatory visual with a text equivalent. Interactive
+      prompts keep all essential prose in the DOM, support keyboard controls, provide native fallbacks, and
+      honor reduced motion.
+    </p>
     <h2>What this publication does not claim</h2>
-    <ul><li>It does not establish a government award, certification, deployment, or endorsement.</li><li>It does not invite classified, export-controlled, or sensitive mission information through public forms.</li><li>It does not treat a generated route or visual as operational evidence without a named review and current source check.</li></ul>
+    <ul>
+      <li>It does not establish a government award, certification, deployment, or endorsement.</li><li>
+        It does not invite classified, export-controlled, or sensitive mission information through public
+        forms.
+      </li><li>
+        It does not treat a generated route or visual as operational evidence without a named review and
+        current source check.
+      </li>
+    </ul>
     <h2>Source desk</h2>
-    <ul class="source-list">{editorialSources.map((source) => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a> · {source.publisher}</li>)}</ul>
+    <ul class="source-list">
+      {
+        editorialSources.map((source) => (
+          <li>
+            <a href={source.url} target="_blank" rel="noopener noreferrer">
+              {source.title}
+            </a>{' '}
+            · {source.publisher}
+          </li>
+        ))
+      }
+    </ul>
   </article>
 </MagazineLayout>

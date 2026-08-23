@@ -52,7 +52,20 @@ const quickLinks = [
 const primaryAction = kind === 'legal' ? '/privacy.html' : '/contact.html';
 const secondaryAction = kind === 'conversion' ? '/booking.html' : '/insights/blog.html';
 const shellPath = route === '/' ? 'home' : route.replace(/^\//, '').replace(/\.html$/, '');
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: canonical,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Ravonics',
+    url: 'https://ravonics.com'
+  }
+};
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -81,20 +94,7 @@ const shellPath = route === '/' ? 'home' : route.replace(/^\//, '').replace(/\.h
     <link rel="stylesheet" href="/css/swiper.css" />
     <link id="colors" href="/css/colors/scheme-01.css" rel="stylesheet" type="text/css" />
     <Fragment set:html={headMarkup} />
-    <script is:inline type="application/ld+json">
-      {`{
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": ${JSON.stringify(pageTitle)},
-        "description": ${JSON.stringify(pageDescription)},
-        "url": ${JSON.stringify(canonical)},
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "Ravonics",
-          "url": "https://ravonics.com"
-        }
-      }`}
-    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
     <Fragment set:html={schemaMarkup} />
     <style>
       :global(*) {
@@ -123,7 +123,14 @@ const shellPath = route === '/' ? 'home' : route.replace(/^\//, '').replace(/\.h
       :global(body) {
         background: var(--bg);
         color: var(--ink);
-        font-family: "Avenir Next", "Segoe UI", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family:
+          'Avenir Next',
+          'Segoe UI',
+          'Inter',
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
       }
 
       .magazine-shell {
@@ -475,13 +482,15 @@ const shellPath = route === '/' ? 'home' : route.replace(/^\//, '').replace(/\.h
           </p>
 
           <ul class="inline-nav" aria-label="Primary navigation links">
-            {quickLinks.map((item) => (
-              <li>
-                <a href={item.route} aria-current={item.route === route ? 'page' : undefined}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {
+              quickLinks.map((item) => (
+                <li>
+                  <a href={item.route} aria-current={item.route === route ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
           </ul>
 
           <div class="actions" aria-label="Primary actions">
@@ -492,23 +501,25 @@ const shellPath = route === '/' ? 'home' : route.replace(/^\//, '').replace(/\.h
 
         <div class="mega-shell" aria-label="Section map">
           <nav class="section-nav">
-            {navigation.map((section) => (
-              <details class="section" open={section.kind === kind}>
-                <summary>{section.label}</summary>
-                <p style="font-size: 0.75rem; margin: 0.35rem 0 0; color: rgb(180 194 231 / 0.74);">
-                  {section.summary}
-                </p>
-                <ul class="section-list">
-                  {section.pages.map((item) => (
-                    <li>
-                      <a href={item.route} aria-current={item.route === route ? 'page' : undefined}>
-                        {item.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            ))}
+            {
+              navigation.map((section) => (
+                <details class="section" open={section.kind === kind}>
+                  <summary>{section.label}</summary>
+                  <p style="font-size: 0.75rem; margin: 0.35rem 0 0; color: rgb(180 194 231 / 0.74);">
+                    {section.summary}
+                  </p>
+                  <ul class="section-list">
+                    {section.pages.map((item) => (
+                      <li>
+                        <a href={item.route} aria-current={item.route === route ? 'page' : undefined}>
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))
+            }
           </nav>
         </div>
       </header>
@@ -523,7 +534,11 @@ const shellPath = route === '/' ? 'home' : route.replace(/^\//, '').replace(/\.h
             <a class="cta cta-secondary" href={primaryAction}>Engage with team</a>
           </div>
 
-          <div class="hero-canvas" role="img" aria-label="Dynamic publication surface visualizing route intelligence">
+          <div
+            class="hero-canvas"
+            role="img"
+            aria-label="Dynamic publication surface visualizing route intelligence"
+          >
             <canvas
               id="magazine-surface"
               data-route={route}
@@ -531,15 +546,25 @@ const shellPath = route === '/' ? 'home' : route.replace(/^\//, '').replace(/\.h
               data-media-count={mediaCount}
               data-has-interaction={String(hasInteraction)}
               data-webgl="operational-flow"
-              aria-label={`Dynamic surface for ${route}`}
-            ></canvas>
+              aria-label={`Dynamic surface for ${route}`}></canvas>
             <noscript>
               <div>
                 <p>
                   Dynamic scene available with JavaScript. This route includes {mediaCount} media asset
                   {mediaCount === 1 ? ' reference' : ' references'}.
                 </p>
-                {heroImage ? <img src={heroImage} alt="Route hero image" width="1200" height="630" sizes="(max-width: 700px) calc(100vw - 2rem), 860px" style="max-width:100%;height:auto;border-radius:8px;" /> : null}
+                {
+                  heroImage ? (
+                    <img
+                      src={heroImage}
+                      alt="Route hero image"
+                      width="1200"
+                      height="630"
+                      sizes="(max-width: 700px) calc(100vw - 2rem), 860px"
+                      style="max-width:100%;height:auto;border-radius:8px;"
+                    />
+                  ) : null
+                }
               </div>
             </noscript>
           </div>
@@ -553,9 +578,13 @@ const shellPath = route === '/' ? 'home' : route.replace(/^\//, '').replace(/\.h
           <aside class="rail" aria-label="Related routes and actions">
             <h2 class="rail-title">Contextual routes</h2>
             <ul class="rail-list">
-              {related.map((item) => (
-                <li><a href={item.route}>{item.label}</a></li>
-              ))}
+              {
+                related.map((item) => (
+                  <li>
+                    <a href={item.route}>{item.label}</a>
+                  </li>
+                ))
+              }
             </ul>
 
             <div style="margin-top: 1rem; padding-top: 0.7rem; border-top: 1px solid var(--line);">

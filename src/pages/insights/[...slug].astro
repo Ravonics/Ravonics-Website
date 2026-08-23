@@ -22,9 +22,14 @@ const schemaMarkup = `<script type="application/ld+json">${JSON.stringify({
   url: article.canonical,
   author: { '@type': 'Organization', name: 'Ravonics Technical Editorial' },
   publisher: { '@type': 'Organization', name: 'Ravonics LLC', url: 'https://ravonics.com' },
-  isPartOf: { '@type': 'CollectionPage', name: 'Ravonics Insights', url: 'https://ravonics.com/insights.html' }
+  isPartOf: {
+    '@type': 'CollectionPage',
+    name: 'Ravonics Insights',
+    url: 'https://ravonics.com/insights.html'
+  }
 })}</script>`;
 ---
+
 <MagazineLayout
   pageTitle={article.title}
   pageDescription={article.thesis}

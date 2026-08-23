@@ -15,7 +15,8 @@ const notFoundRecord: PageMetadata = {
   sectionSummary: 'Route not found and reroute path',
   readerJob: 'Redirect users toward valid publication routes.',
   title: 'Page not found | Ravonics',
-  description: 'The requested page could not be found. Return to the Ravonics hub for active solutions, capabilities, and insights.',
+  description:
+    'The requested page could not be found. Return to the Ravonics hub for active solutions, capabilities, and insights.',
   canonical: 'https://ravonics.com/404.html',
   hasJsonLd: false,
   hasMain: false,
@@ -32,8 +33,8 @@ const related = livePages
   .filter((page) => page.kind === 'insight')
   .slice(0, 6)
   .map((page) => ({ label: page.title, route: page.route }));
-
 ---
+
 <MagazineLayout
   pageTitle={notFoundRecord.title}
   pageDescription={notFoundRecord.description}
@@ -49,8 +50,8 @@ const related = livePages
   <article>
     <h2>404</h2>
     <p>
-      The page you requested does not exist. This often happens if a route moved or was retired.
-      Explore an insight path or jump directly to one of our core pathways.
+      The page you requested does not exist. This often happens if a route moved or was retired. Explore an
+      insight path or jump directly to one of our core pathways.
     </p>
     <p>
       <a href="/">Return home</a> · <a href="/insights/blog.html">Read the latest publication</a> ·

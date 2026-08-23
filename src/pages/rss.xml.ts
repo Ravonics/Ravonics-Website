@@ -9,7 +9,11 @@ export async function GET(context: { site: URL }) {
     link: page.route
   }));
   const items = [
-    ...editorialArticles.map((article) => ({ title: article.title, description: article.thesis, link: article.route })),
+    ...editorialArticles.map((article) => ({
+      title: article.title,
+      description: article.thesis,
+      link: article.route
+    })),
     ...legacyItems
   ];
 

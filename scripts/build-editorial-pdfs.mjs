@@ -54,7 +54,18 @@ async function startStaticServer(root) {
 
 function runPdf(url, target) {
   return new Promise((resolve, reject) => {
-    const child = spawn('google-chrome', ['--headless', '--disable-gpu', '--no-sandbox', '--no-pdf-header-footer', `--print-to-pdf=${target}`, url], { stdio: 'inherit' });
+    const child = spawn(
+      'google-chrome',
+      [
+        '--headless',
+        '--disable-gpu',
+        '--no-sandbox',
+        '--no-pdf-header-footer',
+        `--print-to-pdf=${target}`,
+        url
+      ],
+      { stdio: 'inherit' }
+    );
     child.once('error', reject);
     child.once('close', (status) => {
       if (status === 0) resolve();
@@ -71,11 +82,15 @@ function pageCount(file) {
 
 function runTool(command, args) {
   const result = spawnSync(command, args, { stdio: 'ignore' });
-  if (result.error || result.status !== 0) throw new Error(`${command} failed while recording editorial evidence.`);
+  if (result.error || result.status !== 0)
+    throw new Error(`${command} failed while recording editorial evidence.`);
 }
 
 function normalized(value) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
 }
 
 async function recordEvidence(brief, target, pages) {
@@ -89,12 +104,24 @@ async function recordEvidence(brief, target, pages) {
   await fs.mkdir(pagesDirectory, { recursive: true });
 
   runTool('pdftotext', [target, textPath]);
-  runTool('pdftoppm', ['-png', '-r', '72', '-f', '1', '-l', String(pages), target, path.join(pagesDirectory, 'page')]);
+  runTool('pdftoppm', [
+    '-png',
+    '-r',
+    '72',
+    '-f',
+    '1',
+    '-l',
+    String(pages),
+    target,
+    path.join(pagesDirectory, 'page')
+  ]);
   const renderedPages = (await fs.readdir(pagesDirectory)).filter((file) => file.endsWith('.png')).sort();
   runTool('montage', [
     ...renderedPages.map((file) => path.join(pagesDirectory, file)),
-    '-tile', '6x',
-    '-geometry', '320x240+6+6',
+    '-tile',
+    '6x',
+    '-geometry',
+    '320x240+6+6',
     contactSheetPath
   ]);
 
@@ -121,7 +148,9 @@ async function recordEvidence(brief, target, pages) {
   await fs.writeFile(parityPath, `${JSON.stringify(parity, null, 2)}\n`);
   await fs.writeFile(accessibilityPath, `${JSON.stringify(accessibility, null, 2)}\n`);
 
-  const pdfSha256 = createHash('sha256').update(await fs.readFile(target)).digest('hex');
+  const pdfSha256 = createHash('sha256')
+    .update(await fs.readFile(target))
+    .digest('hex');
   const recordPath = path.join(ROOT, '.astro-magazine', 'briefs', `${brief.id}.json`);
   const record = JSON.parse(await fs.readFile(recordPath, 'utf8'));
   record.artifact_evidence = {
@@ -155,10 +184,22 @@ async function recordEvidence(brief, target, pages) {
 const { server, origin } = await startStaticServer(output);
 try {
   for (const brief of corpus.briefs || []) {
-    const candidates = [path.join(output, 'reports', `${brief.slug}.html`), path.join(output, 'reports', brief.slug, 'index.html')];
-    const source = (await Promise.all(candidates.map(async (candidate) => {
-      try { await fs.access(candidate); return candidate; } catch { return null; }
-    }))).find(Boolean);
+    const candidates = [
+      path.join(output, 'reports', `${brief.slug}.html`),
+      path.join(output, 'reports', brief.slug, 'index.html')
+    ];
+    const source = (
+      await Promise.all(
+        candidates.map(async (candidate) => {
+          try {
+            await fs.access(candidate);
+            return candidate;
+          } catch {
+            return null;
+          }
+        })
+      )
+    ).find(Boolean);
     if (!source) throw new Error(`Missing built HTML edition for ${brief.id}.`);
     const target = path.join(output, brief.download_path.replace(/^\//, ''));
     await fs.mkdir(path.dirname(target), { recursive: true });
@@ -170,5 +211,5 @@ try {
     console.log(`${brief.id}: ${pages} pages -> ${path.relative(ROOT, target)}`);
   }
 } finally {
-  await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
+  await new Promise((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
 }

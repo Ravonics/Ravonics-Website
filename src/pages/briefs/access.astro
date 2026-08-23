@@ -4,19 +4,66 @@ import { editorialBriefs, getEditorialNavItems } from '../../lib/editorial';
 import { getLivePages, getPublicationRouteGroups } from '../../lib/site-pages';
 
 const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItems());
-const related = editorialBriefs.slice(0, 5).map((brief) => ({ label: brief.title, route: `/reports/${brief.slug}.html` }));
+const related = editorialBriefs
+  .slice(0, 5)
+  .map((brief) => ({ label: brief.title, route: `/reports/${brief.slug}.html` }));
 ---
-<MagazineLayout pageTitle="Briefs access" pageDescription="Request a specific Ravonics technical brief without submitting sensitive mission information." canonical="https://ravonics.com/briefs/access.html" kind="conversion" kindLabel="Brief access" readerJob="Choose the edition you need and request it through an unclassified contact path." route="/briefs/access.html" socialImage="/images/og-image.avif" navigation={navigation} related={related} heroImage="/images/og-image.avif" mediaCount={editorialBriefs.length} hasInteraction={true}>
+
+<MagazineLayout
+  pageTitle="Briefs access"
+  pageDescription="Request a specific Ravonics technical brief without submitting sensitive mission information."
+  canonical="https://ravonics.com/briefs/access.html"
+  kind="conversion"
+  kindLabel="Brief access"
+  readerJob="Choose the edition you need and request it through an unclassified contact path."
+  route="/briefs/access.html"
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  heroImage="/images/og-image.avif"
+  mediaCount={editorialBriefs.length}
+  hasInteraction={true}
+>
   <article class="publication-utility">
     <p class="editorial-kicker">Specific promise · no sensitive intake</p>
     <h2>Request a report, not a vague download</h2>
-    <p>Select a specific edition below. The public contact path accepts only unclassified contact details and a high-level description. Do not submit classified, export-controlled, or sensitive mission information.</p>
-    <ul class="report-grid">{editorialBriefs.map((brief) => <li class="report-card"><h2><a href={`/reports/${brief.slug}.html`}>{brief.title}</a></h2><p>{brief.reader_decision}</p><p><a href={`/reports/${brief.slug}.html`}>Read now</a> · <a href={`/contact.html?brief=${brief.slug}`}>Request this edition</a></p></li>)}</ul>
-    <form class="editorial-carousel" data-interaction-id="INT-brief-access-form" method="get" action="/contact.html">
+    <p>
+      Select a specific edition below. The public contact path accepts only unclassified contact details and a
+      high-level description. Do not submit classified, export-controlled, or sensitive mission information.
+    </p>
+    <ul class="report-grid">
+      {
+        editorialBriefs.map((brief) => (
+          <li class="report-card">
+            <>
+              <h2>
+                <a href={`/reports/${brief.slug}.html`}>{brief.title}</a>
+              </h2>
+              <p>{brief.reader_decision}</p>
+              <p>
+                <a href={`/reports/${brief.slug}.html`}>Read now</a> ·{' '}
+                <a href={`/contact.html?brief=${brief.slug}`}>Request this edition</a>
+              </p>
+            </>
+          </li>
+        ))
+      }
+    </ul>
+    <form
+      class="editorial-carousel"
+      data-interaction-id="INT-brief-access-form"
+      method="get"
+      action="/contact.html"
+    >
       <label for="brief-request">Edition slug</label>
       <input id="brief-request" name="brief" required placeholder="e.g. post-quantum-migration-field-guide" />
       <button type="submit">Continue to contact intake</button>
-      <noscript><p>JavaScript is disabled. The link opens the same contact route with the selected edition in the query string.</p></noscript>
+      <noscript
+        ><p>
+          JavaScript is disabled. The link opens the same contact route with the selected edition in the query
+          string.
+        </p></noscript
+      >
     </form>
   </article>
 </MagazineLayout>

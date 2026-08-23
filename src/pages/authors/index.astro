@@ -4,15 +4,58 @@ import { getEditorialNavItems, editorialDesks } from '../../lib/editorial';
 import { getLivePages, getPublicationRouteGroups } from '../../lib/site-pages';
 
 const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItems());
-const related = [{ label: 'Editorial methodology', route: '/methodology.html' }, { label: 'Visual sitemap', route: '/sitemap.html' }, { label: 'Research reports', route: '/reports.html' }];
+const related = [
+  { label: 'Editorial methodology', route: '/methodology.html' },
+  { label: 'Visual sitemap', route: '/sitemap.html' },
+  { label: 'Research reports', route: '/reports.html' }
+];
 ---
-<MagazineLayout pageTitle="Authors and reviewers" pageDescription="Editorial ownership, review roles, and publication accountability." canonical="https://ravonics.com/authors.html" kind="company" kindLabel="Authors" readerJob="Know who owns the claim, the source trail, the visual, and the final review." route="/authors.html" socialImage="/images/og-image.avif" navigation={navigation} related={related} heroImage="/images/og-image.avif" mediaCount={editorialDesks.length} hasInteraction={true}>
+
+<MagazineLayout
+  pageTitle="Authors and reviewers"
+  pageDescription="Editorial ownership, review roles, and publication accountability."
+  canonical="https://ravonics.com/authors.html"
+  kind="company"
+  kindLabel="Authors"
+  readerJob="Know who owns the claim, the source trail, the visual, and the final review."
+  route="/authors.html"
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  heroImage="/images/og-image.avif"
+  mediaCount={editorialDesks.length}
+  hasInteraction={true}
+>
   <article class="publication-utility">
     <p class="editorial-kicker">Accountability map</p>
     <h2>One publication, separate responsibilities</h2>
-    <p>Ravonics Technical Editorial is the named publication owner. Desk assignments, research, fact checking, visual editing, accessibility, SEO, and senior approval are recorded separately in the studio ledger.</p>
+    <p>
+      Ravonics Technical Editorial is the named publication owner. Desk assignments, research, fact checking,
+      visual editing, accessibility, SEO, and senior approval are recorded separately in the studio ledger.
+    </p>
     <ul class="author-grid">
-      {['Publisher and editor-in-chief', 'Managing editor and route owner', 'Research and fact-check desk', 'Creative technology and visual desk', 'Copy and accessibility desk', 'SEO, taxonomy, and distribution desk', 'Astro engineering and release owner', 'Independent reviewer and verifier'].map((role) => <li class="author-card"><h2>{role}</h2><p>Owner: Ravonics Technical Editorial. Scope and evidence are recorded per route, article, brief, source, and interaction.</p></li>)}
+      {
+        [
+          'Publisher and editor-in-chief',
+          'Managing editor and route owner',
+          'Research and fact-check desk',
+          'Creative technology and visual desk',
+          'Copy and accessibility desk',
+          'SEO, taxonomy, and distribution desk',
+          'Astro engineering and release owner',
+          'Independent reviewer and verifier'
+        ].map((role) => (
+          <li class="author-card">
+            <>
+              <h2>{role}</h2>
+              <p>
+                Owner: Ravonics Technical Editorial. Scope and evidence are recorded per route, article,
+                brief, source, and interaction.
+              </p>
+            </>
+          </li>
+        ))
+      }
     </ul>
   </article>
 </MagazineLayout>

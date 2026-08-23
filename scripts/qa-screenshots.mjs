@@ -49,9 +49,9 @@ const BASE_URL = `http://localhost:${PORT}`;
 // Parse optional --pages flag
 const pagesArg = process.argv.find((a, i) => process.argv[i - 1] === '--pages');
 const RUN_LIVE_COMPARISON = process.argv.includes('--live');
-const DEFAULT_PAGES = collectLiveRoutes().map((route) => (
+const DEFAULT_PAGES = collectLiveRoutes().map((route) =>
   route.editorial ? route.route.replace(/^\//, '') : route.source
-));
+);
 const PAGES = pagesArg ? pagesArg.split(',').map((s) => s.trim()) : DEFAULT_PAGES;
 
 const FIREFOX_CHECK_PAGES = ['index.html', 'capabilities/ai.html'];

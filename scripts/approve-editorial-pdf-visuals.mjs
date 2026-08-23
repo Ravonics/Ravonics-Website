@@ -16,7 +16,14 @@ const visualCriteria = [
 for (const brief of corpus.briefs || []) {
   const recordPath = path.join(ROOT, '.astro-magazine', 'briefs', `${brief.id}.json`);
   const record = JSON.parse(await fs.readFile(recordPath, 'utf8'));
-  const contactSheetPath = path.join(ROOT, '.astro-magazine', 'reviews', 'pdf', brief.id, 'contact-sheet.png');
+  const contactSheetPath = path.join(
+    ROOT,
+    '.astro-magazine',
+    'reviews',
+    'pdf',
+    brief.id,
+    'contact-sheet.png'
+  );
   await fs.access(contactSheetPath);
   const reviewers = new Set(record.artifact_evidence?.reviewers || []);
   reviewers.add('Ravonics Visual Review');
@@ -40,26 +47,61 @@ const checkpointPath = path.join(ROOT, '.astro-magazine', 'checkpoint.json');
 const checkpoint = JSON.parse(await fs.readFile(checkpointPath, 'utf8'));
 checkpoint.status = 'warn';
 checkpoint.gate_results = [
-  { gate: 'production-build', status: 'pass', evidence: 'build/site contains 230 Astro pages and eight generated report PDFs.' },
-  { gate: 'route-continuity', status: 'pass', evidence: 'sitemap.xml and rss.xml generated from the 229-route ledger.' },
-  { gate: 'strict-route-media', status: 'pass', evidence: 'audit-route-media checked 230 generated routes and 1,179 rendered media elements.' },
+  {
+    gate: 'production-build',
+    status: 'pass',
+    evidence: 'build/site contains 230 Astro pages and eight generated report PDFs.'
+  },
+  {
+    gate: 'route-continuity',
+    status: 'pass',
+    evidence: 'sitemap.xml and rss.xml generated from the 229-route ledger.'
+  },
+  {
+    gate: 'strict-route-media',
+    status: 'pass',
+    evidence: 'audit-route-media checked 230 generated routes and 1,179 rendered media elements.'
+  },
   { gate: 'pdf-page-count', status: 'pass', evidence: 'All eight report PDFs contain exactly 36 pages.' },
-  { gate: 'pdf-text-extraction', status: 'pass', evidence: 'pdftotext evidence captured for all eight editions.' },
-  { gate: 'pdf-content-parity', status: 'pass', evidence: 'Expected edition titles and page job markers are present in extracted text.' },
-  { gate: 'pdf-visual-inspection', status: 'pass', evidence: 'All eight 36-page contact sheets reviewed for clipping, blank pages, legibility, and hierarchy.' },
-  { gate: 'pdf-accessibility', status: 'warn', evidence: 'Tagged-PDF structure and assistive-technology behavior remain specialist-review work.' }
+  {
+    gate: 'pdf-text-extraction',
+    status: 'pass',
+    evidence: 'pdftotext evidence captured for all eight editions.'
+  },
+  {
+    gate: 'pdf-content-parity',
+    status: 'pass',
+    evidence: 'Expected edition titles and page job markers are present in extracted text.'
+  },
+  {
+    gate: 'pdf-visual-inspection',
+    status: 'pass',
+    evidence:
+      'All eight 36-page contact sheets reviewed for clipping, blank pages, legibility, and hierarchy.'
+  },
+  {
+    gate: 'pdf-accessibility',
+    status: 'warn',
+    evidence: 'Tagged-PDF structure and assistive-technology behavior remain specialist-review work.'
+  }
 ];
 checkpoint.accepted_exceptions = [
   {
     id: 'pdf-accessibility-tagged-structure',
     status: 'warn',
     scope: 'Eight downloadable report PDFs',
-    action: 'Run a tagged-PDF and assistive-technology audit before claiming PDF accessibility conformance. The canonical HTML editions remain the accessible representatives.'
+    action:
+      'Run a tagged-PDF and assistive-technology audit before claiming PDF accessibility conformance. The canonical HTML editions remain the accessible representatives.'
   }
 ];
 const completed = checkpoint.completed_artifacts || [];
 if (!completed.some((artifact) => artifact.artifact === 'pdf-editions')) {
-  completed.push({ artifact: 'pdf-editions', status: 'verified', evidence: '.astro-magazine/reviews/pdf with page renders, contact sheets, text extraction, parity, and accessibility records' });
+  completed.push({
+    artifact: 'pdf-editions',
+    status: 'verified',
+    evidence:
+      '.astro-magazine/reviews/pdf with page renders, contact sheets, text extraction, parity, and accessibility records'
+  });
 }
 checkpoint.completed_artifacts = completed;
 checkpoint.last_verified = {
@@ -80,7 +122,8 @@ checkpoint.last_verified = {
 checkpoint.next_action = {
   owner: 'accessibility_reviewer',
   scope: 'Eight downloadable report PDFs',
-  action: 'Run tagged-PDF and assistive-technology review, then either clear the exception or keep HTML as the canonical accessible edition.',
+  action:
+    'Run tagged-PDF and assistive-technology review, then either clear the exception or keep HTML as the canonical accessible edition.',
   prerequisites: ['Use the captured PDF accessibility reports and canonical HTML editions.']
 };
 checkpoint.updated_at = reviewedAt;

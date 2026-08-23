@@ -52,7 +52,10 @@ export function routeFor(relative) {
 }
 
 export function collectLiveRoutes() {
-  const legacyRoutes = [...htmlFiles('', true), ...LIVE_DIRECTORIES.flatMap((directory) => htmlFiles(directory, false))]
+  const legacyRoutes = [
+    ...htmlFiles('', true),
+    ...LIVE_DIRECTORIES.flatMap((directory) => htmlFiles(directory, false))
+  ]
     .sort()
     .map((source) => {
       const absolute = path.join(ROOT, source);

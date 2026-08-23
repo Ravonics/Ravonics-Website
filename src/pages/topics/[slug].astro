@@ -12,6 +12,7 @@ const articles = editorialArticles.filter((article) => article.cluster === desk.
 const related = articles.slice(0, 6).map((article) => ({ label: article.title, route: article.route }));
 const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItems());
 ---
+
 <MagazineLayout
   pageTitle={desk.label}
   pageDescription={desk.lens}
@@ -30,9 +31,29 @@ const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItem
   <article class="topic-hub">
     <p class="editorial-kicker">{desk.id} · Topic desk</p>
     <h2>{desk.lens}</h2>
-    <p>These assignments share a desk but not an intent. Follow the route that matches your reader job, then use the report connection to compare evidence and tradeoffs.</p>
+    <p>
+      These assignments share a desk but not an intent. Follow the route that matches your reader job, then
+      use the report connection to compare evidence and tradeoffs.
+    </p>
     <ul class="hub-grid">
-      {articles.map((article, index) => <li class="hub-card"><p class="editorial-kicker">{String(index + 1).padStart(2, '0')} · {article.format}</p><h2><a href={article.route}>{article.title}</a></h2><p>{article.thesis}</p><p><a href={article.route}>Read the route</a></p></li>)}
+      {
+        articles.map((article, index) => (
+          <li class="hub-card">
+            <>
+              <p class="editorial-kicker">
+                {String(index + 1).padStart(2, '0')} · {article.format}
+              </p>
+              <h2>
+                <a href={article.route}>{article.title}</a>
+              </h2>
+              <p>{article.thesis}</p>
+              <p>
+                <a href={article.route}>Read the route</a>
+              </p>
+            </>
+          </li>
+        ))
+      }
     </ul>
   </article>
 </MagazineLayout>

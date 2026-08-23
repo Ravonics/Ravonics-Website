@@ -7,6 +7,7 @@ const livePages = getLivePages();
 const navigation = getPublicationRouteGroups(livePages, getEditorialNavItems());
 const related = editorialDesks.map((desk) => ({ label: desk.label, route: `/topics/${desk.slug}.html` }));
 ---
+
 <MagazineLayout
   pageTitle="Topic map"
   pageDescription="Eight technical desks organize the publication by reader question, evidence mix, and operating context."
@@ -25,9 +26,30 @@ const related = editorialDesks.map((desk) => ({ label: desk.label, route: `/topi
   <article class="hub-content">
     <p class="editorial-kicker">Visual sitemap · desk architecture</p>
     <h2>Eight ways into the same mission system</h2>
-    <p>The topic map keeps the publication from becoming a capability catalog. Each desk has its own reader question, evidence mix, visual language, and linked report.</p>
+    <p>
+      The topic map keeps the publication from becoming a capability catalog. Each desk has its own reader
+      question, evidence mix, visual language, and linked report.
+    </p>
     <ul class="hub-grid">
-      {editorialDesks.map((desk) => <li class="hub-card"><p class="editorial-kicker">{desk.id}</p><h2><a href={`/topics/${desk.slug}.html`}>{desk.label}</a></h2><p>{desk.lens}</p><p><strong>{editorialArticles.filter((article) => article.cluster === desk.slug).length} articles</strong> · <a href={`/topics/${desk.slug}.html`}>Open desk</a></p></li>)}
+      {
+        editorialDesks.map((desk) => (
+          <li class="hub-card">
+            <>
+              <p class="editorial-kicker">{desk.id}</p>
+              <h2>
+                <a href={`/topics/${desk.slug}.html`}>{desk.label}</a>
+              </h2>
+              <p>{desk.lens}</p>
+              <p>
+                <strong>
+                  {editorialArticles.filter((article) => article.cluster === desk.slug).length} articles
+                </strong>{' '}
+                · <a href={`/topics/${desk.slug}.html`}>Open desk</a>
+              </p>
+            </>
+          </li>
+        ))
+      }
     </ul>
   </article>
 </MagazineLayout>

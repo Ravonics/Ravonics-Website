@@ -192,7 +192,12 @@ function routeFor(relative: string): string {
 }
 
 function routeSlug(route: string): string {
-  return route === '/' ? 'home' : route.replace(/^\//, '').replace(/\.html$/, '').replace(/\//g, '-');
+  return route === '/'
+    ? 'home'
+    : route
+        .replace(/^\//, '')
+        .replace(/\.html$/, '')
+        .replace(/\//g, '-');
 }
 
 function collectLiveFiles(): string[] {
@@ -214,11 +219,7 @@ function htmlFilesIn(directory: string, includeRoot: boolean): string[] {
 }
 
 function routeFingerprint(route: string): string {
-  return crypto
-    .createHash('sha1')
-    .update(route)
-    .digest('hex')
-    .slice(0, 8);
+  return crypto.createHash('sha1').update(route).digest('hex').slice(0, 8);
 }
 
 function stripSchemaFromMarkup(markup: string): string {
@@ -251,7 +252,7 @@ function enrichMediaAndInteraction(html: string, route: string): string {
     if (!/\bsizes=/.test(image)) {
       additions.push('sizes="(max-width: 700px) calc(100vw - 2rem), 860px"');
     }
-    return additions.length ? image.replace(/>/, ` ${additions.join(' ')}>`): image;
+    return additions.length ? image.replace(/>/, ` ${additions.join(' ')}>`) : image;
   });
 
   output = output.replace(FORM_PATTERN, (match) => {
@@ -313,7 +314,8 @@ export function getLivePages(): PageMetadata[] {
       first(html, HEADLINE_PATTERNS.description) ||
       first(html, HEADLINE_PATTERNS.descriptionFallback) ||
       `${ROUTE_READER_JOB[kind]} ${ROUTE_SUMMARY[kind]}`;
-    const canonical = first(html, HEADLINE_PATTERNS.canonical) || `https://ravonics.com${route === '/' ? '/' : route}`;
+    const canonical =
+      first(html, HEADLINE_PATTERNS.canonical) || `https://ravonics.com${route === '/' ? '/' : route}`;
 
     return PageMetadataSchema.parse({
       route,
@@ -329,7 +331,8 @@ export function getLivePages(): PageMetadata[] {
       hasJsonLd: /<script[^>]+type=["']application\/ld\+json["']/i.test(html),
       hasMain: /<main\b/i.test(html),
       hasArticle: /<article\b/i.test(html),
-      sourceImage: first(html, HEADLINE_PATTERNS.headImage) || first(html, HEADLINE_PATTERNS.twitterImage) || null,
+      sourceImage:
+        first(html, HEADLINE_PATTERNS.headImage) || first(html, HEADLINE_PATTERNS.twitterImage) || null,
       mediaCount: (html.match(IMAGE_PATTERN) || []).length,
       navOrder: navOrderMap.get(kind) ?? 999,
       hasVideo: /<video\b|<iframe\b[^>]*youtube|<iframe\b[^>]*vimeo/i.test(html),
@@ -361,9 +364,9 @@ export function getRouteGroups(pages: PageMetadata[]): RouteSection[] {
     }
   }
 
-  return ROUTE_KIND_ORDER
-    .map((kind) => grouped.get(kind))
-    .filter((entry): entry is RouteSection => entry !== undefined);
+  return ROUTE_KIND_ORDER.map((kind) => grouped.get(kind)).filter(
+    (entry): entry is RouteSection => entry !== undefined
+  );
 }
 
 export function getPublicationRouteGroups(
@@ -383,8 +386,13 @@ export function getPublicationRouteGroups(
   ];
 }
 
-export function getRelatedPages(page: PageMetadata, allPages: PageMetadata[], limit = 6): RouteSectionNavItem[] {
-  const candidateKinds: PageKind[] = page.kind === 'insight' ? ['insight', 'company', 'solution'] : [page.kind, 'insight'];
+export function getRelatedPages(
+  page: PageMetadata,
+  allPages: PageMetadata[],
+  limit = 6
+): RouteSectionNavItem[] {
+  const candidateKinds: PageKind[] =
+    page.kind === 'insight' ? ['insight', 'company', 'solution'] : [page.kind, 'insight'];
   return allPages
     .filter((candidate) => candidateKinds.includes(candidate.kind) && candidate.route !== page.route)
     .slice(0, limit)
@@ -406,7 +414,9 @@ export function parseRouteDocument(page: PageMetadata): ParsedRouteContent {
   const mediaCount = (rawMain.match(IMAGE_PATTERN) || []).length;
   const hasInteraction =
     HASH_LINK_PATTERN.test(rawMain) ||
-    /data-lightbox|data-gallery|data-carousel|owl-carousel|swiper|<form\b|<video\b|class=["'][^"']*gallery[^"']*/i.test(rawMain);
+    /data-lightbox|data-gallery|data-carousel|owl-carousel|swiper|<form\b|<video\b|class=["'][^"']*gallery[^"']*/i.test(
+      rawMain
+    );
 
   const heroImage =
     first(html, HEADLINE_PATTERNS.headImage) ||

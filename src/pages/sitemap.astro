@@ -4,24 +4,87 @@ import { editorialDesks, editorialArticles, editorialBriefs, getEditorialNavItem
 import { getLivePages, getPublicationRouteGroups } from '../lib/site-pages';
 
 const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItems());
-const related = [{ label: 'Publication index', route: '/insights.html' }, { label: 'Topic map', route: '/topics.html' }, { label: 'Research reports', route: '/reports.html' }];
+const related = [
+  { label: 'Publication index', route: '/insights.html' },
+  { label: 'Topic map', route: '/topics.html' },
+  { label: 'Research reports', route: '/reports.html' }
+];
 ---
-<MagazineLayout pageTitle="Visual sitemap" pageDescription="A visual table of contents for capabilities, solutions, desks, reports, and conversion paths." canonical="https://ravonics.com/sitemap.html" kind="insight" kindLabel="Sitemap" readerJob="See how the site connects mission context, technical evidence, and action." route="/sitemap.html" socialImage="/images/og-image.avif" navigation={navigation} related={related} heroImage="/images/og-image.avif" mediaCount={editorialDesks.length + editorialBriefs.length} hasInteraction={true}>
+
+<MagazineLayout
+  pageTitle="Visual sitemap"
+  pageDescription="A visual table of contents for capabilities, solutions, desks, reports, and conversion paths."
+  canonical="https://ravonics.com/sitemap.html"
+  kind="insight"
+  kindLabel="Sitemap"
+  readerJob="See how the site connects mission context, technical evidence, and action."
+  route="/sitemap.html"
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  heroImage="/images/og-image.avif"
+  mediaCount={editorialDesks.length + editorialBriefs.length}
+  hasInteraction={true}
+>
   <article class="publication-utility">
     <p class="editorial-kicker">Table of contents</p>
     <h2>From mission context to next action</h2>
-    <p>The global mega menu is generated from this architecture. The route graph preserves the existing capability and solution baseline while adding desk hubs, nested articles, reports, methods, and conversion paths.</p>
+    <p>
+      The global mega menu is generated from this architecture. The route graph preserves the existing
+      capability and solution baseline while adding desk hubs, nested articles, reports, methods, and
+      conversion paths.
+    </p>
     <div class="sitemap-grid">
-      <section class="sitemap-card"><h2><a href="/">Home</a></h2><p>Mission orientation, proof, and first action.</p></section>
-      <section class="sitemap-card"><h2><a href="/capabilities/ai.html">Capabilities</a></h2><p>Technology depth and engineering discipline.</p></section>
-      <section class="sitemap-card"><h2><a href="/solutions/jadc2.html">Solutions</a></h2><p>Operational patterns and mission applications.</p></section>
-      <section class="sitemap-card"><h2><a href="/industries/defense.html">Industries</a></h2><p>Sector-specific decision context.</p></section>
-      <section class="sitemap-card"><h2><a href="/insights.html">Insights</a></h2><p>{editorialArticles.length} nested article routes and flagship dossiers.</p></section>
-      <section class="sitemap-card"><h2><a href="/reports.html">Reports</a></h2><p>{editorialBriefs.length} canonical HTML editions plus downloads.</p></section>
-      <section class="sitemap-card"><h2><a href="/contact.html">Engage</a></h2><p>Contact, RFP/RFI intake, and brief access.</p></section>
-      <section class="sitemap-card"><h2><a href="/methodology.html">Trust</a></h2><p>Authors, methodology, privacy, and terms.</p></section>
+      <section class="sitemap-card">
+        <h2><a href="/">Home</a></h2><p>Mission orientation, proof, and first action.</p>
+      </section>
+      <section class="sitemap-card">
+        <h2><a href="/capabilities/ai.html">Capabilities</a></h2><p>
+          Technology depth and engineering discipline.
+        </p>
+      </section>
+      <section class="sitemap-card">
+        <h2><a href="/solutions/jadc2.html">Solutions</a></h2><p>
+          Operational patterns and mission applications.
+        </p>
+      </section>
+      <section class="sitemap-card">
+        <h2><a href="/industries/defense.html">Industries</a></h2><p>Sector-specific decision context.</p>
+      </section>
+      <section class="sitemap-card">
+        <h2><a href="/insights.html">Insights</a></h2><p>
+          {editorialArticles.length} nested article routes and flagship dossiers.
+        </p>
+      </section>
+      <section class="sitemap-card">
+        <h2><a href="/reports.html">Reports</a></h2><p>
+          {editorialBriefs.length} canonical HTML editions plus downloads.
+        </p>
+      </section>
+      <section class="sitemap-card">
+        <h2><a href="/contact.html">Engage</a></h2><p>Contact, RFP/RFI intake, and brief access.</p>
+      </section>
+      <section class="sitemap-card">
+        <h2><a href="/methodology.html">Trust</a></h2><p>Authors, methodology, privacy, and terms.</p>
+      </section>
     </div>
     <h2>Desk hierarchy</h2>
-    <ul class="hub-grid">{editorialDesks.map((desk) => <li class="hub-card"><h2><a href={`/topics/${desk.slug}.html`}>{desk.label}</a></h2><p>{editorialArticles.filter((article) => article.cluster === desk.slug).length} articles · linked report paths · source and media records.</p></li>)}</ul>
+    <ul class="hub-grid">
+      {
+        editorialDesks.map((desk) => (
+          <li class="hub-card">
+            <>
+              <h2>
+                <a href={`/topics/${desk.slug}.html`}>{desk.label}</a>
+              </h2>
+              <p>
+                {editorialArticles.filter((article) => article.cluster === desk.slug).length} articles ·
+                linked report paths · source and media records.
+              </p>
+            </>
+          </li>
+        ))
+      }
+    </ul>
   </article>
 </MagazineLayout>

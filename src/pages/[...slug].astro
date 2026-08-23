@@ -23,12 +23,13 @@ export async function getStaticPaths() {
 
 const { page } = Astro.props as { page: PageMetadata };
 const parsed = parseRouteDocument(page);
-const canonical = page.canonical || (page.route === '/' ? 'https://ravonics.com/' : `https://ravonics.com${page.route}`);
+const canonical =
+  page.canonical || (page.route === '/' ? 'https://ravonics.com/' : `https://ravonics.com${page.route}`);
 const related = getRelatedPages(page, livePages, 7);
 const heroImage = parsed.heroImage || page.sourceImage || '/images/og-image.avif';
 const socialImage = parsed.heroImage || page.sourceImage || '/images/og-image.avif';
-
 ---
+
 <MagazineLayout
   pageTitle={page.title}
   pageDescription={page.description}
