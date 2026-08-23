@@ -457,6 +457,24 @@ const webPageSchema = {
         color: #18212f !important;
       }
 
+      :global(.content-slot .text-muted),
+      :global(.content-slot .form-text),
+      :global(.content-slot .op-6),
+      :global(.content-slot .text-black-50) {
+        color: #b9d6ff !important;
+        opacity: 1 !important;
+      }
+
+      :global(.content-slot .bg-light .text-muted),
+      :global(.content-slot .bg-light .form-text),
+      :global(.content-slot .bg-light .op-6),
+      :global(.content-slot .bg-light .text-black-50),
+      :global(.content-slot .bg-light .form-label),
+      :global(.content-slot .bg-light label) {
+        color: #4f596b !important;
+        opacity: 1 !important;
+      }
+
       :global(.content-slot .form-label),
       :global(.content-slot label) {
         color: #edf3ff !important;
@@ -494,7 +512,27 @@ const webPageSchema = {
       }
 
       :global(.content-slot .bg-color-secondary a) {
-        color: #183f78 !important;
+        color: #102a43 !important;
+      }
+
+      :global(.content-slot .de-box),
+      :global(.content-slot .de-box p),
+      :global(.content-slot .de-box li),
+      :global(.content-slot .de-box strong),
+      :global(.content-slot .de-box span),
+      :global(.content-slot .de-box .text-muted) {
+        color: #edf3ff !important;
+      }
+
+      :global(.content-slot .de-box a) {
+        color: #b9d6ff !important;
+      }
+
+      :global(.content-slot .de-box button),
+      :global(.content-slot .de-box .btn) {
+        background-color: transparent !important;
+        border-color: #b9d6ff !important;
+        color: #f4f7ff !important;
       }
 
       :global(.rail .rail-title) {
