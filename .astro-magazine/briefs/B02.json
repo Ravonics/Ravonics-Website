@@ -1209,8 +1209,8 @@
   ],
   "accepted_exceptions": {},
   "artifact_evidence": {
-    "build_identity": "pdf-9c69f6cb0c3810dc",
-    "pdf_sha256": "9c69f6cb0c3810dc3c2cdd50a6d31f4da541718eace2328794c434ea7ca24562",
+    "build_identity": "pdf-971fcb4038b76871",
+    "pdf_sha256": "971fcb4038b768719c1979959cae7696a3667b3a4e163fbd39a3314463f8ad0b",
     "verified_page_count": 36,
     "rendered_pages_directory": ".astro-magazine/reviews/pdf/B02/pages",
     "rendered_page_count": 36,
@@ -1221,7 +1221,7 @@
     "accessibility_status": "warn",
     "content_parity_report_path": ".astro-magazine/reviews/pdf/B02/content-parity.json",
     "content_parity_status": "pass",
-    "reviewed_at": "2026-08-23T15:07:14.504Z",
+    "reviewed_at": "2026-08-23T15:22:27.690Z",
     "reviewers": [
       "Ravonics Build Verifier",
       "Ravonics Research Desk"

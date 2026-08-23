@@ -416,20 +416,37 @@ const webPageSchema = {
       :global(.content-slot h1),
       :global(.content-slot h2),
       :global(.content-slot h3) {
-        color: var(--ink);
+        color: #f4f7ff !important;
         scroll-margin-top: 88px;
       }
 
       :global(.content-slot a) {
-        color: var(--accent-strong);
+        color: #b9d6ff !important;
       }
 
       :global(.content-slot p),
       :global(.content-slot li),
       :global(.content-slot td),
       :global(.content-slot th) {
-        color: var(--ink-soft);
+        color: #edf3ff !important;
         line-height: 1.58;
+      }
+
+      :global(.content-slot .subtitle.id-color) {
+        color: #ffd0d8 !important;
+      }
+
+      :global(.content-slot .accordion-section-title) {
+        color: #edf3ff !important;
+      }
+
+      :global(.rail .rail-title) {
+        color: #f4f7ff !important;
+      }
+
+      :global(.rail p),
+      :global(.rail-list a) {
+        color: #edf3ff !important;
       }
 
       :global(.content-slot img[data-media-id]) {

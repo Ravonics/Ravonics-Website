@@ -226,6 +226,10 @@ function stripSchemaFromMarkup(markup: string): string {
   return markup.replace(HEADLINE_PATTERNS.schema, '');
 }
 
+function normalizeLegacyMainMarkup(markup: string): string {
+  return markup.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi, '').replace(/<h([2-6])\b[^>]*>\s*<\/h\1>/gi, '');
+}
+
 function enrichMediaAndInteraction(html: string, route: string): string {
   const idPrefix = `media-${routeFingerprint(route)}-`;
   let mediaCount = 0;
@@ -411,11 +415,12 @@ export function parseRouteDocument(page: PageMetadata): ParsedRouteContent {
     .filter((script) => !/type=["']application\/ld\+json["']/.test(script))
     .join('\n');
   const { schemaMarkup, headMarkup } = extractHeadData(html);
-  const mediaCount = (rawMain.match(IMAGE_PATTERN) || []).length;
+  const normalizedMain = normalizeLegacyMainMarkup(rawMain);
+  const mediaCount = (normalizedMain.match(IMAGE_PATTERN) || []).length;
   const hasInteraction =
-    HASH_LINK_PATTERN.test(rawMain) ||
+    HASH_LINK_PATTERN.test(normalizedMain) ||
     /data-lightbox|data-gallery|data-carousel|owl-carousel|swiper|<form\b|<video\b|class=["'][^"']*gallery[^"']*/i.test(
-      rawMain
+      normalizedMain
     );
 
   const heroImage =
@@ -427,7 +432,10 @@ export function parseRouteDocument(page: PageMetadata): ParsedRouteContent {
   return {
     route: page.route,
     source: page.source,
-    mainContent: enrichMediaAndInteraction(stripSchemaFromMarkup(rawMain), page.route),
+    mainContent: enrichMediaAndInteraction(
+      normalizeLegacyMainMarkup(stripSchemaFromMarkup(rawMain)),
+      page.route
+    ),
     scriptsMarkup: scripts,
     schemaMarkup,
     headMarkup,

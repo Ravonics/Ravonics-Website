@@ -174,7 +174,10 @@
   else window.requestAnimationFrame(render);
   window.addEventListener('resize', resizeCanvas, { passive: true });
 
-  const galleryImages = Array.from(document.querySelectorAll('img[data-media-id]'));
+  const galleryImages = Array.from(document.querySelectorAll('img[data-media-id]')).filter((image) => {
+    const source = image.getAttribute('src') || image.getAttribute('data-src') || '';
+    return Boolean(source.trim()) && !image.closest('a,button,[role="button"]');
+  });
   if (galleryImages.length > 0) {
     const overlay = document.createElement('div');
     const frame = document.createElement('div');
