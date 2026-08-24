@@ -573,6 +573,381 @@ const webPageSchema = {
           transform: none !important;
         }
       }
+      /* Generated editorial routes use the same wide, light canvas as the
+         original Designesia pages. The source-backed legacy routes retain
+         their own full document, while this bridge keeps the Astro routes in
+         the same visual family. */
+      :global(body) {
+        background: #fff !important;
+        color: #5f636b !important;
+        font-family: var(--body-font, 'Manrope', Helvetica, Arial, sans-serif) !important;
+      }
+
+      .magazine-shell {
+        background: #fff;
+      }
+
+      .shell-main {
+        padding: 0 !important;
+      }
+
+      .hero {
+        position: relative;
+        display: flex;
+        width: min(1408px, calc(100vw - 2rem));
+        min-height: 375px;
+        margin: 1rem auto 0.95rem;
+        padding: 8rem 2rem 4.75rem;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        text-align: center;
+        background-image:
+          linear-gradient(135deg, rgba(20, 20, 20, 0.54), rgba(147, 36, 42, 0.76)),
+          var(--hero-image, url('/images/og-image.avif'));
+        background-position: center;
+        background-size: cover;
+        border: 0;
+        border-radius: 20px;
+        box-shadow: none;
+      }
+
+      .hero::after {
+        position: absolute;
+        inset: 0;
+        content: '';
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(147, 36, 42, 0.28));
+        pointer-events: none;
+      }
+
+      .hero > :not(.hero-canvas) {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-kicker {
+        color: rgba(255, 255, 255, 0.78) !important;
+        font-size: 0.78rem;
+      }
+
+      .hero-title {
+        max-width: 1160px;
+        color: #fff !important;
+        font-size: clamp(2.4rem, 5vw, 3.65rem);
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.12;
+      }
+
+      .hero-summary {
+        max-width: 60ch;
+        color: rgba(255, 255, 255, 0.82) !important;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .hero .cta {
+        color: #fff;
+        background: var(--primary-color, #93242a);
+        border-color: var(--primary-color, #93242a);
+      }
+
+      .hero .cta-secondary {
+        color: #fff;
+        background: rgba(0, 0, 0, 0.12);
+        border-color: rgba(255, 255, 255, 0.58);
+      }
+
+      .hero-canvas {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        opacity: 0.12;
+        border: 0;
+        background: transparent;
+        pointer-events: none;
+      }
+
+      #magazine-surface {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+      }
+
+      .workspace {
+        width: min(1280px, calc(100vw - 2rem));
+        margin: 0 auto 3rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+      }
+
+      .content-slot {
+        min-width: 0;
+        padding: 2rem 0;
+        background: #fff;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .rail {
+        position: static;
+        padding: 1.25rem 1.5rem;
+        background: var(--bg-light, #f8f9fa);
+        border: 0;
+        border-left: 4px solid var(--primary-color, #93242a);
+        border-radius: 0;
+      }
+
+      .shell-footer {
+        background: #101010;
+        border-top: 0;
+      }
+
+      .shell-footer-inner {
+        width: min(1280px, calc(100vw - 2rem));
+      }
+
+      :global(.content-slot h1),
+      :global(.content-slot h2),
+      :global(.content-slot h3),
+      :global(.content-slot h4),
+      :global(.content-slot h5),
+      :global(.content-slot h6) {
+        color: #181d24 !important;
+      }
+
+      :global(.content-slot p),
+      :global(.content-slot li),
+      :global(.content-slot td),
+      :global(.content-slot th),
+      :global(.content-slot label) {
+        color: #5f636b !important;
+      }
+
+      :global(.magazine-shell .rail),
+      :global(.magazine-shell .rail .rail-title) {
+        color: #181d24 !important;
+      }
+
+      :global(.magazine-shell .rail p),
+      :global(.magazine-shell .rail .rail-list a) {
+        color: #5f636b !important;
+      }
+
+      :global(.content-slot a) {
+        color: var(--primary-color, #93242a) !important;
+      }
+
+      :global(.content-slot .text-light),
+      :global(.content-slot .text-light h1),
+      :global(.content-slot .text-light h2),
+      :global(.content-slot .text-light h3),
+      :global(.content-slot .text-light h4),
+      :global(.content-slot .text-light h5),
+      :global(.content-slot .text-light h6),
+      :global(.content-slot .text-light p),
+      :global(.content-slot .text-light li),
+      :global(.content-slot .bg-dark),
+      :global(.content-slot .bg-dark p),
+      :global(.content-slot .bg-dark li),
+      :global(.content-slot .bg-dark h2),
+      :global(.content-slot .bg-dark h3),
+      :global(.content-slot .bg-color),
+      :global(.content-slot .bg-color p),
+      :global(.content-slot .bg-color li),
+      :global(.content-slot .bg-color h2),
+      :global(.content-slot .bg-color h3) {
+        color: #fff !important;
+      }
+
+      :global(.content-slot .bg-light),
+      :global(.content-slot .bg-light p),
+      :global(.content-slot .bg-light li),
+      :global(.content-slot .bg-light h2),
+      :global(.content-slot .bg-light h3),
+      :global(.content-slot .bg-light a) {
+        color: #181d24 !important;
+      }
+
+      :global(.content-slot .editorial-kicker) {
+        color: var(--primary-color, #93242a) !important;
+      }
+
+      :global(.content-slot img[data-media-id]) {
+        border-color: #e7e7e7;
+      }
+
+      :global(.magazine-shell .content-slot .hub-content),
+      :global(.magazine-shell .content-slot .publication-utility) {
+        max-width: none !important;
+      }
+
+      :global(.magazine-shell .content-slot .hub-content p),
+      :global(.magazine-shell .content-slot .publication-utility p),
+      :global(.magazine-shell .content-slot .hub-content li),
+      :global(.magazine-shell .content-slot .publication-utility li) {
+        color: #5f636b !important;
+      }
+
+      :global(.magazine-shell .content-slot .hub-content .editorial-kicker),
+      :global(.magazine-shell .content-slot .publication-utility .editorial-kicker) {
+        color: var(--primary-color, #93242a) !important;
+      }
+
+      :global(.magazine-shell .editorial-carousel) {
+        background: #f8f9fa !important;
+        border-color: #e5e5e5 !important;
+      }
+
+      :global(.magazine-shell .carousel-slide) {
+        border-left-color: var(--primary-color, #93242a) !important;
+      }
+
+      :global(.magazine-shell .carousel-controls button) {
+        color: #fff !important;
+        background: var(--primary-color, #93242a) !important;
+        border-color: var(--primary-color, #93242a) !important;
+      }
+
+      :global(.magazine-shell .hub-card),
+      :global(.magazine-shell .report-card),
+      :global(.magazine-shell .author-card),
+      :global(.magazine-shell .sitemap-card) {
+        background: #f8f9fa !important;
+        border-color: #e5e5e5 !important;
+      }
+
+      :global(.magazine-shell .hub-card a),
+      :global(.magazine-shell .report-card a),
+      :global(.magazine-shell .author-card a),
+      :global(.magazine-shell .sitemap-card a) {
+        color: var(--primary-color, #93242a) !important;
+      }
+
+      :global(.magazine-shell .article-intro) {
+        border-bottom-color: #e5e5e5 !important;
+      }
+
+      :global(.magazine-shell .article-dek) {
+        color: #181d24 !important;
+      }
+
+      :global(.magazine-shell .article-meta),
+      :global(.magazine-shell .revision-note),
+      :global(.magazine-shell .callout-note),
+      :global(.magazine-shell .article-figure figcaption),
+      :global(.magazine-shell .brief-page figcaption) {
+        color: #666 !important;
+      }
+
+      :global(.magazine-shell .article-callout) {
+        background: #f8f9fa !important;
+        border-color: #e5e5e5 !important;
+      }
+
+      :global(.magazine-shell .article-steps li),
+      :global(.magazine-shell .article-table th),
+      :global(.magazine-shell .article-table td) {
+        border-color: #e5e5e5 !important;
+      }
+
+      :global(.magazine-shell .article-steps strong) {
+        color: var(--primary-color, #93242a) !important;
+      }
+
+      /* Editorial publication CSS predates the light canvas and carries a
+         few high-specificity dark-mode rules. Keep the generated article
+         family readable after the legacy rules are loaded. */
+      :global(.magazine-shell #content .content-slot) {
+        color: #5f636b !important;
+      }
+
+      :global(.magazine-shell #content .content-slot p),
+      :global(.magazine-shell #content .content-slot li),
+      :global(.magazine-shell #content .content-slot td),
+      :global(.magazine-shell #content .content-slot th),
+      :global(.magazine-shell #content .content-slot label) {
+        color: #5f636b !important;
+      }
+
+      :global(.magazine-shell #content .content-slot h1),
+      :global(.magazine-shell #content .content-slot h2),
+      :global(.magazine-shell #content .content-slot h3),
+      :global(.magazine-shell #content .content-slot h4),
+      :global(.magazine-shell #content .content-slot h5),
+      :global(.magazine-shell #content .content-slot h6) {
+        color: #181d24 !important;
+      }
+
+      :global(.magazine-shell #content .content-slot a) {
+        color: var(--primary-color, #93242a) !important;
+      }
+
+      :global(.magazine-shell #content .content-slot .article-dek) {
+        color: #181d24 !important;
+      }
+
+      :global(.magazine-shell #content .content-slot .article-intro),
+      :global(.magazine-shell #content .content-slot .article-footer) {
+        background: #fff !important;
+      }
+
+      :global(.magazine-shell #content .content-slot .article-intro) {
+        position: static !important;
+        inset: auto !important;
+        width: auto !important;
+      }
+
+      :global(.magazine-shell #content .content-slot .article-label),
+      :global(.magazine-shell #content .content-slot .editorial-kicker),
+      :global(.magazine-shell #content .content-slot .brief-page-label) {
+        color: var(--primary-color, #93242a) !important;
+      }
+
+      :global(.magazine-shell #content .content-slot .article-meta),
+      :global(.magazine-shell #content .content-slot .revision-note),
+      :global(.magazine-shell #content .content-slot .callout-note),
+      :global(.magazine-shell #content .content-slot figcaption) {
+        color: #5f636b !important;
+      }
+
+      :global(.magazine-shell #content .content-slot .d-block.hover.relative > p) {
+        color: #5f636b !important;
+        opacity: 1 !important;
+      }
+
+      @media (max-width: 700px) {
+        .hero {
+          flex-direction: column;
+          min-height: 420px;
+          padding: 7rem 1.25rem 3.5rem;
+          border-radius: 16px;
+        }
+
+        .hero-title {
+          font-size: clamp(2.15rem, 10vw, 3rem);
+        }
+
+        .hero-summary {
+          font-size: 0.92rem;
+        }
+
+        .workspace {
+          width: min(100%, calc(100vw - 2rem));
+        }
+
+        .content-slot {
+          padding-block: 1.25rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -582,7 +957,11 @@ const webPageSchema = {
       <SiteHeader route={route} />
 
       <main id="content" tabindex="-1" class="shell-main">
-        <section class="hero" aria-label="Route hero">
+        <section
+          class="hero"
+          aria-label="Route hero"
+          style={heroImage ? `--hero-image: url("${heroImage}");` : undefined}
+        >
           <p class="hero-kicker">{readerJob}</p>
           <h1 class="hero-title">{pageTitle}</h1>
           <p class="hero-summary">{pageDescription}</p>

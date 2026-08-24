@@ -1,6 +1,7 @@
 ---
 import fs from 'node:fs/promises';
 import { getLivePages, getRelatedPages, parseRouteDocument, type PageMetadata } from '../lib/site-pages';
+import { renderLegacyDocument } from '../lib/legacy-document';
 import MagazineLayout from '../components/MagazineLayout.astro';
 
 const livePages = getLivePages();
@@ -21,12 +22,13 @@ const canonical =
 const related = getRelatedPages(page, livePages, 7);
 const heroImage = parsed.heroImage || page.sourceImage || '/images/og-image.avif';
 const socialImage = parsed.heroImage || page.sourceImage || '/images/og-image.avif';
-const legacyDocument = page.route === '/' ? await fs.readFile(page.source, 'utf8') : null;
+const legacyDocument = await fs.readFile(page.source, 'utf8').catch(() => null);
+const renderedLegacyDocument = legacyDocument ? renderLegacyDocument(legacyDocument, page.route) : null;
 ---
 
 {
-  page.route === '/' ? (
-    <Fragment set:html={legacyDocument ?? ''} />
+  renderedLegacyDocument ? (
+    <Fragment set:html={renderedLegacyDocument} />
   ) : (
     <MagazineLayout
       pageTitle={page.title}
