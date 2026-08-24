@@ -1,5 +1,6 @@
 ---
 import type { RouteSection, RouteSectionNavItem } from '../lib/site-pages';
+import SiteHeader from './SiteHeader.astro';
 import '../styles/editorial-publication.css';
 
 interface Props {
@@ -7,11 +8,11 @@ interface Props {
   pageDescription: string;
   canonical: string;
   kind: string;
-  kindLabel: string;
+  kindLabel?: string;
   readerJob: string;
   route: string;
   socialImage: string;
-  navigation: RouteSection[];
+  navigation?: RouteSection[];
   related: RouteSectionNavItem[];
   headMarkup?: string;
   schemaMarkup?: string;
@@ -26,11 +27,9 @@ const {
   pageDescription,
   canonical,
   kind,
-  kindLabel,
   readerJob,
   route,
   socialImage,
-  navigation,
   related,
   headMarkup = '',
   schemaMarkup = '',
@@ -41,17 +40,8 @@ const {
 } = Astro.props;
 
 const year = new Date().getFullYear();
-const quickLinks = [
-  { label: 'Home', route: '/' },
-  ...navigation
-    .filter((section) => section.kind !== 'home')
-    .map((section) => ({ label: section.label, route: section.pages.at(0)?.route ?? '/' })),
-  { label: 'Contact', route: '/contact.html' }
-];
-
 const primaryAction = kind === 'legal' ? '/privacy.html' : '/contact.html';
 const secondaryAction = kind === 'conversion' ? '/booking.html' : '/insights/blog.html';
-const shellPath = route === '/' ? 'home' : route.replace(/^\//, '').replace(/\.html$/, '');
 const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -86,6 +76,7 @@ const webPageSchema = {
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={socialImage} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
     <link rel="preload" href="/css/bootstrap.min.css" as="style" />
     <link rel="stylesheet" href="/css/bootstrap.min.css" />
     <link rel="stylesheet" href="/css/style.css" />
@@ -93,6 +84,7 @@ const webPageSchema = {
     <link rel="stylesheet" href="/css/coloring.css" />
     <link rel="stylesheet" href="/css/swiper.css" />
     <link id="colors" href="/css/colors/scheme-01.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="/css/site-header.css" />
     <Fragment set:html={headMarkup} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
     <Fragment set:html={schemaMarkup} />
@@ -193,29 +185,6 @@ const webPageSchema = {
         color: var(--ink-soft);
       }
 
-      .inline-nav {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-
-      .inline-nav a {
-        color: var(--ink);
-        text-decoration: none;
-        font-size: 0.89rem;
-        padding: 0.25rem 0.65rem;
-        border: 1px solid rgb(255 255 255 / 0.16);
-        border-radius: 999px;
-      }
-
-      .inline-nav a[aria-current='page'] {
-        border-color: var(--accent);
-        color: white;
-      }
-
       .actions {
         justify-self: end;
         display: inline-flex;
@@ -239,67 +208,12 @@ const webPageSchema = {
         background: rgb(7 12 22 / 0.58);
       }
 
-      .mega-shell {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 40;
-        border-top: 1px solid var(--line);
-        max-width: 1300px;
-        margin: 0 auto;
-        padding: 0.5rem 1rem 0.7rem;
-        max-height: calc(100dvh - 6.5rem);
-        overflow-y: auto;
-        background: rgb(5 12 26 / 0.98);
-      }
-
-      .section-nav {
-        display: flex;
-        align-items: flex-start;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-      }
-
-      .section {
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 0.6rem;
-        width: min(260px, calc(100% - 0.5rem));
-        background: var(--panel-soft);
-      }
-
-      .section summary {
-        cursor: pointer;
-        list-style: none;
-        color: var(--ink-soft);
-        font-weight: 700;
-        font-size: 0.88rem;
-      }
-
-      .section summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .section-list {
-        list-style: none;
-        margin: 0.5rem 0 0;
-        padding: 0;
-        display: grid;
-        gap: 0.35rem;
-      }
-
-      .section-list a {
-        color: var(--ink);
-        text-decoration: none;
-        font-size: 0.84rem;
-      }
-
       .hero {
         width: min(1300px, calc(100vw - 2rem));
         margin: 0.95rem auto;
         padding: 1.1rem;
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 1rem;
         background: linear-gradient(170deg, rgb(10 14 32 / 0.82), rgb(11 22 46 / 0.82));
         border: 1px solid var(--line);
@@ -333,6 +247,7 @@ const webPageSchema = {
 
       .hero-canvas {
         width: min(100%, 860px);
+        min-width: 0;
         min-height: 220px;
         border-radius: 12px;
         border: 1px solid var(--line);
@@ -341,6 +256,7 @@ const webPageSchema = {
 
       #magazine-surface {
         width: 100%;
+        max-width: 100%;
         min-height: 220px;
         border: 0;
       }
@@ -614,8 +530,7 @@ const webPageSchema = {
           gap: 0.5rem;
         }
 
-        .actions,
-        .inline-nav {
+        .actions {
           justify-content: center;
           width: 100%;
         }
@@ -643,42 +558,13 @@ const webPageSchema = {
           padding: 0.65rem 0.75rem;
         }
 
-        .inline-nav {
-          display: none;
-        }
-
         .actions {
           justify-self: stretch;
           justify-content: center;
         }
-
-        .mega-shell {
-          position: absolute;
-          top: 100%;
-          left: 0;
-          right: 0;
-          max-width: none;
-          max-height: calc(100dvh - 6.5rem);
-          margin: 0;
-          overflow-y: auto;
-          background: rgb(5 12 26 / 0.98);
-        }
-
-        .section-nav {
-          display: grid;
-          grid-template-columns: 1fr;
-        }
-
-        .section {
-          width: 100%;
-        }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .section {
-          transition: none;
-        }
-
         :global(.content-slot .split .char),
         :global(.content-slot .wow) {
           visibility: visible !important;
@@ -693,55 +579,7 @@ const webPageSchema = {
     <a class="skip-link" href="#content">Skip to content</a>
 
     <div class="magazine-shell">
-      <header class="shell-header">
-        <div class="shell-header-inner">
-          <p class="brand-block">
-            <a class="brand-logo" href="/">Ravonics</a>
-            <span class="brand-sub">{kindLabel} · {shellPath}</span>
-          </p>
-
-          <ul class="inline-nav" aria-label="Primary navigation links">
-            {
-              quickLinks.map((item) => (
-                <li>
-                  <a href={item.route} aria-current={item.route === route ? 'page' : undefined}>
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-
-          <div class="actions" aria-label="Primary actions">
-            <a class="cta" href={primaryAction}>Start a conversation</a>
-            <a class="cta cta-secondary" href={secondaryAction}>Explore route family</a>
-          </div>
-        </div>
-
-        <div class="mega-shell" aria-label="Section map">
-          <nav class="section-nav">
-            {
-              navigation.map((section) => (
-                <details class="section">
-                  <summary>{section.label}</summary>
-                  <p style="font-size: 0.75rem; margin: 0.35rem 0 0; color: rgb(180 194 231 / 0.74);">
-                    {section.summary}
-                  </p>
-                  <ul class="section-list">
-                    {section.pages.map((item) => (
-                      <li>
-                        <a href={item.route} aria-current={item.route === route ? 'page' : undefined}>
-                          {item.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              ))
-            }
-          </nav>
-        </div>
-      </header>
+      <SiteHeader route={route} />
 
       <main id="content" tabindex="-1" class="shell-main">
         <section class="hero" aria-label="Route hero">

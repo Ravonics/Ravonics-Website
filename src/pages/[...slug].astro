@@ -1,16 +1,9 @@
 ---
-import {
-  getLivePages,
-  getPublicationRouteGroups,
-  getRelatedPages,
-  parseRouteDocument,
-  type PageMetadata
-} from '../lib/site-pages';
-import { getEditorialNavItems } from '../lib/editorial';
+import fs from 'node:fs/promises';
+import { getLivePages, getRelatedPages, parseRouteDocument, type PageMetadata } from '../lib/site-pages';
 import MagazineLayout from '../components/MagazineLayout.astro';
 
 const livePages = getLivePages();
-const routeSections = getPublicationRouteGroups(livePages, getEditorialNavItems());
 
 export async function getStaticPaths() {
   const pages = getLivePages();
@@ -28,27 +21,32 @@ const canonical =
 const related = getRelatedPages(page, livePages, 7);
 const heroImage = parsed.heroImage || page.sourceImage || '/images/og-image.avif';
 const socialImage = parsed.heroImage || page.sourceImage || '/images/og-image.avif';
+const legacyDocument = page.route === '/' ? await fs.readFile(page.source, 'utf8') : null;
 ---
 
-<MagazineLayout
-  pageTitle={page.title}
-  pageDescription={page.description}
-  canonical={canonical}
-  kind={page.kind}
-  kindLabel={page.kindLabel}
-  readerJob={page.readerJob}
-  route={page.route}
-  socialImage={socialImage}
-  navigation={routeSections}
-  related={related}
-  headMarkup={parsed.headMarkup}
-  schemaMarkup={parsed.schemaMarkup}
-  scriptsMarkup={parsed.scriptsMarkup}
-  heroImage={heroImage}
-  mediaCount={parsed.mediaCount}
-  hasInteraction={parsed.hasInteraction}
->
-  <div id={`route-shell-${page.slug}`}>
-    <Fragment set:html={parsed.mainContent} />
-  </div>
-</MagazineLayout>
+{
+  page.route === '/' ? (
+    <Fragment set:html={legacyDocument ?? ''} />
+  ) : (
+    <MagazineLayout
+      pageTitle={page.title}
+      pageDescription={page.description}
+      canonical={canonical}
+      kind={page.kind}
+      readerJob={page.readerJob}
+      route={page.route}
+      socialImage={socialImage}
+      related={related}
+      headMarkup={parsed.headMarkup}
+      schemaMarkup={parsed.schemaMarkup}
+      scriptsMarkup={parsed.scriptsMarkup}
+      heroImage={heroImage}
+      mediaCount={parsed.mediaCount}
+      hasInteraction={parsed.hasInteraction}
+    >
+      <div id={`route-shell-${page.slug}`}>
+        <Fragment set:html={parsed.mainContent} />
+      </div>
+    </MagazineLayout>
+  )
+}

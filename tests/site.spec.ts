@@ -51,14 +51,15 @@ test.describe('published route contract', () => {
   });
 
   test('publication mega menu is keyboard accessible', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/insights.html', { waitUntil: 'domcontentloaded' });
 
-    const menus = page.locator('details.section');
-    await expect(menus).toHaveCount(9);
-    const publication = menus.nth(8);
+    const menus = page.locator('details.rv-mega[data-mega-menu]');
+    await expect(menus).toHaveCount(2);
+    const publication = page.locator('details.rv-mega[data-mega-menu="publication"]');
     await publication.locator('summary').focus();
     await page.keyboard.press('Enter');
     await expect(publication).toHaveAttribute('open', '');
+    await expect(publication.getByRole('link', { name: /Publication index/ })).toBeVisible();
     await publication.locator('summary').click();
     await expect(publication).not.toHaveAttribute('open', '');
   });
@@ -70,9 +71,9 @@ test.describe('published route contract', () => {
       { width: 1440, height: 900 }
     ]) {
       await page.setViewportSize(viewport);
-      await page.goto('/', { waitUntil: 'load' });
+      await page.goto('/insights.html', { waitUntil: 'load' });
 
-      const geometry = await page.locator('.shell-header').evaluate((header) => {
+      const geometry = await page.locator('.rv-site-header').evaluate((header) => {
         const rect = header.getBoundingClientRect();
         return {
           headerHeight: rect.height,
@@ -88,22 +89,91 @@ test.describe('published route contract', () => {
       expect(geometry.heroTitle, `hero title at ${viewport.width}px`).toBeGreaterThan(0);
       expect(geometry.surface, `visual surface at ${viewport.width}px`).toBeGreaterThan(0);
     }
+
+    const stickyState = await page.locator('.rv-site-header').evaluate(async (header) => {
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 640);
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+      const rect = header.getBoundingClientRect();
+      return { top: rect.top, scrolled: header.classList.contains('is-scrolled') };
+    });
+    expect(stickyState.top, 'header remains pinned after scrolling').toBeGreaterThanOrEqual(-1);
+    expect(stickyState.scrolled, 'header exposes its scrolled state').toBe(true);
   });
 
   test('responsive publication navigation remains usable across breakpoints', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/', { waitUntil: 'load' });
+    await page.goto('/insights.html', { waitUntil: 'load' });
 
-    const header = page.locator('.shell-header');
-    const menus = page.locator('details.section');
+    const header = page.locator('.rv-site-header');
+    const menus = page.locator('details.rv-mega[data-mega-menu]');
     await expect(header).toBeVisible();
-    await expect(menus).toHaveCount(9);
-    await menus.nth(1).locator('summary').click();
-    await expect(menus.nth(1)).toHaveAttribute('open', '');
+    await expect(menus).toHaveCount(2);
+    await page.locator('.rv-menu-toggle').click();
+    await expect(page.locator('.rv-primary-navigation')).toBeVisible();
+    await page.locator('details.rv-mega[data-mega-menu="publication"] summary').click();
+    await expect(page.locator('details.rv-mega[data-mega-menu="publication"]')).toHaveAttribute('open', '');
 
     await page.setViewportSize({ width: 993, height: 900 });
     await expect(header).toBeVisible();
     await expect(page.locator('.workspace')).toBeVisible();
+  });
+
+  test('homepage preserves the Ravonics composition and exposes the publication library', async ({
+    page,
+    browser
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/', { waitUntil: 'load' });
+
+    await expect(page.locator('.magazine-shell')).toHaveCount(0);
+    await expect(page.locator('.rv-site-header .rv-primary-navigation')).toBeVisible();
+    await expect(page.locator('main .swiper')).toBeVisible();
+    await expect(page.locator('a[href="/insights.html"]')).toHaveCount(2);
+    await expect(page.locator('a[href="/topics.html"]')).toHaveCount(1);
+    await expect(page.locator('a[href="/reports.html"]')).toHaveCount(1);
+    await expect(page.locator('a[href="/methodology.html"]')).toHaveCount(1);
+    await expect(page.locator('details.rv-mega[data-mega-menu="mission"]')).toHaveCount(1);
+    await expect(page.locator('details.rv-mega[data-mega-menu="publication"]')).toHaveCount(1);
+
+    const missionMenu = page.locator('details.rv-mega[data-mega-menu="mission"]');
+    await missionMenu.locator('summary').click();
+    await expect(missionMenu).toHaveAttribute('open', '');
+    await expect(missionMenu.getByRole('link', { name: /Advanced Artificial Intelligence/ })).toBeVisible();
+    const publicationMenu = page.locator('details.rv-mega[data-mega-menu="publication"]');
+    await publicationMenu.locator('summary').click();
+    await expect(publicationMenu).toHaveAttribute('open', '');
+    await expect(missionMenu).not.toHaveAttribute('open', '');
+    await expect(publicationMenu.getByRole('link', { name: /The Mission Technology Atlas/ })).toBeVisible();
+
+    const heroWidth = await page
+      .locator('main > section')
+      .first()
+      .evaluate((hero) => Math.round(hero.getBoundingClientRect().width));
+    expect(heroWidth).toBeGreaterThan(1300);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const menuButton = page.locator('.rv-menu-toggle');
+    await expect(menuButton).toBeVisible();
+    await menuButton.click();
+    await expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.rv-site-header .rv-primary-navigation')).toBeVisible();
+    await expect(page.locator('details.rv-mega[data-mega-menu="publication"] summary')).toBeVisible();
+
+    const noJavaScript = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width: 390, height: 844 }
+    });
+    const staticHomepage = await noJavaScript.newPage();
+    await staticHomepage.goto('/', { waitUntil: 'domcontentloaded' });
+    await expect(staticHomepage.locator('#de-loader')).toBeHidden();
+    await expect(staticHomepage.locator('h1')).toBeVisible();
+    await expect(
+      staticHomepage.getByRole('heading', {
+        name: 'Proven Technology Partner for Mission-Critical Systems'
+      })
+    ).toBeVisible();
+    await noJavaScript.close();
   });
 
   test('conversion forms expose a no-JavaScript contact path', async ({ browser }) => {
