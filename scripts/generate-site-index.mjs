@@ -23,3 +23,27 @@ if (shouldWrite) {
 } else {
   console.log(`sitemap.xml and rss.xml match ${routes.length} live routes.`);
 }
+
+// Gallery layout assertion (2026-09-08): the split-pane viewer IS the gallery
+// index and the baked grid is grid.html. Fails loudly so a regen or hand edit
+// can never silently restore the retired compact.html layout.
+const galleryDir = path.join(ROOT, 'dist', 'visual-sitemap');
+const galleryProblems = [];
+for (const [file, marker] of [
+  ['index.html', 'app-shell'],
+  ['grid.html', 'image-link']
+]) {
+  const candidate = path.join(galleryDir, file);
+  if (!fs.existsSync(candidate) || !fs.readFileSync(candidate, 'utf8').includes(marker)) {
+    galleryProblems.push(`${file} must contain the ${marker} marker`);
+  }
+}
+if (fs.existsSync(path.join(galleryDir, 'compact.html'))) {
+  galleryProblems.push('compact.html is retired and must not exist');
+}
+if (galleryProblems.length) {
+  for (const problem of galleryProblems) console.error(`gallery layout: ${problem}`);
+  process.exitCode = 1;
+} else {
+  console.log('gallery layout OK: viewer is index.html, grid is grid.html.');
+}

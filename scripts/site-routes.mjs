@@ -88,6 +88,9 @@ export function collectLiveRoutes() {
   // visual-sitemap copy step in build-site.mjs). Flagged editorial so the
   // file-based quality checks are skipped, with feed:false so the gallery
   // never enters the insights RSS feed. Kind mirrors src/pages/sitemap.astro.
+  // NOTE (2026-09-08): the split-pane viewer IS the gallery index
+  // (dist/visual-sitemap/index.html); the baked 4-column grid lives at
+  // grid.html. Do not reintroduce a compact.html entry — that URL is retired.
   const galleryRoutes = [
     {
       source: 'dist/visual-sitemap/index.html',
@@ -101,12 +104,12 @@ export function collectLiveRoutes() {
       feed: false
     },
     {
-      source: 'dist/visual-sitemap/compact.html',
-      route: '/visual-sitemap/compact.html',
+      source: 'dist/visual-sitemap/grid.html',
+      route: '/visual-sitemap/grid.html',
       kind: 'insight',
-      title: 'Ravonics Compact Visual Sitemap',
-      description: 'Interactive compact visual sitemap of Ravonics public pages.',
-      canonical: `${SITE_ORIGIN}/visual-sitemap/compact.html`,
+      title: 'Ravonics Visual Sitemap – Grid',
+      description: 'Static grid view of the Ravonics visual sitemap with screenshots.',
+      canonical: `${SITE_ORIGIN}/visual-sitemap/grid.html`,
       html: '',
       editorial: true,
       feed: false
