@@ -41,17 +41,22 @@
     h1 { margin:0 0 5px; font:500 clamp(27px,3.2vw,40px)/1.1 Georgia,serif; }
     .meta { margin:0; color:var(--muted); }
     .summary { display:flex; flex-wrap:wrap; gap:7px 20px; margin-top:12px; font-weight:650; }
-    .toolbar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:flex-end; margin-top:14px; padding:12px 14px; background:#f8f9fa; border:1px solid var(--line); border-radius:8px; }
-    .toolbar .field { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:650; }
+    .toolbar { display:flex; flex-wrap:nowrap; gap:8px; align-items:center; margin-top:14px; padding:8px 10px; background:#f8f9fa; border:1px solid var(--line); border-radius:8px; }
+    .toolbar:has(.help-panel:not([hidden])) { flex-wrap:wrap; }
+    @media(max-width:1100px){ .toolbar{ flex-wrap:wrap; } }
+    .toolbar .field { display:flex; flex-direction:row; align-items:center; gap:0; font-size:12px; font-weight:650; }
     .toolbar .field label { font-size:12px; font-weight:700; }
     .toolbar input[type="search"] { min-width:min(260px,60vw); padding:7px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; font-weight:400; background:var(--paper); color:var(--ink); }
-    .toolbar select { padding:7px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; font-weight:400; background:var(--paper); color:var(--ink); }
+    .toolbar select { min-height:32px; max-width:132px; padding:5px 6px; border:1px solid var(--line); border-radius:6px; font:inherit; font-size:12px; font-weight:400; background:var(--paper); color:var(--ink); }
     .toolbar :focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
-    .slider-row { display:flex; align-items:center; gap:8px; font-weight:400; }
-    .slider-row input[type="range"] { width:130px; accent-color:var(--accent); }
-    .slider-row output { min-width:74px; font-variant-numeric:tabular-nums; }
+    .slider-row { display:flex; align-items:center; gap:6px; font-weight:400; }
+    .slider-row input[type="range"] { width:96px; min-height:32px; accent-color:var(--accent); }
+    .slider-row output { font-size:12px; white-space:nowrap; font-variant-numeric:tabular-nums; }
     .result-count { margin:0; font-size:12px; font-weight:400; color:var(--muted); }
-    .help-button { padding:7px 12px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+    .help-button { display:inline-flex; align-items:center; justify-content:center; gap:4px; min-width:32px; min-height:32px; padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+    .icon-button { width:32px; padding:5px; }
+    .icon-button svg { display:block; }
+    .key-hint { font-size:12px; font-weight:800; letter-spacing:.02em; white-space:nowrap; }
     .help-button:hover { border-color:var(--accent); color:var(--accent); }
     .help-panel { flex:1 1 100%; margin:0; padding:10px 12px; border-left:3px solid var(--accent); background:var(--paper); font-size:12px; font-weight:400; }
     .help-panel kbd { padding:1px 6px; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; background:#f8f9fa; font-family:inherit; font-size:11px; }
@@ -290,42 +295,42 @@
         <div class="summary" id="summary"></div>
         <div class="toolbar">
           <div class="field">
-            <label for="gallery-sort">Sort pages</label>
-            <select id="gallery-sort">
+            <label class="sr-only" for="gallery-sort">Sort pages</label>
+            <select id="gallery-sort" aria-label="Sort pages" title="Sort pages">
               <option value="number">Page number</option>
               <option value="alpha">File name (A to Z)</option>
               <option value="section">Section, then file</option>
             </select>
           </div>
           <div class="field">
-            <label for="thumb-size">Thumbnail size</label>
+            <label class="sr-only" for="thumb-size">Thumbnail size</label>
             <div class="slider-row">
-              <input type="range" id="thumb-size" min="2" max="16" step="1" value="10">
+              <input type="range" id="thumb-size" min="2" max="16" step="1" value="10" aria-label="Thumbnail size, thumbnails per row" title="Thumbnail size, thumbnails per row">
               <output id="thumb-size-value" for="thumb-size">10 per row</output>
             </div>
           </div>
           <div class="field">
-            <label for="gallery-status">Capture status</label>
-            <select id="gallery-status">
+            <label class="sr-only" for="gallery-status">Capture status</label>
+            <select id="gallery-status" aria-label="Capture status filter" title="Capture status filter">
               <option value="all">All captures</option>
               <option value="stale">Stale</option>
               <option value="failed">Failed</option>
             </select>
           </div>
           <div class="field">
-            <label for="palette-open">Jump to page</label>
-            <button class="help-button" id="palette-open" type="button">Command palette (Ctrl+K)</button>
+            <label class="sr-only" for="palette-open">Jump to page</label>
+            <button class="help-button icon-button" id="palette-open" type="button" aria-label="Jump to page: command palette (Ctrl+K)" title="Jump to page: command palette (Ctrl+K)"><span class="key-hint" aria-hidden="true">⌘K</span></button>
           </div>
           <div class="field">
-            <label for="sidebar-toggle">Sidebar</label>
-            <button class="help-button" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar">Hide sidebar</button>
+            <label class="sr-only" for="sidebar-toggle">Sidebar</label>
+            <button class="help-button icon-button" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Hide sidebar" title="Hide sidebar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.5"/></svg></button>
           </div>
           <div class="field">
-            <label for="network-toggle">Topology</label>
-            <button class="help-button" id="network-toggle" type="button" aria-pressed="false" aria-controls="network-pane">Network</button>
+            <label class="sr-only" for="network-toggle">Topology</label>
+            <button class="help-button icon-button" id="network-toggle" type="button" aria-pressed="false" aria-controls="network-pane" aria-label="Network topology view" title="Network topology view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 7.1l4.9-2.7M5.3 8.9l4.9 2.7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></button>
           </div>
           <div class="field">
-            <button class="help-button" id="keys-help" aria-expanded="false" aria-controls="keys-panel">Keyboard shortcuts (?)</button>
+            <button class="help-button icon-button" id="keys-help" aria-expanded="false" aria-controls="keys-panel" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span aria-hidden="true">?</span></button>
           </div>
           <div class="help-panel" id="keys-panel" hidden>
             <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, double-click or <kbd>F</kbd> inspection view, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears search, <kbd>?</kbd> toggles this panel.</span>
@@ -1785,7 +1790,9 @@
       if (sidebar) sidebar.hidden = collapsed;
       if (sidebarToggle) {
         sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
-        sidebarToggle.textContent = collapsed ? "Show sidebar" : "Hide sidebar";
+        const sidebarLabel = collapsed ? "Show sidebar" : "Hide sidebar";
+        sidebarToggle.setAttribute("aria-label", sidebarLabel);
+        sidebarToggle.setAttribute("title", sidebarLabel);
       }
       if (sidebarEdge) sidebarEdge.setAttribute("aria-expanded", String(!collapsed));
       // A stored drag width names every track explicitly, so re-assert it and
