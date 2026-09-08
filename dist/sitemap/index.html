@@ -123,18 +123,22 @@
     .imgbox { position:relative; display:block; overflow:hidden; aspect-ratio:var(--clamp-ar, 1 / 3.0672); background:linear-gradient(100deg,#dfe3e7 40%,#eef1f4 50%,#dfe3e7 60%); background-size:200% 100%; animation:shimmer 1.4s linear infinite; }
     .imgbox.is-loaded { background:none; animation:none; }
     .imgbox.is-nodims { aspect-ratio:auto; }
-    .more-bar { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:center; padding:20px 8px 7px; background:linear-gradient(to bottom, rgba(20,28,36,0), rgba(20,28,36,.58)); pointer-events:none; }
-    .more-toggle { pointer-events:auto; padding:4px 12px; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--ink); font:inherit; font-size:11px; font-weight:700; cursor:pointer; box-shadow:0 1px 4px #0005; }
-    .more-toggle:hover { border-color:var(--accent); color:var(--accent); }
-    .more-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
     .card.is-expanded .imgbox { aspect-ratio:auto; }
-    .card.is-expanded .more-bar { position:static; padding:6px 8px 8px; background:none; }
     @keyframes shimmer { to { background-position:-200% 0; } }
     .card img.is-blur { filter:blur(6px); }
     .card img.is-sharp { filter:none; transition:filter .3s ease; }
-    .cap { padding:5px 7px 6px; border-top:1px solid var(--line); font-size:10px; line-height:1.35; overflow-wrap:anywhere; }
-    .cap-file { font-weight:700; }
-    .cap-title { color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cap { padding:12px 14px 10px; border-top:1px solid var(--line); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+    .cap-title { margin:0; color:var(--ink); font-size:12px; font-weight:700; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .cap-row { display:flex; align-items:center; gap:8px; margin-top:5px; }
+    .cap-file { flex:1 1 auto; min-width:0; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; font-weight:400; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .status-dot { flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; font-size:9px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+    .status-dot::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; }
+    .status-stale { color:#9a6200; }
+    .status-failed { color:#9b1c1c; }
+    .more-bar { display:flex; padding:9px 0 1px; }
+    .more-toggle { flex:1 1 auto; padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--muted); font:inherit; font-size:11px; font-weight:600; cursor:pointer; }
+    .more-toggle:hover { border-color:var(--accent); color:var(--accent); }
+    .more-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
     mark { padding:0 1px; border-radius:2px; background:#ffe08a; color:inherit; }
     .recents { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; padding:0; list-style:none; }
     .recents:empty { display:none; }
@@ -147,11 +151,6 @@
     .filmstrip button[aria-current="true"] { border-color:var(--accent); }
     .filmstrip img { display:block; width:64px; height:40px; object-fit:cover; object-position:top; border-radius:2px; }
     .copy-ok { color:#1c7a3d; font-size:11px; font-weight:700; }
-    .chip { display:inline-block; padding:1px 7px; border-radius:999px; font-size:9px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
-    .chip-new { background:#e3f2e7; color:#1c7a3d; }
-    .chip-stale { background:#fdf0dc; color:#9a6200; }
-    .chip-failed { background:#fbe4e4; color:#9b1c1c; }
-    .cap-row { display:flex; align-items:center; justify-content:space-between; gap:6px; }
     .viewer-fade { transition:opacity .18s ease; }
     .viewer-fade.is-swapping { opacity:0; }
     dialog.palette { padding:0; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink); width:min(560px,92vw); box-shadow:0 18px 60px #0008; }
@@ -288,7 +287,6 @@
             <label for="gallery-status">Capture status</label>
             <select id="gallery-status">
               <option value="all">All captures</option>
-              <option value="new">New</option>
               <option value="stale">Stale</option>
               <option value="failed">Failed</option>
             </select>
@@ -493,10 +491,10 @@
       return { show: true, score: total, field: bestField };
     }
 
-    // Wrap the matched subsequence characters of the best field in <mark>.
+    // Wrap the matched subsequence characters of the given text in <mark>.
     // Falls back to plain escaped text when nothing matched (empty query).
-    function markOut(entry, query) {
-      const target = entry.file;
+    function markOutField(text, query) {
+      const target = String(text || "");
       if (!query) return escapeHtml(target);
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
       const lower = target.toLowerCase();
@@ -525,6 +523,11 @@
         html += hits.has(i) ? `<mark>${ch}</mark>` : ch;
       }
       return html;
+    }
+
+    // Filename highlight for the card footer, directory, and palette rows.
+    function markOut(entry, query) {
+      return markOutField(entry.file, query);
     }
 
     const RECENTS_KEY = "sitemap-recents";
@@ -724,6 +727,8 @@
           card._score = match.score;
           const fileLabel = card.querySelector(".cap-file");
           if (fileLabel) fileLabel.innerHTML = markOut(entry, query);
+          const titleLabel = card.querySelector(".cap-title");
+          if (titleLabel && entry.title) titleLabel.innerHTML = markOutField(entry.title, query);
         }
       });
       directory.querySelectorAll("li[data-file]").forEach((item) => {
@@ -775,6 +780,10 @@
       badge.className = "number";
       badge.textContent = number;
       card.append(badge);
+      // Tall captures get a quiet expander bar. It lives in the footer below
+      // the caption text so it stays visually subordinate; the handler only
+      // toggles the card class, so placement never affects expand behavior.
+      let moreBar = null;
       if (entry.ok) {
         const box = document.createElement("span");
         box.className = "imgbox";
@@ -804,8 +813,8 @@
         // expanded cards stay expanded, while sorting re-renders and resets
         // every card to clamped (chosen reset; no persistence required).
         if (hasDims && entry.h / entry.w > clampRatio) {
-          const bar = document.createElement("span");
-          bar.className = "more-bar";
+          moreBar = document.createElement("span");
+          moreBar.className = "more-bar";
           const toggle = document.createElement("button");
           toggle.type = "button";
           toggle.className = "more-toggle";
@@ -819,8 +828,7 @@
             toggle.textContent = expanded ? "Less ⌃" : "More ⌄";
             toggle.setAttribute("aria-label", `${expanded ? "Collapse" : "Show full capture of"} ${entry.file}`);
           });
-          bar.append(toggle);
-          box.append(bar);
+          moreBar.append(toggle);
         }
         card.append(box);
       } else {
@@ -831,24 +839,32 @@
       }
       const cap = document.createElement("div");
       cap.className = "cap";
-      const capRow = document.createElement("div");
-      capRow.className = "cap-row";
-      const fileLabel = document.createElement("div");
-      fileLabel.className = "cap-file";
-      fileLabel.textContent = entry.file;
-      const chip = document.createElement("span");
-      const status = statusOf(entry);
-      chip.className = `chip chip-${status}`;
-      chip.textContent = status;
-      capRow.append(fileLabel, chip);
-      cap.append(capRow);
       if (entry.title) {
-        const titleLabel = document.createElement("div");
+        const titleLabel = document.createElement("p");
         titleLabel.className = "cap-title";
         titleLabel.textContent = entry.title;
         titleLabel.title = entry.title;
         cap.append(titleLabel);
       }
+      const capRow = document.createElement("div");
+      capRow.className = "cap-row";
+      const fileLabel = document.createElement("div");
+      fileLabel.className = "cap-file";
+      fileLabel.textContent = entry.file;
+      fileLabel.title = entry.file;
+      capRow.append(fileLabel);
+      // Fresh captures carry no visible status: only failed/stale render, as
+      // a small dot with a muted label. statusOf() and the manifest fields
+      // stay intact for future regens.
+      const status = statusOf(entry);
+      if (status === "failed" || status === "stale") {
+        const dot = document.createElement("span");
+        dot.className = `status-dot status-${status}`;
+        dot.textContent = status;
+        capRow.append(dot);
+      }
+      cap.append(capRow);
+      if (moreBar) cap.append(moreBar);
       card.append(cap);
       card.addEventListener("click", () => select(entry, count, card, { writeHash: "push" }));
       card.addEventListener("focus", () => select(entry, count, card, { writeHash: "replace" }));
