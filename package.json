@@ -17,6 +17,7 @@
     "lint": "eslint astro.config.mjs eslint.config.mjs scripts src tests",
     "routes:generate": "node scripts/generate-site-index.mjs --write",
     "routes:check": "node scripts/generate-site-index.mjs --check",
+    "sitemap:graph": "node scripts/build-link-graph.mjs",
     "media:check": "node scripts/validate-media-manifest.mjs",
     "site:check": "node scripts/site-quality.mjs",
     "qa:visual": "npm run build && node scripts/qa-screenshots.mjs",
