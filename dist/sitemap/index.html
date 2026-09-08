@@ -118,6 +118,8 @@
     .crumbs a:hover { color:var(--accent); text-decoration:underline; }
     .crumbs [aria-current="page"] { color:var(--muted); font-weight:400; }
     .toolbar { position:sticky; top:0; z-index:5; backdrop-filter:blur(8px); background:rgba(248,249,250,.92); }
+    .content > .toolbar { position:sticky; top:0; z-index:5; margin:0; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:8px clamp(20px,4vw,54px); background:rgba(248,249,250,.96); }
+    .content .card { scroll-margin-top:70px; }
     .card { transition:border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
     .card:hover { transform:translateY(-2px); box-shadow:0 6px 18px #1c273122; }
     .card:active { transform:translateY(0) scale(.995); }
@@ -413,57 +415,57 @@
         <h1>Ravonics - AI, Quantum-Readiness &amp; JADC2 Solutions for Federal Missions Visual Sitemap</h1>
         <p class="meta" id="meta">Loading latest capture metadata…</p>
         <div class="summary" id="summary"></div>
-        <div class="toolbar">
-          <div class="field">
-            <label class="sr-only" for="gallery-sort">Sort pages</label>
-            <select id="gallery-sort" aria-label="Sort pages" title="Sort pages">
-              <option value="number">Page number</option>
-              <option value="alpha">File name (A to Z)</option>
-              <option value="section">Section, then file</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="sr-only" for="thumb-size">Thumbnail size</label>
-            <div class="slider-row">
-              <input type="range" id="thumb-size" min="2" max="16" step="1" value="10" aria-label="Thumbnail size, thumbnails per row" title="Thumbnail size, thumbnails per row">
-              <output id="thumb-size-value" for="thumb-size">10 per row</output>
-            </div>
-          </div>
-          <div class="field">
-            <label class="sr-only" for="gallery-status">Capture status</label>
-            <select id="gallery-status" aria-label="Capture status filter" title="Capture status filter">
-              <option value="all">All captures</option>
-              <option value="stale">Stale</option>
-              <option value="failed">Failed</option>
-            </select>
-          </div>
-          <div class="field">
-            <label class="sr-only" for="palette-open">Jump to page</label>
-            <button class="help-button icon-button" id="palette-open" type="button" aria-label="Jump to page: command palette (Ctrl+K)" title="Jump to page: command palette (Ctrl+K)"><span class="key-hint" aria-hidden="true">⌘K</span></button>
-          </div>
-          <div class="field">
-            <label class="sr-only" for="sidebar-toggle">Sidebar</label>
-            <button class="help-button icon-button" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Hide sidebar" title="Hide sidebar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.5"/></svg></button>
-          </div>
-          <div class="field">
-            <span class="sr-only" id="view-label">View</span>
-            <div class="view-switch" role="tablist" aria-label="View">
-              <button class="help-button icon-button view-seg" id="grid-toggle" type="button" role="tab" aria-selected="true" aria-controls="grid" aria-label="Grid view" title="Grid view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="view-seg-label">Grid</span></button>
-              <button class="help-button icon-button view-seg" id="network-toggle" type="button" role="tab" aria-selected="false" aria-pressed="false" aria-controls="network-pane" aria-label="Network topology view" title="Network topology view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 7.1l4.9-2.7M5.3 8.9l4.9 2.7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Network</span></button>
-              <button class="help-button icon-button view-seg" id="marketing-toggle" type="button" role="tab" aria-selected="false" aria-controls="marketing-pane" aria-label="Marketing view" title="Marketing view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5V8M6.5 13.5V5M11 13.5V2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="view-seg-label">Marketing</span></button>
-              <button class="help-button icon-button view-seg" id="metrics-toggle" type="button" role="tab" aria-selected="false" aria-controls="metrics-pane" aria-label="Metrics view" title="Metrics view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M2 10h12M7.5 6.5v7" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span class="view-seg-label">Metrics</span></button>
-              <button class="help-button icon-button view-seg" id="journeys-toggle" type="button" role="tab" aria-selected="false" aria-controls="journeys-pane" aria-label="Journeys view" title="Journeys view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="3" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 13h5a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Journeys</span></button>
-            </div>
-          </div>
-          <div class="field">
-            <button class="help-button icon-button" id="keys-help" aria-expanded="false" aria-controls="keys-panel" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span aria-hidden="true">?</span></button>
-          </div>
-          <div class="help-panel" id="keys-panel" hidden>
-            <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, double-click or <kbd>F</kbd> inspection view, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears search, <kbd>?</kbd> toggles this panel.</span>
-          </div>
-        </div>
         <p>Prefer a static overview? Open the <a href="grid.html">grid view</a>. See also the <a href="/sitemap/grid.html">static grid listing</a>.</p>
       </header>
+      <div class="toolbar">
+        <div class="field">
+          <label class="sr-only" for="gallery-sort">Sort pages</label>
+          <select id="gallery-sort" aria-label="Sort pages" title="Sort pages">
+            <option value="number">Page number</option>
+            <option value="alpha">File name (A to Z)</option>
+            <option value="section">Section, then file</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="thumb-size">Thumbnail size</label>
+          <div class="slider-row">
+            <input type="range" id="thumb-size" min="2" max="16" step="1" value="10" aria-label="Thumbnail size, thumbnails per row" title="Thumbnail size, thumbnails per row">
+            <output id="thumb-size-value" for="thumb-size">10 per row</output>
+          </div>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="gallery-status">Capture status</label>
+          <select id="gallery-status" aria-label="Capture status filter" title="Capture status filter">
+            <option value="all">All captures</option>
+            <option value="stale">Stale</option>
+            <option value="failed">Failed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="palette-open">Jump to page</label>
+          <button class="help-button icon-button" id="palette-open" type="button" aria-label="Jump to page: command palette (Ctrl+K)" title="Jump to page: command palette (Ctrl+K)"><span class="key-hint" aria-hidden="true">⌘K</span></button>
+        </div>
+        <div class="field">
+          <label class="sr-only" for="sidebar-toggle">Sidebar</label>
+          <button class="help-button icon-button" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Hide sidebar" title="Hide sidebar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+        <div class="field">
+          <span class="sr-only" id="view-label">View</span>
+          <div class="view-switch" role="tablist" aria-label="View">
+            <button class="help-button icon-button view-seg" id="grid-toggle" type="button" role="tab" aria-selected="true" aria-controls="grid" aria-label="Grid view" title="Grid view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="view-seg-label">Grid</span></button>
+            <button class="help-button icon-button view-seg" id="network-toggle" type="button" role="tab" aria-selected="false" aria-pressed="false" aria-controls="network-pane" aria-label="Network topology view" title="Network topology view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 7.1l4.9-2.7M5.3 8.9l4.9 2.7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Network</span></button>
+            <button class="help-button icon-button view-seg" id="marketing-toggle" type="button" role="tab" aria-selected="false" aria-controls="marketing-pane" aria-label="Marketing view" title="Marketing view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5V8M6.5 13.5V5M11 13.5V2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="view-seg-label">Marketing</span></button>
+            <button class="help-button icon-button view-seg" id="metrics-toggle" type="button" role="tab" aria-selected="false" aria-controls="metrics-pane" aria-label="Metrics view" title="Metrics view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M2 10h12M7.5 6.5v7" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span class="view-seg-label">Metrics</span></button>
+            <button class="help-button icon-button view-seg" id="journeys-toggle" type="button" role="tab" aria-selected="false" aria-controls="journeys-pane" aria-label="Journeys view" title="Journeys view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="3" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 13h5a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Journeys</span></button>
+          </div>
+        </div>
+        <div class="field">
+          <button class="help-button icon-button" id="keys-help" aria-expanded="false" aria-controls="keys-panel" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span aria-hidden="true">?</span></button>
+        </div>
+        <div class="help-panel" id="keys-panel" hidden>
+          <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, double-click or <kbd>F</kbd> inspection view, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears search, <kbd>?</kbd> toggles this panel.</span>
+        </div>
+      </div>
       <main>
         <div class="grid" id="grid"><p class="loading">Loading latest sitemap…</p></div>
         <section id="network-pane" hidden aria-label="Network topology view">
