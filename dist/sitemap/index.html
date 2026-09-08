@@ -263,6 +263,21 @@
     .network-leaf-tag { font-size:8px; fill:#66717d; }
     .network-node:focus { outline:none; }
     .network-node:focus-visible circle { stroke:var(--accent); stroke-width:3; }
+    #journeys-pane { padding:6px 0 18px; }
+    #journeys-pane[hidden] { display:none; }
+    .network-edge.is-journey-edge { stroke:var(--accent); stroke-width:2; opacity:.9; }
+    .network-node.is-journey circle { stroke:var(--accent); stroke-width:2.5; }
+    .network-node.is-current circle { stroke:var(--accent); stroke-width:3.5; }
+    .network-node.is-current text { font-weight:800; }
+    .journey-stepper { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0 0; }
+    .journey-dots { display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none; }
+    .journey-dot { min-width:26px; min-height:26px; padding:2px 6px; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--ink); font:inherit; font-size:11px; font-weight:800; font-variant-numeric:tabular-nums; cursor:pointer; }
+    .journey-dot:hover { border-color:var(--accent); color:var(--accent); }
+    .journey-dot:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .journey-dot[aria-current="step"] { border-color:var(--accent); background:var(--accent); color:#fff; }
+    .journey-step-label { font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .journey-caption { margin:8px 0 0; font-size:12px; color:var(--ink); }
+    .journey-hop.is-missing { color:#9b1c1c; font-weight:800; }
     @media (prefers-reduced-motion:no-preference) {
       .network-node, .network-edge { transition:opacity .18s ease; }
     }
@@ -437,6 +452,7 @@
               <button class="help-button icon-button view-seg" id="network-toggle" type="button" role="tab" aria-selected="false" aria-pressed="false" aria-controls="network-pane" aria-label="Network topology view" title="Network topology view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 7.1l4.9-2.7M5.3 8.9l4.9 2.7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Network</span></button>
               <button class="help-button icon-button view-seg" id="marketing-toggle" type="button" role="tab" aria-selected="false" aria-controls="marketing-pane" aria-label="Marketing view" title="Marketing view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5V8M6.5 13.5V5M11 13.5V2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="view-seg-label">Marketing</span></button>
               <button class="help-button icon-button view-seg" id="metrics-toggle" type="button" role="tab" aria-selected="false" aria-controls="metrics-pane" aria-label="Metrics view" title="Metrics view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M2 10h12M7.5 6.5v7" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span class="view-seg-label">Metrics</span></button>
+              <button class="help-button icon-button view-seg" id="journeys-toggle" type="button" role="tab" aria-selected="false" aria-controls="journeys-pane" aria-label="Journeys view" title="Journeys view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="3" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 13h5a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Journeys</span></button>
             </div>
           </div>
           <div class="field">
@@ -509,6 +525,37 @@
           <h2 class="network-cta-head">Page metrics</h2>
           <p class="network-note">Per-page layout, media, SEO, keyword, and landmark metrics from the static metrics build. Lazy-loaded on first visit. Report-only triage for creator and SEO review; the site quality gate owns pass and fail.</p>
           <div id="metrics-body"><p class="loading">Page metrics load when this view opens.</p></div>
+        </section>
+        <section id="journeys-pane" hidden aria-label="Customer journeys">
+          <h2 class="network-cta-head">Customer journeys</h2>
+          <p class="network-note">Persona paths verified hop by hop against the link graph. The route lights up in the topology, and every step previews its page.</p>
+          <div class="network-path" id="journey-box">
+            <div class="network-path-row">
+              <div class="network-path-field">
+                <label for="journey-persona">Persona</label>
+                <select id="journey-persona"></select>
+              </div>
+              <div class="network-path-field">
+                <label for="journey-select">Journey</label>
+                <select id="journey-select"></select>
+              </div>
+            </div>
+            <p class="network-note" id="journey-goal"></p>
+            <div class="network-path-result" id="journey-health-wrap" hidden>
+              <p class="network-note network-path-summary" id="journey-health"></p>
+              <ol class="network-path-steps" id="journey-hops"></ol>
+              <p class="network-note" id="journey-terminal"></p>
+            </div>
+            <div class="journey-stepper" id="journey-stepper">
+              <button class="fs-button" id="journey-prev" type="button">Previous</button>
+              <ol class="journey-dots" id="journey-dots" aria-label="Journey steps"></ol>
+              <button class="fs-button" id="journey-next" type="button">Next</button>
+              <span class="journey-step-label" id="journey-step-label"></span>
+            </div>
+            <p class="network-note journey-caption" id="journey-caption" tabindex="-1"></p>
+          </div>
+          <p class="network-error" id="journey-error" hidden></p>
+          <div id="journeys-stage"><p class="loading">Journey topology loads when this view opens.</p></div>
         </section>
         <p class="no-results" id="no-results" hidden>No pages match this filter. Clear the search to see every page.</p>
       </main>
@@ -1907,6 +1954,8 @@
     // and fail. Static visuals only, so reduced motion needs no extra gating.
     const metricsToggle = document.querySelector("#metrics-toggle");
     const metricsPane = document.querySelector("#metrics-pane");
+    const journeysToggle = document.querySelector("#journeys-toggle");
+    const journeysPane = document.querySelector("#journeys-pane");
     let metricsPromise = null;
     let metricsData = null;
     let metricsStaticBuilt = false;
@@ -2368,8 +2417,468 @@
         });
     }
 
-    // Segmented view switch: Grid, Network, Marketing, and Metrics share
-    // one tablist. Selecting Grid is the toggle-back path. Network and
+// __JOURNEYS_START__
+    // Customer journeys view: persona paths from journeys.json overlaid on a
+    // topology render that reuses the network layout, the pin/dim highlight
+    // pattern, and the preview plumbing (selectByFile/selectNetworkLeaf, so
+    // preview plus recents plus hash plus SR announcements come free).
+    // Health (per-hop content/chrome/missing badges plus a terminal check)
+    // is computed at runtime from graph.json zones, so a regen that rewires
+    // links shows up here without touching journeys.json. Unknown step files
+    // fail loudly here (visible error plus console plus SR) and the invalid
+    // journey stays out of the selects. No animation added, so reduced
+    // motion needs no extra gating.
+    let journeysData = null;
+    let journeysPromise = null;
+    let journeyPersonaId = null;
+    let journeyId = null;
+    let journeyStep = 0;
+    let journeyLeafByFile = new Map();
+    const JOURNEYS_KEY = "sitemapJourneys";
+    const JOURNEYS_FILE = "journeys.json";
+
+    function journeyEntries() {
+      return (journeysData && journeysData.personas) || [];
+    }
+
+    function journeyPersona() {
+      return journeyEntries().find((entry) => entry.id === journeyPersonaId) || null;
+    }
+
+    function currentJourney() {
+      const persona = journeyPersona();
+      return (persona && persona.journeys.find((entry) => entry.id === journeyId)) || null;
+    }
+
+    function journeyKnownFiles() {
+      const fromManifest = new Set((allEntries || []).map((entry) => entry.file));
+      if (fromManifest.size) return fromManifest;
+      return new Set(
+        (networkGraph.nodes || [])
+          .filter((node) => node.captured !== false && !String(node.file || "").startsWith("src/"))
+          .map((node) => node.file)
+      );
+    }
+
+    function validateJourneys(data) {
+      const errors = [];
+      const personas = (data && data.personas) || [];
+      const known = journeyKnownFiles();
+      const seen = new Set();
+      const validPersonas = [];
+      for (const persona of personas) {
+        const journeys = [];
+        for (const journey of persona.journeys || []) {
+          const problems = [];
+          const tag = `${persona.id}/${journey.id}`;
+          if (seen.has(tag)) problems.push(`${tag}: duplicate journey id`);
+          seen.add(tag);
+          for (const step of journey.steps || []) {
+            if (String(step).startsWith("src/")) problems.push(`${tag}: src build source step ${step}`);
+            else if (!known.has(step)) problems.push(`${tag}: unknown step file ${step}`);
+          }
+          if ((journey.steps || []).length < 2) problems.push(`${tag}: fewer than 2 steps`);
+          if ((journey.rationale || []).length !== (journey.steps || []).length) {
+            problems.push(`${tag}: rationale lines ${(journey.rationale || []).length} do not match steps ${(journey.steps || []).length}`);
+          }
+          if (typeof journey.terminal !== "boolean") problems.push(`${tag}: terminal flag is not boolean`);
+          if (!journey.terminalNote) problems.push(`${tag}: missing terminal note`);
+          if (problems.length) errors.push(...problems);
+          else journeys.push(journey);
+        }
+        if (journeys.length) validPersonas.push({ id: persona.id, label: persona.label, goal: persona.goal, journeys });
+      }
+      return { personas: validPersonas, errors };
+    }
+
+    function ensureJourneys() {
+      if (journeysData) return Promise.resolve(journeysData);
+      if (journeysPromise) return journeysPromise;
+      journeysPromise = ensureGraph()
+        .then(() => fetch(JOURNEYS_FILE, { cache: "no-store" }))
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .then((data) => {
+          const checked = validateJourneys(data);
+          const errorBox = document.querySelector("#journey-error");
+          if (checked.errors.length) {
+            console.error(`journeys: invalid entries hidden: ${checked.errors.join("; ")}`);
+            if (errorBox) {
+              errorBox.hidden = false;
+              errorBox.textContent = `Journeys data issue: ${checked.errors.join("; ")}. Invalid journeys are hidden until journeys.json is fixed.`;
+            }
+            srStatus.textContent = `Journeys view: ${checked.errors.length} data issue${checked.errors.length === 1 ? "" : "s"}. Invalid journeys hidden.`;
+          } else if (errorBox) {
+            errorBox.hidden = true;
+          }
+          journeysData = { personas: checked.personas };
+          return journeysData;
+        })
+        .catch((error) => {
+          journeysPromise = null;
+          throw error;
+        });
+      return journeysPromise;
+    }
+
+    function loadJourneys() {
+      ensureJourneys()
+        .then(() => {
+          if (currentView === "journeys") renderJourneys();
+        })
+        .catch((error) => {
+          const stage = document.querySelector("#journeys-stage");
+          if (stage) {
+            const note = document.createElement("p");
+            note.className = "network-error";
+            note.textContent = `Could not load customer journeys: ${error.message}`;
+            stage.replaceChildren(note);
+          }
+          srStatus.textContent = "Journeys view unavailable: journeys data failed to load.";
+        });
+    }
+
+    function journeyStored() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(JOURNEYS_KEY) || "null");
+        if (raw && typeof raw.persona === "string" && typeof raw.journey === "string") return raw;
+      } catch { /* private mode: fall back to first persona and journey */ }
+      return null;
+    }
+
+    function journeyPersist() {
+      try {
+        localStorage.setItem(JOURNEYS_KEY, JSON.stringify({ persona: journeyPersonaId, journey: journeyId }));
+      } catch { /* private mode: selection lasts for this session only */ }
+    }
+
+    function journeyZoneSets() {
+      const content = (networkGraph.zones && Array.isArray(networkGraph.zones.content))
+        ? networkGraph.zones.content
+        : (networkGraph.edges || []);
+      const chrome = (networkGraph.zones && Array.isArray(networkGraph.zones.chrome))
+        ? networkGraph.zones.chrome
+        : [];
+      return {
+        content: new Set(content.map(([from, to]) => `${from} -> ${to}`)),
+        chrome: new Set(chrome.map(([from, to]) => `${from} -> ${to}`))
+      };
+    }
+
+    function journeyHopKind(sets, from, to) {
+      const key = `${from} -> ${to}`;
+      if (sets.content.has(key)) return "content";
+      if (sets.chrome.has(key)) return "chrome";
+      return "missing";
+    }
+
+    function journeyChip(file) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "mkt-chip";
+      button.textContent = file;
+      button.setAttribute("aria-label", `${file}. Activate to preview this page.`);
+      button.addEventListener("click", () => {
+        const leaf = journeyLeafByFile.get(file);
+        if (leaf) selectNetworkLeaf(leaf);
+        else selectByFile(file, false, {});
+      });
+      return button;
+    }
+
+    function renderJourneyStage() {
+      const stage = document.querySelector("#journeys-stage");
+      if (!stage || !networkGraph) return;
+      const live = (networkGraph.nodes || []).filter((node) => !String(node.file || "").startsWith("src/"));
+      journeyLeafByFile = new Map(live.filter((node) => node.captured === false).map((node) => [node.file, node]));
+      const layout = networkLayout(
+        live.map((node) => ({ file: node.file, number: node.number, section: sectionOf({ file: node.file }) })),
+        networkGraph.edges || []
+      );
+      const adj = new Map(live.map((node) => [node.file, new Set()]));
+      for (const [from, to] of layout.links) {
+        adj.get(from).add(to);
+        adj.get(to).add(from);
+      }
+      const pad = 24;
+      const svg = svgEl("svg", {
+        class: "network-svg",
+        role: "group",
+        "aria-label": `Journey topology: ${live.length} pages in ${layout.lanes.length} sections`,
+        viewBox: `${-pad} 0 ${layout.width + pad * 2} ${layout.height}`
+      });
+      svg.dataset.homeView = `${-pad} 0 ${layout.width + pad * 2} ${layout.height}`;
+      const defs = svgEl("defs", {});
+      const marker = svgEl("marker", {
+        id: "nv-arrow-j", viewBox: "0 0 10 10", refX: "8", refY: "5",
+        markerWidth: "6.5", markerHeight: "6.5", orient: "auto-start-reverse"
+      });
+      marker.append(svgEl("path", { d: "M0 0L10 5L0 10z", fill: "#8b95a1" }));
+      defs.append(marker);
+      svg.append(defs);
+      layout.lanes.forEach((lane, li) => {
+        const x = li * layout.laneWidth;
+        if (li > 0) svg.append(svgEl("line", { x1: x, y1: 8, x2: x, y2: layout.height - 8, class: "network-lane-sep" }));
+        const label = svgEl("text", { x: x + layout.laneWidth / 2, y: 22, "text-anchor": "middle", class: "network-lane-label" });
+        label.textContent = `${lane.section} (${lane.nodes.length})`;
+        svg.append(label);
+      });
+      const edgeLayer = svgEl("g", {});
+      for (const [from, to] of layout.links) {
+        const a = layout.pos.get(from);
+        const b = layout.pos.get(to);
+        if (!a || !b) continue;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const line = svgEl("line", {
+          x1: a.x + (dx / len) * (a.r + 1),
+          y1: a.y + (dy / len) * (a.r + 1),
+          x2: b.x - (dx / len) * (b.r + 4),
+          y2: b.y - (dy / len) * (b.r + 4),
+          class: "network-edge",
+          "marker-end": "url(#nv-arrow-j)"
+        });
+        line.dataset.from = from;
+        line.dataset.to = to;
+        edgeLayer.append(line);
+      }
+      svg.append(edgeLayer);
+      const nodeLayer = svgEl("g", {});
+      for (const lane of layout.lanes) {
+        const color = sectionColor(lane.section);
+        for (const node of lane.nodes) {
+          const p = layout.pos.get(node.file);
+          const degree = (adj.get(node.file) || new Set()).size;
+          const leaf = journeyLeafByFile.get(node.file) || null;
+          const g = svgEl("g", {
+            class: leaf ? "network-node is-leaf" : "network-node", tabindex: "0", role: "link",
+            "data-file": node.file,
+            "aria-label": leaf
+              ? `${node.file}, linked from site chrome, no capture yet. Activate to show metadata.`
+              : `${node.file}, ${degree} linked pages. Activate to preview; Enter for grid view.`
+          });
+          if (leaf) g.style.setProperty("--leaf", color);
+          const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+          title.textContent = leaf ? `${node.file} (no capture, ${degree} links)` : `${node.file} (${degree} links)`;
+          const dot = svgEl("circle", { cx: p.x, cy: p.y, r: p.r.toFixed(1), fill: leaf ? "#ffffff" : color });
+          const text = svgEl("text", { x: p.x, y: p.y + p.r + 11, "text-anchor": "middle" });
+          text.textContent = basenameOf(node.file);
+          g.append(title, dot, text);
+          if (leaf) {
+            const tag = svgEl("text", { x: p.x, y: p.y + p.r + 21, "text-anchor": "middle", class: "network-leaf-tag" });
+            tag.textContent = "no capture";
+            g.append(tag);
+          }
+          nodeLayer.append(g);
+        }
+      }
+      svg.append(nodeLayer);
+      stage.replaceChildren(svg);
+      wireNetworkPanZoom(svg);
+    }
+
+    function applyJourneyHighlight() {
+      const stage = document.querySelector("#journeys-stage");
+      const svg = stage ? stage.querySelector("svg.network-svg") : null;
+      const journey = currentJourney();
+      if (!svg || !journey) return;
+      const inPath = new Set(journey.steps);
+      const edgeKeys = new Set();
+      for (let i = 0; i + 1 < journey.steps.length; i += 1) {
+        edgeKeys.add(`${journey.steps[i]} -> ${journey.steps[i + 1]}`);
+      }
+      const current = journey.steps[journeyStep];
+      svg.classList.add("is-focus");
+      svg.querySelectorAll(".network-node").forEach((node) => {
+        const onPath = inPath.has(node.dataset.file);
+        node.classList.toggle("is-dim", !onPath);
+        node.classList.toggle("is-journey", onPath);
+        node.classList.toggle("is-current", node.dataset.file === current);
+      });
+      svg.querySelectorAll(".network-edge").forEach((edge) => {
+        const hit = edgeKeys.has(`${edge.dataset.from} -> ${edge.dataset.to}`);
+        edge.classList.toggle("is-journey-edge", hit);
+        edge.classList.toggle("is-dim", !hit);
+      });
+    }
+
+    function journeyExit() {
+      const stage = document.querySelector("#journeys-stage");
+      const svg = stage ? stage.querySelector("svg.network-svg") : null;
+      if (!svg) return;
+      svg.classList.remove("is-focus");
+      svg.querySelectorAll(".is-dim, .is-journey, .is-current, .is-journey-edge").forEach((el) => {
+        el.classList.remove("is-dim", "is-journey", "is-current", "is-journey-edge");
+      });
+      srStatus.textContent = "Journey highlight cleared.";
+    }
+
+    function renderJourneyHealth() {
+      const journey = currentJourney();
+      const wrap = document.querySelector("#journey-health-wrap");
+      const health = document.querySelector("#journey-health");
+      const hopsOl = document.querySelector("#journey-hops");
+      const terminal = document.querySelector("#journey-terminal");
+      if (!journey || !wrap || !health || !hopsOl || !terminal) return;
+      const sets = journeyZoneSets();
+      const kinds = [];
+      for (let i = 0; i + 1 < journey.steps.length; i += 1) {
+        kinds.push(journeyHopKind(sets, journey.steps[i], journey.steps[i + 1]));
+      }
+      const total = kinds.length;
+      const chromeCount = kinds.filter((kind) => kind === "chrome").length;
+      const missingCount = kinds.filter((kind) => kind === "missing").length;
+      const status = missingCount ? "Broken" : (chromeCount ? "Needs CTAs" : "Healthy");
+      if (status === "Healthy") health.textContent = `Health: Healthy. All ${total} hop${total === 1 ? "" : "s"} run over body copy.`;
+      else if (status === "Needs CTAs") health.textContent = `Health: Needs CTAs. ${chromeCount} of ${total} hops run on site navigation alone.`;
+      else health.textContent = `Health: Broken. ${missingCount} of ${total} hops have no link in either zone.`;
+      hopsOl.replaceChildren();
+      kinds.forEach((kind, index) => {
+        const item = document.createElement("li");
+        item.className = "network-path-step";
+        const num = document.createElement("span");
+        num.className = "network-path-num";
+        num.textContent = String(index + 1);
+        const hop = document.createElement("span");
+        hop.className = kind === "chrome" ? "network-path-hop is-chrome" : "network-path-hop";
+        if (kind === "missing") hop.classList.add("journey-hop", "is-missing");
+        hop.textContent = kind === "content" ? "body link" : kind === "chrome" ? "chrome, weak link" : "missing link";
+        item.append(num, journeyChip(journey.steps[index]), hop, journeyChip(journey.steps[index + 1]));
+        hopsOl.append(item);
+      });
+      wrap.hidden = false;
+      const last = journey.steps[journey.steps.length - 1];
+      terminal.textContent = `Terminal check: ends at ${last}, ${last === "booking.html" ? "a conversion" : "no conversion"}. ${journey.terminalNote}`;
+    }
+
+    function journeyShowStep(next) {
+      const journey = currentJourney();
+      if (!journey) return;
+      journeyStep = Math.max(0, Math.min(journey.steps.length - 1, next));
+      const file = journey.steps[journeyStep];
+      const dots = document.querySelector("#journey-dots");
+      const label = document.querySelector("#journey-step-label");
+      const caption = document.querySelector("#journey-caption");
+      const prev = document.querySelector("#journey-prev");
+      const nextBtn = document.querySelector("#journey-next");
+      if (dots) {
+        dots.replaceChildren();
+        journey.steps.forEach((step, index) => {
+          const item = document.createElement("li");
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "journey-dot";
+          dot.textContent = String(index + 1);
+          dot.setAttribute("aria-label", `Step ${index + 1}: ${step}`);
+          if (index === journeyStep) dot.setAttribute("aria-current", "step");
+          dot.addEventListener("click", () => journeyShowStep(index));
+          item.append(dot);
+          dots.append(item);
+        });
+      }
+      if (label) label.textContent = `Step ${journeyStep + 1} of ${journey.steps.length}`;
+      if (caption) caption.textContent = (journey.rationale || [])[journeyStep] || file;
+      const focusPrev = document.activeElement === prev;
+      const focusNext = document.activeElement === nextBtn;
+      if (prev) prev.disabled = journeyStep === 0;
+      if (nextBtn) nextBtn.disabled = journeyStep === journey.steps.length - 1;
+      if (focusPrev && prev && prev.disabled && nextBtn) nextBtn.focus();
+      else if (focusNext && nextBtn && nextBtn.disabled && prev) prev.focus();
+      applyJourneyHighlight();
+      const leaf = journeyLeafByFile.get(file);
+      if (leaf) selectNetworkLeaf(leaf);
+      else selectByFile(file, false, {});
+    }
+
+    function journeyPick(personaId, nextJourneyId) {
+      const persona = journeyEntries().find((entry) => entry.id === personaId);
+      if (!persona || !persona.journeys.length) return;
+      journeyPersonaId = persona.id;
+      journeyId = persona.journeys.some((entry) => entry.id === nextJourneyId)
+        ? nextJourneyId
+        : persona.journeys[0].id;
+      journeyStep = 0;
+      journeyPersist();
+      const journeySel = document.querySelector("#journey-select");
+      if (journeySel) {
+        journeySel.replaceChildren();
+        for (const entry of persona.journeys) journeySel.append(new Option(entry.title, entry.id));
+        journeySel.value = journeyId;
+      }
+      const goal = document.querySelector("#journey-goal");
+      if (goal) goal.textContent = persona.goal || "";
+      renderJourneyHealth();
+      journeyShowStep(0);
+    }
+
+    function renderJourneys() {
+      const personaSel = document.querySelector("#journey-persona");
+      const journeySel = document.querySelector("#journey-select");
+      if (!personaSel || !journeySel || !networkGraph || !journeysData) return;
+      const personas = journeyEntries();
+      if (!personas.length) {
+        srStatus.textContent = "Journeys view: no valid journeys to show.";
+        return;
+      }
+      const stored = journeyStored();
+      const personaId = personas.some((entry) => entry.id === journeyPersonaId)
+        ? journeyPersonaId
+        : (stored && personas.some((entry) => entry.id === stored.persona) ? stored.persona : personas[0].id);
+      const persona = personas.find((entry) => entry.id === personaId);
+      const wantedJourney = journeyId || (stored && stored.persona === persona.id ? stored.journey : null);
+      personaSel.replaceChildren();
+      for (const entry of personas) personaSel.append(new Option(entry.label, entry.id));
+      personaSel.value = persona.id;
+      const goal = document.querySelector("#journey-goal");
+      if (goal) goal.textContent = persona.goal || "";
+      journeyPersonaId = persona.id;
+      journeyId = persona.journeys.some((entry) => entry.id === wantedJourney) ? wantedJourney : persona.journeys[0].id;
+      if (journeySel) {
+        journeySel.replaceChildren();
+        for (const entry of persona.journeys) journeySel.append(new Option(entry.title, entry.id));
+        journeySel.value = journeyId;
+      }
+      journeyStep = 0;
+      journeyPersist();
+      renderJourneyStage();
+      renderJourneyHealth();
+      journeyShowStep(0);
+      const count = personas.reduce((total, entry) => total + entry.journeys.length, 0);
+      srStatus.textContent = `Journeys view: ${personas.length} personas, ${count} journeys.`;
+    }
+
+    const journeyPersonaSel = document.querySelector("#journey-persona");
+    if (journeyPersonaSel) journeyPersonaSel.addEventListener("change", () => {
+      journeyPick(journeyPersonaSel.value, null);
+    });
+    const journeySelectSel = document.querySelector("#journey-select");
+    if (journeySelectSel) journeySelectSel.addEventListener("change", () => {
+      journeyPick(journeyPersonaId, journeySelectSel.value);
+    });
+    const journeyPrevBtn = document.querySelector("#journey-prev");
+    if (journeyPrevBtn) journeyPrevBtn.addEventListener("click", () => journeyShowStep(journeyStep - 1));
+    const journeyNextBtn = document.querySelector("#journey-next");
+    if (journeyNextBtn) journeyNextBtn.addEventListener("click", () => journeyShowStep(journeyStep + 1));
+    if (journeysPane) journeysPane.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        journeyExit();
+        return;
+      }
+      if (event.target.closest("input, select, textarea")) return;
+      const journey = currentJourney();
+      if (!journey) return;
+      if (event.key === "ArrowRight") { event.preventDefault(); journeyShowStep(journeyStep + 1); }
+      else if (event.key === "ArrowLeft") { event.preventDefault(); journeyShowStep(journeyStep - 1); }
+      else if (event.key === "Home") { event.preventDefault(); journeyShowStep(0); }
+      else if (event.key === "End") { event.preventDefault(); journeyShowStep(journey.steps.length - 1); }
+    });
+// __JOURNEYS_END__
+
+    // Segmented view switch: Grid, Network, Marketing, Metrics, and Journeys
+    // share one tablist. Selecting Grid is the toggle-back path. Network,
     // Marketing share one lazy graph promise, so graph.json fetches at most
     // once, on the first visit to either. Metrics lazy-fetches
     // page-metrics.json on its own first visit. Grid never fetches.
@@ -2381,9 +2890,10 @@
       }
       if (marketingToggle) marketingToggle.setAttribute("aria-selected", String(currentView === "marketing"));
       if (metricsToggle) metricsToggle.setAttribute("aria-selected", String(currentView === "metrics"));
+      if (journeysToggle) journeysToggle.setAttribute("aria-selected", String(currentView === "journeys"));
     }
 
-    // Shared lazy load: Network and Marketing both resolve the link graph
+    // Shared lazy load: Network, Marketing, and Journeys all resolve the link
     // through here. Concurrent callers share the in-flight promise, so the
     // second view pays zero extra fetches.
     function ensureGraph() {
@@ -2412,12 +2922,14 @@
       const net = view === "network";
       const mkt = view === "marketing";
       const met = view === "metrics";
+      const jny = view === "journeys";
       networkShown = net;
       syncViewTabs();
-      grid.hidden = net || mkt || met;
+      grid.hidden = net || mkt || met || jny;
       networkPane.hidden = !net;
       if (marketingPane) marketingPane.hidden = !mkt;
       if (metricsPane) metricsPane.hidden = !met;
+      if (journeysPane) journeysPane.hidden = !jny;
       if (net) {
         noResults.hidden = true;
         if (networkGraph) renderNetwork();
@@ -2438,6 +2950,13 @@
         else {
           srStatus.textContent = "Metrics view loading.";
           loadMetrics();
+        }
+      } else if (jny) {
+        noResults.hidden = true;
+        if (journeysData && networkGraph) renderJourneys();
+        else {
+          srStatus.textContent = "Journeys view loading.";
+          loadJourneys();
         }
       } else {
         applyFilter();
@@ -2547,9 +3066,10 @@
     if (networkToggle) networkToggle.addEventListener("click", () => setView(currentView === "network" ? "grid" : "network"));
     if (marketingToggle) marketingToggle.addEventListener("click", () => setView(currentView === "marketing" ? "grid" : "marketing"));
     if (metricsToggle) metricsToggle.addEventListener("click", () => setView(currentView === "metrics" ? "grid" : "metrics"));
+    if (journeysToggle) journeysToggle.addEventListener("click", () => setView(currentView === "journeys" ? "grid" : "journeys"));
     syncViewTabs();
     if (viewSwitch) viewSwitch.addEventListener("keydown", (event) => {
-      const tabs = [gridToggle, networkToggle, marketingToggle, metricsToggle].filter(Boolean);
+      const tabs = [gridToggle, networkToggle, marketingToggle, metricsToggle, journeysToggle].filter(Boolean);
       const at = tabs.indexOf(document.activeElement);
       if (at === -1) return;
       let next = null;
