@@ -92,6 +92,42 @@
     .crumbs a { color:var(--ink); text-decoration:none; }
     .crumbs a:hover { color:var(--accent); text-decoration:underline; }
     .crumbs [aria-current="page"] { color:var(--muted); font-weight:400; }
+    .toolbar { position:sticky; top:0; z-index:5; backdrop-filter:blur(8px); background:rgba(248,249,250,.92); }
+    .card { transition:border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+    .card:hover { transform:translateY(-2px); box-shadow:0 6px 18px #1c273122; }
+    .card:active { transform:translateY(0) scale(.995); }
+    .card:focus-visible { transform:translateY(-2px); }
+    .card.enter { opacity:0; transform:translateY(12px); }
+    .card.enter.in { opacity:1; transform:none; transition:opacity .38s ease var(--d,0ms), transform .38s ease var(--d,0ms), border-color .16s ease, box-shadow .16s ease; }
+    .card img { background:#dfe3e7; }
+    .imgbox { position:relative; display:block; overflow:hidden; background:linear-gradient(100deg,#dfe3e7 40%,#eef1f4 50%,#dfe3e7 60%); background-size:200% 100%; animation:shimmer 1.4s linear infinite; }
+    .imgbox.is-loaded { background:none; animation:none; }
+    @keyframes shimmer { to { background-position:-200% 0; } }
+    .card img.is-blur { filter:blur(6px); }
+    .card img.is-sharp { filter:none; transition:filter .3s ease; }
+    .cap { padding:5px 7px 6px; border-top:1px solid var(--line); font-size:10px; line-height:1.35; overflow-wrap:anywhere; }
+    .cap-file { font-weight:700; }
+    .cap-title { color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    mark { padding:0 1px; border-radius:2px; background:#ffe08a; color:inherit; }
+    .recents { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; padding:0; list-style:none; }
+    .recents:empty { display:none; }
+    .recents button { padding:4px 10px; border:1px solid var(--line); border-radius:999px; background:#f8f9fa; color:var(--ink); font:inherit; font-size:11px; font-weight:650; cursor:pointer; }
+    .recents button:hover { border-color:var(--accent); color:var(--accent); }
+    .recents-label { flex:1 1 100%; margin:0; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .filmstrip { display:flex; gap:6px; overflow-x:auto; padding:8px 14px; border-top:1px solid var(--line); background:#141c24; }
+    .filmstrip:empty { display:none; }
+    .filmstrip button { flex:0 0 auto; padding:0; border:2px solid transparent; border-radius:4px; background:none; cursor:pointer; }
+    .filmstrip button[aria-current="true"] { border-color:var(--accent); }
+    .filmstrip img { display:block; width:64px; height:40px; object-fit:cover; object-position:top; border-radius:2px; }
+    .copy-ok { color:#1c7a3d; font-size:11px; font-weight:700; }
+    @media (prefers-reduced-motion:reduce) {
+      .imgbox { animation:none; }
+      .card.enter { opacity:1; transform:none; }
+      .card.enter.in { transition:none; }
+      .card, .card:hover, .card:focus-visible { transform:none; }
+      .card img.is-sharp { transition:none; }
+      html { scroll-behavior:auto; }
+    }
     @media(max-width:1400px){.grid{grid-template-columns:repeat(var(--cols,12),minmax(0,1fr))}}
     @media(max-width:900px){.grid{grid-template-columns:repeat(var(--cols,8),minmax(0,1fr))}}
     @media(max-width:680px){body{overflow:auto}.app-shell{display:block;height:auto;overflow:visible}.content{height:auto;overflow:visible}main{padding-right:20px}.grid{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}.splitter{display:none}.preview-shell{height:70vh;padding:0 20px 24px;border-left:0}}
@@ -198,8 +234,8 @@
             <li><a href="/solutions/hud-systems.html"><span>53</span> solutions/hud-systems.html</a></li>
             <li><a href="/solutions/jadc2.html"><span>54</span> solutions/jadc2.html</a></li>
             <li><a href="/solutions/zero-trust.html"><span>55</span> solutions/zero-trust.html</a></li>
-            <li><a href="/src/capability-statement.html"><span>56</span> src/capability-statement.html</a></li>
-            <li><a href="/src/relevant-experience.html"><span>57</span> src/relevant-experience.html</a></li>
+            <li><a href="/company/doing-business.html"><span>56</span> src/capability-statement.html</a></li>
+            <li><a href="/company/about.html"><span>57</span> src/relevant-experience.html</a></li>
             <li><a href="/terms.html"><span>58</span> terms.html</a></li>
           </ul>
         </div>
@@ -217,7 +253,8 @@
           <h2 class="preview-name" id="preview-name">Select a page</h2>
           <p class="preview-title" id="preview-title"></p>
           <p class="preview-help">Click or focus a thumbnail. Click the large preview to open the full capture.</p>
-          <p class="preview-actions"><button class="fs-button" id="fs-open" type="button">View fullscreen</button></p>
+          <p class="preview-actions"><button class="fs-button" id="fs-open" type="button">View fullscreen</button> <button class="fs-button" id="copy-link" type="button">Copy link</button> <span class="copy-ok" id="copy-ok" role="status" hidden>Copied</span></p>
+          <ul class="recents" id="recents" aria-label="Recently viewed pages"></ul>
         </div>
         <div class="preview-scroll"><a class="preview-link" id="preview-link" target="_blank" rel="noopener"><img class="preview-image" id="preview-image" decoding="async" alt=""></a></div>
       </div>
@@ -227,6 +264,7 @@
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
     <div class="lightbox-frame">
       <div class="lightbox-scroll" tabindex="0" role="region" aria-label="Fullscreen page capture, scrollable"><img class="lightbox-image" id="lightbox-image" decoding="async" alt=""></div>
+      <div class="filmstrip" id="filmstrip" role="listbox" aria-label="Page captures"></div>
       <div class="lightbox-bar">
         <p class="lightbox-caption" id="lightbox-caption"></p>
         <div class="lightbox-buttons">
@@ -257,6 +295,10 @@
     const noResults = document.querySelector("#no-results");
     const srStatus = document.querySelector("#sr-status");
     const fsOpen = document.querySelector("#fs-open");
+    const copyLink = document.querySelector("#copy-link");
+    const copyOk = document.querySelector("#copy-ok");
+    const recentsRail = document.querySelector("#recents");
+    const filmstrip = document.querySelector("#filmstrip");
     const lightbox = document.querySelector("#lightbox");
     const lightboxImage = document.querySelector("#lightbox-image");
     const lightboxCaption = document.querySelector("#lightbox-caption");
@@ -279,6 +321,158 @@
       return slash === -1 ? "Top level" : entry.file.slice(0, slash);
     }
 
+    // Pages under src/ are PDF build sources, not published routes. Their cards keep
+    // the capture but link out to the closest live page. Keep in sync with the
+    // filename hrefs in grid.html and the noscript directory below.
+    const LIVE_URL = {
+      "src/capability-statement.html": "https://ravonics.com/company/doing-business.html",
+      "src/relevant-experience.html": "https://ravonics.com/company/about.html"
+    };
+
+    function canonicalHref(entry) {
+      return LIVE_URL[entry.file] || entry.url;
+    }
+
+    const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    }
+
+    // Subsequence fuzzy scorer: rewards ordered matches, word starts, and
+    // compact spans. Returns -Infinity when the needle is not a subsequence.
+    function fuzzyScore(needle, haystack) {
+      const query = needle.toLowerCase();
+      const target = haystack.toLowerCase();
+      if (!query) return 0;
+      let score = 0;
+      let cursor = -1;
+      let run = 0;
+      for (let i = 0; i < query.length; i += 1) {
+        const ch = query[i];
+        const at = target.indexOf(ch, cursor + 1);
+        if (at === -1) return -Infinity;
+        if (at === cursor + 1) run += 1;
+        else run = 0;
+        if (at === 0 || /[\s/_.-]/.test(target[at - 1])) score += 8;
+        score += 4 + Math.min(run, 4);
+        score -= Math.max(0, at - cursor - 2);
+        cursor = at;
+      }
+      score -= Math.max(0, target.length - cursor) * 0.02;
+      return score;
+    }
+
+    function matchEntry(entry, query) {
+      if (!query) return { show: true, score: 0 };
+      const fields = [entry.file, entry.title || "", entry.url || ""];
+      let best = -Infinity;
+      let bestField = fields[0];
+      const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+      let total = 0;
+      for (const word of words) {
+        let wordBest = -Infinity;
+        let wordField = fields[0];
+        for (const field of fields) {
+          const value = fuzzyScore(word, field);
+          if (value > wordBest) { wordBest = value; wordField = field; }
+        }
+        if (wordBest === -Infinity) return { show: false, score: -Infinity };
+        total += wordBest;
+        if (wordBest > best) { best = wordBest; bestField = wordField; }
+      }
+      return { show: true, score: total, field: bestField };
+    }
+
+    // Wrap the matched subsequence characters of the best field in <mark>.
+    // Falls back to plain escaped text when nothing matched (empty query).
+    function markOut(entry, query) {
+      const target = entry.file;
+      if (!query) return escapeHtml(target);
+      const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+      const lower = target.toLowerCase();
+      const hits = new Set();
+      let ok = true;
+      for (const word of words) {
+        let cursor = -1;
+        let matched = true;
+        for (const ch of word) {
+          const at = lower.indexOf(ch, cursor + 1);
+          if (at === -1) { matched = false; break; }
+          cursor = at;
+        }
+        if (!matched) { ok = false; break; }
+        cursor = -1;
+        for (const ch of word) {
+          const at = lower.indexOf(ch, cursor + 1);
+          hits.add(at);
+          cursor = at;
+        }
+      }
+      if (!ok) return escapeHtml(target);
+      let html = "";
+      for (let i = 0; i < target.length; i += 1) {
+        const ch = escapeHtml(target[i]);
+        html += hits.has(i) ? `<mark>${ch}</mark>` : ch;
+      }
+      return html;
+    }
+
+    const RECENTS_KEY = "sitemap-recents";
+    const RECENTS_MAX = 8;
+
+    function getRecents() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(RECENTS_KEY) || "[]");
+        return Array.isArray(raw) ? raw.filter((file) => typeof file === "string") : [];
+      } catch { return []; }
+    }
+
+    function pushRecent(file) {
+      try {
+        const next = [file, ...getRecents().filter((item) => item !== file)].slice(0, RECENTS_MAX);
+        localStorage.setItem(RECENTS_KEY, JSON.stringify(next));
+      } catch { /* private mode: recents stay in memory only */ }
+      renderRecents();
+    }
+
+    function renderRecents() {
+      recentsRail.replaceChildren();
+      const files = getRecents().filter((file) => file !== selectedFile);
+      if (!files.length) return;
+      const label = document.createElement("li");
+      label.className = "recents-label";
+      label.textContent = "Recently viewed";
+      recentsRail.append(label);
+      for (const file of files) {
+        const entry = allEntries.find((item) => item.file === file);
+        if (!entry) continue;
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = file;
+        button.addEventListener("click", () => selectByFile(file, true, { push: true }));
+        item.append(button);
+        recentsRail.append(item);
+      }
+    }
+
+    function ioReveal() {
+      if (!("IntersectionObserver" in window) || REDUCED_MOTION) {
+        grid.querySelectorAll(".card.enter").forEach((card) => card.classList.add("in"));
+        return;
+      }
+      const io = new IntersectionObserver((changes) => {
+        for (const change of changes) {
+          if (change.isIntersecting) {
+            change.target.classList.add("in");
+            io.unobserve(change.target);
+          }
+        }
+      }, { rootMargin: "120px 0px" });
+      grid.querySelectorAll(".card.enter").forEach((card) => io.observe(card));
+    }
+
     function sortedEntries() {
       const mode = sortSelect.value;
       const copy = [...allEntries];
@@ -295,8 +489,20 @@
       return allEntries.find((entry) => numberFor(entry, allEntries.length) === match[1]) || null;
     }
 
+    let hashTimer = null;
+    function writeHash(number, push) {
+      const hash = `#page-${number}`;
+      if (push) {
+        clearTimeout(hashTimer);
+        hashTimer = setTimeout(() => history.pushState({ file: selectedFile }, "", hash), 250);
+      } else {
+        clearTimeout(hashTimer);
+        history.replaceState(null, "", hash);
+      }
+    }
+
     function select(entry, count, card, options = {}) {
-      const { writeHash = true, announce = true } = options;
+      const { writeHash: hashMode = "replace", announce = true } = options;
       document.querySelectorAll(".card.is-selected").forEach((item) => item.classList.remove("is-selected"));
       card?.classList.add("is-selected");
       selectedFile = entry.file;
@@ -305,39 +511,41 @@
       previewNumber.textContent = `Page ${number}`;
       previewName.innerHTML = '';
       const nameLink = document.createElement('a');
-      nameLink.href = entry.url;
+      nameLink.href = canonicalHref(entry);
       nameLink.textContent = entry.file;
       nameLink.target = '_blank';
       nameLink.rel = 'noopener';
       previewName.appendChild(nameLink);
       previewTitle.innerHTML = '';
       const titleLink = document.createElement('a');
-      titleLink.href = entry.url;
+      titleLink.href = canonicalHref(entry);
       titleLink.textContent = entry.title || 'Untitled';
       titleLink.target = '_blank';
       titleLink.rel = 'noopener';
       previewTitle.appendChild(titleLink);
-      previewLink.href = entry.image || entry.url;
+      previewImage.classList.remove("is-sharp");
+      previewLink.href = entry.image || canonicalHref(entry);
       previewImage.src = entry.image || "";
       previewImage.alt = `Full-page capture of ${entry.file}`;
+      previewImage.onload = () => previewImage.classList.add("is-sharp");
       fsOpen.disabled = !entry.image;
-      if (writeHash) history.replaceState(null, "", `#page-${number}`);
+      copyLink.disabled = false;
+      if (hashMode !== "none") writeHash(number, hashMode === "push");
       if (announce) srStatus.textContent = `Page ${number}: ${entry.file}`;
+      if (hashMode === "push") pushRecent(entry.file);
+      else renderRecents();
     }
 
-    function selectByFile(file, scroll) {
+    function selectByFile(file, scroll, options = {}) {
       const card = grid.querySelector(`.card[data-file="${CSS.escape(file)}"]`);
       const entry = allEntries.find((item) => item.file === file);
       if (!card || !entry) return;
       card.hidden = false;
-      select(entry, allEntries.length, card);
-      if (scroll) card.scrollIntoView({ block: "nearest" });
-    }
-
-    function matchesQuery(entry, query) {
-      if (!query) return true;
-      const haystack = `${entry.file} ${entry.title || ""} ${entry.url || ""}`.toLowerCase();
-      return query.toLowerCase().split(/\s+/).filter(Boolean).every((word) => haystack.includes(word));
+      select(entry, allEntries.length, card, options);
+      if (scroll) {
+        if (REDUCED_MOTION) card.scrollIntoView({ block: "nearest" });
+        else card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
     }
 
     function applyFilter() {
@@ -345,13 +553,21 @@
       let visible = 0;
       grid.querySelectorAll(".card").forEach((card) => {
         const entry = allEntries.find((item) => item.file === card.dataset.file);
-        const show = entry ? matchesQuery(entry, query) : true;
-        card.hidden = !show;
-        if (show) visible += 1;
+        const match = entry ? matchEntry(entry, query) : { show: true, score: 0 };
+        card.hidden = !match.show;
+        if (match.show) {
+          visible += 1;
+          card._score = match.score;
+          const fileLabel = card.querySelector(".cap-file");
+          if (fileLabel) fileLabel.innerHTML = markOut(entry, query);
+        }
       });
       directory.querySelectorAll("li[data-file]").forEach((item) => {
         const entry = allEntries.find((itemEntry) => itemEntry.file === item.dataset.file);
-        item.hidden = entry ? !matchesQuery(entry, query) : false;
+        const match = entry ? matchEntry(entry, query) : { show: true };
+        item.hidden = !match.show;
+        const label = item.querySelector(".dir-file");
+        if (label && entry) label.innerHTML = markOut(entry, query);
       });
       directory.querySelectorAll(".dir-head").forEach((head) => {
         let sibling = head.nextElementSibling;
@@ -381,33 +597,65 @@
       }
     }
 
-    function buildCard(entry, count) {
+    function buildCard(entry, count, index) {
       const number = numberFor(entry, count);
       const card = document.createElement("article");
-      card.className = "card";
+      card.className = "card enter";
       card.id = `page-${number}`;
       card.tabIndex = 0;
       card.dataset.file = entry.file;
+      card.style.setProperty("--d", `${Math.min(index, 12) * 28}ms`);
       card.setAttribute("aria-label", `${number}: ${entry.file}`);
       const badge = document.createElement("span");
       badge.className = "number";
       badge.textContent = number;
       card.append(badge);
       if (entry.ok) {
+        const box = document.createElement("span");
+        box.className = "imgbox";
+        if (entry.w && entry.h) box.style.aspectRatio = `${entry.w} / ${entry.h}`;
         const image = document.createElement("img");
         image.src = entry.thumb || entry.image;
         image.loading = "lazy";
         image.decoding = "async";
+        image.className = "is-blur";
         if (entry.w && entry.h) { image.width = entry.w; image.height = entry.h; }
         image.alt = `Screenshot of ${entry.file}`;
-        card.append(image);
+        image.addEventListener("load", () => {
+          box.classList.add("is-loaded");
+          image.classList.remove("is-blur");
+          image.classList.add("is-sharp");
+        }, { once: true });
+        if (image.complete && image.naturalWidth) {
+          box.classList.add("is-loaded");
+          image.classList.remove("is-blur");
+          image.classList.add("is-sharp");
+        }
+        box.append(image);
+        card.append(box);
       } else {
         const error = document.createElement("div");
         error.className = "error";
         error.textContent = "Capture failed";
         card.append(error);
       }
-      ["click", "focus"].forEach((eventName) => card.addEventListener(eventName, () => select(entry, count, card)));
+      const cap = document.createElement("div");
+      cap.className = "cap";
+      const fileLabel = document.createElement("div");
+      fileLabel.className = "cap-file";
+      fileLabel.textContent = entry.file;
+      cap.append(fileLabel);
+      if (entry.title) {
+        const titleLabel = document.createElement("div");
+        titleLabel.className = "cap-title";
+        titleLabel.textContent = entry.title;
+        titleLabel.title = entry.title;
+        cap.append(titleLabel);
+      }
+      card.append(cap);
+      card.addEventListener("click", () => select(entry, count, card, { writeHash: "push" }));
+      card.addEventListener("focus", () => select(entry, count, card, { writeHash: "replace" }));
+      card.addEventListener("dblclick", () => { if (entry.image) openLightbox(entry); });
       return card;
     }
 
@@ -419,7 +667,14 @@
       anchor.href = `#page-${number}`;
       const numberLabel = document.createElement("span");
       numberLabel.textContent = number;
-      anchor.append(numberLabel, document.createTextNode(entry.file));
+      const fileLabel = document.createElement("span");
+      fileLabel.className = "dir-file";
+      fileLabel.textContent = entry.file;
+      anchor.append(numberLabel, fileLabel);
+      anchor.addEventListener("click", (event) => {
+        event.preventDefault();
+        selectByFile(entry.file, true, { writeHash: "push" });
+      });
       item.append(anchor);
       return item;
     }
@@ -431,7 +686,7 @@
       directory.replaceChildren();
       grid.replaceChildren();
       let lastSection = null;
-      entries.forEach((entry) => {
+      entries.forEach((entry, index) => {
         if (grouped) {
           const section = sectionOf(entry);
           if (section !== lastSection) {
@@ -447,9 +702,10 @@
           }
         }
         directory.append(buildDirectoryItem(entry, count));
-        grid.append(buildCard(entry, count));
+        grid.append(buildCard(entry, count, index));
       });
       applyFilter();
+      ioReveal();
       if (selectedFile && grid.querySelector(`.card[data-file="${CSS.escape(selectedFile)}"]`)) {
         selectByFile(selectedFile, false);
       }
@@ -543,7 +799,32 @@
 
     window.addEventListener("hashchange", () => {
       const entry = entryForHash();
-      if (entry && entry.file !== selectedFile) selectByFile(entry.file, true);
+      if (entry && entry.file !== selectedFile) selectByFile(entry.file, true, { writeHash: "none" });
+    });
+
+    // Back/forward through pushState entries keeps the preview in sync.
+    window.addEventListener("popstate", () => {
+      const entry = entryForHash();
+      if (entry && entry.file !== selectedFile) selectByFile(entry.file, true, { writeHash: "none" });
+    });
+
+    copyLink.addEventListener("click", async () => {
+      if (!selectedEntry) return;
+      const number = numberFor(selectedEntry, allEntries.length);
+      const link = `${location.origin}${location.pathname}#page-${number}`;
+      try {
+        await navigator.clipboard.writeText(link);
+      } catch {
+        const fallback = document.createElement("textarea");
+        fallback.value = link;
+        document.body.append(fallback);
+        fallback.select();
+        document.execCommand("copy");
+        fallback.remove();
+      }
+      copyOk.hidden = false;
+      clearTimeout(copyOk._timer);
+      copyOk._timer = setTimeout(() => { copyOk.hidden = true; }, 1600);
     });
 
     // Fullscreen lightbox preview (native <dialog>: modal focus trap plus Esc).
@@ -559,6 +840,46 @@
       lightboxCaption.textContent = `Page ${number}: ${entry.file}`;
       lightboxImage.src = entry.image;
       lightboxImage.alt = `Full-page capture of ${entry.file}`;
+      renderFilmstrip();
+      preloadNeighbors(entry);
+    }
+
+    function renderFilmstrip() {
+      filmstrip.replaceChildren();
+      const order = lightboxOrder();
+      if (order.length < 2) return;
+      for (const entry of order) {
+        const number = numberFor(entry, allEntries.length);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("role", "option");
+        button.setAttribute("aria-current", String(entry.file === lightboxFile));
+        button.setAttribute("aria-label", `Page ${number}: ${entry.file}`);
+        const thumb = document.createElement("img");
+        thumb.src = entry.thumb || entry.image;
+        thumb.loading = "lazy";
+        thumb.decoding = "async";
+        thumb.alt = "";
+        button.append(thumb);
+        button.addEventListener("click", () => showLightbox(entry));
+        filmstrip.append(button);
+      }
+      const current = filmstrip.querySelector('[aria-current="true"]');
+      current?.scrollIntoView({ block: "nearest", inline: "center" });
+    }
+
+    function preloadNeighbors(entry) {
+      const order = lightboxOrder();
+      if (order.length < 2) return;
+      const index = order.findIndex((item) => item.file === entry.file);
+      for (const delta of [-1, 1]) {
+        const neighbor = order[(index + delta + order.length) % order.length];
+        if (neighbor && neighbor.image) {
+          const probe = new Image();
+          probe.decoding = "async";
+          probe.src = neighbor.image;
+        }
+      }
     }
 
     function openLightbox(entry) {
@@ -617,6 +938,7 @@
       else applyCols(16, false);
 
       render();
+      renderRecents();
       const deepLinked = entryForHash();
       if (deepLinked) selectByFile(deepLinked.file, true);
       else if (entries.length) select(entries[0], entries.length, grid.querySelector(".card"));
