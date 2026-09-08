@@ -168,6 +168,26 @@
     .lightbox-image.is-panning { cursor:grabbing; }
     .zoom-buttons { display:flex; gap:6px; align-items:center; }
     .zoom-level { min-width:44px; text-align:center; font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .help-button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+    #network-pane { padding:6px 0 18px; }
+    #network-pane[hidden], #grid[hidden] { display:none; }
+    .network-note { margin:0 0 10px; color:var(--muted); font-size:12px; }
+    .network-error { margin:0 0 10px; padding:10px 12px; border-left:3px solid #9b1c1c; background:var(--paper); color:#9b1c1c; font-size:12px; }
+    .network-svg { display:block; width:100%; height:min(72vh,860px); background:var(--paper); border:1px solid var(--line); border-radius:8px; touch-action:none; cursor:grab; }
+    .network-svg.is-panning { cursor:grabbing; }
+    .network-lane-label { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; fill:#66717d; }
+    .network-lane-sep { stroke:var(--line); stroke-width:1; }
+    .network-edge { stroke:#8b95a1; stroke-width:1; opacity:.22; pointer-events:none; }
+    .network-node { cursor:pointer; }
+    .network-node circle { stroke:#fff; stroke-width:1.5; }
+    .network-node text { font-size:9px; fill:#17212b; pointer-events:none; }
+    .network-svg.is-focus .network-node.is-dim { opacity:.15; }
+    .network-svg.is-focus .network-edge.is-dim { opacity:.04; }
+    .network-node:focus { outline:none; }
+    .network-node:focus-visible circle { stroke:var(--accent); stroke-width:3; }
+    @media (prefers-reduced-motion:no-preference) {
+      .network-node, .network-edge { transition:opacity .18s ease; }
+    }
     @media (prefers-reduced-motion:reduce) {
       .imgbox { animation:none; }
       .card.enter { opacity:1; transform:none; }
@@ -197,6 +217,7 @@
       <noscript>
         <div class="directory-wrap" aria-label="Static page directory">
           <h2>All pages</h2>
+          <p>Network topology view needs JavaScript; this list covers the same pages.</p>
           <ul class="directory">
             <li><a href="/booking.html"><span>01</span> booking.html</a></li>
             <li><a href="/capabilities/ai.html"><span>02</span> capabilities/ai.html</a></li>
@@ -300,6 +321,10 @@
             <button class="help-button" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar">Hide sidebar</button>
           </div>
           <div class="field">
+            <label for="network-toggle">Topology</label>
+            <button class="help-button" id="network-toggle" type="button" aria-pressed="false" aria-controls="network-pane">Network</button>
+          </div>
+          <div class="field">
             <button class="help-button" id="keys-help" aria-expanded="false" aria-controls="keys-panel">Keyboard shortcuts (?)</button>
           </div>
           <div class="help-panel" id="keys-panel" hidden>
@@ -310,6 +335,10 @@
       </header>
       <main>
         <div class="grid" id="grid"><p class="loading">Loading latest sitemap…</p></div>
+        <section id="network-pane" hidden aria-label="Network topology view">
+          <p class="network-note">Link topology grouped by section. Select a node to preview the page; press Enter on a node to return to the grid at that card.</p>
+          <div id="network-stage"><p class="loading">The link graph loads when this view opens.</p></div>
+        </section>
         <p class="no-results" id="no-results" hidden>No pages match this filter. Clear the search to see every page.</p>
       </main>
     </div>
@@ -710,6 +739,320 @@
         else card.scrollIntoView({ block: "nearest", behavior: "smooth" });
       }
     }
+
+    // Network topology view: static deterministic SVG, one lane per section
+    // via the shared sectionOf() grouping. Fetched lazily on first toggle so
+    // grid-view load pays nothing. No simulation, so the layout is identical
+    // on every render and needs no motion gating of its own.
+    const networkToggle = document.querySelector("#network-toggle");
+    const networkPane = document.querySelector("#network-pane");
+    const networkStage = document.querySelector("#network-stage");
+    let networkGraph = null;
+    let networkLoading = false;
+    let networkShown = false;
+    let networkAdj = new Map();
+
+    const SECTION_COLORS = {
+      "Top level": "#9d3026",
+      "capabilities": "#1f6f8b",
+      "solutions": "#2e7d46",
+      "industries": "#8a6d1c",
+      "company": "#5b4a8a",
+      "insights": "#b25a2a",
+      "src": "#66717d"
+    };
+    function sectionColor(section) {
+      return SECTION_COLORS[section] || "#475569";
+    }
+
+// __NETWORK_LAYOUT_START__
+    // Pure layout: lanes in first-appearance section order, nodes sorted by
+    // page number and stacked vertically, radius grows with indegree. DOM-free
+    // so it can be unit-tested outside the browser.
+    function networkLayout(nodes, edges) {
+      const kept = new Set(nodes.map((node) => node.file));
+      const indeg = new Map(nodes.map((node) => [node.file, 0]));
+      const links = [];
+      for (const [from, to] of edges) {
+        if (!kept.has(from) || !kept.has(to) || from === to) continue;
+        links.push([from, to]);
+        indeg.set(to, (indeg.get(to) || 0) + 1);
+      }
+      const lanes = [];
+      const laneOf = new Map();
+      for (const node of nodes) {
+        if (!laneOf.has(node.section)) {
+          laneOf.set(node.section, lanes.length);
+          lanes.push({ section: node.section, nodes: [] });
+        }
+        lanes[laneOf.get(node.section)].nodes.push(node);
+      }
+      const LANE_W = 190;
+      const TOP = 44;
+      const PITCH = 48;
+      const pos = new Map();
+      for (let li = 0; li < lanes.length; li += 1) {
+        const lane = lanes[li];
+        lane.nodes.sort((a, b) => (a.number || 0) - (b.number || 0));
+        lane.nodes.forEach((node, i) => {
+          pos.set(node.file, {
+            x: li * LANE_W + LANE_W / 2,
+            y: TOP + i * PITCH,
+            r: 5 + 2 * Math.sqrt(indeg.get(node.file) || 0)
+          });
+        });
+        lane.height = TOP + Math.max(0, lane.nodes.length - 1) * PITCH + 30;
+      }
+      const width = Math.max(1, lanes.length) * LANE_W;
+      const height = Math.max(TOP + 30, ...lanes.map((lane) => lane.height));
+      return { lanes, links, pos, indeg, width, height, laneWidth: LANE_W };
+    }
+// __NETWORK_LAYOUT_END__
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    function svgEl(name, attrs) {
+      const el = document.createElementNS(SVG_NS, name);
+      for (const [key, value] of Object.entries(attrs || {})) el.setAttribute(key, value);
+      return el;
+    }
+
+    function basenameOf(file) {
+      const at = file.lastIndexOf("/");
+      return at === -1 ? file : file.slice(at + 1);
+    }
+
+    function renderNetwork() {
+      const live = (networkGraph.nodes || []).filter((node) => !String(node.file || "").startsWith("src/"));
+      const layout = networkLayout(
+        live.map((node) => ({ file: node.file, number: node.number, section: sectionOf({ file: node.file }) })),
+        networkGraph.edges || []
+      );
+      networkAdj = new Map(live.map((node) => [node.file, new Set()]));
+      for (const [from, to] of layout.links) {
+        networkAdj.get(from).add(to);
+        networkAdj.get(to).add(from);
+      }
+      const pad = 24;
+      const svg = svgEl("svg", {
+        class: "network-svg",
+        role: "group",
+        "aria-label": `Link topology: ${live.length} pages in ${layout.lanes.length} sections`,
+        viewBox: `${-pad} 0 ${layout.width + pad * 2} ${layout.height}`
+      });
+      svg.dataset.homeView = `${-pad} 0 ${layout.width + pad * 2} ${layout.height}`;
+      const defs = svgEl("defs", {});
+      const marker = svgEl("marker", {
+        id: "nv-arrow", viewBox: "0 0 10 10", refX: "8", refY: "5",
+        markerWidth: "6.5", markerHeight: "6.5", orient: "auto-start-reverse"
+      });
+      marker.append(svgEl("path", { d: "M0 0L10 5L0 10z", fill: "#8b95a1" }));
+      defs.append(marker);
+      svg.append(defs);
+      layout.lanes.forEach((lane, li) => {
+        const x = li * layout.laneWidth;
+        if (li > 0) svg.append(svgEl("line", { x1: x, y1: 8, x2: x, y2: layout.height - 8, class: "network-lane-sep" }));
+        const label = svgEl("text", { x: x + layout.laneWidth / 2, y: 22, "text-anchor": "middle", class: "network-lane-label" });
+        label.textContent = `${lane.section} (${lane.nodes.length})`;
+        svg.append(label);
+      });
+      const edgeLayer = svgEl("g", {});
+      for (const [from, to] of layout.links) {
+        const a = layout.pos.get(from);
+        const b = layout.pos.get(to);
+        if (!a || !b) continue;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const len = Math.hypot(dx, dy) || 1;
+        const line = svgEl("line", {
+          x1: a.x + (dx / len) * (a.r + 1),
+          y1: a.y + (dy / len) * (a.r + 1),
+          x2: b.x - (dx / len) * (b.r + 4),
+          y2: b.y - (dy / len) * (b.r + 4),
+          class: "network-edge",
+          "marker-end": "url(#nv-arrow)"
+        });
+        line.dataset.from = from;
+        line.dataset.to = to;
+        edgeLayer.append(line);
+      }
+      svg.append(edgeLayer);
+      const nodeLayer = svgEl("g", {});
+      for (const lane of layout.lanes) {
+        const color = sectionColor(lane.section);
+        for (const node of lane.nodes) {
+          const p = layout.pos.get(node.file);
+          const degree = networkAdj.get(node.file).size;
+          const g = svgEl("g", {
+            class: "network-node", tabindex: "0", role: "link",
+            "data-file": node.file,
+            "aria-label": `${node.file}, ${degree} linked pages. Activate to preview; Enter for grid view.`
+          });
+          const title = document.createElementNS(SVG_NS, "title");
+          title.textContent = `${node.file} (${degree} links)`;
+          const dot = svgEl("circle", { cx: p.x, cy: p.y, r: p.r.toFixed(1), fill: color });
+          const text = svgEl("text", { x: p.x, y: p.y + p.r + 11, "text-anchor": "middle" });
+          text.textContent = basenameOf(node.file);
+          g.append(title, dot, text);
+          nodeLayer.append(g);
+        }
+      }
+      svg.append(nodeLayer);
+      networkStage.replaceChildren(svg);
+      wireNetworkPanZoom(svg);
+      srStatus.textContent = `Network view: ${live.length} pages, ${layout.links.length} links, ${layout.lanes.length} sections.`;
+    }
+
+    function networkFocus(file, on) {
+      const svg = networkStage.querySelector("svg.network-svg");
+      if (!svg || !file) return;
+      svg.classList.toggle("is-focus", on);
+      const keep = new Set([file, ...(networkAdj.get(file) || [])]);
+      svg.querySelectorAll(".network-node").forEach((node) => {
+        node.classList.toggle("is-dim", on && !keep.has(node.dataset.file));
+      });
+      svg.querySelectorAll(".network-edge").forEach((edge) => {
+        const hit = edge.dataset.from === file || edge.dataset.to === file;
+        edge.classList.toggle("is-dim", on && !hit);
+      });
+      if (on) {
+        const degree = (networkAdj.get(file) || new Set()).size;
+        srStatus.textContent = `Network node: ${file}, ${degree} linked pages.`;
+      }
+    }
+
+    function networkBackToGrid(file) {
+      setNetwork(false);
+      selectByFile(file, true, { writeHash: "push" });
+      const card = grid.querySelector(`.card[data-file="${CSS.escape(file)}"]`);
+      card?.focus({ preventScroll: true });
+    }
+
+    function loadNetwork() {
+      networkLoading = true;
+      fetch("graph.json", { cache: "no-store" })
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .then((graph) => {
+          networkGraph = graph;
+          if (networkShown) renderNetwork();
+        })
+        .catch((error) => {
+          const note = document.createElement("p");
+          note.className = "network-error";
+          note.textContent = `Could not load the link graph: ${error.message}`;
+          networkStage.replaceChildren(note);
+          srStatus.textContent = "Network view unavailable: link graph failed to load.";
+        })
+        .finally(() => { networkLoading = false; });
+    }
+
+    function setNetwork(on) {
+      networkShown = on;
+      networkToggle.setAttribute("aria-pressed", String(on));
+      grid.hidden = on;
+      networkPane.hidden = !on;
+      if (on) {
+        noResults.hidden = true;
+        if (networkGraph) renderNetwork();
+        else if (!networkLoading) {
+          srStatus.textContent = "Network view loading.";
+          loadNetwork();
+        }
+      } else {
+        applyFilter();
+      }
+    }
+
+    // Pan with pointer drag, zoom with wheel around the cursor, all through
+    // the viewBox so nothing depends on CSS transforms or animation frames.
+    function wireNetworkPanZoom(svg) {
+      const parts = svg.dataset.homeView.split(" ").map(Number);
+      const view = { x: parts[0], y: parts[1], w: parts[2], h: parts[3] };
+      const apply = () => svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`);
+      const toSvg = (clientX, clientY) => {
+        const pt = svg.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        return pt.matrixTransform(svg.getScreenCTM().inverse());
+      };
+      svg.addEventListener("wheel", (event) => {
+        event.preventDefault();
+        const factor = event.deltaY > 0 ? 1.15 : 1 / 1.15;
+        const at = toSvg(event.clientX, event.clientY);
+        const next = Math.max(80, Math.min(parts[2] * 3, view.w * factor));
+        const scale = next / view.w;
+        view.x = at.x - (at.x - view.x) * scale;
+        view.y = at.y - (at.y - view.y) * scale;
+        view.w = next;
+        view.h = view.h * scale;
+        apply();
+      }, { passive: false });
+      let drag = null;
+      svg.addEventListener("pointerdown", (event) => {
+        if (event.target.closest(".network-node")) return;
+        drag = { x: event.clientX, y: event.clientY, vx: view.x, vy: view.y };
+        try { svg.setPointerCapture(event.pointerId); } catch { /* already released */ }
+        svg.classList.add("is-panning");
+      });
+      svg.addEventListener("pointermove", (event) => {
+        if (!drag) return;
+        const rect = svg.getBoundingClientRect();
+        const kx = view.w / rect.width;
+        const ky = view.h / rect.height;
+        view.x = drag.vx - (event.clientX - drag.x) * kx;
+        view.y = drag.vy - (event.clientY - drag.y) * ky;
+        apply();
+      });
+      const endDrag = () => { drag = null; svg.classList.remove("is-panning"); };
+      svg.addEventListener("pointerup", endDrag);
+      svg.addEventListener("pointercancel", endDrag);
+      svg.addEventListener("dblclick", (event) => {
+        if (event.target.closest(".network-node")) return;
+        view.x = parts[0]; view.y = parts[1]; view.w = parts[2]; view.h = parts[3];
+        apply();
+      });
+      svg.addEventListener("click", (event) => {
+        const node = event.target.closest(".network-node");
+        if (node) selectByFile(node.dataset.file, false, {});
+      });
+      svg.addEventListener("dblclick", (event) => {
+        const node = event.target.closest(".network-node");
+        if (node) networkBackToGrid(node.dataset.file);
+      });
+      svg.addEventListener("keydown", (event) => {
+        const node = event.target.closest(".network-node");
+        if (!node) return;
+        if (event.key === "Enter") {
+          event.preventDefault();
+          networkBackToGrid(node.dataset.file);
+        }
+      });
+      svg.addEventListener("mouseover", (event) => {
+        const node = event.target.closest(".network-node");
+        if (node) networkFocus(node.dataset.file, true);
+      });
+      svg.addEventListener("mouseout", (event) => {
+        const node = event.target.closest(".network-node");
+        if (node && !(event.relatedTarget && node.contains(event.relatedTarget))) {
+          networkFocus(node.dataset.file, false);
+        }
+      });
+      svg.addEventListener("focusin", (event) => {
+        const node = event.target.closest(".network-node");
+        if (node) networkFocus(node.dataset.file, true);
+      });
+      svg.addEventListener("focusout", (event) => {
+        const node = event.target.closest(".network-node");
+        if (node && !(event.relatedTarget && event.relatedTarget.closest && event.relatedTarget.closest(".network-node") === node)) {
+          networkFocus(node.dataset.file, false);
+        }
+      });
+    }
+
+    if (networkToggle) networkToggle.addEventListener("click", () => setNetwork(!networkShown));
 
     const statusFilter = document.querySelector("#gallery-status");
 
