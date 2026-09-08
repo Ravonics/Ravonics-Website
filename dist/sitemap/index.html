@@ -241,6 +241,24 @@
     .network-cta-more { display:block; width:100%; margin-top:8px; padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--muted); font:inherit; font-size:11px; font-weight:600; cursor:pointer; }
     .network-cta-more:hover { border-color:var(--accent); color:var(--accent); }
     .network-cta-more:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .network-path { margin:0 0 10px; padding:10px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+    .network-path-row { display:flex; flex-wrap:wrap; gap:8px 12px; margin:8px 0; }
+    .network-path-field { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:700; }
+    .network-path-field select { min-height:32px; max-width:min(300px,70vw); padding:5px 6px; border:1px solid var(--line); border-radius:6px; font:inherit; font-size:12px; font-weight:400; background:var(--paper); color:var(--ink); }
+    .network-path-field select:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .network-path-toggle { display:flex; align-items:center; gap:6px; margin:8px 0; font-size:12px; }
+    .network-path-toggle input { min-width:16px; min-height:16px; accent-color:var(--accent); }
+    .network-path-actions { display:flex; gap:8px; margin:8px 0 0; }
+    .network-path-result { margin:8px 0 0; }
+    .network-path-summary { margin:0; font-size:12px; }
+    .network-path-summary:focus { outline:none; }
+    .network-path-summary:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .network-path-steps { margin:8px 0 0; padding:0; list-style:none; display:flex; flex-direction:column; gap:4px; }
+    .network-path-step { display:flex; gap:8px; align-items:center; }
+    .network-path-num { flex:0 0 auto; min-width:18px; color:var(--muted); font-size:11px; font-weight:800; font-variant-numeric:tabular-nums; text-align:right; }
+    .network-path-hop { flex:0 0 auto; color:var(--muted); font-size:11px; }
+    .network-path-hop.is-chrome { color:#8a6d1c; font-weight:800; }
+    .network-edge.is-path { stroke:var(--accent); stroke-width:2; opacity:.9; }
     .network-node.is-leaf circle { fill:#fff; stroke:var(--leaf,#475569); stroke-width:2; }
     .network-leaf-tag { font-size:8px; fill:#66717d; }
     .network-node:focus { outline:none; }
@@ -405,6 +423,30 @@
             <h2 class="network-cta-head">Top inbound pages</h2>
             <ol class="network-cta-list" id="network-cta-list"></ol>
             <button class="network-cta-more" id="network-cta-more" type="button" aria-expanded="false">Show all</button>
+          </div>
+          <div class="network-path" id="network-path">
+            <h2 class="network-cta-head">Route finder</h2>
+            <p class="network-note">Shortest path over body-copy links between two captured pages. The route lights up in the topology, and every step previews its page.</p>
+            <div class="network-path-row">
+              <div class="network-path-field">
+                <label for="path-from">From</label>
+                <select id="path-from"></select>
+              </div>
+              <div class="network-path-field">
+                <label for="path-to">To</label>
+                <select id="path-to"></select>
+              </div>
+            </div>
+            <label class="network-path-toggle" for="path-chrome"><input type="checkbox" id="path-chrome"> Allow chrome hops (site nav and footer links, marked as weak links)</label>
+            <div class="network-path-actions">
+              <button class="fs-button" id="path-find" type="button">Find path</button>
+              <button class="fs-button" id="path-clear" type="button">Clear</button>
+            </div>
+            <p class="network-note" id="path-note"></p>
+            <div class="network-path-result" id="path-result" hidden>
+              <p class="network-note network-path-summary" id="path-summary" tabindex="-1"></p>
+              <ol class="network-path-steps" id="path-steps"></ol>
+            </div>
           </div>
           <div id="network-stage"><p class="loading">The link graph loads when this view opens.</p></div>
         </section>
@@ -912,6 +954,91 @@
     }
 // __NETWORK_LAYOUT_END__
 
+// __PATH_BFS_START__
+    // Pure route search: directed BFS over [from, to] edge pairs. Nodes are
+    // page file strings; edge kind is "content" or "chrome". DOM-free so it
+    // can run under node against a tiny fixture.
+    function pathBuildAdj(contentEdges, chromeEdges, allowChrome) {
+      const adj = new Map();
+      const touch = (file) => { if (!adj.has(file)) adj.set(file, new Map()); };
+      for (const [from, to] of contentEdges || []) {
+        if (from === to) continue;
+        touch(from); touch(to);
+        if (!adj.get(from).has(to)) adj.get(from).set(to, "content");
+      }
+      if (allowChrome) {
+        for (const [from, to] of chromeEdges || []) {
+          if (from === to) continue;
+          touch(from); touch(to);
+          if (!adj.get(from).has(to)) adj.get(from).set(to, "chrome");
+        }
+      }
+      return adj;
+    }
+
+    // Shortest directed path from `from` to `to`. Returns { kind: "same" }
+    // for a zero-hop query, { kind: "ok", steps, hops } with per-hop kinds,
+    // or { kind: "none" } when `to` is unreachable.
+    function pathFind(contentEdges, chromeEdges, allowChrome, from, to) {
+      if (from === to) return { kind: "same", steps: [from], hops: [] };
+      const adj = pathBuildAdj(contentEdges, chromeEdges, allowChrome);
+      if (!adj.has(from) || !adj.has(to)) return { kind: "none", steps: [], hops: [] };
+      const prev = new Map([[from, null]]);
+      const prevKind = new Map();
+      const queue = [from];
+      while (queue.length) {
+        const u = queue.shift();
+        if (u === to) break;
+        for (const [v, kind] of adj.get(u) || []) {
+          if (!prev.has(v)) { prev.set(v, u); prevKind.set(v, kind); queue.push(v); }
+        }
+      }
+      if (!prev.has(to)) return { kind: "none", steps: [], hops: [] };
+      const steps = [];
+      let cur = to;
+      while (cur !== null) { steps.push(cur); cur = prev.get(cur); }
+      steps.reverse();
+      const hops = [];
+      for (let i = 0; i + 1 < steps.length; i += 1) hops.push(adj.get(steps[i]).get(steps[i + 1]) || "content");
+      return { kind: "ok", steps, hops };
+    }
+
+    // Nearest hub to `to` by reverse-BFS hops over the active edge set.
+    // Tie-breaks on content indegree, then file name. Returns null when no
+    // candidate hub reaches `to`.
+    function pathNearestHub(contentEdges, chromeEdges, allowChrome, to, hubFiles, indeg) {
+      const radj = new Map();
+      const touch = (file) => { if (!radj.has(file)) radj.set(file, []); };
+      const feed = (edges) => {
+        for (const [from, target] of edges || []) {
+          if (from === target) continue;
+          touch(from); touch(target);
+          radj.get(target).push(from);
+        }
+      };
+      feed(contentEdges);
+      if (allowChrome) feed(chromeEdges);
+      const dist = new Map([[to, 0]]);
+      const queue = [to];
+      while (queue.length) {
+        const u = queue.shift();
+        for (const v of radj.get(u) || []) {
+          if (!dist.has(v)) { dist.set(v, dist.get(u) + 1); queue.push(v); }
+        }
+      }
+      let best = null;
+      for (const file of hubFiles || []) {
+        if (file === to || !dist.has(file)) continue;
+        const d = dist.get(file);
+        const ind = (indeg && indeg.get(file)) || 0;
+        if (!best || d < best.d || (d === best.d && (ind > best.ind || (ind === best.ind && file < best.file)))) {
+          best = { file, d, ind };
+        }
+      }
+      return best;
+    }
+// __PATH_BFS_END__
+
     const SVG_NS = "http://www.w3.org/2000/svg";
 
     function svgEl(name, attrs) {
@@ -929,6 +1056,7 @@
       const live = (networkGraph.nodes || []).filter((node) => !String(node.file || "").startsWith("src/"));
       networkLeafByFile = new Map(live.filter((node) => node.captured === false).map((node) => [node.file, node]));
       networkPinned = null;
+      networkPath = null;
       const layout = networkLayout(
         live.map((node) => ({ file: node.file, number: node.number, section: sectionOf({ file: node.file }) })),
         networkGraph.edges || []
@@ -1017,6 +1145,8 @@
       networkStage.replaceChildren(svg);
       wireNetworkPanZoom(svg);
       renderCtaStrip();
+      pathPopulate();
+      pathHideResult();
       srStatus.textContent = `Network view: ${live.length} pages${leafSuffix}, ${layout.links.length} links, ${layout.lanes.length} sections.`;
     }
 
@@ -1134,6 +1264,8 @@
     }
 
     function pinNetwork(file) {
+      pathClearHighlight();
+      pathHideResult();
       if (networkPinned === file) {
         networkFocus(file, false);
         networkPinned = null;
@@ -1151,6 +1283,218 @@
       networkPinned = null;
       paintCtaRows();
     }
+
+    // Route finder ("X to booking?"): shortest-path BFS over the same
+    // content edges the topology renders, with an opt-in chrome set. The
+    // pure search lives between the PATH_BFS markers above; everything below
+    // is DOM wiring that reuses the pin/dim highlight classes, srStatus, and
+    // selectByFile. No animation added, so reduced motion is safe.
+    let networkPath = null;
+    const PATH_FROM_DEFAULT = "index.html";
+    const PATH_TO_DEFAULT = "booking.html";
+
+    // Dropdown universe: captured pages only, matching the topology nodes.
+    // Leaves (captured === false) and src build sources stay out.
+    function pathUniverse() {
+      return new Set(
+        (networkGraph.nodes || [])
+          .filter((node) => node.captured !== false && !String(node.file || "").startsWith("src/"))
+          .map((node) => node.file)
+      );
+    }
+
+    function pathContentEdges(universe) {
+      const raw = (networkGraph.zones && Array.isArray(networkGraph.zones.content))
+        ? networkGraph.zones.content
+        : (networkGraph.edges || []);
+      return raw.filter(([from, to]) => universe.has(from) && universe.has(to));
+    }
+
+    function pathChromeEdges(universe) {
+      const raw = (networkGraph.zones && Array.isArray(networkGraph.zones.chrome))
+        ? networkGraph.zones.chrome
+        : [];
+      return raw.filter(([from, to]) => universe.has(from) && universe.has(to));
+    }
+
+    function pathContentIndegree(content) {
+      const indeg = new Map();
+      for (const [, to] of content) indeg.set(to, (indeg.get(to) || 0) + 1);
+      return indeg;
+    }
+
+    function pathPopulate() {
+      const fromSel = document.querySelector("#path-from");
+      const toSel = document.querySelector("#path-to");
+      const note = document.querySelector("#path-note");
+      if (!fromSel || !toSel || !networkGraph) return;
+      if (!fromSel.options.length) {
+        const universe = pathUniverse();
+        const files = [...universe].sort();
+        for (const file of files) {
+          fromSel.append(new Option(file, file));
+          toSel.append(new Option(file, file));
+        }
+        if (universe.has(PATH_FROM_DEFAULT)) fromSel.value = PATH_FROM_DEFAULT;
+        if (universe.has(PATH_TO_DEFAULT)) toSel.value = PATH_TO_DEFAULT;
+      }
+      if (note) {
+        const nodes = networkGraph.nodes || [];
+        const leaf = nodes.filter((node) => node.captured === false).length;
+        const src = nodes.filter((node) => String(node.file || "").startsWith("src/")).length;
+        note.textContent = `${leaf} linked pages without captures and ${src} src build sources are left out of both lists.`;
+      }
+    }
+
+    function pathHideResult() {
+      const result = document.querySelector("#path-result");
+      if (result) result.hidden = true;
+    }
+
+    function pathClearHighlight() {
+      networkPath = null;
+      const svg = networkStage.querySelector("svg.network-svg");
+      if (!svg) return;
+      svg.classList.remove("is-focus");
+      svg.querySelectorAll(".is-dim").forEach((el) => el.classList.remove("is-dim"));
+      svg.querySelectorAll(".is-path").forEach((el) => el.classList.remove("is-path"));
+    }
+
+    // Highlight through the existing pin/dim machinery: the svg gets
+    // is-focus, everything off the route gets is-dim, and route edges pick
+    // up the static is-path stroke on top.
+    function pathShowHighlight(steps) {
+      pathClearHighlight();
+      const svg = networkStage.querySelector("svg.network-svg");
+      if (!svg || !steps.length) return;
+      networkPath = { steps: [...steps] };
+      const inPath = new Set(steps);
+      const edgeKeys = new Set();
+      for (let i = 0; i + 1 < steps.length; i += 1) edgeKeys.add(`${steps[i]} -> ${steps[i + 1]}`);
+      svg.classList.add("is-focus");
+      svg.querySelectorAll(".network-node").forEach((node) => {
+        node.classList.toggle("is-dim", !inPath.has(node.dataset.file));
+      });
+      svg.querySelectorAll(".network-edge").forEach((edge) => {
+        const hit = edgeKeys.has(`${edge.dataset.from} -> ${edge.dataset.to}`);
+        edge.classList.toggle("is-path", hit);
+        edge.classList.toggle("is-dim", !hit);
+      });
+    }
+
+    function pathStepButton(file) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "mkt-chip";
+      button.textContent = file;
+      button.setAttribute("aria-label", `${file}. Activate to preview this page.`);
+      button.addEventListener("click", () => selectByFile(file, false, {}));
+      return button;
+    }
+
+    function runPathfinder() {
+      const fromSel = document.querySelector("#path-from");
+      const toSel = document.querySelector("#path-to");
+      const chromeToggle = document.querySelector("#path-chrome");
+      const result = document.querySelector("#path-result");
+      const summary = document.querySelector("#path-summary");
+      const stepsOl = document.querySelector("#path-steps");
+      if (!fromSel || !toSel || !result || !summary || !stepsOl || !networkGraph) return;
+      const from = fromSel.value;
+      const to = toSel.value;
+      const allowChrome = chromeToggle ? chromeToggle.checked === true : false;
+      const universe = pathUniverse();
+      const content = pathContentEdges(universe);
+      const chrome = pathChromeEdges(universe);
+      const mode = allowChrome ? "content or chrome" : "content";
+      clearNetworkPin();
+      stepsOl.replaceChildren();
+      if (!from || !to) {
+        pathClearHighlight();
+        summary.textContent = "Pick a From page and a To page, then Find path.";
+        result.hidden = false;
+        srStatus.textContent = "Route finder: pick both pages first.";
+        summary.focus({ preventScroll: true });
+        return;
+      }
+      if (from === to) {
+        pathShowHighlight([from]);
+        summary.textContent = `From and To are both ${from}, so the route is zero hops. Pick two different pages to route.`;
+        const item = document.createElement("li");
+        item.className = "network-path-step";
+        const num = document.createElement("span");
+        num.className = "network-path-num";
+        num.textContent = "1";
+        item.append(num, pathStepButton(from));
+        stepsOl.append(item);
+        result.hidden = false;
+        srStatus.textContent = `Route finder: from and to are both ${from}. Zero hops.`;
+        summary.focus({ preventScroll: true });
+        return;
+      }
+      const found = pathFind(content, chrome, allowChrome, from, to);
+      if (found.kind === "ok") {
+        pathShowHighlight(found.steps);
+        const hops = found.steps.length - 1;
+        const weak = found.hops.filter((kind) => kind === "chrome").length;
+        let text = `${hops} hop${hops === 1 ? "" : "s"} from ${from} to ${to} over ${mode} links.`;
+        if (weak) text += ` Includes ${weak} chrome hop${weak === 1 ? "" : "s"}, marked weak.`;
+        summary.textContent = text;
+        found.steps.forEach((file, index) => {
+          const item = document.createElement("li");
+          item.className = "network-path-step";
+          const num = document.createElement("span");
+          num.className = "network-path-num";
+          num.textContent = String(index + 1);
+          item.append(num, pathStepButton(file));
+          if (index + 1 < found.steps.length) {
+            const hop = document.createElement("span");
+            const isWeak = found.hops[index] === "chrome";
+            hop.className = isWeak ? "network-path-hop is-chrome" : "network-path-hop";
+            hop.textContent = isWeak ? "chrome, weak link" : "body link";
+            item.append(hop);
+          }
+          stepsOl.append(item);
+        });
+        result.hidden = false;
+        srStatus.textContent = `Route finder: ${text} Steps: ${found.steps.join(", ")}.`;
+        summary.focus({ preventScroll: true });
+        return;
+      }
+      pathClearHighlight();
+      const indeg = pathContentIndegree(content);
+      const hubs = [...universe]
+        .filter((file) => file !== to)
+        .sort((a, b) => ((indeg.get(b) || 0) - (indeg.get(a) || 0)) || (a < b ? -1 : 1))
+        .slice(0, 10);
+      const hub = pathNearestHub(content, chrome, allowChrome, to, hubs, indeg);
+      if (hub) {
+        summary.textContent = `No ${mode} path from ${from} to ${to}. Nearest hub to ${to}: ${hub.file} (${hub.ind} inbound body links, reaches ${to} in ${hub.d} hop${hub.d === 1 ? "" : "s"}). Link ${to} from that neighborhood.`;
+        srStatus.textContent = `Route finder: no ${mode} path from ${from} to ${to}. Nearest hub to ${to} is ${hub.file}.`;
+      } else {
+        summary.textContent = `No ${mode} path from ${from} to ${to}, and no linked hub reaches ${to}. Give ${to} its first inbound body link.`;
+        srStatus.textContent = `Route finder: no ${mode} path from ${from} to ${to}.`;
+      }
+      result.hidden = false;
+      summary.focus({ preventScroll: true });
+    }
+
+    function clearPathfinder() {
+      const universe = networkGraph ? pathUniverse() : new Set();
+      const fromSel = document.querySelector("#path-from");
+      const toSel = document.querySelector("#path-to");
+      if (fromSel && universe.has(PATH_FROM_DEFAULT)) fromSel.value = PATH_FROM_DEFAULT;
+      if (toSel && universe.has(PATH_TO_DEFAULT)) toSel.value = PATH_TO_DEFAULT;
+      clearNetworkPin();
+      pathClearHighlight();
+      pathHideResult();
+      srStatus.textContent = "Route finder cleared.";
+    }
+
+    const pathFindBtn = document.querySelector("#path-find");
+    if (pathFindBtn) pathFindBtn.addEventListener("click", runPathfinder);
+    const pathClearBtn = document.querySelector("#path-clear");
+    if (pathClearBtn) pathClearBtn.addEventListener("click", clearPathfinder);
 
     // Link-graph marketing view: KPIs, findings feed, and funnel strip, all
     // computed client-side from the shared graph promise. Zero extra
@@ -1682,7 +2026,7 @@
         }
       });
       svg.addEventListener("mouseover", (event) => {
-        if (networkPinned) return;
+        if (networkPinned || networkPath) return;
         const node = event.target.closest(".network-node");
         if (node) networkFocus(node.dataset.file, true);
       });
@@ -1690,11 +2034,12 @@
         const node = event.target.closest(".network-node");
         if (node && !(event.relatedTarget && node.contains(event.relatedTarget))) {
           if (networkPinned) networkFocus(networkPinned, true);
+          else if (networkPath) pathShowHighlight(networkPath.steps);
           else networkFocus(node.dataset.file, false);
         }
       });
       svg.addEventListener("focusin", (event) => {
-        if (networkPinned) return;
+        if (networkPinned || networkPath) return;
         const node = event.target.closest(".network-node");
         if (node) networkFocus(node.dataset.file, true);
       });
@@ -1702,6 +2047,7 @@
         const node = event.target.closest(".network-node");
         if (node && !(event.relatedTarget && event.relatedTarget.closest && event.relatedTarget.closest(".network-node") === node)) {
           if (networkPinned) networkFocus(networkPinned, true);
+          else if (networkPath) pathShowHighlight(networkPath.steps);
           else networkFocus(node.dataset.file, false);
         }
       });
@@ -2040,8 +2386,12 @@
       } else if (event.key === "Escape" && !helpPanel.hidden && !inField) {
         setHelp(false);
         helpButton.focus();
-      } else if (event.key === "Escape" && !inField && networkShown && networkPinned) {
+      } else if (event.key === "Escape" && !inField && networkShown && (networkPinned || networkPath)) {
         clearNetworkPin();
+        if (networkPath) {
+          pathClearHighlight();
+          srStatus.textContent = "Route highlight cleared.";
+        }
       }
     });
 
