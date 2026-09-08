@@ -136,10 +136,10 @@ try {
     await fs.copyFile(path.join(ROOT, file), path.join(staging, file));
   }
   // Durability: ship the committed screenshot gallery inside the published
-  // artifact so future publishes cannot silently drop /visual-sitemap/.
+  // artifact so future publishes cannot silently drop /sitemap/.
   // Narrow copy of this one directory only; the forbidden-entry check below
   // (CLAUDE.md, scripts, src, template, styles, dist, ...) stays intact.
-  await fs.cp(path.join(ROOT, 'dist', 'visual-sitemap'), path.join(staging, 'visual-sitemap'), {
+  await fs.cp(path.join(ROOT, 'dist', 'sitemap'), path.join(staging, 'sitemap'), {
     recursive: true
   });
 

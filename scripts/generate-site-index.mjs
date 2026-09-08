@@ -26,16 +26,18 @@ if (shouldWrite) {
 
 // Gallery layout assertion (2026-09-08): the split-pane viewer IS the gallery
 // index and the baked grid is grid.html. Fails loudly so a regen or hand edit
-// can never silently restore the retired compact.html layout.
-const galleryDir = path.join(ROOT, 'dist', 'visual-sitemap');
+// can never silently restore the retired compact.html layout or strip the
+// viewer controls (thumbnail slider, search, sort, keyboard help, lightbox).
+const galleryDir = path.join(ROOT, 'dist', 'sitemap');
 const galleryProblems = [];
-for (const [file, marker] of [
-  ['index.html', 'app-shell'],
-  ['grid.html', 'image-link']
+for (const [file, markers] of [
+  ['index.html', ['app-shell', 'thumb-size', 'gallery-search', 'gallery-sort', 'keys-help', 'lightbox']],
+  ['grid.html', ['image-link']]
 ]) {
   const candidate = path.join(galleryDir, file);
-  if (!fs.existsSync(candidate) || !fs.readFileSync(candidate, 'utf8').includes(marker)) {
-    galleryProblems.push(`${file} must contain the ${marker} marker`);
+  const content = fs.existsSync(candidate) ? fs.readFileSync(candidate, 'utf8') : '';
+  for (const marker of markers) {
+    if (!content.includes(marker)) galleryProblems.push(`${file} must contain the ${marker} marker`);
   }
 }
 if (fs.existsSync(path.join(galleryDir, 'compact.html'))) {

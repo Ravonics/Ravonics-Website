@@ -50,6 +50,60 @@ test.describe('published route contract', () => {
     }
   });
 
+  test('screenshot sitemap gallery is published at /sitemap/', async ({ page, request }) => {
+    for (const resource of ['/sitemap/', '/sitemap/grid.html']) {
+      const response = await request.get(resource);
+      expect(response.status(), resource).toBe(200);
+    }
+
+    await page.goto('/sitemap/', { waitUntil: 'load' });
+    await expect(page.locator('#thumb-size')).toBeVisible();
+    await expect(page.locator('#gallery-search')).toBeVisible();
+    await expect(page.locator('#gallery-sort')).toBeVisible();
+    await expect(page.locator('#keys-help')).toBeVisible();
+    await expect(page.locator('.card').first()).toBeVisible();
+
+    // Thumbnail-size slider changes the column count.
+    await page.locator('#thumb-size').evaluate((element) => {
+      const slider = element as HTMLInputElement;
+      slider.value = '8';
+      slider.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await expect(page.locator('#thumb-size-value')).toContainText('8 per row');
+    expect(
+      await page
+        .locator('#grid')
+        .evaluate((element) => (element as HTMLElement).style.getPropertyValue('--cols'))
+    ).toBe('8');
+
+    // Text search filters cards and reports a result count.
+    await page.locator('#gallery-search').fill('capabilities/ai.html');
+    await expect(page.locator('#result-count')).toContainText('1 of');
+    await expect(page.locator('.card:not([hidden])')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#result-count')).toBeEmpty();
+
+    // Sort control reorders cards; section grouping inserts headers.
+    await page.locator('#gallery-sort').selectOption('section');
+    await expect(page.locator('.section-head').first()).toBeVisible();
+    await page.locator('#gallery-sort').selectOption('number');
+
+    // URL-hash deep-linking selects the addressed card.
+    await page.goto('/sitemap/#page-02', { waitUntil: 'load' });
+    await expect(page.locator('.card.is-selected').first()).toHaveId('page-02');
+
+    // Fullscreen lightbox preview opens, steps, and dismisses.
+    await page.locator('#fs-open').click();
+    await expect(page.locator('#lightbox')).toBeVisible();
+    await expect(page.locator('#lightbox-caption')).toContainText('Page 02');
+    await page.locator('#lightbox-next').click();
+    await expect(page.locator('#lightbox-caption')).toContainText('Page 03');
+    await page.locator('#lightbox-prev').click();
+    await expect(page.locator('#lightbox-caption')).toContainText('Page 02');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#lightbox')).toBeHidden();
+  });
+
   test('publication mega menu is keyboard accessible', async ({ page }) => {
     await page.goto('/insights.html', { waitUntil: 'domcontentloaded' });
 

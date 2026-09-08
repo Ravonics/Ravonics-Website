@@ -85,31 +85,34 @@ export function collectLiveRoutes() {
     feed: page.feed
   }));
   // Static screenshot gallery shipped inside the published artifact (see the
-  // visual-sitemap copy step in build-site.mjs). Flagged editorial so the
+  // sitemap copy step in build-site.mjs). Flagged editorial so the
   // file-based quality checks are skipped, with feed:false so the gallery
   // never enters the insights RSS feed. Kind mirrors src/pages/sitemap.astro.
   // NOTE (2026-09-08): the split-pane viewer IS the gallery index
-  // (dist/visual-sitemap/index.html); the baked 4-column grid lives at
+  // (dist/sitemap/index.html); the baked 4-column grid lives at
   // grid.html. Do not reintroduce a compact.html entry — that URL is retired.
+  // Gallery lives at /sitemap/ (directory index). This coexists with the
+  // /sitemap.html route-graph page and /sitemap.xml: GitHub Pages serves a
+  // directory index and same-basename file routes independently.
   const galleryRoutes = [
     {
-      source: 'dist/visual-sitemap/index.html',
-      route: '/visual-sitemap/',
+      source: 'dist/sitemap/index.html',
+      route: '/sitemap/',
       kind: 'insight',
       title: 'Ravonics Visual Sitemap',
       description: 'Visual gallery sitemap of Ravonics public pages with screenshots.',
-      canonical: `${SITE_ORIGIN}/visual-sitemap/`,
+      canonical: `${SITE_ORIGIN}/sitemap/`,
       html: '',
       editorial: true,
       feed: false
     },
     {
-      source: 'dist/visual-sitemap/grid.html',
-      route: '/visual-sitemap/grid.html',
+      source: 'dist/sitemap/grid.html',
+      route: '/sitemap/grid.html',
       kind: 'insight',
       title: 'Ravonics Visual Sitemap – Grid',
       description: 'Static grid view of the Ravonics visual sitemap with screenshots.',
-      canonical: `${SITE_ORIGIN}/visual-sitemap/grid.html`,
+      canonical: `${SITE_ORIGIN}/sitemap/grid.html`,
       html: '',
       editorial: true,
       feed: false
