@@ -180,6 +180,38 @@
     .view-switch .view-seg[aria-selected="true"] { background:#eef1f4; color:var(--accent); }
     .view-switch .view-seg:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
     .view-seg-label { font-size:12px; font-weight:700; }
+    #marketing-pane { padding:6px 0 18px; }
+    #marketing-pane[hidden] { display:none; }
+    .mkt-kpis { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin:0 0 12px; padding:0; list-style:none; }
+    .mkt-kpi { padding:10px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+    .mkt-kpi-num { display:block; font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .mkt-kpi-label { display:block; margin-top:2px; font-size:12px; font-weight:700; }
+    .mkt-kpi-sub { display:block; margin-top:2px; color:var(--muted); font-size:11px; }
+    .mkt-kpi-note { display:block; margin-top:4px; color:var(--muted); font-size:10px; }
+    .mkt-cols { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:12px; }
+    @media(max-width:900px){ .mkt-cols{ grid-template-columns:minmax(0,1fr); } }
+    .mkt-panel { padding:10px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+    .mkt-findings { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+    .mkt-finding { padding:8px 10px; border:1px solid var(--line); border-radius:6px; }
+    .mkt-finding-title { margin:0; font-size:12px; font-weight:800; }
+    .mkt-finding-obs { margin:4px 0 0; font-size:12px; }
+    .mkt-finding-fix { margin:4px 0 0; font-size:12px; color:var(--muted); }
+    .mkt-chips { display:flex; flex-wrap:wrap; gap:4px; margin:6px 0 0; padding:0; list-style:none; }
+    .mkt-chip { padding:3px 8px; border:1px solid var(--line); border-radius:999px; background:#f8f9fa; color:var(--ink); font:inherit; font-size:11px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; cursor:pointer; }
+    .mkt-chip:hover { border-color:var(--accent); color:var(--accent); }
+    .mkt-chip:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .mkt-src-toggle { display:flex; align-items:center; gap:6px; margin:8px 0 0; font-size:12px; }
+    .mkt-bars { display:flex; flex-direction:column; gap:6px; margin:8px 0 0; padding:0; list-style:none; }
+    .mkt-bar-row { display:grid; grid-template-columns:86px minmax(0,1fr) 34px; gap:8px; align-items:center; font-size:11px; }
+    .mkt-bar-track { height:10px; border-radius:5px; background:#eef1f4; overflow:hidden; }
+    .mkt-bar-fill { display:block; height:100%; background:var(--accent); }
+    .mkt-bar-count { text-align:right; font-variant-numeric:tabular-nums; font-weight:800; }
+    .mkt-donut-wrap { display:flex; gap:12px; align-items:center; margin-top:8px; }
+    .mkt-donut { position:relative; flex:0 0 auto; width:110px; height:110px; border-radius:50%; background:#eef1f4; }
+    .mkt-donut-hole { position:absolute; inset:22px; border-radius:50%; background:var(--paper); display:grid; place-content:center; text-align:center; font-size:10px; font-weight:800; }
+    .mkt-legend { margin:0; padding:0; list-style:none; font-size:11px; display:flex; flex-direction:column; gap:3px; }
+    .mkt-legend b { font-variant-numeric:tabular-nums; }
+    .mkt-dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
     #network-pane { padding:6px 0 18px; }
     #network-pane[hidden], #grid[hidden] { display:none; }
     .network-note { margin:0 0 10px; color:var(--muted); font-size:12px; }
@@ -353,6 +385,7 @@
             <div class="view-switch" role="tablist" aria-label="View">
               <button class="help-button icon-button view-seg" id="grid-toggle" type="button" role="tab" aria-selected="true" aria-controls="grid" aria-label="Grid view" title="Grid view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="view-seg-label">Grid</span></button>
               <button class="help-button icon-button view-seg" id="network-toggle" type="button" role="tab" aria-selected="false" aria-pressed="false" aria-controls="network-pane" aria-label="Network topology view" title="Network topology view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 7.1l4.9-2.7M5.3 8.9l4.9 2.7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Network</span></button>
+              <button class="help-button icon-button view-seg" id="marketing-toggle" type="button" role="tab" aria-selected="false" aria-controls="marketing-pane" aria-label="Marketing view" title="Marketing view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5V8M6.5 13.5V5M11 13.5V2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="view-seg-label">Marketing</span></button>
             </div>
           </div>
           <div class="field">
@@ -374,6 +407,28 @@
             <button class="network-cta-more" id="network-cta-more" type="button" aria-expanded="false">Show all</button>
           </div>
           <div id="network-stage"><p class="loading">The link graph loads when this view opens.</p></div>
+        </section>
+        <section id="marketing-pane" hidden aria-label="Link-graph marketing">
+          <h2 class="network-cta-head">Link-graph marketing</h2>
+          <p class="network-note">Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.</p>
+          <ol class="mkt-kpis" id="mkt-kpis" aria-label="Marketing KPIs"><li class="mkt-kpi"><span class="mkt-kpi-num">…</span><span class="mkt-kpi-label">Loading</span></li></ol>
+          <div class="mkt-cols">
+            <div class="mkt-panel">
+              <h3 class="network-cta-head">Findings</h3>
+              <ol class="mkt-findings" id="mkt-findings"></ol>
+              <label class="mkt-src-toggle"><input type="checkbox" id="mkt-src-toggle"> Include 2 src build sources in orphan counts</label>
+            </div>
+            <div class="mkt-panel">
+              <h3 class="network-cta-head">Funnel</h3>
+              <p class="network-note" id="mkt-depth-note">Clicks from index.html over content edges.</p>
+              <ol class="mkt-bars" id="mkt-depth-bars"></ol>
+              <div class="mkt-donut-wrap">
+                <div class="mkt-donut" id="mkt-donut" role="img" aria-label="Booking reach donut"><div class="mkt-donut-hole" id="mkt-donut-hole"></div></div>
+                <ul class="mkt-legend" id="mkt-reach-legend"></ul>
+              </div>
+              <p class="network-note" id="mkt-reach-note">Steps to booking.html over content edges.</p>
+            </div>
+          </div>
         </section>
         <p class="no-results" id="no-results" hidden>No pages match this filter. Clear the search to see every page.</p>
       </main>
@@ -782,9 +837,12 @@
     // on every render and needs no motion gating of its own.
     const networkToggle = document.querySelector("#network-toggle");
     const gridToggle = document.querySelector("#grid-toggle");
+    const marketingToggle = document.querySelector("#marketing-toggle");
     const viewSwitch = document.querySelector(".view-switch");
     let currentView = "grid";
     const networkPane = document.querySelector("#network-pane");
+    const marketingPane = document.querySelector("#marketing-pane");
+    let graphPromise = null;
     const networkStage = document.querySelector("#network-stage");
     let networkGraph = null;
     let networkLoading = false;
@@ -1094,15 +1152,376 @@
       paintCtaRows();
     }
 
+    // Link-graph marketing view: KPIs, findings feed, and funnel strip, all
+    // computed client-side from the shared graph promise. Zero extra
+    // fetches, zero deps, no chart lib. Static visuals only, so reduced
+    // motion needs no extra gating.
+    let mktIncludeSrc = false;
+    const MKT_REACH_COLORS = ["#9d3026", "#1f6f8b", "#8a6d1c", "#66717d"];
+
+    function mktContentEdges() {
+      if (networkGraph.zones && Array.isArray(networkGraph.zones.content)) return networkGraph.zones.content;
+      return networkGraph.edges || [];
+    }
+
+    function mktLiveNodes() {
+      return (networkGraph.nodes || []).filter((node) => node.captured !== false);
+    }
+
+    function mktSectionOf(file) {
+      const slash = String(file).indexOf("/");
+      return slash === -1 ? "Top level" : String(file).slice(0, slash);
+    }
+
+    function mktDegrees() {
+      const indeg = new Map();
+      const outdeg = new Map();
+      for (const node of mktLiveNodes()) { indeg.set(node.file, 0); outdeg.set(node.file, 0); }
+      for (const [from, to] of mktContentEdges()) {
+        if (from === to || !indeg.has(to) || !outdeg.has(from)) continue;
+        indeg.set(to, indeg.get(to) + 1);
+        outdeg.set(from, outdeg.get(from) + 1);
+      }
+      return { indeg, outdeg };
+    }
+
+    function mktDistFrom(src) {
+      const adj = new Map();
+      for (const [from, to] of mktContentEdges()) {
+        if (from === to) continue;
+        if (!adj.has(from)) adj.set(from, []);
+        adj.get(from).push(to);
+      }
+      const dist = new Map([[src, 0]]);
+      const queue = [src];
+      while (queue.length) {
+        const u = queue.shift();
+        for (const v of adj.get(u) || []) {
+          if (!dist.has(v)) { dist.set(v, dist.get(u) + 1); queue.push(v); }
+        }
+      }
+      return dist;
+    }
+
+    function mktDistToBooking() {
+      const radj = new Map();
+      for (const [from, to] of mktContentEdges()) {
+        if (from === to) continue;
+        if (!radj.has(to)) radj.set(to, []);
+        radj.get(to).push(from);
+      }
+      const dist = new Map([["booking.html", 0]]);
+      const queue = ["booking.html"];
+      while (queue.length) {
+        const u = queue.shift();
+        for (const v of radj.get(u) || []) {
+          if (!dist.has(v)) { dist.set(v, dist.get(u) + 1); queue.push(v); }
+        }
+      }
+      return dist;
+    }
+
+    // Highest-authority same-section hub: highest content indegree in the
+    // orphan's section, excluding src build sources and itself.
+    function mktHubFor(file, indeg) {
+      const section = mktSectionOf(file);
+      let best = null;
+      let bestIn = -1;
+      for (const node of mktLiveNodes()) {
+        if (node.file === file || node.file.startsWith("src/")) continue;
+        if (mktSectionOf(node.file) !== section) continue;
+        const d = indeg.get(node.file) || 0;
+        if (d > bestIn || (d === bestIn && best !== null && node.file < best)) { best = node.file; bestIn = d; }
+      }
+      return best;
+    }
+
+    // Click-to-focus reuses the network pin/dim highlight path: switch to
+    // the topology view first (it renders synchronously from cached graph),
+    // then pin the file. Src build sources have no topology node, so their
+    // rows render as plain text with no focus button.
+    function mktFocusFile(file) {
+      setView("network");
+      pinNetwork(file);
+      const node = networkStage.querySelector(`.network-node[data-file="${CSS.escape(file)}"]`);
+      if (node) node.focus({ preventScroll: true });
+    }
+
+    function mktChip(file) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "mkt-chip";
+      button.textContent = file;
+      button.setAttribute("aria-label", `${file}. Activate to focus in topology.`);
+      button.addEventListener("click", () => mktFocusFile(file));
+      item.append(button);
+      return item;
+    }
+
+    function mktKpi(num, label, sub, note) {
+      const item = document.createElement("li");
+      item.className = "mkt-kpi";
+      const n = document.createElement("span");
+      n.className = "mkt-kpi-num";
+      n.textContent = String(num);
+      const l = document.createElement("span");
+      l.className = "mkt-kpi-label";
+      l.textContent = label;
+      item.append(n, l);
+      if (sub) {
+        const s = document.createElement("span");
+        s.className = "mkt-kpi-sub";
+        s.textContent = sub;
+        item.append(s);
+      }
+      if (note) {
+        const t = document.createElement("span");
+        t.className = "mkt-kpi-note";
+        t.textContent = note;
+        item.append(t);
+      }
+      return item;
+    }
+
+    function mktFinding(title, observed, fix, files, opts) {
+      const item = document.createElement("li");
+      item.className = "mkt-finding";
+      const h = document.createElement("p");
+      h.className = "mkt-finding-title";
+      h.textContent = title;
+      const o = document.createElement("p");
+      o.className = "mkt-finding-obs";
+      o.textContent = `Observed: ${observed}`;
+      const f = document.createElement("p");
+      f.className = "mkt-finding-fix";
+      f.textContent = `Fix: ${fix}`;
+      item.append(h, o, f);
+      if (files && files.length) {
+        const chips = document.createElement("ul");
+        chips.className = "mkt-chips";
+        for (const file of files) {
+          if (opts && opts.plain && opts.plain.has(file)) {
+            const plain = document.createElement("li");
+            plain.className = "mkt-chip";
+            plain.textContent = `${file} (build source)`;
+            chips.append(plain);
+          } else {
+            chips.append(mktChip(file));
+          }
+        }
+        item.append(chips);
+      }
+      if (opts && opts.suffix) {
+        const s = document.createElement("p");
+        s.className = "mkt-finding-fix";
+        s.textContent = opts.suffix;
+        item.append(s);
+      }
+      return item;
+    }
+
+    function renderMarketing() {
+      const kpis = document.querySelector("#mkt-kpis");
+      const findings = document.querySelector("#mkt-findings");
+      if (!kpis || !findings || !networkGraph) return;
+      const live = mktLiveNodes();
+      const marketing = live.filter((node) => !node.file.startsWith("src/"));
+      const edges = mktContentEdges();
+      const { indeg, outdeg } = mktDegrees();
+      const edgeSet = new Set(edges.map(([a, b]) => `${a} -> ${b}`));
+      const cta = networkGraph.cta || [];
+
+      const orphansAll = live.filter((node) => (indeg.get(node.file) || 0) === 0).map((node) => node.file).sort();
+      const orphansMkt = orphansAll.filter((file) => !file.startsWith("src/"));
+      const orphanFiles = mktIncludeSrc ? orphansAll : orphansMkt;
+      const orphanDenom = mktIncludeSrc ? live.length : marketing.length;
+
+      const distToBooking = mktDistToBooking();
+      let direct = 0;
+      let twoClick = 0;
+      let reach2 = 0;
+      for (const node of live) {
+        const d = distToBooking.get(node.file);
+        if (d === 1) direct += 1;
+        if (d === 2) twoClick += 1;
+        if (d !== undefined && d <= 2) reach2 += 1;
+      }
+      const directPct = live.length ? Math.round((direct / live.length) * 100) : 0;
+
+      kpis.replaceChildren(
+        mktKpi(live.length, "Pages", "numbered captures", "2 are src/* build sources"),
+        mktKpi(edges.length, "Content edges", "body-copy links", "chrome links excluded"),
+        mktKpi(orphanFiles.length, "Orphans", `of ${orphanDenom} pages, zero inbound body links`, mktIncludeSrc ? "src/* build sources included" : "excludes 2 src/* build sources"),
+        mktKpi(reach2, "Reach booking in 2 clicks", `of ${live.length} pages`, `${directPct}% direct (${direct} link booking in body)`),
+        mktKpi(cta.length, "CTAs tracked", "inbound targets", "content plus chrome indegree above zero")
+      );
+
+      const caps = live.filter((node) => node.file.startsWith("capabilities/")).map((node) => node.file).sort();
+      const capsNoBooking = caps.filter((file) => !edgeSet.has(`${file} -> booking.html`));
+
+      const contactRow = cta.find((row) => row.target === "contact.html");
+      const contactIn = contactRow ? contactRow.inContent : (indeg.get("contact.html") || 0);
+      const contactChrome = contactRow ? contactRow.inChrome : 0;
+
+      const distFromIndex = mktDistFrom("index.html");
+      const depth3 = live.filter((node) => distFromIndex.get(node.file) === 3).map((node) => node.file).sort();
+      const flagships = [...depth3].sort((a, b) => ((indeg.get(b) || 0) - (indeg.get(a) || 0)) || (a < b ? -1 : 1)).slice(0, 3);
+
+      const trustFiles = ["company/certifications.html", "privacy.html", "terms.html", "company/doing-business.html"];
+      const trustObs = trustFiles.map((file) => `${file.split("/").pop()} ${(indeg.get(file) || 0)}`).join(", ");
+
+      const blogOut = outdeg.get("insights/blog-single.html") || 0;
+      const blogIn = indeg.get("insights/blog-single.html") || 0;
+
+      const chromeIn = new Map();
+      for (const [from, to] of ((networkGraph.zones && networkGraph.zones.chrome) || [])) {
+        chromeIn.set(to, (chromeIn.get(to) || 0) + 1);
+      }
+      const navOnly = live
+        .filter((node) => !node.file.startsWith("src/") && (indeg.get(node.file) || 0) === 0 && (chromeIn.get(node.file) || 0) > 0)
+        .filter((node) => mktSectionOf(node.file) === "company" || mktSectionOf(node.file) === "industries")
+        .map((node) => node.file)
+        .sort();
+      const navCompany = navOnly.filter((file) => mktSectionOf(file) === "company").length;
+      const navInd = navOnly.filter((file) => mktSectionOf(file) === "industries").length;
+
+      findings.replaceChildren(
+        mktFinding(
+          "Capabilities pages never link booking in body",
+          `${capsNoBooking.length} of ${caps.length} capabilities pages link booking zero times in body copy.`,
+          "Add one body-copy booking link per capabilities page.",
+          capsNoBooking
+        ),
+        mktFinding(
+          "Orphans need inbound body links",
+          `${orphanFiles.length} of ${orphanDenom} pages have zero inbound body links.`,
+          "Add one body-copy link per orphan from its highest-authority same-section hub.",
+          orphanFiles,
+          {
+            plain: new Set(orphansAll.filter((file) => file.startsWith("src/"))),
+            suffix: mktIncludeSrc
+              ? "src/* rows are build sources, not marketing orphans."
+              : orphanFiles.map((file) => `${file}: link from ${mktHubFor(file, indeg) || "hub"}`).join("; ") + ". src/* build sources hidden by toggle."
+          }
+        ),
+        mktFinding(
+          "Contact converts on chrome alone",
+          `contact.html has ${contactIn} content vs ${contactChrome} chrome inbound links.`,
+          "Add body-copy paths to contact, or consolidate contact into booking.",
+          ["contact.html"]
+        ),
+        mktFinding(
+          "Depth-3 articles sit far from index",
+          `${depth3.length} articles sit 3 clicks from index.html over content edges.`,
+          `Promote 2-3 flagships to depth 1 with index or hub body links. Suggested: ${flagships.join(", ") || "none"}.`,
+          depth3
+        ),
+        mktFinding(
+          "Trust pages invisible in body copy",
+          `Inbound body links: ${trustObs}.`,
+          "Link trust pages from body copy on high-authority hubs.",
+          trustFiles
+        ),
+        mktFinding(
+          "Blog single fans out with nothing pointing back",
+          `insights/blog-single.html has ${blogOut} outbound vs ${blogIn} inbound body links.`,
+          "Wire 2-3 inbound body links, or noindex the page.",
+          ["insights/blog-single.html"]
+        ),
+        mktFinding(
+          "Company and Industries pages ride nav chrome alone",
+          `${navOnly.length} pages (${navCompany} Company, ${navInd} Industries) have zero body inbound with full nav chrome.`,
+          "Add same-section hub body links so these pages convert beyond nav.",
+          navOnly
+        )
+      );
+
+      const depthBuckets = [
+        ["0 (index)", live.filter((node) => distFromIndex.get(node.file) === 0).length],
+        ["1 click", live.filter((node) => distFromIndex.get(node.file) === 1).length],
+        ["2 clicks", live.filter((node) => distFromIndex.get(node.file) === 2).length],
+        ["3 clicks", live.filter((node) => distFromIndex.get(node.file) === 3).length],
+        ["Unreached", live.filter((node) => !distFromIndex.has(node.file)).length]
+      ];
+      const depthList = document.querySelector("#mkt-depth-bars");
+      if (depthList) {
+        depthList.replaceChildren();
+        const max = Math.max(1, ...depthBuckets.map(([, n]) => n));
+        for (const [label, count] of depthBuckets) {
+          const row = document.createElement("li");
+          row.className = "mkt-bar-row";
+          const name = document.createElement("span");
+          name.textContent = label;
+          const track = document.createElement("span");
+          track.className = "mkt-bar-track";
+          const fill = document.createElement("span");
+          fill.className = "mkt-bar-fill";
+          fill.style.width = `${Math.round((count / max) * 100)}%`;
+          track.append(fill);
+          const num = document.createElement("span");
+          num.className = "mkt-bar-count";
+          num.textContent = String(count);
+          row.append(name, track, num);
+          depthList.append(row);
+        }
+      }
+      const depthNote = document.querySelector("#mkt-depth-note");
+      if (depthNote) depthNote.textContent = `Clicks from index.html over content edges, ${live.length} pages.`;
+
+      const others = live.filter((node) => node.file !== "booking.html");
+      const buckets = [
+        ["Direct", others.filter((node) => distToBooking.get(node.file) === 1).length],
+        ["2-click", others.filter((node) => distToBooking.get(node.file) === 2).length],
+        ["3 plus", others.filter((node) => { const d = distToBooking.get(node.file); return d !== undefined && d >= 3; }).length],
+        ["Never", others.filter((node) => !distToBooking.has(node.file)).length]
+      ];
+      const donut = document.querySelector("#mkt-donut");
+      const hole = document.querySelector("#mkt-donut-hole");
+      const legend = document.querySelector("#mkt-reach-legend");
+      if (donut && hole && legend) {
+        const total = Math.max(1, others.length);
+        let acc = 0;
+        const stops = [];
+        buckets.forEach(([label, count], i) => {
+          if (count <= 0) return;
+          const start = (acc / total) * 100;
+          acc += count;
+          const end = (acc / total) * 100;
+          stops.push(`${MKT_REACH_COLORS[i]} ${start.toFixed(1)}% ${end.toFixed(1)}%`);
+        });
+        donut.style.background = stops.length ? `conic-gradient(${stops.join(", ")})` : "#eef1f4";
+        donut.setAttribute("aria-label", `Booking reach: ${buckets.map(([label, count]) => `${label} ${count}`).join(", ")}. Booking page excluded, ${others.length} pages shown.`);
+        hole.textContent = `${direct + twoClick} of ${others.length} in 2`;
+        legend.replaceChildren();
+        buckets.forEach(([label, count], i) => {
+          const row = document.createElement("li");
+          const dot = document.createElement("span");
+          dot.className = "mkt-dot";
+          dot.style.background = MKT_REACH_COLORS[i];
+          const text = document.createElement("span");
+          const b = document.createElement("b");
+          b.textContent = String(count);
+          text.append(b, ` ${label}`);
+          row.append(dot, text);
+          legend.append(row);
+        });
+      }
+      const reachNote = document.querySelector("#mkt-reach-note");
+      if (reachNote) reachNote.textContent = "Steps to booking.html over content edges. Booking page excluded.";
+
+      srStatus.textContent = `Marketing view: ${live.length} pages, ${edges.length} content edges, ${orphansMkt.length} marketing orphans, ${findings.children.length} findings.`;
+    }
+
+    const mktSrcToggle = document.querySelector("#mkt-src-toggle");
+    if (mktSrcToggle) mktSrcToggle.addEventListener("change", () => {
+      mktIncludeSrc = mktSrcToggle.checked;
+      if (networkGraph && currentView === "marketing") renderMarketing();
+    });
+
     function loadNetwork() {
-      networkLoading = true;
-      fetch("graph.json", { cache: "no-store" })
-        .then((response) => {
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
-          return response.json();
-        })
-        .then((graph) => {
-          networkGraph = graph;
+      ensureGraph()
+        .then(() => {
           if (networkShown) renderNetwork();
         })
         .catch((error) => {
@@ -1111,34 +1530,80 @@
           note.textContent = `Could not load the link graph: ${error.message}`;
           networkStage.replaceChildren(note);
           srStatus.textContent = "Network view unavailable: link graph failed to load.";
-        })
-        .finally(() => { networkLoading = false; });
+        });
     }
 
-    // Segmented view switch: Grid and Network share one tablist. Selecting
-    // Grid is the toggle-back path. Extensible: future views add a tab plus
-    // a branch in setView, with no change to the lazy-load promise below.
+    function loadMarketing() {
+      ensureGraph()
+        .then(() => {
+          if (currentView === "marketing") renderMarketing();
+        })
+        .catch((error) => {
+          const list = document.querySelector("#mkt-kpis");
+          if (list) list.replaceChildren(Object.assign(document.createElement("li"), { className: "mkt-kpi", textContent: `Could not load the link graph: ${error.message}` }));
+          srStatus.textContent = "Marketing view unavailable: link graph failed to load.";
+        });
+    }
+
+    // Segmented view switch: Grid, Network, and Marketing share one
+    // tablist. Selecting Grid is the toggle-back path. All three views reuse
+    // one lazy graph promise, so graph.json fetches at most once, on the
+    // first visit to Network or Marketing. Grid never fetches.
     function syncViewTabs() {
       if (gridToggle) gridToggle.setAttribute("aria-selected", String(currentView === "grid"));
       if (networkToggle) {
         networkToggle.setAttribute("aria-selected", String(currentView === "network"));
         networkToggle.setAttribute("aria-pressed", String(currentView === "network"));
       }
+      if (marketingToggle) marketingToggle.setAttribute("aria-selected", String(currentView === "marketing"));
+    }
+
+    // Shared lazy load: Network and Marketing both resolve the link graph
+    // through here. Concurrent callers share the in-flight promise, so the
+    // second view pays zero extra fetches.
+    function ensureGraph() {
+      if (networkGraph) return Promise.resolve(networkGraph);
+      if (graphPromise) return graphPromise;
+      networkLoading = true;
+      graphPromise = fetch("graph.json", { cache: "no-store" })
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .then((graph) => {
+          networkGraph = graph;
+          return graph;
+        })
+        .catch((error) => {
+          graphPromise = null;
+          throw error;
+        })
+        .finally(() => { networkLoading = false; });
+      return graphPromise;
     }
 
     function setView(view) {
       currentView = view;
       const net = view === "network";
+      const mkt = view === "marketing";
       networkShown = net;
       syncViewTabs();
-      grid.hidden = net;
+      grid.hidden = net || mkt;
       networkPane.hidden = !net;
+      if (marketingPane) marketingPane.hidden = !mkt;
       if (net) {
         noResults.hidden = true;
         if (networkGraph) renderNetwork();
-        else if (!networkLoading) {
+        else {
           srStatus.textContent = "Network view loading.";
           loadNetwork();
+        }
+      } else if (mkt) {
+        noResults.hidden = true;
+        if (networkGraph) renderMarketing();
+        else {
+          srStatus.textContent = "Marketing view loading.";
+          loadMarketing();
         }
       } else {
         applyFilter();
@@ -1244,9 +1709,10 @@
 
     if (gridToggle) gridToggle.addEventListener("click", () => setView("grid"));
     if (networkToggle) networkToggle.addEventListener("click", () => setView(currentView === "network" ? "grid" : "network"));
+    if (marketingToggle) marketingToggle.addEventListener("click", () => setView(currentView === "marketing" ? "grid" : "marketing"));
     syncViewTabs();
     if (viewSwitch) viewSwitch.addEventListener("keydown", (event) => {
-      const tabs = [gridToggle, networkToggle].filter(Boolean);
+      const tabs = [gridToggle, networkToggle, marketingToggle].filter(Boolean);
       const at = tabs.indexOf(document.activeElement);
       if (at === -1) return;
       let next = null;
