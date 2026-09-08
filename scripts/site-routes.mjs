@@ -84,7 +84,37 @@ export function collectLiveRoutes() {
     editorial: true,
     feed: page.feed
   }));
-  return [...legacyRoutes, ...editorialRoutes].sort((left, right) => left.route.localeCompare(right.route));
+  // Static screenshot gallery shipped inside the published artifact (see the
+  // visual-sitemap copy step in build-site.mjs). Flagged editorial so the
+  // file-based quality checks are skipped, with feed:false so the gallery
+  // never enters the insights RSS feed. Kind mirrors src/pages/sitemap.astro.
+  const galleryRoutes = [
+    {
+      source: 'dist/visual-sitemap/index.html',
+      route: '/visual-sitemap/',
+      kind: 'insight',
+      title: 'Ravonics Visual Sitemap',
+      description: 'Visual gallery sitemap of Ravonics public pages with screenshots.',
+      canonical: `${SITE_ORIGIN}/visual-sitemap/`,
+      html: '',
+      editorial: true,
+      feed: false
+    },
+    {
+      source: 'dist/visual-sitemap/compact.html',
+      route: '/visual-sitemap/compact.html',
+      kind: 'insight',
+      title: 'Ravonics Compact Visual Sitemap',
+      description: 'Interactive compact visual sitemap of Ravonics public pages.',
+      canonical: `${SITE_ORIGIN}/visual-sitemap/compact.html`,
+      html: '',
+      editorial: true,
+      feed: false
+    }
+  ];
+  return [...legacyRoutes, ...editorialRoutes, ...galleryRoutes].sort((left, right) =>
+    left.route.localeCompare(right.route)
+  );
 }
 
 export function xmlEscape(value) {

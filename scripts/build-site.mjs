@@ -135,6 +135,13 @@ try {
   ]) {
     await fs.copyFile(path.join(ROOT, file), path.join(staging, file));
   }
+  // Durability: ship the committed screenshot gallery inside the published
+  // artifact so future publishes cannot silently drop /visual-sitemap/.
+  // Narrow copy of this one directory only; the forbidden-entry check below
+  // (CLAUDE.md, scripts, src, template, styles, dist, ...) stays intact.
+  await fs.cp(path.join(ROOT, 'dist', 'visual-sitemap'), path.join(staging, 'visual-sitemap'), {
+    recursive: true
+  });
 
   // Public form endpoints contain no secrets. The publish script injects the
   // same proxy-only contract into the generated pages as the existing release
