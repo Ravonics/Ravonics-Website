@@ -1652,14 +1652,6 @@ const staticRoutes = [
     feed: false
   },
   {
-    route: '/sitemap.html',
-    kind: 'insight',
-    title: 'Visual sitemap | Ravonics Publication',
-    description:
-      'A visual table of contents for capabilities, solutions, desks, reports, and conversion paths.',
-    feed: false
-  },
-  {
     route: '/briefs/access.html',
     kind: 'conversion',
     title: 'Briefs access | Ravonics Publication',

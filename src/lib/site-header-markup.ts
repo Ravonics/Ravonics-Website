@@ -34,7 +34,7 @@ export function createSiteHeaderMarkup(route = '/'): string {
                   <p class="rv-mega-eyebrow">Mission systems</p>
                   <h2>Engineering depth for the hard parts of the mission.</h2>
                   <p>Ten capability domains connect applied research to deployable, compliant systems.</p>
-                  <a class="rv-mega-feature" href="/sitemap.html">View the full capability map <span aria-hidden="true">↗</span></a>
+                  <a class="rv-mega-feature" href="/sitemap/">View the full capability map <span aria-hidden="true">↗</span></a>
                 </div>
                 <div class="rv-mega-groups">
                   <section class="rv-mega-group" aria-labelledby="rv-cap-intelligence">
@@ -93,7 +93,7 @@ export function createSiteHeaderMarkup(route = '/'): string {
                       <li><a class="rv-mega-link" href="/topics.html"><span class="rv-mega-link-meta">Eight desks</span><span>Topic map</span></a></li>
                       <li><a class="rv-mega-link" href="/reports.html"><span class="rv-mega-link-meta">Eight editions</span><span>Research reports</span></a></li>
                       <li><a class="rv-mega-link" href="/briefs/access.html"><span class="rv-mega-link-meta">Download</span><span>Brief access</span></a></li>
-                      <li><a class="rv-mega-link" href="/sitemap.html"><span class="rv-mega-link-meta">Every route</span><span>Visual sitemap</span></a></li>
+                      <li><a class="rv-mega-link" href="/sitemap/"><span class="rv-mega-link-meta">Every route</span><span>Visual sitemap</span></a></li>
                     </ul>
                   </section>
                   <section class="rv-mega-group" aria-labelledby="rv-insights-desks">

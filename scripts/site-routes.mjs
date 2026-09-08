@@ -89,10 +89,14 @@ export function collectLiveRoutes() {
   // file-based quality checks are skipped, with feed:false so the gallery
   // never enters the insights RSS feed. Kind mirrors src/pages/sitemap.astro.
   // NOTE (2026-09-08): the split-pane viewer IS the gallery index
-  // (dist/sitemap/index.html); the baked 4-column grid lives at
-  // grid.html. Do not reintroduce a compact.html entry — that URL is retired.
-  // Gallery lives at /sitemap/ (directory index). This coexists with the
-  // /sitemap.html route-graph page and /sitemap.xml: GitHub Pages serves a
+  // (dist/sitemap/index.html) and the sole preferred gallery URL in
+  // sitemap.xml. The baked 4-column grid (dist/sitemap/grid.html) still ships
+  // and stays linked from the viewer, but carries no sitemap.xml loc: its
+  // canonical consolidates to /sitemap/. Do not reintroduce a compact.html
+  // entry — that URL is retired.
+  // Gallery lives at /sitemap/ (directory index). The legacy /sitemap.html
+  // route-graph page is now a redirect stub to /sitemap/ and is intentionally
+  // absent from the route ledger and /sitemap.xml: GitHub Pages serves a
   // directory index and same-basename file routes independently.
   const galleryRoutes = [
     {
@@ -102,17 +106,6 @@ export function collectLiveRoutes() {
       title: 'Ravonics Visual Sitemap',
       description: 'Visual gallery sitemap of Ravonics public pages with screenshots.',
       canonical: `${SITE_ORIGIN}/sitemap/`,
-      html: '',
-      editorial: true,
-      feed: false
-    },
-    {
-      source: 'dist/sitemap/grid.html',
-      route: '/sitemap/grid.html',
-      kind: 'insight',
-      title: 'Ravonics Visual Sitemap – Grid',
-      description: 'Static grid view of the Ravonics visual sitemap with screenshots.',
-      canonical: `${SITE_ORIGIN}/sitemap/grid.html`,
       html: '',
       editorial: true,
       feed: false

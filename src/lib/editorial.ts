@@ -108,7 +108,7 @@ export function getEditorialNavItems(): Array<{ label: string; route: string }> 
     ...editorialDesks.map((desk) => ({ label: desk.label, route: `/topics/${desk.slug}.html` })),
     { label: 'Authors and reviewers', route: '/authors.html' },
     { label: 'Methodology', route: '/methodology.html' },
-    { label: 'Visual sitemap', route: '/sitemap.html' },
+    { label: 'Visual sitemap', route: '/sitemap/' },
     { label: 'Brief access', route: '/briefs/access.html' }
   ];
 }
