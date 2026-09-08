@@ -129,6 +129,8 @@
     .crumbs [aria-current="page"] { color:var(--muted); font-weight:400; }
     .toolbar { position:sticky; top:0; z-index:5; backdrop-filter:blur(8px); background:rgba(248,249,250,.92); }
     .content > .toolbar { position:sticky; top:0; z-index:5; margin:0; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:6px clamp(20px,4vw,54px); background:rgba(248,249,250,.96); }
+    .content > .toolbar > img { height:16px; width:auto; flex:0 0 auto; align-self:center; margin:0 4px 0 0; }
+    @media(max-width:1600px){ .content > .toolbar .view-seg-label { display:none; } }
     .content .card { scroll-margin-top:70px; }
     .card { transition:border-color .16s ease, box-shadow .16s ease, transform .16s ease, opacity .18s ease; }
     .card:hover { transform:translateY(-2px); box-shadow:0 6px 18px #1c273122; }
@@ -548,6 +550,7 @@
         <div class="summary" id="summary"></div>
       </header>
       <div class="toolbar">
+        <img src="/images/logo/logo.svg" alt="Ravonics" width="1829" height="296">
         <div class="field">
           <label class="sr-only" for="gallery-sort">Sort pages</label>
           <select id="gallery-sort" aria-label="Sort pages" title="Sort pages">
