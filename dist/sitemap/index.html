@@ -305,7 +305,7 @@
             <button class="help-button" id="keys-help" aria-expanded="false" aria-controls="keys-panel">Keyboard shortcuts (?)</button>
           </div>
           <div class="help-panel" id="keys-panel" hidden>
-            <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, <kbd>F</kbd> fullscreen preview, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears search, <kbd>?</kbd> toggles this panel.</span>
+            <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, double-click or <kbd>F</kbd> inspection view, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears search, <kbd>?</kbd> toggles this panel.</span>
           </div>
         </div>
         <p>Prefer a static overview? Open the <a href="grid.html">grid view</a>. See also the <a href="/sitemap/grid.html">static grid listing</a>.</p>
@@ -323,7 +323,7 @@
           <h2 class="preview-name" id="preview-name">Select a page</h2>
           <p class="preview-title" id="preview-title"></p>
           <p class="preview-help">Click or focus a thumbnail. Click the large preview to open the full capture.</p>
-          <p class="preview-actions"><button class="fs-button" id="fs-open" type="button">View fullscreen</button> <button class="fs-button" id="copy-link" type="button">Copy link</button> <button class="fs-button max-button" id="preview-max" type="button" aria-expanded="false" aria-controls="preview-pane" aria-label="Maximize preview"><svg class="icon-expand" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7 1h4v4M11 1L7.5 4.5M5 11H1V7M1 11l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-restore" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" hidden><path d="M4 1H1v3M1 1l3 3M8 11h3V8M11 11L8 8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> <span class="max-label">Maximize</span></button> <span class="copy-ok" id="copy-ok" role="status" hidden>Copied</span></p>
+          <p class="preview-actions"><button class="fs-button" id="copy-link" type="button">Copy link</button> <button class="fs-button max-button" id="preview-max" type="button" aria-expanded="false" aria-controls="preview-pane" aria-label="Maximize preview"><svg class="icon-expand" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7 1h4v4M11 1L7.5 4.5M5 11H1V7M1 11l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-restore" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" hidden><path d="M4 1H1v3M1 1l3 3M8 11h3V8M11 11L8 8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> <span class="max-label">Maximize</span></button> <span class="copy-ok" id="copy-ok" role="status" hidden>Copied</span></p>
           <ul class="recents" id="recents" aria-label="Recently viewed pages"></ul>
         </div>
         <div class="preview-scroll"><a class="preview-link" id="preview-link" target="_blank" rel="noopener"><img class="preview-image viewer-fade" id="preview-image" decoding="async" alt=""></a></div>
@@ -384,7 +384,6 @@
     const helpPanel = document.querySelector("#keys-panel");
     const noResults = document.querySelector("#no-results");
     const srStatus = document.querySelector("#sr-status");
-    const fsOpen = document.querySelector("#fs-open");
     const copyLink = document.querySelector("#copy-link");
     const copyOk = document.querySelector("#copy-ok");
     const recentsRail = document.querySelector("#recents");
@@ -679,7 +678,6 @@
         previewImage.classList.remove("is-swapping");
       };
       previewImage.onerror = () => previewImage.classList.remove("is-swapping");
-      fsOpen.disabled = !entry.image;
       copyLink.disabled = false;
       if (hashMode !== "none") writeHash(number, hashMode === "push");
       if (announce) srStatus.textContent = `Page ${number}: ${entry.file}`;
@@ -1108,7 +1106,6 @@
       showLightbox(next);
     }
 
-    fsOpen.addEventListener("click", () => { if (selectedEntry) openLightbox(selectedEntry); });
     lightboxPrev.addEventListener("click", () => stepLightbox(-1));
     lightboxNext.addEventListener("click", () => stepLightbox(1));
     lightboxClose.addEventListener("click", () => lightbox.close());
