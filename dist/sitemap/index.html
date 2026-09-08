@@ -11,11 +11,31 @@
   {"@context":"https://schema.org","@type":"WebPage","name":"Ravonics Visual Sitemap","description":"Visual gallery sitemap of Ravonics public pages with screenshots.","url":"https://ravonics.com/sitemap/"}
   </script>
   <style>
-    :root { color-scheme: light; --ink:#17212b; --muted:#66717d; --line:#cbd1d8; --paper:#fff; --accent:#9d3026; --left-width:80%; --right-width:20%; }
+    :root { color-scheme: light; --ink:#17212b; --muted:#66717d; --line:#cbd1d8; --paper:#fff; --accent:#9d3026; --sidebar-width:280px; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; overflow:hidden; background:#eef1f4; color:var(--ink); font:14px/1.45 system-ui,sans-serif; }
-    .app-shell { display:grid; grid-template-columns:var(--left-width) 6px var(--right-width); width:100%; height:100vh; overflow:hidden; }
+    .app-shell { display:grid; grid-template-columns:var(--sidebar-width) minmax(0,1fr) 6px clamp(260px,22vw,420px); width:100%; height:100vh; overflow:hidden; }
+    body.sidebar-collapsed .app-shell { grid-template-columns:minmax(0,1fr) 6px clamp(260px,22vw,420px); }
+    body.sidebar-collapsed .sidebar { display:none; }
+    .sidebar { min-width:0; height:100vh; overflow-y:auto; background:#f8f9fa; border-right:1px solid var(--line); }
+    .sidebar-search { position:sticky; top:0; z-index:3; padding:14px 16px 12px; background:#f8f9fa; border-bottom:1px solid var(--line); }
+    .sidebar-search .field { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:650; }
+    .sidebar-search .field label { font-size:12px; font-weight:700; }
+    .sidebar-search input[type="search"] { width:100%; padding:7px 10px; border:1px solid var(--line); border-radius:6px; font:inherit; font-weight:400; background:var(--paper); color:var(--ink); }
+    .sidebar-search :focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .sidebar-search .result-count { margin:8px 0 0; }
+    .sidebar .directory-wrap { max-height:none; overflow:visible; padding:14px 16px 22px; background:transparent; border-bottom:0; }
+    .sidebar .directory { grid-template-columns:minmax(0,1fr); }
+    .sidebar .directory a { overflow-wrap:anywhere; }
+    .directory li.is-active a { color:var(--accent); font-weight:800; text-decoration:underline; }
+    .sidebar-edge { display:none; position:fixed; left:0; top:50%; transform:translateY(-50%); z-index:30; width:22px; height:104px; padding:0; border:1px solid var(--line); border-left:0; border-radius:0 8px 8px 0; background:var(--paper); color:var(--muted); font-size:14px; font-weight:800; cursor:pointer; }
+    body.sidebar-collapsed .sidebar-edge { display:block; }
+    .sidebar-edge:hover { color:var(--accent); border-color:var(--accent); }
+    .sidebar-edge:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .max-button svg { vertical-align:-2px; }
+    .preview-shell.is-max { position:fixed; inset:0; z-index:50; height:100vh; height:100dvh; padding:4vh 4vw; overflow-y:auto; background:rgba(16,22,29,.72); border-left:0; }
+    .preview-shell.is-max .preview { max-width:1200px; margin:0 auto; height:calc(100dvh - 8vh); }
     .content { min-width:0; height:100vh; overflow-y:auto; }
     header { padding:24px clamp(20px,4vw,54px) 20px; background:var(--paper); border-bottom:1px solid var(--line); }
     h1 { margin:0 0 5px; font:500 clamp(27px,3.2vw,40px)/1.1 Georgia,serif; }
@@ -44,7 +64,7 @@
     .dir-head { grid-column:1/-1; margin-top:8px; font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); list-style:none; }
     .dir-head:first-child { margin-top:0; }
     main { min-width:0; padding:18px 10px 50px clamp(20px,4vw,54px); }
-    .grid { display:grid; grid-template-columns:repeat(var(--cols,16),minmax(0,1fr)); align-items:start; gap:5px; }
+    .grid { display:grid; grid-template-columns:repeat(var(--cols,10),minmax(0,1fr)); align-items:start; gap:5px; }
     .section-head { grid-column:1/-1; margin:14px 0 2px; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
     .card { position:relative; min-width:0; overflow:hidden; background:var(--paper); border:1px solid var(--line); border-radius:3px; scroll-margin-top:12px; cursor:zoom-in; }
     .card:hover,.card:focus-visible { border-color:var(--accent); outline:2px solid var(--accent); outline-offset:1px; }
@@ -150,62 +170,20 @@
       .card img.is-sharp { transition:none; }
       html { scroll-behavior:auto; }
     }
-    @media(max-width:1400px){.grid{grid-template-columns:repeat(var(--cols,12),minmax(0,1fr))}}
-    @media(max-width:900px){.grid{grid-template-columns:repeat(var(--cols,8),minmax(0,1fr))}}
-    @media(max-width:680px){body{overflow:auto}.app-shell{display:block;height:auto;overflow:visible}.content{height:auto;overflow:visible}main{padding-right:20px}.grid{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}.splitter{display:none}.preview-shell{height:70vh;padding:0 20px 24px;border-left:0}}
+    @media(max-width:1400px){.grid{grid-template-columns:repeat(var(--cols,8),minmax(0,1fr))}}
+    @media(max-width:900px){body{overflow:auto}.app-shell{display:block;height:auto;overflow:visible}.sidebar{height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}.sidebar-search{position:static}.sidebar .directory-wrap{max-height:38vh;overflow-y:auto}.content{height:auto;overflow:visible}main{padding-right:20px}.grid{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))}.splitter{display:none}.preview-shell{height:70vh;padding:0 20px 24px;border-left:0}}
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <div class="content">
-      <header>
-        <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/insights/blog.html">Insights</a></li><li aria-current="page">Visual Sitemap</li></ol></nav>
-        <h1>Ravonics - AI, Quantum-Readiness &amp; JADC2 Solutions for Federal Missions Visual Sitemap</h1>
-        <p class="meta" id="meta">Loading latest capture metadata…</p>
-        <div class="summary" id="summary"></div>
-        <div class="toolbar" role="search">
-          <div class="field">
-            <label for="gallery-search">Search pages</label>
-            <input type="search" id="gallery-search" placeholder="Filter by file, title, or URL" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="gallery-sort">Sort pages</label>
-            <select id="gallery-sort">
-              <option value="number">Page number</option>
-              <option value="alpha">File name (A to Z)</option>
-              <option value="section">Section, then file</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="thumb-size">Thumbnail size</label>
-            <div class="slider-row">
-              <input type="range" id="thumb-size" min="2" max="16" step="1" value="16">
-              <output id="thumb-size-value" for="thumb-size">16 per row</output>
-            </div>
-          </div>
-          <div class="field">
-            <label for="gallery-status">Capture status</label>
-            <select id="gallery-status">
-              <option value="all">All captures</option>
-              <option value="new">New</option>
-              <option value="stale">Stale</option>
-              <option value="failed">Failed</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="palette-open">Jump to page</label>
-            <button class="help-button" id="palette-open" type="button">Command palette (Ctrl+K)</button>
-          </div>
-          <div class="field">
-            <button class="help-button" id="keys-help" aria-expanded="false" aria-controls="keys-panel">Keyboard shortcuts (?)</button>
-          </div>
-          <p class="result-count" id="result-count" role="status"></p>
-          <div class="help-panel" id="keys-panel" hidden>
-            <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, <kbd>F</kbd> fullscreen preview, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears search, <kbd>?</kbd> toggles this panel.</span>
-          </div>
+    <aside class="sidebar" id="sidebar" aria-label="Page search and directory">
+      <div class="sidebar-search" role="search">
+        <div class="field">
+          <label for="gallery-search">Search pages</label>
+          <input type="search" id="gallery-search" placeholder="Filter by file, title, or URL" autocomplete="off">
         </div>
-        <p>Prefer a static overview? Open the <a href="grid.html">grid view</a>. See also the <a href="/sitemap/grid.html">static grid listing</a>.</p>
-      </header>
+        <p class="result-count" id="result-count" role="status"></p>
+      </div>
       <nav class="directory-wrap" aria-label="Page directory">
         <h2>Numbered page directory</h2>
         <ol class="directory" id="directory"></ol>
@@ -275,20 +253,70 @@
           </ul>
         </div>
       </noscript>
+    </aside>
+    <button class="sidebar-edge" id="sidebar-edge" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show sidebar">»</button>
+    <div class="content">
+      <header>
+        <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/insights/blog.html">Insights</a></li><li aria-current="page">Visual Sitemap</li></ol></nav>
+        <h1>Ravonics - AI, Quantum-Readiness &amp; JADC2 Solutions for Federal Missions Visual Sitemap</h1>
+        <p class="meta" id="meta">Loading latest capture metadata…</p>
+        <div class="summary" id="summary"></div>
+        <div class="toolbar">
+          <div class="field">
+            <label for="gallery-sort">Sort pages</label>
+            <select id="gallery-sort">
+              <option value="number">Page number</option>
+              <option value="alpha">File name (A to Z)</option>
+              <option value="section">Section, then file</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="thumb-size">Thumbnail size</label>
+            <div class="slider-row">
+              <input type="range" id="thumb-size" min="2" max="16" step="1" value="10">
+              <output id="thumb-size-value" for="thumb-size">10 per row</output>
+            </div>
+          </div>
+          <div class="field">
+            <label for="gallery-status">Capture status</label>
+            <select id="gallery-status">
+              <option value="all">All captures</option>
+              <option value="new">New</option>
+              <option value="stale">Stale</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="palette-open">Jump to page</label>
+            <button class="help-button" id="palette-open" type="button">Command palette (Ctrl+K)</button>
+          </div>
+          <div class="field">
+            <label for="sidebar-toggle">Sidebar</label>
+            <button class="help-button" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar">Hide sidebar</button>
+          </div>
+          <div class="field">
+            <button class="help-button" id="keys-help" aria-expanded="false" aria-controls="keys-panel">Keyboard shortcuts (?)</button>
+          </div>
+          <div class="help-panel" id="keys-panel" hidden>
+            <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, <kbd>F</kbd> fullscreen preview, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears search, <kbd>?</kbd> toggles this panel.</span>
+          </div>
+        </div>
+        <p>Prefer a static overview? Open the <a href="grid.html">grid view</a>. See also the <a href="/sitemap/grid.html">static grid listing</a>.</p>
+      </header>
       <main>
         <div class="grid" id="grid"><p class="loading">Loading latest sitemap…</p></div>
         <p class="no-results" id="no-results" hidden>No pages match this filter. Clear the search to see every page.</p>
       </main>
     </div>
     <div role="region" aria-label="Preview pane resize control"><div class="splitter" role="separator" tabindex="0" aria-label="Resize preview pane" aria-valuemin="10" aria-valuemax="50" aria-valuenow="20"></div></div>
-    <aside class="preview-shell" aria-label="Page preview">
+    <aside class="preview-shell" id="preview-pane" aria-label="Page preview">
       <div class="preview">
         <div class="preview-header">
           <p class="preview-kicker" id="preview-number">Page preview</p>
           <h2 class="preview-name" id="preview-name">Select a page</h2>
           <p class="preview-title" id="preview-title"></p>
           <p class="preview-help">Click or focus a thumbnail. Click the large preview to open the full capture.</p>
-          <p class="preview-actions"><button class="fs-button" id="fs-open" type="button">View fullscreen</button> <button class="fs-button" id="copy-link" type="button">Copy link</button> <span class="copy-ok" id="copy-ok" role="status" hidden>Copied</span></p>
+          <p class="preview-actions"><button class="fs-button" id="fs-open" type="button">View fullscreen</button> <button class="fs-button" id="copy-link" type="button">Copy link</button> <button class="fs-button max-button" id="preview-max" type="button" aria-expanded="false" aria-controls="preview-pane" aria-label="Maximize preview"><svg class="icon-expand" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7 1h4v4M11 1L7.5 4.5M5 11H1V7M1 11l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="icon-restore" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" hidden><path d="M4 1H1v3M1 1l3 3M8 11h3V8M11 11L8 8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> <span class="max-label">Maximize</span></button> <span class="copy-ok" id="copy-ok" role="status" hidden>Copied</span></p>
           <ul class="recents" id="recents" aria-label="Recently viewed pages"></ul>
         </div>
         <div class="preview-scroll"><a class="preview-link" id="preview-link" target="_blank" rel="noopener"><img class="preview-image viewer-fade" id="preview-image" decoding="async" alt=""></a></div>
@@ -325,6 +353,12 @@
     </div>
   </dialog>
   <script>
+    const appShell = document.querySelector(".app-shell");
+    const sidebar = document.querySelector("#sidebar");
+    const sidebarToggle = document.querySelector("#sidebar-toggle");
+    const sidebarEdge = document.querySelector("#sidebar-edge");
+    const previewMaxBtn = document.querySelector("#preview-max");
+    const previewShell = document.querySelector(".preview-shell");
     const directory = document.querySelector("#directory");
     const grid = document.querySelector("#grid");
     const metaLine = document.querySelector("#meta");
@@ -356,6 +390,7 @@
     const lightboxClose = document.querySelector("#lightbox-close");
 
     const COLS_KEY = "sitemap-cols";
+    const SIDEBAR_KEY = "sitemap-sidebar";
     let allEntries = [];
     let selectedFile = null;
     let selectedEntry = null;
@@ -622,6 +657,17 @@
       copyLink.disabled = false;
       if (hashMode !== "none") writeHash(number, hashMode === "push");
       if (announce) srStatus.textContent = `Page ${number}: ${entry.file}`;
+      directory.querySelectorAll("li.is-active").forEach((item) => item.classList.remove("is-active"));
+      directory.querySelectorAll('a[aria-current="true"]').forEach((link) => link.removeAttribute("aria-current"));
+      const dirItem = directory.querySelector(`li[data-file="${CSS.escape(entry.file)}"]`);
+      if (dirItem) {
+        dirItem.classList.add("is-active");
+        const dirLink = dirItem.querySelector("a");
+        if (dirLink) {
+          dirLink.setAttribute("aria-current", "true");
+          dirLink.scrollIntoView({ block: "nearest" });
+        }
+      }
       if (hashMode === "push") pushRecent(entry.file);
       else renderRecents();
     }
@@ -870,6 +916,7 @@
     });
     searchInput.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
+        if (isPreviewMax()) { setPreviewMax(false); return; }
         searchInput.value = "";
         applyFilter();
       }
@@ -891,6 +938,11 @@
 
     document.addEventListener("keydown", (event) => {
       if (lightbox.open) return;
+      if (event.key === "Escape" && isPreviewMax()) {
+        event.preventDefault();
+        setPreviewMax(false);
+        return;
+      }
       const inField = event.target.closest("input, select, textarea");
       if (event.key === "?" && !inField) {
         event.preventDefault();
@@ -1273,7 +1325,11 @@
       let storedCols = null;
       try { storedCols = Number.parseInt(localStorage.getItem(COLS_KEY), 10); } catch { /* private mode */ }
       if (Number.isFinite(storedCols) && storedCols >= 2 && storedCols <= 16) applyCols(storedCols, false);
-      else applyCols(16, false);
+      else applyCols(10, false);
+
+      let storedSidebar = null;
+      try { storedSidebar = localStorage.getItem(SIDEBAR_KEY); } catch { /* private mode */ }
+      applySidebarCollapsed(storedSidebar === "collapsed", false);
 
       render();
       renderRecents();
@@ -1298,29 +1354,96 @@
       document.body.style.userSelect = 'none';
     });
 
-    function applyRightWidth(rightWidth, totalWidth) {
-      const leftWidth = totalWidth - rightWidth - 6;
-      document.documentElement.style.setProperty('--left-width', leftWidth / totalWidth * 100 + '%');
-      document.documentElement.style.setProperty('--right-width', rightWidth / totalWidth * 100 + '%');
-      splitter.setAttribute('aria-valuenow', String(Math.round(rightWidth / totalWidth * 100)));
+    function isSidebarCollapsed() {
+      return document.body.classList.contains("sidebar-collapsed");
+    }
+
+    function sidebarTrackWidth() {
+      if (isSidebarCollapsed() || !sidebar || sidebar.hidden) return 0;
+      return sidebar.getBoundingClientRect().width;
+    }
+
+    // Split area is center plus preview only. The fixed 280px sidebar track
+    // stays out of every width computation below.
+    function splitUsableWidth() {
+      return appShell.getBoundingClientRect().width - sidebarTrackWidth() - 6;
+    }
+
+    function applySidebarCollapsed(collapsed, persist) {
+      document.body.classList.toggle("sidebar-collapsed", collapsed);
+      if (sidebar) sidebar.hidden = collapsed;
+      if (sidebarToggle) {
+        sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+        sidebarToggle.textContent = collapsed ? "Show sidebar" : "Hide sidebar";
+      }
+      if (sidebarEdge) sidebarEdge.setAttribute("aria-expanded", String(!collapsed));
+      // A stored drag width names every track explicitly, so re-assert it and
+      // let the fixed sidebar track drop out while collapsed.
+      if (appShell.style.gridTemplateColumns && previewShell) {
+        const usable = splitUsableWidth();
+        const current = previewShell.getBoundingClientRect().width;
+        const rightWidth = Math.max(260, Math.min(Math.max(260, usable * 0.5), current));
+        applyRightWidth(rightWidth, Math.max(0, usable - rightWidth));
+      }
+      if (persist) {
+        try { localStorage.setItem(SIDEBAR_KEY, collapsed ? "collapsed" : "open"); } catch { /* private mode */ }
+      }
+    }
+
+    if (sidebarToggle) sidebarToggle.addEventListener("click", () => applySidebarCollapsed(!isSidebarCollapsed(), true));
+    if (sidebarEdge) sidebarEdge.addEventListener("click", () => applySidebarCollapsed(false, true));
+
+    function isPreviewMax() {
+      return document.body.classList.contains("preview-max");
+    }
+
+    // Full-viewport preview overlay: covers sidebar plus grid, keeps its own
+    // scroll, moves focus in. Nothing persists; Esc and the button restore.
+    function setPreviewMax(on) {
+      document.body.classList.toggle("preview-max", on);
+      if (previewShell) previewShell.classList.toggle("is-max", on);
+      if (previewMaxBtn) {
+        previewMaxBtn.setAttribute("aria-expanded", String(on));
+        previewMaxBtn.setAttribute("aria-label", on ? "Restore preview" : "Maximize preview");
+        const maxLabel = previewMaxBtn.querySelector(".max-label");
+        if (maxLabel) maxLabel.textContent = on ? "Restore" : "Maximize";
+        const expandIcon = previewMaxBtn.querySelector(".icon-expand");
+        const restoreIcon = previewMaxBtn.querySelector(".icon-restore");
+        if (expandIcon) expandIcon.hidden = on;
+        if (restoreIcon) restoreIcon.hidden = !on;
+        previewMaxBtn.focus();
+      }
+    }
+
+    if (previewMaxBtn) previewMaxBtn.addEventListener("click", () => setPreviewMax(!isPreviewMax()));
+
+    function applyRightWidth(rightWidth, centerWidth) {
+      const total = rightWidth + centerWidth;
+      const preview = `${Math.round(rightWidth)}px`;
+      appShell.style.gridTemplateColumns = isSidebarCollapsed()
+        ? `minmax(0,1fr) 6px ${preview}`
+        : `280px minmax(0,1fr) 6px ${preview}`;
+      const percent = total > 0 ? (rightWidth / total) * 100 : 20;
+      splitter.setAttribute('aria-valuenow', String(Math.round(percent)));
     }
 
     function rightWidthForClientX(clientX) {
-      const rect = document.body.getBoundingClientRect();
-      const totalWidth = rect.width;
+      const rect = appShell.getBoundingClientRect();
+      const usable = splitUsableWidth();
 
-      // Left panel gets at least 50%, right panel at most 50% but at least 260px
-      const maxRightWidth = Math.max(260, totalWidth * 0.5);
+      // Preview keeps at least 260px and at most half of center-plus-preview
+      const maxRightWidth = Math.max(260, usable * 0.5);
+      const rightWidth = Math.max(260, Math.min(maxRightWidth, rect.right - clientX));
       return {
-        rightWidth: Math.max(260, Math.min(maxRightWidth, totalWidth - (clientX - rect.left))),
-        totalWidth
+        rightWidth,
+        centerWidth: Math.max(0, usable - rightWidth)
       };
     }
 
     document.addEventListener('mousemove', (e) => {
       if (!isResizing) return;
-      const { rightWidth, totalWidth } = rightWidthForClientX(e.clientX);
-      applyRightWidth(rightWidth, totalWidth);
+      const { rightWidth, centerWidth } = rightWidthForClientX(e.clientX);
+      applyRightWidth(rightWidth, centerWidth);
     });
 
     // Keyboard operation for the splitter (matching the aria-valuemin/max range)
@@ -1335,8 +1458,9 @@
       if (next === null) return;
       e.preventDefault();
       next = Math.max(10, Math.min(50, next));
-      const totalWidth = document.body.getBoundingClientRect().width;
-      applyRightWidth((next / 100) * totalWidth, totalWidth);
+      const usable = splitUsableWidth();
+      const rightWidth = (next / 100) * usable;
+      applyRightWidth(rightWidth, usable - rightWidth);
     });
 
     document.addEventListener('mouseup', () => {
