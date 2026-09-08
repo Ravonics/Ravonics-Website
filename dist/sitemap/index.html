@@ -120,6 +120,28 @@
     .filmstrip button[aria-current="true"] { border-color:var(--accent); }
     .filmstrip img { display:block; width:64px; height:40px; object-fit:cover; object-position:top; border-radius:2px; }
     .copy-ok { color:#1c7a3d; font-size:11px; font-weight:700; }
+    .chip { display:inline-block; padding:1px 7px; border-radius:999px; font-size:9px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
+    .chip-new { background:#e3f2e7; color:#1c7a3d; }
+    .chip-stale { background:#fdf0dc; color:#9a6200; }
+    .chip-failed { background:#fbe4e4; color:#9b1c1c; }
+    .cap-row { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .viewer-fade { transition:opacity .18s ease; }
+    .viewer-fade.is-swapping { opacity:0; }
+    dialog.palette { padding:0; border:1px solid var(--line); border-radius:10px; background:var(--paper); color:var(--ink); width:min(560px,92vw); box-shadow:0 18px 60px #0008; }
+    dialog.palette::backdrop { background:rgba(10,15,20,.55); }
+    .palette-box { display:flex; flex-direction:column; max-height:70vh; overflow:hidden; }
+    .palette-box input { margin:12px 12px 6px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:var(--paper); color:var(--ink); }
+    .palette-list { overflow-y:auto; margin:0; padding:6px; list-style:none; }
+    .palette-list button { display:flex; gap:10px; align-items:baseline; width:100%; padding:8px 10px; border:0; border-radius:6px; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+    .palette-list button[aria-selected="true"] { background:#eef1f4; }
+    .palette-num { flex:0 0 auto; color:var(--accent); font-variant-numeric:tabular-nums; font-weight:800; }
+    .palette-file { overflow-wrap:anywhere; }
+    .palette-title { margin-left:auto; flex:0 1 auto; color:var(--muted); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:45%; }
+    .palette-head { margin:0; padding:8px 12px 0; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+    .lightbox-image { transform-origin:0 0; }
+    .lightbox-image.is-panning { cursor:grabbing; }
+    .zoom-buttons { display:flex; gap:6px; align-items:center; }
+    .zoom-level { min-width:44px; text-align:center; font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; }
     @media (prefers-reduced-motion:reduce) {
       .imgbox { animation:none; }
       .card.enter { opacity:1; transform:none; }
@@ -162,11 +184,24 @@
             </div>
           </div>
           <div class="field">
+            <label for="gallery-status">Capture status</label>
+            <select id="gallery-status">
+              <option value="all">All captures</option>
+              <option value="new">New</option>
+              <option value="stale">Stale</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="palette-open">Jump to page</label>
+            <button class="help-button" id="palette-open" type="button">Command palette (Ctrl+K)</button>
+          </div>
+          <div class="field">
             <button class="help-button" id="keys-help" aria-expanded="false" aria-controls="keys-panel">Keyboard shortcuts (?)</button>
           </div>
           <p class="result-count" id="result-count" role="status"></p>
           <div class="help-panel" id="keys-panel" hidden>
-            <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, <kbd>F</kbd> fullscreen preview, <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears search, <kbd>?</kbd> toggles this panel.</span>
+            <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, <kbd>F</kbd> fullscreen preview, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears search, <kbd>?</kbd> toggles this panel.</span>
           </div>
         </div>
         <p>Prefer a static overview? Open the <a href="grid.html">grid view</a>. See also the <a href="/sitemap/grid.html">static grid listing</a>.</p>
@@ -256,11 +291,19 @@
           <p class="preview-actions"><button class="fs-button" id="fs-open" type="button">View fullscreen</button> <button class="fs-button" id="copy-link" type="button">Copy link</button> <span class="copy-ok" id="copy-ok" role="status" hidden>Copied</span></p>
           <ul class="recents" id="recents" aria-label="Recently viewed pages"></ul>
         </div>
-        <div class="preview-scroll"><a class="preview-link" id="preview-link" target="_blank" rel="noopener"><img class="preview-image" id="preview-image" decoding="async" alt=""></a></div>
+        <div class="preview-scroll"><a class="preview-link" id="preview-link" target="_blank" rel="noopener"><img class="preview-image viewer-fade" id="preview-image" decoding="async" alt=""></a></div>
       </div>
     </aside>
   </div>
   <p class="sr-only" role="status" id="sr-status"></p>
+  <dialog class="palette" id="palette" aria-label="Jump to page">
+    <div class="palette-box">
+      <input type="search" id="palette-input" placeholder="Type a number, file, or title" autocomplete="off" aria-label="Jump to page" aria-expanded="true" aria-controls="palette-list" role="combobox" aria-autocomplete="list">
+      <div id="palette-results" role="listbox" aria-label="Matching pages">
+        <ul class="palette-list" id="palette-list"></ul>
+      </div>
+    </div>
+  </dialog>
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
     <div class="lightbox-frame">
       <div class="lightbox-scroll" tabindex="0" role="region" aria-label="Fullscreen page capture, scrollable"><img class="lightbox-image" id="lightbox-image" decoding="async" alt=""></div>
@@ -268,6 +311,12 @@
       <div class="lightbox-bar">
         <p class="lightbox-caption" id="lightbox-caption"></p>
         <div class="lightbox-buttons">
+          <span class="zoom-buttons" role="group" aria-label="Zoom">
+            <button id="zoom-out" type="button" aria-label="Zoom out">-</button>
+            <span class="zoom-level" id="zoom-level" role="status">1x</span>
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+            <button id="zoom-reset" type="button">Reset</button>
+          </span>
           <button id="lightbox-prev" type="button">Previous</button>
           <button id="lightbox-next" type="button">Next</button>
           <button id="lightbox-close" type="button">Close</button>
@@ -473,6 +522,40 @@
       grid.querySelectorAll(".card.enter").forEach((card) => io.observe(card));
     }
 
+    const DAY_MS = 86400000;
+    const NEW_WINDOW_MS = 30 * DAY_MS;
+    function statusOf(entry) {
+      if (!entry.ok) return "failed";
+      const at = Date.parse(entry.capturedAt || "");
+      if (Number.isNaN(at)) return "stale";
+      return (Date.now() - at) <= NEW_WINDOW_MS ? "new" : "stale";
+    }
+
+    // FLIP reflow: first positions, then invert the delta and play it back.
+    // Transform and opacity only. Skipped entirely under reduced motion.
+    function flipReflow(mutate) {
+      if (REDUCED_MOTION) { mutate(); return; }
+      const cards = [...grid.querySelectorAll(".card")].filter((card) => !card.hidden);
+      const first = new Map(cards.map((card) => [card.dataset.file, card.getBoundingClientRect()]));
+      for (const card of grid.querySelectorAll(".card")) card.getAnimations().forEach((anim) => anim.cancel());
+      mutate();
+      // Freshly built cards skip the staggered entrance here; FLIP owns this reflow.
+      grid.querySelectorAll(".card.enter").forEach((card) => card.classList.add("in"));
+      for (const card of grid.querySelectorAll(".card")) {
+        if (card.hidden) continue;
+        const before = first.get(card.dataset.file);
+        if (!before) continue;
+        const after = card.getBoundingClientRect();
+        const dx = before.left - after.left;
+        const dy = before.top - after.top;
+        if (!dx && !dy) continue;
+        card.animate(
+          [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }],
+          { duration: 260, easing: "cubic-bezier(0.32,0.72,0,1)" }
+        );
+      }
+    }
+
     function sortedEntries() {
       const mode = sortSelect.value;
       const copy = [...allEntries];
@@ -525,9 +608,16 @@
       previewTitle.appendChild(titleLink);
       previewImage.classList.remove("is-sharp");
       previewLink.href = entry.image || canonicalHref(entry);
-      previewImage.src = entry.image || "";
+      const nextSrc = entry.image || "";
+      const crossfade = !REDUCED_MOTION && previewImage.getAttribute("src") && previewImage.getAttribute("src") !== nextSrc;
+      if (crossfade) previewImage.classList.add("is-swapping");
+      previewImage.src = nextSrc;
       previewImage.alt = `Full-page capture of ${entry.file}`;
-      previewImage.onload = () => previewImage.classList.add("is-sharp");
+      previewImage.onload = () => {
+        previewImage.classList.add("is-sharp");
+        previewImage.classList.remove("is-swapping");
+      };
+      previewImage.onerror = () => previewImage.classList.remove("is-swapping");
       fsOpen.disabled = !entry.image;
       copyLink.disabled = false;
       if (hashMode !== "none") writeHash(number, hashMode === "push");
@@ -548,13 +638,17 @@
       }
     }
 
+    const statusFilter = document.querySelector("#gallery-status");
+
     function applyFilter() {
       const query = searchInput.value.trim();
+      const status = statusFilter.value;
       let visible = 0;
       grid.querySelectorAll(".card").forEach((card) => {
         const entry = allEntries.find((item) => item.file === card.dataset.file);
         const match = entry ? matchEntry(entry, query) : { show: true, score: 0 };
-        card.hidden = !match.show;
+        const show = match.show && (!entry || status === "all" || statusOf(entry) === status);
+        card.hidden = !show;
         if (match.show) {
           visible += 1;
           card._score = match.score;
@@ -565,7 +659,8 @@
       directory.querySelectorAll("li[data-file]").forEach((item) => {
         const entry = allEntries.find((itemEntry) => itemEntry.file === item.dataset.file);
         const match = entry ? matchEntry(entry, query) : { show: true };
-        item.hidden = !match.show;
+        const show = match.show && (!entry || status === "all" || statusOf(entry) === status);
+        item.hidden = !show;
         const label = item.querySelector(".dir-file");
         if (label && entry) label.innerHTML = markOut(entry, query);
       });
@@ -587,7 +682,7 @@
         }
         head.hidden = !anyVisible;
       });
-      resultCount.textContent = query ? `${visible} of ${allEntries.length} pages` : "";
+      resultCount.textContent = (query || status !== "all") ? `${visible} of ${allEntries.length} pages` : "";
       noResults.hidden = visible !== 0;
       if (selectedFile) {
         const selectedCard = grid.querySelector(`.card[data-file="${CSS.escape(selectedFile)}"]`);
@@ -641,10 +736,17 @@
       }
       const cap = document.createElement("div");
       cap.className = "cap";
+      const capRow = document.createElement("div");
+      capRow.className = "cap-row";
       const fileLabel = document.createElement("div");
       fileLabel.className = "cap-file";
       fileLabel.textContent = entry.file;
-      cap.append(fileLabel);
+      const chip = document.createElement("span");
+      const status = statusOf(entry);
+      chip.className = `chip chip-${status}`;
+      chip.textContent = status;
+      capRow.append(fileLabel, chip);
+      cap.append(capRow);
       if (entry.title) {
         const titleLabel = document.createElement("div");
         titleLabel.className = "cap-title";
@@ -761,7 +863,11 @@
 
     helpButton.addEventListener("click", () => setHelp(helpPanel.hidden));
 
-    searchInput.addEventListener("input", applyFilter);
+    let filterTimer = null;
+    searchInput.addEventListener("input", () => {
+      clearTimeout(filterTimer);
+      filterTimer = setTimeout(() => flipReflow(applyFilter), 120);
+    });
     searchInput.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         searchInput.value = "";
@@ -769,7 +875,8 @@
       }
     });
 
-    sortSelect.addEventListener("change", render);
+    sortSelect.addEventListener("change", () => flipReflow(render));
+    statusFilter.addEventListener("change", () => flipReflow(applyFilter));
 
     function applyCols(value, persist) {
       grid.style.setProperty("--cols", String(value));
@@ -840,6 +947,7 @@
       lightboxCaption.textContent = `Page ${number}: ${entry.file}`;
       lightboxImage.src = entry.image;
       lightboxImage.alt = `Full-page capture of ${entry.file}`;
+      setZoom(1);
       renderFilmstrip();
       preloadNeighbors(entry);
     }
@@ -906,17 +1014,242 @@
       else if (event.key === "ArrowRight") { event.preventDefault(); stepLightbox(1); }
     });
 
+    // Zoom + pan: button and wheel steps through 1x/2x/4x, drag to pan via
+    // Pointer Events and CSS transforms. Swipe-to-step stays armed at 1x.
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
+    let lastPinch = 0;
+    const ZOOM_STEPS = [1, 2, 4];
+    const lightboxScroll = document.querySelector(".lightbox-scroll");
+    const zoomLevel = document.querySelector("#zoom-level");
+
+    function applyZoom() {
+      lightboxImage.style.transform = (zoom === 1 && panX === 0 && panY === 0)
+        ? ""
+        : `translate(${panX}px, ${panY}px) scale(${zoom})`;
+      zoomLevel.textContent = `${zoom}x`;
+      lightboxImage.style.touchAction = zoom === 1 ? "" : "none";
+    }
+
+    function clampPan() {
+      const frame = lightboxScroll.getBoundingClientRect();
+      const overX = Math.max(0, (lightboxImage.offsetWidth * zoom - frame.width) / 2);
+      const overY = Math.max(0, (lightboxImage.offsetHeight * zoom - frame.height) / 2);
+      panX = Math.max(-overX, Math.min(overX, panX));
+      panY = Math.max(-overY, Math.min(overY, panY));
+    }
+
+    function setZoom(next) {
+      zoom = Math.min(4, Math.max(1, next));
+      if (zoom === 1) { panX = 0; panY = 0; }
+      clampPan();
+      applyZoom();
+    }
+
+    function stepZoom(direction) {
+      const at = ZOOM_STEPS.indexOf(zoom);
+      const fallback = direction > 0 ? ZOOM_STEPS[ZOOM_STEPS.length - 1] : ZOOM_STEPS[0];
+      const edge = direction > 0 ? ZOOM_STEPS[ZOOM_STEPS.length - 1] : ZOOM_STEPS[0];
+      const next = at === -1 ? fallback : ZOOM_STEPS[Math.max(0, Math.min(ZOOM_STEPS.length - 1, at + direction))];
+      setZoom(next === undefined ? edge : next);
+    }
+
+    document.querySelector("#zoom-in").addEventListener("click", () => stepZoom(1));
+    document.querySelector("#zoom-out").addEventListener("click", () => stepZoom(-1));
+    document.querySelector("#zoom-reset").addEventListener("click", () => setZoom(1));
+    lightboxImage.addEventListener("dblclick", () => setZoom(zoom === 1 ? 2 : 1));
+
+    lightboxScroll.addEventListener("wheel", (event) => {
+      if (zoom === 1 && !event.ctrlKey) return;
+      event.preventDefault();
+      const now = performance.now();
+      if (now - lastPinch < 120) return;
+      lastPinch = now;
+      stepZoom(event.deltaY < 0 ? 1 : -1);
+    }, { passive: false });
+
+    let panPointer = null;
+    let panLast = null;
+    lightboxImage.addEventListener("pointerdown", (event) => {
+      if (zoom === 1) return;
+      panPointer = event.pointerId;
+      panLast = { x: event.clientX, y: event.clientY };
+      try { lightboxImage.setPointerCapture(event.pointerId); } catch { /* already released */ }
+      lightboxImage.classList.add("is-panning");
+    });
+    lightboxImage.addEventListener("pointermove", (event) => {
+      if (event.pointerId !== panPointer) return;
+      panX += event.clientX - panLast.x;
+      panY += event.clientY - panLast.y;
+      panLast = { x: event.clientX, y: event.clientY };
+      clampPan();
+      applyZoom();
+    });
+    const endPan = (event) => {
+      if (event.pointerId !== panPointer) return;
+      panPointer = null;
+      panLast = null;
+      lightboxImage.classList.remove("is-panning");
+    };
+    lightboxImage.addEventListener("pointerup", endPan);
+    lightboxImage.addEventListener("pointercancel", endPan);
+
     let touchStartX = null;
     lightboxImage.addEventListener("touchstart", (event) => {
+      if (zoom !== 1) return;
       touchStartX = event.touches[0].clientX;
     }, { passive: true });
     lightboxImage.addEventListener("touchend", (event) => {
-      if (touchStartX === null) return;
+      if (touchStartX === null || zoom !== 1) { touchStartX = null; return; }
       const delta = event.changedTouches[0].clientX - touchStartX;
       touchStartX = null;
       if (delta > 40) stepLightbox(-1);
       else if (delta < -40) stepLightbox(1);
     }, { passive: true });
+
+    // Command palette over the manifest: fuzzy overlay with keyboard travel,
+    // recents in the empty state, hosted in a native <dialog>.
+    const palette = document.querySelector("#palette");
+    const paletteInput = document.querySelector("#palette-input");
+    const paletteList = document.querySelector("#palette-list");
+    const paletteOpen = document.querySelector("#palette-open");
+    let paletteRows = [];
+    let paletteIndex = 0;
+
+    function paletteScore(entry, count, words) {
+      let total = 0;
+      for (const word of words) {
+        const number = numberFor(entry, count);
+        let best = -Infinity;
+        if (number === word || number.replace(/^0+/, "") === word.replace(/^0+/, "")) best = Math.max(best, 120);
+        else if (number.includes(word)) best = Math.max(best, 60);
+        best = Math.max(best, fuzzyScore(word, entry.file) + 20, fuzzyScore(word, entry.title || ""));
+        if (best === -Infinity) return -Infinity;
+        total += best;
+      }
+      return total;
+    }
+
+    function renderPalette(query) {
+      const count = allEntries.length;
+      paletteRows = [];
+      if (!query) {
+        const files = getRecents();
+        const seen = new Set();
+        for (const file of files) {
+          const entry = allEntries.find((item) => item.file === file);
+          if (entry && !seen.has(file)) { seen.add(file); paletteRows.push({ entry, recent: true }); }
+        }
+        for (const entry of sortedEntries()) {
+          if (paletteRows.length >= 12 || seen.has(entry.file)) continue;
+          seen.add(entry.file);
+          paletteRows.push({ entry, recent: false });
+        }
+      } else {
+        const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+        const scored = [];
+        for (const entry of allEntries) {
+          const score = paletteScore(entry, count, words);
+          if (score !== -Infinity) scored.push({ entry, score });
+        }
+        scored.sort((a, b) => b.score - a.score);
+        paletteRows = scored.slice(0, 12).map(({ entry }) => ({ entry, recent: false }));
+      }
+      paletteIndex = 0;
+      paletteList.replaceChildren();
+      if (!query && paletteRows.some((row) => row.recent)) {
+        const head = document.createElement("li");
+        head.innerHTML = '<p class="palette-head">Recently viewed</p>';
+        paletteList.append(head);
+      }
+      if (!paletteRows.length) {
+        const empty = document.createElement("li");
+        empty.innerHTML = '<p class="palette-head">No matching pages</p>';
+        paletteList.append(empty);
+        return;
+      }
+      paletteRows.forEach((row, index) => {
+        const number = numberFor(row.entry, count);
+        const item = document.createElement("li");
+        item.setAttribute("role", "option");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.id = `palette-option-${index}`;
+        button.setAttribute("aria-selected", String(index === paletteIndex));
+        const num = document.createElement("span");
+        num.className = "palette-num";
+        num.textContent = number;
+        const file = document.createElement("span");
+        file.className = "palette-file";
+        file.innerHTML = markOut(row.entry, query);
+        button.append(num, file);
+        if (row.entry.title) {
+          const title = document.createElement("span");
+          title.className = "palette-title";
+          title.textContent = row.entry.title;
+          button.append(title);
+        }
+        button.addEventListener("click", () => {
+          palette.close();
+          selectByFile(row.entry.file, true, { push: true });
+        });
+        item.append(button);
+        paletteList.append(item);
+      });
+      paletteInput.setAttribute("aria-activedescendant", "palette-option-0");
+    }
+
+    function paintPaletteActive() {
+      paletteList.querySelectorAll("button").forEach((button, index) => {
+        button.setAttribute("aria-selected", String(index === paletteIndex));
+        if (index === paletteIndex) {
+          button.scrollIntoView({ block: "nearest" });
+          paletteInput.setAttribute("aria-activedescendant", button.id);
+        }
+      });
+    }
+
+    function openPalette() {
+      if (!allEntries.length) return;
+      if (!palette.open) palette.showModal();
+      paletteInput.value = "";
+      renderPalette("");
+      paletteInput.focus();
+    }
+
+    paletteOpen.addEventListener("click", openPalette);
+    paletteInput.addEventListener("input", () => {
+      renderPalette(paletteInput.value.trim());
+      paintPaletteActive();
+    });
+    paletteInput.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        paletteIndex = Math.min(paletteRows.length - 1, paletteIndex + 1);
+        paintPaletteActive();
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        paletteIndex = Math.max(0, paletteIndex - 1);
+        paintPaletteActive();
+      } else if (event.key === "Enter") {
+        const row = paletteRows[paletteIndex];
+        if (row) {
+          event.preventDefault();
+          palette.close();
+          selectByFile(row.entry.file, true, { push: true });
+        }
+      }
+    });
+    palette.addEventListener("click", (event) => { if (event.target === palette) palette.close(); });
+
+    document.addEventListener("keydown", (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (palette.open) palette.close();
+        else openPalette();
+      }
+    });
 
     Promise.all([
       fetch("manifest.json", { cache: "no-store" }).then((response) => response.json()),
@@ -925,12 +1258,17 @@
       allEntries = entries;
       const captured = entries.filter((entry) => entry.ok).length;
       const redirects = entries.filter((entry) => entry.redirect).length;
+      const stale = entries.filter((entry) => statusOf(entry) === "stale").length;
+      const failed = entries.filter((entry) => !entry.ok).length;
       metaLine.textContent = `Generated ${new Date(metadata.generatedAt).toLocaleString()} from ${metadata.base}`;
-      summary.replaceChildren(...[
+      const summaryTexts = [
         `${entries.length} numbered pages`,
         `${captured} screenshots captured`,
         `${redirects} legacy redirects`
-      ].map((text) => Object.assign(document.createElement("span"), { textContent: text })));
+      ];
+      if (stale) summaryTexts.push(`${stale} stale captures`);
+      if (failed) summaryTexts.push(`${failed} failed captures`);
+      summary.replaceChildren(...summaryTexts.map((text) => Object.assign(document.createElement("span"), { textContent: text })));
 
       let storedCols = null;
       try { storedCols = Number.parseInt(localStorage.getItem(COLS_KEY), 10); } catch { /* private mode */ }
