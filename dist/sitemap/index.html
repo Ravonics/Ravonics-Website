@@ -74,7 +74,7 @@
     .card { position:relative; min-width:0; overflow:hidden; background:var(--paper); border:1px solid var(--line); border-radius:3px; scroll-margin-top:12px; cursor:zoom-in; }
     .card:hover,.card:focus-visible { border-color:var(--accent); outline:2px solid var(--accent); outline-offset:1px; }
     .card.is-selected { outline:3px solid var(--accent); outline-offset:-3px; }
-    .card img { display:block; width:100%; height:auto; }
+    .card img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
     .number { position:absolute; z-index:1; top:2px; left:2px; min-width:19px; padding:2px 3px; border:1px solid #fff; border-radius:2px; background:var(--accent); color:#fff; box-shadow:0 1px 3px #0006; font-size:8px; font-weight:800; line-height:1; text-align:center; }
     .error { min-height:100px; display:grid; place-content:center; padding:8px; color:#9b1c1c; text-align:center; font-size:10px; }
     .no-results { padding:40px 20px; color:var(--muted); text-align:center; }
@@ -125,10 +125,10 @@
     .card.enter { opacity:0; transform:translateY(12px); }
     .card.enter.in { opacity:1; transform:none; transition:opacity .38s ease var(--d,0ms), transform .38s ease var(--d,0ms), border-color .16s ease, box-shadow .16s ease; }
     .card img { background:#dfe3e7; }
-    .imgbox { position:relative; display:block; overflow:hidden; aspect-ratio:var(--clamp-ar, 1 / 3.0672); background:linear-gradient(100deg,#dfe3e7 40%,#eef1f4 50%,#dfe3e7 60%); background-size:200% 100%; animation:shimmer 1.4s linear infinite; }
+    .imgbox { position:relative; display:block; overflow:hidden; aspect-ratio:var(--clamp-ar, 1 / 2.6318); background:linear-gradient(100deg,#dfe3e7 40%,#eef1f4 50%,#dfe3e7 60%); background-size:200% 100%; animation:shimmer 1.4s linear infinite; }
     .imgbox.is-loaded { background:none; animation:none; }
-    .imgbox.is-nodims { aspect-ratio:auto; }
     .card.is-expanded .imgbox { aspect-ratio:auto; }
+    .card.is-expanded .imgbox img { height:auto; }
     @keyframes shimmer { to { background-position:-200% 0; } }
     .card img.is-blur { filter:blur(6px); }
     .card img.is-sharp { filter:none; transition:filter .3s ease; }
@@ -671,22 +671,52 @@
     const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 
     // Uniform thumbnail clamp, data-driven from the already-fetched manifest
-    // at render time so future regens self-adjust: mean h/w across entries
-    // with valid dims (58 of 58 on 2026-09-08, mean h/w 3.0672, so the box is
-    // aspect-ratio 1 / 3.0672). Falls back to the hardcoded constant when no
-    // entry carries dims. Applied as a CSS aspect-ratio box on .imgbox with
-    // overflow hidden; the preview pane and lightbox keep full captures.
-    // Toggle is instant (no transition), so reduced motion needs no extra
-    // gating: final states are instant either way.
-    const FALLBACK_CLAMP_RATIO = 3.0672;
+    // at render time so future regens self-adjust: P45 h/w across entries
+    // with valid dims. Chosen 2026-09-08 by minimizing total cropped-away
+    // image fraction over candidate clamps (cover-crop makes whitespace
+    // impossible for ANY clamp, so dead space is 0 by construction and the
+    // tradeoff is how much image the uniform box hides): n=58, min 0.8438
+    // (2 src/* PDF sources), max 6.3477 (index.html), mean 3.0672, median
+    // 2.6902; totals hidden P25 13.36 / P30 13.11 / P35 12.94 / P40 12.76 /
+    // P45 12.65 (min) / P50 2.6902 at 12.68 / P60 13.51, so the clamp sits at
+    // P45 2.6318 (ratio 1 / 2.6318). Falls back to the hardcoded constant
+    // when no entry carries dims. Applied as a CSS aspect-ratio box on
+    // .imgbox with overflow hidden and object-fit:cover top-aligned thumbs,
+    // so the image always fills the box and empty space cannot render; the
+    // preview pane and lightbox keep full captures. Toggle is instant (no
+    // transition), so reduced motion needs no extra gating: final states
+    // are instant either way.
+    const FALLBACK_CLAMP_RATIO = 2.6318;
+    // Fraction of a capture hidden by the cover-crop above which a card earns
+    // its More/Less expander. 0.18 keeps near-misses quiet (31 of 58 cards
+    // show the toggle at P45 2.6318; 15 pct would flag 33, 20 pct 29).
+    const EXPAND_HIDDEN_FRACTION = 0.18;
     let clampRatio = FALLBACK_CLAMP_RATIO;
+
+    function clampPercentile(sorted, percentile) {
+      if (!sorted.length) return FALLBACK_CLAMP_RATIO;
+      const rank = (sorted.length - 1) * percentile;
+      const low = Math.floor(rank);
+      const high = Math.ceil(rank);
+      return low === high ? sorted[low] : sorted[low] + (sorted[high] - sorted[low]) * (rank - low);
+    }
 
     function computeClampRatio(entries) {
       const ratios = (entries || [])
         .filter((entry) => Number.isFinite(entry.w) && Number.isFinite(entry.h) && entry.w > 0 && entry.h > 0)
-        .map((entry) => entry.h / entry.w);
+        .map((entry) => entry.h / entry.w)
+        .sort((a, b) => a - b);
       if (!ratios.length) return FALLBACK_CLAMP_RATIO;
-      return ratios.reduce((sum, ratio) => sum + ratio, 0) / ratios.length;
+      return clampPercentile(ratios, 0.45);
+    }
+
+    // Cover-crop hidden fraction for one capture against the uniform box:
+    // 1 - min/max of capture ratio vs clamp (bottom crop when taller, side
+    // crop when wider). 0 means the capture matches the box exactly.
+    function hiddenFraction(entry) {
+      if (!Number.isFinite(entry.w) || !Number.isFinite(entry.h) || entry.w <= 0 || entry.h <= 0) return 0;
+      const ratio = entry.h / entry.w;
+      return 1 - Math.min(ratio, clampRatio) / Math.max(ratio, clampRatio);
     }
 
     function escapeHtml(text) {
@@ -3166,6 +3196,8 @@
         const box = document.createElement("span");
         box.className = "imgbox";
         const hasDims = Number.isFinite(entry.w) && Number.isFinite(entry.h) && entry.w > 0 && entry.h > 0;
+        // Hook only: dim-less captures stay clamped like every card (cover
+        // fills the box, so uniformity holds and no whitespace can render).
         if (!hasDims) box.classList.add("is-nodims");
         const image = document.createElement("img");
         image.src = entry.thumb || entry.image;
@@ -3185,12 +3217,15 @@
           image.classList.add("is-sharp");
         }
         box.append(image);
-        // "More" expander: only captures taller than the uniform clamp get a
-        // button. Entries without dims are unclamped (is-nodims) with no
-        // button. State is per-card only: filtering only toggles hidden so
-        // expanded cards stay expanded, while sorting re-renders and resets
-        // every card to clamped (chosen reset; no persistence required).
-        if (hasDims && entry.h / entry.w > clampRatio) {
+        // "More" expander: only captures with real cropping get a button, i.e.
+        // the cover-crop hides more than EXPAND_HIDDEN_FRACTION of the image.
+        // Near-misses stay quiet with no button. Entries without dims cannot
+        // compute a fraction, so they render clamped with no button (cover
+        // fills the box either way, so no whitespace). State is per-card only:
+        // filtering only toggles hidden so expanded cards stay expanded, while
+        // sorting re-renders and resets every card to clamped (chosen reset;
+        // no persistence required).
+        if (hasDims && hiddenFraction(entry) > EXPAND_HIDDEN_FRACTION) {
           moreBar = document.createElement("span");
           moreBar.className = "more-bar";
           const toggle = document.createElement("button");
