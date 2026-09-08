@@ -331,7 +331,7 @@
       <div class="sidebar-search" role="search">
         <div class="field">
           <label for="gallery-search">Search pages</label>
-          <input type="search" id="gallery-search" placeholder="Filter by file, title, or URL" autocomplete="off">
+          <input type="search" id="gallery-search" placeholder="Search pages" autocomplete="off">
         </div>
         <p class="result-count" id="result-count" role="status"></p>
       </div>
@@ -3802,10 +3802,9 @@
       const failed = entries.filter((entry) => !entry.ok).length;
       metaLine.textContent = `Generated ${new Date(metadata.generatedAt).toLocaleString()} from ${metadata.base}`;
       const summaryTexts = [
-        `${entries.length} numbered pages`,
-        `${captured} screenshots captured`,
         `${redirects} legacy redirects`
       ];
+      searchInput.placeholder = `Search ${entries.length} pages`;
       if (stale) summaryTexts.push(`${stale} stale captures`);
       if (failed) summaryTexts.push(`${failed} failed captures`);
       summary.replaceChildren(...summaryTexts.map((text) => Object.assign(document.createElement("span"), { textContent: text })));
