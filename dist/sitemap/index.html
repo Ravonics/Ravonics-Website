@@ -323,6 +323,14 @@
     .met-detail h4 { margin:10px 0 4px; font-size:12px; }
     .met-detail p, .met-detail ol, .met-detail ul { margin:4px 0; }
     .met-detail ol, .met-detail ul { padding-left:20px; }
+    #ops-pane { padding:6px 0 18px; }
+    #ops-pane[hidden] { display:none; }
+    .ops-family td { background:#f8f9fa; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+    .met-dot.is-info { background:#1f6f8b; }
+    .ops-table td { vertical-align:top; white-space:normal; }
+    .ops-sub { display:block; margin-top:3px; color:#9a6200; font-size:11px; font-weight:700; }
+    .ops-ev a { color:inherit; }
+    .ops-ev a:hover { color:var(--accent); }
     @media(max-width:1400px){.grid{grid-template-columns:repeat(var(--cols,8),minmax(0,1fr))}}
     @media(max-width:900px){body{overflow:auto}.app-shell{display:block;height:auto;overflow:visible}.sidebar{height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}.sidebar-search{position:static}.sidebar .directory-wrap{max-height:38vh;overflow-y:auto}.content{height:auto;overflow:visible}main{padding-right:20px}.grid{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))}.splitter{display:none}.preview-shell{height:70vh;padding:0 20px 24px;border-left:0}}
   </style>
@@ -457,6 +465,7 @@
             <button class="help-button icon-button view-seg" id="marketing-toggle" type="button" role="tab" aria-selected="false" aria-controls="marketing-pane" aria-label="Marketing view" title="Marketing view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5V8M6.5 13.5V5M11 13.5V2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="view-seg-label">Marketing</span></button>
             <button class="help-button icon-button view-seg" id="metrics-toggle" type="button" role="tab" aria-selected="false" aria-controls="metrics-pane" aria-label="Metrics view" title="Metrics view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M2 10h12M7.5 6.5v7" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span class="view-seg-label">Metrics</span></button>
             <button class="help-button icon-button view-seg" id="journeys-toggle" type="button" role="tab" aria-selected="false" aria-controls="journeys-pane" aria-label="Journeys view" title="Journeys view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="3" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 13h5a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Journeys</span></button>
+            <button class="help-button icon-button view-seg" id="ops-toggle" type="button" role="tab" aria-selected="false" aria-controls="ops-pane" aria-label="Ops view" title="Ops view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="view-seg-label">Ops</span></button>
           </div>
         </div>
         <div class="field">
@@ -558,6 +567,11 @@
           </div>
           <p class="network-error" id="journey-error" hidden></p>
           <div id="journeys-stage"><p class="loading">Journey topology loads when this view opens.</p></div>
+        </section>
+        <section id="ops-pane" hidden aria-label="Operations readiness">
+          <h2 class="network-cta-head">Operations readiness</h2>
+          <p class="network-note">Attested statuses hardcoded from verified research against the live repo. No fetches and no live probing here: ROADMAP is honestly future, never held. Type in Search pages above to filter rows.</p>
+          <div id="ops-body"><p class="loading">Ops readiness loads when this view opens.</p></div>
         </section>
         <p class="no-results" id="no-results" hidden>No pages match this filter. Clear the search to see every page.</p>
       </main>
@@ -1988,6 +2002,8 @@
     const metricsPane = document.querySelector("#metrics-pane");
     const journeysToggle = document.querySelector("#journeys-toggle");
     const journeysPane = document.querySelector("#journeys-pane");
+    const opsToggle = document.querySelector("#ops-toggle");
+    const opsPane = document.querySelector("#ops-pane");
     let metricsPromise = null;
     let metricsData = null;
     let metricsStaticBuilt = false;
@@ -2909,11 +2925,280 @@
     });
 // __JOURNEYS_END__
 
-    // Segmented view switch: Grid, Network, Marketing, Metrics, and Journeys
+// __OPS_START__
+    // Ops readiness view: attested statuses hardcoded from verified research
+    // against the live repo, zero fetches. Built lazily on first visit into
+    // #ops-body, then only re-filtered. Family chips mirror the Metrics
+    // section pattern; the global Search pages box filters rows by
+    // requirement and evidence text. Static visuals only, so reduced motion
+    // needs no extra gating.
+    const OPS_FAMILIES = ["COMPANY FACTS", "CERTS & VEHICLES", "DOCUMENTS", "SITE SYSTEMS", "COMPLIANCE", "PIPELINE"];
+    const OPS_STATUS = {
+      PRESENT: { label: "Present", dot: "is-ok" },
+      PARTIAL: { label: "Partial", dot: "is-amber" },
+      ROADMAP: { label: "Roadmap", dot: "is-info" },
+      MISSING: { label: "Missing", dot: "is-excluded" },
+      UNVERIFIED: { label: "Unverified", dot: "is-excluded" },
+      UNMEASURED: { label: "Unmeasured", dot: "is-excluded" },
+      INFO: { label: "Info", dot: null }
+    };
+    // Row shape: [family index, requirement, status key, evidence text,
+    // live-route href or "", amber sub-note or ""]. Statuses below are the
+    // verified research consensus; do not upgrade one without new evidence.
+    const OPS_ROWS = [
+      [0, "Legal entity Ravonics LLC", "PRESENT", "Named on the doing-business page", "/company/doing-business.html", ""],
+      [0, "SAM.gov UEI YCBDVKN1A9G7", "PRESENT", "Printed on the doing-business page", "/company/doing-business.html", ""],
+      [0, "CAGE code 20DS8", "PRESENT", "Printed on the doing-business page", "/company/doing-business.html", ""],
+      [0, "SAM.gov phrasing registered (Active), no expiry printed", "PRESENT", "Phrasing holds on the doing-business page", "/company/doing-business.html", ""],
+      [0, "NAICS, all 9 registered codes", "PRESENT", "Full 9-code list on the contact page", "/contact.html", ""],
+      [0, "PSC, all 8 codes", "PRESENT", "PSC section on the doing-business page", "/company/doing-business.html", ""],
+      [0, "HUBZone held only, no end date printed", "PRESENT", "SBA HUBZone Certified with no date shown", "/company/doing-business.html", ""],
+      [0, "Explicit non-set-asides list", "PARTIAL", "Roadmap labels exist; an explicit not-held list is an honest-add candidate", "/company/certifications.html", ""],
+      [0, "HQ address, district, and phone", "PRESENT", "Address and district on the contact page", "/contact.html", ""],
+      [0, "POC emails plus D365 intake", "PRESENT", "Contact page plus booking page wired to the D365 lead intake", "/contact.html", ""],
+      [0, "EIN", "UNVERIFIED", "Not published anywhere; never invent it", "", ""],
+      [1, "Held versus roadmap split stated", "PRESENT", "Certifications page separates the one held cert from roadmap items", "/company/certifications.html", ""],
+      [1, "GSA Schedule", "ROADMAP", "Roadmap only, nothing held", "/company/certifications.html", ""],
+      [1, "CMMC", "ROADMAP", "Alignment underway; assessment planned, nothing held", "/company/certifications.html", ""],
+      [1, "FedRAMP", "ROADMAP", "Aligned architecture only, no authorization held", "/company/certifications.html", ""],
+      [1, "ITAR", "ROADMAP", "Roadmap intent only, no registration claimed", "/company/certifications.html", ""],
+      [1, "AS9100", "ROADMAP", "Roadmap intent only, no certification claimed", "/company/certifications.html", ""],
+      [1, "Clearances stated honestly", "PRESENT", "Founder Public Trust only; no team clearance claimed", "/company/certifications.html", ""],
+      [1, "DUNS retired, UEI only", "PRESENT", "No DUNS displayed; UEI on the doing-business page", "/company/doing-business.html", ""],
+      [2, "Capability PDFs downloadable", "PRESENT", "Both PDFs linked from the doing-business page", "/company/doing-business.html", "STALE, rebuild: page sources Aug 25 vs PDFs Aug 11"],
+      [2, "Competencies stated", "PRESENT", "Competency copy on the doing-business page", "/company/doing-business.html", ""],
+      [2, "Past performance, honest newco", "PRESENT", "No corporate past performance claimed; founder history only", "/company/about.html", ""],
+      [2, "Discriminators", "PARTIAL", "Present but thin versus the template slot budget", "/company/doing-business.html", ""],
+      [2, "Doing-business page live", "PRESENT", "Doing-business page serves as the buyer front door", "/company/doing-business.html", ""],
+      [2, "Briefs and reports", "PARTIAL", "Live in the Astro build only, outside the static capture", "", ""],
+      [2, "Briefs to squeeze page path", "MISSING", "No capture path from briefs into a squeeze page", "", ""],
+      [3, "RFP intake with file attachments", "PRESENT", "Booking page intake wired through the Logic App to D365", "/booking.html", ""],
+      [3, "Careers page live", "PRESENT", "Careers page with open-role framing", "/company/careers.html", ""],
+      [3, "Responsive layout", "PRESENT", "Viewport meta plus Bootstrap grid on every page (1400/900/680 are viewer-only widths, not device claims)", "/", ""],
+      [3, "OG and Twitter tags", "PRESENT", "Tags verified present site-wide; the stale brief assumption was wrong", "/", ""],
+      [3, "Content-Security-Policy", "PRESENT", "CSP meta on live pages covering fonts and the booking endpoint", "/", ""],
+      [3, "Sitemap and robots", "PRESENT", "Machine sitemap plus robots plus this visual viewer", "/sitemap.xml", ""],
+      [3, "Feeds", "PRESENT", "RSS feed served at the site root", "/rss.xml", ""],
+      [3, "Framework: hand-built static plus Astro 7 editorial", "INFO", "Static pages plus Astro briefs/reports/topics pipeline", "", ""],
+      [3, "Core Web Vitals", "UNMEASURED", "Never measured; path is PageSpeed Insights on live routes", "", ""],
+      [4, "Leadership, real people only", "PRESENT", "Sean Hackney is the sole staff card on the team page", "/company/team.html", "Caveat: INSTAR alt-text names on team.html need a keep-or-strip decision"],
+      [4, "Partner set, four named", "PRESENT", "Dream Limited, Droid Ops Inc, Viper Dynamics, INSTAR Lab; no FocusApiary", "/company/partnerships.html", ""],
+      [4, "No fabricated proof", "PRESENT", "No invented testimonials, faces, or aggregate ratings", "/insights/testimonials.html", ""],
+      [4, "DoW terminology, never DoD", "PRESENT", "Department of War standard holds across mission pages", "/industries/defense.html", ""],
+      [4, "Privacy and terms pages", "PRESENT", "Both policy pages published", "/privacy.html", ""],
+      [5, "CI pipeline on every push", "PRESENT", "Launch-sequence static-site pipeline owns builds; no local builds", "", ""],
+      [5, "gh-pages publish guard", "PRESENT", "Scrubbed-overlay publish guarded by verify-ghpages-clean", "", ""],
+      [5, "QA screenshot gate", "PRESENT", "Manual Playwright screenshot review before any publish", "", ""]
+    ];
+    let opsBuilt = false;
+    let opsFamily = "all";
+
+    function opsStatusCell(status) {
+      const meta = OPS_STATUS[status] || OPS_STATUS.INFO;
+      const frag = document.createDocumentFragment();
+      if (meta.dot) {
+        const dot = document.createElement("span");
+        dot.className = `met-dot ${meta.dot}`;
+        dot.setAttribute("aria-hidden", "true");
+        const label = document.createElement("span");
+        label.textContent = meta.label;
+        frag.append(dot, label);
+      } else {
+        const label = document.createElement("span");
+        label.textContent = meta.label;
+        frag.append(label);
+      }
+      return frag;
+    }
+
+    function opsRowMatches(row, query) {
+      if (opsFamily !== "all" && OPS_FAMILIES[row[0]] !== opsFamily) return false;
+      if (query) {
+        const pseudo = { file: row[1], title: row[3] || "", url: "" };
+        if (!matchEntry(pseudo, query).show) return false;
+      }
+      return true;
+    }
+
+    function renderOpsRows() {
+      const tbody = document.querySelector("#ops-rows");
+      if (!tbody || !opsBuilt) return;
+      const query = searchInput.value.trim();
+      const seen = new Set();
+      let visible = 0;
+      tbody.querySelectorAll("tr").forEach((tr) => {
+        if (tr.classList.contains("ops-family")) {
+          tr.hidden = !seen.has(tr.dataset.family);
+          return;
+        }
+        const row = OPS_ROWS[Number(tr.dataset.idx)];
+        const show = opsRowMatches(row, query);
+        tr.hidden = !show;
+        if (show) { visible += 1; seen.add(OPS_FAMILIES[row[0]]); }
+      });
+      tbody.querySelectorAll("tr.ops-family").forEach((tr) => {
+        tr.hidden = !seen.has(tr.dataset.family);
+      });
+      const status = document.querySelector("#ops-status");
+      if (status) {
+        const bits = [`Showing ${visible} of ${OPS_ROWS.length} rows`];
+        if (opsFamily !== "all") bits.push(`family ${opsFamily}`);
+        if (query) bits.push(`search ${query}`);
+        status.textContent = `${bits.join(", ")}.`;
+      }
+    }
+
+    function buildOps() {
+      const body = document.querySelector("#ops-body");
+      if (!body || opsBuilt) return;
+      opsBuilt = true;
+      body.replaceChildren();
+      const order = ["PRESENT", "PARTIAL", "ROADMAP", "MISSING", "UNVERIFIED", "UNMEASURED", "INFO"];
+      const counts = {};
+      for (const row of OPS_ROWS) counts[row[2]] = (counts[row[2]] || 0) + 1;
+      const kpis = document.createElement("ol");
+      kpis.className = "mkt-kpis";
+      kpis.setAttribute("aria-label", "Ops readiness counters");
+      for (const key of order) {
+        kpis.append(mktKpi(
+          counts[key] || 0,
+          OPS_STATUS[key].label,
+          key === "INFO" ? "informational, no status dot" : `of ${OPS_ROWS.length} rows checked`,
+          ""
+        ));
+      }
+      body.append(kpis);
+      const legend = document.createElement("p");
+      legend.className = "network-note";
+      legend.textContent = "ROADMAP = honestly future, not held. UNMEASURED/UNVERIFIED = unknown, never assumed. Green never implies certified where only static signals exist.";
+      body.append(legend);
+      const dotLegend = document.createElement("ul");
+      dotLegend.className = "mkt-legend";
+      const dotRows = [
+        ["#1c7a3d", "Present: verified on a live route."],
+        ["#9a6200", "Partial: real but thin, stale, or an honest-add candidate."],
+        ["#1f6f8b", "Roadmap: honestly future, not held, never a failure."],
+        ["#66717d", "Missing, unverified, or unmeasured: unknown, never assumed."]
+      ];
+      for (const [color, text] of dotRows) {
+        const item = document.createElement("li");
+        const dot = document.createElement("span");
+        dot.className = "mkt-dot";
+        dot.style.background = color;
+        const label = document.createElement("span");
+        label.textContent = text;
+        item.append(dot, label);
+        dotLegend.append(item);
+      }
+      body.append(dotLegend);
+      const chipHead = document.createElement("h2");
+      chipHead.className = "network-cta-head";
+      chipHead.textContent = "Families";
+      const chips = document.createElement("ul");
+      chips.className = "mkt-chips";
+      const chipTargets = ["all", ...OPS_FAMILIES];
+      for (const family of chipTargets) {
+        const count = family === "all" ? OPS_ROWS.length : OPS_ROWS.filter((row) => OPS_FAMILIES[row[0]] === family).length;
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "mkt-chip";
+        button.dataset.family = family;
+        button.setAttribute("aria-pressed", String(opsFamily === family));
+        button.textContent = family === "all" ? `All (${count})` : `${family} (${count})`;
+        button.addEventListener("click", () => {
+          opsFamily = family;
+          chips.querySelectorAll(".mkt-chip").forEach((other) => other.setAttribute("aria-pressed", String(other.dataset.family === opsFamily)));
+          renderOpsRows();
+          srStatus.textContent = family === "all" ? "Ops family filter cleared." : `Ops filtered to family ${family}.`;
+        });
+        item.append(button);
+        chips.append(item);
+      }
+      body.append(chipHead, chips);
+      const tableHead = document.createElement("h2");
+      tableHead.className = "network-cta-head";
+      tableHead.textContent = "Rows";
+      body.append(tableHead);
+      const status = document.createElement("p");
+      status.className = "network-note";
+      status.id = "ops-status";
+      body.append(status);
+      const wrap = document.createElement("div");
+      wrap.className = "met-table-wrap";
+      const table = document.createElement("table");
+      table.className = "met-table ops-table";
+      table.id = "ops-table";
+      const caption = document.createElement("caption");
+      caption.className = "sr-only";
+      caption.textContent = "Operations readiness rows grouped by family. Status, requirement, and evidence with live-route links where a route exists.";
+      table.append(caption);
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      for (const label of ["Status", "Requirement", "Evidence"]) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headRow.append(th);
+      }
+      thead.append(headRow);
+      table.append(thead);
+      const tbody = document.createElement("tbody");
+      tbody.id = "ops-rows";
+      OPS_FAMILIES.forEach((family) => {
+        const famRow = document.createElement("tr");
+        famRow.className = "ops-family";
+        famRow.dataset.family = family;
+        const famCell = document.createElement("td");
+        famCell.colSpan = 3;
+        famCell.textContent = `${family} (${OPS_ROWS.filter((row) => OPS_FAMILIES[row[0]] === family).length})`;
+        famRow.append(famCell);
+        tbody.append(famRow);
+        OPS_ROWS.forEach((row, index) => {
+          if (OPS_FAMILIES[row[0]] !== family) return;
+          const tr = document.createElement("tr");
+          tr.dataset.idx = String(index);
+          const st = document.createElement("td");
+          st.append(opsStatusCell(row[2]));
+          const req = document.createElement("td");
+          req.textContent = row[1];
+          const ev = document.createElement("td");
+          ev.className = "ops-ev";
+          const evText = document.createElement("span");
+          evText.textContent = row[3];
+          ev.append(evText);
+          if (row[4]) {
+            ev.append(document.createTextNode(" "));
+            const link = document.createElement("a");
+            link.href = row[4];
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = row[4];
+            ev.append(link);
+          }
+          if (row[5]) {
+            const sub = document.createElement("span");
+            sub.className = "ops-sub";
+            sub.textContent = row[5];
+            ev.append(sub);
+          }
+          tr.append(st, req, ev);
+          tbody.append(tr);
+        });
+      });
+      table.append(tbody);
+      wrap.append(table);
+      body.append(wrap);
+      renderOpsRows();
+    }
+// __OPS_END__
+
+    // Segmented view switch: Grid, Network, Marketing, Metrics, Journeys, and Ops
     // share one tablist. Selecting Grid is the toggle-back path. Network,
     // Marketing share one lazy graph promise, so graph.json fetches at most
     // once, on the first visit to either. Metrics lazy-fetches
-    // page-metrics.json on its own first visit. Grid never fetches.
+    // page-metrics.json on its own first visit. Ops builds from hardcoded
+    // data on its own first visit and never fetches. Grid never fetches.
     function syncViewTabs() {
       if (gridToggle) gridToggle.setAttribute("aria-selected", String(currentView === "grid"));
       if (networkToggle) {
@@ -2923,6 +3208,7 @@
       if (marketingToggle) marketingToggle.setAttribute("aria-selected", String(currentView === "marketing"));
       if (metricsToggle) metricsToggle.setAttribute("aria-selected", String(currentView === "metrics"));
       if (journeysToggle) journeysToggle.setAttribute("aria-selected", String(currentView === "journeys"));
+      if (opsToggle) opsToggle.setAttribute("aria-selected", String(currentView === "ops"));
     }
 
     // Shared lazy load: Network, Marketing, and Journeys all resolve the link
@@ -2955,13 +3241,15 @@
       const mkt = view === "marketing";
       const met = view === "metrics";
       const jny = view === "journeys";
+      const ops = view === "ops";
       networkShown = net;
       syncViewTabs();
-      grid.hidden = net || mkt || met || jny;
+      grid.hidden = net || mkt || met || jny || ops;
       networkPane.hidden = !net;
       if (marketingPane) marketingPane.hidden = !mkt;
       if (metricsPane) metricsPane.hidden = !met;
       if (journeysPane) journeysPane.hidden = !jny;
+      if (opsPane) opsPane.hidden = !ops;
       if (net) {
         noResults.hidden = true;
         if (networkGraph) renderNetwork();
@@ -2990,6 +3278,11 @@
           srStatus.textContent = "Journeys view loading.";
           loadJourneys();
         }
+      } else if (ops) {
+        noResults.hidden = true;
+        if (!opsBuilt) buildOps();
+        else renderOpsRows();
+        srStatus.textContent = `Ops view: ${OPS_ROWS.length} readiness rows in ${OPS_FAMILIES.length} families.`;
       } else {
         applyFilter();
       }
@@ -3099,9 +3392,10 @@
     if (marketingToggle) marketingToggle.addEventListener("click", () => setView(currentView === "marketing" ? "grid" : "marketing"));
     if (metricsToggle) metricsToggle.addEventListener("click", () => setView(currentView === "metrics" ? "grid" : "metrics"));
     if (journeysToggle) journeysToggle.addEventListener("click", () => setView(currentView === "journeys" ? "grid" : "journeys"));
+    if (opsToggle) opsToggle.addEventListener("click", () => setView(currentView === "ops" ? "grid" : "ops"));
     syncViewTabs();
     if (viewSwitch) viewSwitch.addEventListener("keydown", (event) => {
-      const tabs = [gridToggle, networkToggle, marketingToggle, metricsToggle, journeysToggle].filter(Boolean);
+      const tabs = [gridToggle, networkToggle, marketingToggle, metricsToggle, journeysToggle, opsToggle].filter(Boolean);
       const at = tabs.indexOf(document.activeElement);
       if (at === -1) return;
       let next = null;
@@ -3395,6 +3689,7 @@
       clearTimeout(filterTimer);
       filterTimer = setTimeout(() => {
         if (currentView === "metrics" && metricsData) renderMetricsRows();
+        else if (currentView === "ops" && opsBuilt) renderOpsRows();
         else flipReflow(applyFilter);
       }, 120);
     });
@@ -3404,6 +3699,7 @@
         searchInput.value = "";
         applyFilter();
         if (currentView === "metrics" && metricsData) renderMetricsRows();
+        if (currentView === "ops" && opsBuilt) renderOpsRows();
       }
     });
 
