@@ -188,6 +188,23 @@
     .network-node text { font-size:9px; fill:#17212b; pointer-events:none; }
     .network-svg.is-focus .network-node.is-dim { opacity:.15; }
     .network-svg.is-focus .network-edge.is-dim { opacity:.04; }
+    .network-cta { margin:0 0 10px; padding:10px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+    .network-cta[hidden] { display:none; }
+    .network-cta-head { margin:0 0 8px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+    .network-cta-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:4px 10px; margin:0; padding:0; list-style:none; }
+    .network-cta-row { display:flex; gap:8px; align-items:baseline; width:100%; padding:5px 8px; border:1px solid transparent; border-radius:6px; background:none; color:inherit; font:inherit; font-size:12px; text-align:left; cursor:pointer; }
+    .network-cta-row:hover { border-color:var(--line); }
+    .network-cta-row[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+    .network-cta-row:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .network-cta-file { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; }
+    .network-cta-count { flex:0 0 auto; font-variant-numeric:tabular-nums; font-weight:800; }
+    .network-cta-split { flex:0 0 auto; color:var(--muted); font-size:11px; }
+    .network-cta-row[aria-pressed="true"] .network-cta-split { color:inherit; }
+    .network-cta-more { display:block; width:100%; margin-top:8px; padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--muted); font:inherit; font-size:11px; font-weight:600; cursor:pointer; }
+    .network-cta-more:hover { border-color:var(--accent); color:var(--accent); }
+    .network-cta-more:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .network-node.is-leaf circle { fill:#fff; stroke:var(--leaf,#475569); stroke-width:2; }
+    .network-leaf-tag { font-size:8px; fill:#66717d; }
     .network-node:focus { outline:none; }
     .network-node:focus-visible circle { stroke:var(--accent); stroke-width:3; }
     @media (prefers-reduced-motion:no-preference) {
@@ -342,6 +359,11 @@
         <div class="grid" id="grid"><p class="loading">Loading latest sitemap…</p></div>
         <section id="network-pane" hidden aria-label="Network topology view">
           <p class="network-note">Link topology grouped by section. Select a node to preview the page; press Enter on a node to return to the grid at that card.</p>
+          <div class="network-cta" id="network-cta" hidden>
+            <h2 class="network-cta-head">Top inbound pages</h2>
+            <ol class="network-cta-list" id="network-cta-list"></ol>
+            <button class="network-cta-more" id="network-cta-more" type="button" aria-expanded="false">Show all</button>
+          </div>
           <div id="network-stage"><p class="loading">The link graph loads when this view opens.</p></div>
         </section>
         <p class="no-results" id="no-results" hidden>No pages match this filter. Clear the search to see every page.</p>
@@ -756,6 +778,10 @@
     let networkLoading = false;
     let networkShown = false;
     let networkAdj = new Map();
+    let networkLeafByFile = new Map();
+    let networkPinned = null;
+    let ctaExpanded = false;
+    const CTA_TOP_N = 12;
 
     const SECTION_COLORS = {
       "Top level": "#9d3026",
@@ -764,6 +790,8 @@
       "industries": "#8a6d1c",
       "company": "#5b4a8a",
       "insights": "#b25a2a",
+      "briefs": "#0d9488",
+      "topics": "#c026d3",
       "src": "#66717d"
     };
     function sectionColor(section) {
@@ -829,6 +857,8 @@
 
     function renderNetwork() {
       const live = (networkGraph.nodes || []).filter((node) => !String(node.file || "").startsWith("src/"));
+      networkLeafByFile = new Map(live.filter((node) => node.captured === false).map((node) => [node.file, node]));
+      networkPinned = null;
       const layout = networkLayout(
         live.map((node) => ({ file: node.file, number: node.number, section: sectionOf({ file: node.file }) })),
         networkGraph.edges || []
@@ -839,10 +869,12 @@
         networkAdj.get(to).add(from);
       }
       const pad = 24;
+      const leafCount = networkLeafByFile.size;
+      const leafSuffix = leafCount ? ` (${leafCount} without capture)` : "";
       const svg = svgEl("svg", {
         class: "network-svg",
         role: "group",
-        "aria-label": `Link topology: ${live.length} pages in ${layout.lanes.length} sections`,
+        "aria-label": `Link topology: ${live.length} pages${leafSuffix} in ${layout.lanes.length} sections`,
         viewBox: `${-pad} 0 ${layout.width + pad * 2} ${layout.height}`
       });
       svg.dataset.homeView = `${-pad} 0 ${layout.width + pad * 2} ${layout.height}`;
@@ -888,24 +920,34 @@
         for (const node of lane.nodes) {
           const p = layout.pos.get(node.file);
           const degree = networkAdj.get(node.file).size;
+          const leaf = networkLeafByFile.get(node.file) || null;
           const g = svgEl("g", {
-            class: "network-node", tabindex: "0", role: "link",
+            class: leaf ? "network-node is-leaf" : "network-node", tabindex: "0", role: "link",
             "data-file": node.file,
-            "aria-label": `${node.file}, ${degree} linked pages. Activate to preview; Enter for grid view.`
+            "aria-label": leaf
+              ? `${node.file}, linked from site chrome, no capture yet. Activate to show metadata.`
+              : `${node.file}, ${degree} linked pages. Activate to preview; Enter for grid view.`
           });
+          if (leaf) g.style.setProperty("--leaf", color);
           const title = document.createElementNS(SVG_NS, "title");
-          title.textContent = `${node.file} (${degree} links)`;
-          const dot = svgEl("circle", { cx: p.x, cy: p.y, r: p.r.toFixed(1), fill: color });
+          title.textContent = leaf ? `${node.file} (no capture, ${degree} links)` : `${node.file} (${degree} links)`;
+          const dot = svgEl("circle", { cx: p.x, cy: p.y, r: p.r.toFixed(1), fill: leaf ? "#ffffff" : color });
           const text = svgEl("text", { x: p.x, y: p.y + p.r + 11, "text-anchor": "middle" });
           text.textContent = basenameOf(node.file);
           g.append(title, dot, text);
+          if (leaf) {
+            const tag = svgEl("text", { x: p.x, y: p.y + p.r + 21, "text-anchor": "middle", class: "network-leaf-tag" });
+            tag.textContent = "no capture";
+            g.append(tag);
+          }
           nodeLayer.append(g);
         }
       }
       svg.append(nodeLayer);
       networkStage.replaceChildren(svg);
       wireNetworkPanZoom(svg);
-      srStatus.textContent = `Network view: ${live.length} pages, ${layout.links.length} links, ${layout.lanes.length} sections.`;
+      renderCtaStrip();
+      srStatus.textContent = `Network view: ${live.length} pages${leafSuffix}, ${layout.links.length} links, ${layout.lanes.length} sections.`;
     }
 
     function networkFocus(file, on) {
@@ -927,10 +969,117 @@
     }
 
     function networkBackToGrid(file) {
+      if (networkLeafByFile.has(file)) return;
       setNetwork(false);
       selectByFile(file, true, { writeHash: "push" });
       const card = grid.querySelector(`.card[data-file="${CSS.escape(file)}"]`);
       card?.focus({ preventScroll: true });
+    }
+
+    function isNetworkLeaf(file) {
+      return networkLeafByFile.has(file);
+    }
+
+    // Uncaptured (chrome-only) leaf pages have no manifest entry, card, or
+    // screenshot. Show file/url/title metadata in the side panel without
+    // touching the preview-image flow, so no broken image renders.
+    function selectNetworkLeaf(node) {
+      if (!node) return;
+      document.querySelectorAll(".card.is-selected").forEach((item) => item.classList.remove("is-selected"));
+      directory.querySelectorAll("li.is-active").forEach((item) => item.classList.remove("is-active"));
+      directory.querySelectorAll('a[aria-current="true"]').forEach((link) => link.removeAttribute("aria-current"));
+      selectedFile = node.file;
+      selectedEntry = null;
+      previewNumber.textContent = "Uncaptured page";
+      previewName.innerHTML = "";
+      const nameLink = document.createElement("a");
+      nameLink.href = node.url;
+      nameLink.textContent = node.file;
+      nameLink.target = "_blank";
+      nameLink.rel = "noopener";
+      previewName.append(nameLink);
+      previewTitle.textContent = "No screenshot captured yet. Linked from site chrome.";
+      previewLink.href = node.url;
+      previewImage.removeAttribute("src");
+      previewImage.alt = `No capture available for ${node.file}`;
+      previewImage.classList.remove("is-sharp", "is-swapping");
+      copyLink.disabled = true;
+      srStatus.textContent = `Uncaptured page: ${node.file}. No screenshot; showing link metadata.`;
+    }
+
+    // CTA leaderboard strip: ranked graph.json cta rows (target plus
+    // content/chrome split). Clicking a row pins the existing node-focus
+    // dim/highlight path on that target; clicking again or Esc clears it.
+    function ctaRows() {
+      return [...(networkGraph.cta || [])]
+        .map((row) => ({ target: row.target, inContent: row.inContent || 0, inChrome: row.inChrome || 0 }))
+        .sort((a, b) => ((b.inContent + b.inChrome) - (a.inContent + a.inChrome))
+          || (b.inContent - a.inContent)
+          || (a.target < b.target ? -1 : 1));
+    }
+
+    function renderCtaStrip() {
+      const wrap = document.querySelector("#network-cta");
+      const list = document.querySelector("#network-cta-list");
+      const more = document.querySelector("#network-cta-more");
+      if (!wrap || !list || !more) return;
+      const rows = ctaRows();
+      wrap.hidden = rows.length === 0;
+      list.replaceChildren();
+      rows.forEach((row, index) => {
+        const total = row.inContent + row.inChrome;
+        const item = document.createElement("li");
+        if (!ctaExpanded && index >= CTA_TOP_N) item.hidden = true;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "network-cta-row";
+        button.dataset.target = row.target;
+        button.setAttribute("aria-pressed", String(networkPinned === row.target));
+        const label = `${row.target}, ${total} inbound links, ${row.inContent} content, ${row.inChrome} chrome. Activate to focus in topology.`;
+        button.setAttribute("aria-label", label);
+        button.title = label;
+        const file = document.createElement("span");
+        file.className = "network-cta-file";
+        file.textContent = row.target;
+        const count = document.createElement("span");
+        count.className = "network-cta-count";
+        count.textContent = String(total);
+        const split = document.createElement("span");
+        split.className = "network-cta-split";
+        split.textContent = `(${row.inContent} content · ${row.inChrome} chrome)`;
+        button.append(file, count, split);
+        button.addEventListener("click", () => pinNetwork(row.target));
+        item.append(button);
+        list.append(item);
+      });
+      more.hidden = rows.length <= CTA_TOP_N;
+      more.setAttribute("aria-expanded", String(ctaExpanded));
+      more.textContent = ctaExpanded ? "Show fewer" : `Show all ${rows.length}`;
+    }
+
+    function paintCtaRows() {
+      document.querySelectorAll("#network-cta-list .network-cta-row").forEach((button) => {
+        button.setAttribute("aria-pressed", String(networkPinned === button.dataset.target));
+      });
+    }
+
+    function pinNetwork(file) {
+      if (networkPinned === file) {
+        networkFocus(file, false);
+        networkPinned = null;
+      } else {
+        if (networkPinned) networkFocus(networkPinned, false);
+        networkPinned = file;
+        networkFocus(file, true);
+      }
+      paintCtaRows();
+    }
+
+    function clearNetworkPin() {
+      if (!networkPinned) return;
+      networkFocus(networkPinned, false);
+      networkPinned = null;
+      paintCtaRows();
     }
 
     function loadNetwork() {
@@ -1021,7 +1170,10 @@
       });
       svg.addEventListener("click", (event) => {
         const node = event.target.closest(".network-node");
-        if (node) selectByFile(node.dataset.file, false, {});
+        if (!node) return;
+        const leaf = networkLeafByFile.get(node.dataset.file);
+        if (leaf) selectNetworkLeaf(leaf);
+        else selectByFile(node.dataset.file, false, {});
       });
       svg.addEventListener("dblclick", (event) => {
         const node = event.target.closest(".network-node");
@@ -1036,28 +1188,38 @@
         }
       });
       svg.addEventListener("mouseover", (event) => {
+        if (networkPinned) return;
         const node = event.target.closest(".network-node");
         if (node) networkFocus(node.dataset.file, true);
       });
       svg.addEventListener("mouseout", (event) => {
         const node = event.target.closest(".network-node");
         if (node && !(event.relatedTarget && node.contains(event.relatedTarget))) {
-          networkFocus(node.dataset.file, false);
+          if (networkPinned) networkFocus(networkPinned, true);
+          else networkFocus(node.dataset.file, false);
         }
       });
       svg.addEventListener("focusin", (event) => {
+        if (networkPinned) return;
         const node = event.target.closest(".network-node");
         if (node) networkFocus(node.dataset.file, true);
       });
       svg.addEventListener("focusout", (event) => {
         const node = event.target.closest(".network-node");
         if (node && !(event.relatedTarget && event.relatedTarget.closest && event.relatedTarget.closest(".network-node") === node)) {
-          networkFocus(node.dataset.file, false);
+          if (networkPinned) networkFocus(networkPinned, true);
+          else networkFocus(node.dataset.file, false);
         }
       });
     }
 
     if (networkToggle) networkToggle.addEventListener("click", () => setNetwork(!networkShown));
+
+    const ctaMore = document.querySelector("#network-cta-more");
+    if (ctaMore) ctaMore.addEventListener("click", () => {
+      ctaExpanded = !ctaExpanded;
+      renderCtaStrip();
+    });
 
     const statusFilter = document.querySelector("#gallery-status");
 
@@ -1367,6 +1529,8 @@
       } else if (event.key === "Escape" && !helpPanel.hidden && !inField) {
         setHelp(false);
         helpButton.focus();
+      } else if (event.key === "Escape" && !inField && networkShown && networkPinned) {
+        clearNetworkPin();
       }
     });
 
