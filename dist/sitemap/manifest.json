@@ -7,7 +7,10 @@
     "captureUrl": "http://127.0.0.1:5500/booking.html",
     "image": "shots/01-booking.jpg",
     "ok": true,
-    "url": "https://ravonics.com/booking.html"
+    "url": "https://ravonics.com/booking.html",
+    "thumb": "shots/thumbs/01-booking.webp",
+    "w": 1280,
+    "h": 4214
   },
   {
     "file": "capabilities/ai.html",
@@ -17,7 +20,10 @@
     "captureUrl": "http://127.0.0.1:5500/capabilities/ai.html",
     "image": "shots/02-capabilities-ai.jpg",
     "ok": true,
-    "url": "https://ravonics.com/capabilities/ai.html"
+    "url": "https://ravonics.com/capabilities/ai.html",
+    "thumb": "shots/thumbs/02-capabilities-ai.webp",
+    "w": 1280,
+    "h": 3127
   },
   {
     "file": "capabilities/autonomous-systems.html",
@@ -27,7 +33,10 @@
     "captureUrl": "http://127.0.0.1:5500/capabilities/autonomous-systems.html",
     "image": "shots/03-capabilities-autonomous-systems.jpg",
     "ok": true,
-    "url": "https://ravonics.com/capabilities/autonomous-systems.html"
+    "url": "https://ravonics.com/capabilities/autonomous-systems.html",
+    "thumb": "shots/thumbs/03-capabilities-autonomous-systems.webp",
+    "w": 1280,
+    "h": 3024
   },
   {
     "file": "capabilities/computer-vision.html",
@@ -37,7 +46,10 @@
     "captureUrl": "http://127.0.0.1:5500/capabilities/computer-vision.html",
     "image": "shots/04-capabilities-computer-vision.jpg",
     "ok": true,
-    "url": "https://ravonics.com/capabilities/computer-vision.html"
+    "url": "https://ravonics.com/capabilities/computer-vision.html",
+    "thumb": "shots/thumbs/04-capabilities-computer-vision.webp",
+    "w": 1280,
+    "h": 3230
   },
   {
     "file": "capabilities/computing.html",
@@ -47,7 +59,10 @@
     "captureUrl": "http://127.0.0.1:5500/capabilities/computing.html",
     "image": "shots/05-capabilities-computing.jpg",
     "ok": true,
-    "url": "https://ravonics.com/capabilities/computing.html"
+    "url": "https://ravonics.com/capabilities/computing.html",
+    "thumb": "shots/thumbs/05-capabilities-computing.webp",
+    "w": 1280,
+    "h": 3376
   },
   {
     "file": "capabilities/cryptography.html",
@@ -57,7 +72,10 @@
     "captureUrl": "http://127.0.0.1:5500/capabilities/cryptography.html",
     "image": "shots/06-capabilities-cryptography.jpg",
     "ok": true,
-    "url": "https://ravonics.com/capabilities/cryptography.html"
+    "url": "https://ravonics.com/capabilities/cryptography.html",
+    "thumb": "shots/thumbs/06-capabilities-cryptography.webp",
+    "w": 1280,
+    "h": 3218
   },
   {
     "file": "capabilities/integration.html",
@@ -67,7 +85,10 @@
     "captureUrl": "http://127.0.0.1:5500/capabilities/integration.html",
     "image": "shots/07-capabilities-integration.jpg",
     "ok": true,
-    "url": "https://ravonics.com/capabilities/integration.html"
+    "url": "https://ravonics.com/capabilities/integration.html",
+    "thumb": "shots/thumbs/07-capabilities-integration.webp",
+    "w": 1280,
+    "h": 3463
   },
   {
     "file": "capabilities/intelligence.html",
@@ -77,7 +98,10 @@
     "captureUrl": "http://127.0.0.1:5500/capabilities/intelligence.html",
     "image": "shots/08-capabilities-intelligence.jpg",
     "ok": true,
-    "url": "https://ravonics.com/capabilities/intelligence.html"
+    "url": "https://ravonics.com/capabilities/intelligence.html",
+    "thumb": "shots/thumbs/08-capabilities-intelligence.webp",
+    "w": 1280,
+    "h": 3139
   },
   {
     "file": "capabilities/quantum.html",
@@ -87,7 +111,10 @@
     "captureUrl": "http://127.0.0.1:5500/capabilities/quantum.html",
     "image": "shots/09-capabilities-quantum.jpg",
     "ok": true,
-    "url": "https://ravonics.com/capabilities/quantum.html"
+    "url": "https://ravonics.com/capabilities/quantum.html",
+    "thumb": "shots/thumbs/09-capabilities-quantum.webp",
+    "w": 1280,
+    "h": 3109
   },
   {
     "file": "capabilities/robotics.html",
@@ -97,7 +124,10 @@
     "captureUrl": "http://127.0.0.1:5500/capabilities/robotics.html",
     "image": "shots/10-capabilities-robotics.jpg",
     "ok": true,
-    "url": "https://ravonics.com/capabilities/robotics.html"
+    "url": "https://ravonics.com/capabilities/robotics.html",
+    "thumb": "shots/thumbs/10-capabilities-robotics.webp",
+    "w": 1280,
+    "h": 3242
   },
   {
     "file": "capabilities/tactical-comms.html",
@@ -107,7 +137,10 @@
     "captureUrl": "http://127.0.0.1:5500/capabilities/tactical-comms.html",
     "image": "shots/11-capabilities-tactical-comms.jpg",
     "ok": true,
-    "url": "https://ravonics.com/capabilities/tactical-comms.html"
+    "url": "https://ravonics.com/capabilities/tactical-comms.html",
+    "thumb": "shots/thumbs/11-capabilities-tactical-comms.webp",
+    "w": 1280,
+    "h": 3097
   },
   {
     "file": "company/about.html",
@@ -117,7 +150,10 @@
     "captureUrl": "http://127.0.0.1:5500/company/about.html",
     "image": "shots/12-company-about.jpg",
     "ok": true,
-    "url": "https://ravonics.com/company/about.html"
+    "url": "https://ravonics.com/company/about.html",
+    "thumb": "shots/thumbs/12-company-about.webp",
+    "w": 1280,
+    "h": 3734
   },
   {
     "file": "company/careers.html",
@@ -127,7 +163,10 @@
     "captureUrl": "http://127.0.0.1:5500/company/careers.html",
     "image": "shots/13-company-careers.jpg",
     "ok": true,
-    "url": "https://ravonics.com/company/careers.html"
+    "url": "https://ravonics.com/company/careers.html",
+    "thumb": "shots/thumbs/13-company-careers.webp",
+    "w": 1280,
+    "h": 3977
   },
   {
     "file": "company/certifications.html",
@@ -137,7 +176,10 @@
     "captureUrl": "http://127.0.0.1:5500/company/certifications.html",
     "image": "shots/14-company-certifications.jpg",
     "ok": true,
-    "url": "https://ravonics.com/company/certifications.html"
+    "url": "https://ravonics.com/company/certifications.html",
+    "thumb": "shots/thumbs/14-company-certifications.webp",
+    "w": 1292,
+    "h": 3456
   },
   {
     "file": "company/doing-business.html",
@@ -147,7 +189,10 @@
     "captureUrl": "http://127.0.0.1:5500/company/doing-business.html",
     "image": "shots/15-company-doing-business.jpg",
     "ok": true,
-    "url": "https://ravonics.com/company/doing-business.html"
+    "url": "https://ravonics.com/company/doing-business.html",
+    "thumb": "shots/thumbs/15-company-doing-business.webp",
+    "w": 1280,
+    "h": 6166
   },
   {
     "file": "company/partnerships.html",
@@ -157,7 +202,10 @@
     "captureUrl": "http://127.0.0.1:5500/company/partnerships.html",
     "image": "shots/16-company-partnerships.jpg",
     "ok": true,
-    "url": "https://ravonics.com/company/partnerships.html"
+    "url": "https://ravonics.com/company/partnerships.html",
+    "thumb": "shots/thumbs/16-company-partnerships.webp",
+    "w": 1280,
+    "h": 4731
   },
   {
     "file": "company/team.html",
@@ -167,7 +215,10 @@
     "captureUrl": "http://127.0.0.1:5500/company/team.html",
     "image": "shots/17-company-team.jpg",
     "ok": true,
-    "url": "https://ravonics.com/company/team.html"
+    "url": "https://ravonics.com/company/team.html",
+    "thumb": "shots/thumbs/17-company-team.webp",
+    "w": 1280,
+    "h": 2754
   },
   {
     "file": "contact.html",
@@ -177,7 +228,10 @@
     "captureUrl": "http://127.0.0.1:5500/contact.html",
     "image": "shots/18-contact.jpg",
     "ok": true,
-    "url": "https://ravonics.com/contact.html"
+    "url": "https://ravonics.com/contact.html",
+    "thumb": "shots/thumbs/18-contact.webp",
+    "w": 1280,
+    "h": 3421
   },
   {
     "file": "index.html",
@@ -187,7 +241,10 @@
     "captureUrl": "http://127.0.0.1:5500/index.html",
     "image": "shots/19-index.jpg",
     "ok": true,
-    "url": "https://ravonics.com/index.html"
+    "url": "https://ravonics.com/index.html",
+    "thumb": "shots/thumbs/19-index.webp",
+    "w": 1280,
+    "h": 8125
   },
   {
     "file": "industries/defense.html",
@@ -197,7 +254,10 @@
     "captureUrl": "http://127.0.0.1:5500/industries/defense.html",
     "image": "shots/20-industries-defense.jpg",
     "ok": true,
-    "url": "https://ravonics.com/industries/defense.html"
+    "url": "https://ravonics.com/industries/defense.html",
+    "thumb": "shots/thumbs/20-industries-defense.webp",
+    "w": 1280,
+    "h": 2961
   },
   {
     "file": "industries/federal.html",
@@ -207,7 +267,10 @@
     "captureUrl": "http://127.0.0.1:5500/industries/federal.html",
     "image": "shots/21-industries-federal.jpg",
     "ok": true,
-    "url": "https://ravonics.com/industries/federal.html"
+    "url": "https://ravonics.com/industries/federal.html",
+    "thumb": "shots/thumbs/21-industries-federal.webp",
+    "w": 1280,
+    "h": 2870
   },
   {
     "file": "industries/intelligence.html",
@@ -217,7 +280,10 @@
     "captureUrl": "http://127.0.0.1:5500/industries/intelligence.html",
     "image": "shots/22-industries-intelligence.jpg",
     "ok": true,
-    "url": "https://ravonics.com/industries/intelligence.html"
+    "url": "https://ravonics.com/industries/intelligence.html",
+    "thumb": "shots/thumbs/22-industries-intelligence.webp",
+    "w": 1280,
+    "h": 2918
   },
   {
     "file": "industries/research.html",
@@ -227,7 +293,10 @@
     "captureUrl": "http://127.0.0.1:5500/industries/research.html",
     "image": "shots/23-industries-research.jpg",
     "ok": true,
-    "url": "https://ravonics.com/industries/research.html"
+    "url": "https://ravonics.com/industries/research.html",
+    "thumb": "shots/thumbs/23-industries-research.webp",
+    "w": 1280,
+    "h": 3722
   },
   {
     "file": "insights/ai-ethics-defense.html",
@@ -237,7 +306,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/ai-ethics-defense.html",
     "image": "shots/24-insights-ai-ethics-defense.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/ai-ethics-defense.html"
+    "url": "https://ravonics.com/insights/ai-ethics-defense.html",
+    "thumb": "shots/thumbs/24-insights-ai-ethics-defense.webp",
+    "w": 1280,
+    "h": 5858
   },
   {
     "file": "insights/autonomous-swarm.html",
@@ -247,7 +319,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/autonomous-swarm.html",
     "image": "shots/25-insights-autonomous-swarm.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/autonomous-swarm.html"
+    "url": "https://ravonics.com/insights/autonomous-swarm.html",
+    "thumb": "shots/thumbs/25-insights-autonomous-swarm.webp",
+    "w": 1280,
+    "h": 4269
   },
   {
     "file": "insights/blog-single.html",
@@ -257,7 +332,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/blog-single.html",
     "image": "shots/26-insights-blog-single.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/blog-single.html"
+    "url": "https://ravonics.com/insights/blog-single.html",
+    "thumb": "shots/thumbs/26-insights-blog-single.webp",
+    "w": 1280,
+    "h": 4151
   },
   {
     "file": "insights/blog.html",
@@ -267,7 +345,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/blog.html",
     "image": "shots/27-insights-blog.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/blog.html"
+    "url": "https://ravonics.com/insights/blog.html",
+    "thumb": "shots/thumbs/27-insights-blog.webp",
+    "w": 1280,
+    "h": 2644
   },
   {
     "file": "insights/cmmc-first-award.html",
@@ -277,7 +358,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/cmmc-first-award.html",
     "image": "shots/28-insights-cmmc-first-award.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/cmmc-first-award.html"
+    "url": "https://ravonics.com/insights/cmmc-first-award.html",
+    "thumb": "shots/thumbs/28-insights-cmmc-first-award.webp",
+    "w": 1280,
+    "h": 5161
   },
   {
     "file": "insights/digital-twin-multidomain.html",
@@ -287,7 +371,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/digital-twin-multidomain.html",
     "image": "shots/29-insights-digital-twin-multidomain.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/digital-twin-multidomain.html"
+    "url": "https://ravonics.com/insights/digital-twin-multidomain.html",
+    "thumb": "shots/thumbs/29-insights-digital-twin-multidomain.webp",
+    "w": 1280,
+    "h": 5435
   },
   {
     "file": "insights/edge-ai-hardware-evaluation.html",
@@ -297,7 +384,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/edge-ai-hardware-evaluation.html",
     "image": "shots/30-insights-edge-ai-hardware-evaluation.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/edge-ai-hardware-evaluation.html"
+    "url": "https://ravonics.com/insights/edge-ai-hardware-evaluation.html",
+    "thumb": "shots/thumbs/30-insights-edge-ai-hardware-evaluation.webp",
+    "w": 1280,
+    "h": 5311
   },
   {
     "file": "insights/edge-computing-tactical.html",
@@ -307,7 +397,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/edge-computing-tactical.html",
     "image": "shots/31-insights-edge-computing-tactical.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/edge-computing-tactical.html"
+    "url": "https://ravonics.com/insights/edge-computing-tactical.html",
+    "thumb": "shots/thumbs/31-insights-edge-computing-tactical.webp",
+    "w": 1280,
+    "h": 4056
   },
   {
     "file": "insights/federal-cloud-fedramp.html",
@@ -317,7 +410,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/federal-cloud-fedramp.html",
     "image": "shots/32-insights-federal-cloud-fedramp.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/federal-cloud-fedramp.html"
+    "url": "https://ravonics.com/insights/federal-cloud-fedramp.html",
+    "thumb": "shots/thumbs/32-insights-federal-cloud-fedramp.webp",
+    "w": 1280,
+    "h": 4887
   },
   {
     "file": "insights/gallery.html",
@@ -327,7 +423,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/gallery.html",
     "image": "shots/33-insights-gallery.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/gallery.html"
+    "url": "https://ravonics.com/insights/gallery.html",
+    "thumb": "shots/thumbs/33-insights-gallery.webp",
+    "w": 1280,
+    "h": 2415
   },
   {
     "file": "insights/hyperspectral-sensor-fusion.html",
@@ -337,7 +436,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/hyperspectral-sensor-fusion.html",
     "image": "shots/34-insights-hyperspectral-sensor-fusion.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/hyperspectral-sensor-fusion.html"
+    "url": "https://ravonics.com/insights/hyperspectral-sensor-fusion.html",
+    "thumb": "shots/thumbs/34-insights-hyperspectral-sensor-fusion.webp",
+    "w": 1280,
+    "h": 5283
   },
   {
     "file": "insights/innovation.html",
@@ -347,7 +449,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/innovation.html",
     "image": "shots/35-insights-innovation.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/innovation.html"
+    "url": "https://ravonics.com/insights/innovation.html",
+    "thumb": "shots/thumbs/35-insights-innovation.webp",
+    "w": 1280,
+    "h": 2657
   },
   {
     "file": "insights/jadc2-integration.html",
@@ -357,7 +462,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/jadc2-integration.html",
     "image": "shots/36-insights-jadc2-integration.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/jadc2-integration.html"
+    "url": "https://ravonics.com/insights/jadc2-integration.html",
+    "thumb": "shots/thumbs/36-insights-jadc2-integration.webp",
+    "w": 1280,
+    "h": 4360
   },
   {
     "file": "insights/jadc2-interoperability-perspective.html",
@@ -367,7 +475,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/jadc2-interoperability-perspective.html",
     "image": "shots/37-insights-jadc2-interoperability-perspective.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/jadc2-interoperability-perspective.html"
+    "url": "https://ravonics.com/insights/jadc2-interoperability-perspective.html",
+    "thumb": "shots/thumbs/37-insights-jadc2-interoperability-perspective.webp",
+    "w": 1280,
+    "h": 5254
   },
   {
     "file": "insights/perspectives.html",
@@ -377,7 +488,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/perspectives.html",
     "image": "shots/38-insights-perspectives.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/perspectives.html"
+    "url": "https://ravonics.com/insights/perspectives.html",
+    "thumb": "shots/thumbs/38-insights-perspectives.webp",
+    "w": 1280,
+    "h": 2672
   },
   {
     "file": "insights/post-quantum-cryptography.html",
@@ -387,7 +501,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/post-quantum-cryptography.html",
     "image": "shots/39-insights-post-quantum-cryptography.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/post-quantum-cryptography.html"
+    "url": "https://ravonics.com/insights/post-quantum-cryptography.html",
+    "thumb": "shots/thumbs/39-insights-post-quantum-cryptography.webp",
+    "w": 1280,
+    "h": 4330
   },
   {
     "file": "insights/pqc-federal-architecture.html",
@@ -397,7 +514,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/pqc-federal-architecture.html",
     "image": "shots/40-insights-pqc-federal-architecture.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/pqc-federal-architecture.html"
+    "url": "https://ravonics.com/insights/pqc-federal-architecture.html",
+    "thumb": "shots/thumbs/40-insights-pqc-federal-architecture.webp",
+    "w": 1280,
+    "h": 5633
   },
   {
     "file": "insights/quantum-defense-optimization.html",
@@ -407,7 +527,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/quantum-defense-optimization.html",
     "image": "shots/41-insights-quantum-defense-optimization.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/quantum-defense-optimization.html"
+    "url": "https://ravonics.com/insights/quantum-defense-optimization.html",
+    "thumb": "shots/thumbs/41-insights-quantum-defense-optimization.webp",
+    "w": 1280,
+    "h": 5066
   },
   {
     "file": "insights/quantum-threat-pqc-migration.html",
@@ -417,7 +540,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/quantum-threat-pqc-migration.html",
     "image": "shots/42-insights-quantum-threat-pqc-migration.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/quantum-threat-pqc-migration.html"
+    "url": "https://ravonics.com/insights/quantum-threat-pqc-migration.html",
+    "thumb": "shots/thumbs/42-insights-quantum-threat-pqc-migration.webp",
+    "w": 1280,
+    "h": 5131
   },
   {
     "file": "insights/swarm-coordination-concepts.html",
@@ -427,7 +553,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/swarm-coordination-concepts.html",
     "image": "shots/43-insights-swarm-coordination-concepts.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/swarm-coordination-concepts.html"
+    "url": "https://ravonics.com/insights/swarm-coordination-concepts.html",
+    "thumb": "shots/thumbs/43-insights-swarm-coordination-concepts.webp",
+    "w": 1280,
+    "h": 5344
   },
   {
     "file": "insights/tactical-edge-ai.html",
@@ -437,7 +566,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/tactical-edge-ai.html",
     "image": "shots/44-insights-tactical-edge-ai.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/tactical-edge-ai.html"
+    "url": "https://ravonics.com/insights/tactical-edge-ai.html",
+    "thumb": "shots/thumbs/44-insights-tactical-edge-ai.webp",
+    "w": 1280,
+    "h": 4604
   },
   {
     "file": "insights/testimonials.html",
@@ -447,7 +579,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/testimonials.html",
     "image": "shots/45-insights-testimonials.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/testimonials.html"
+    "url": "https://ravonics.com/insights/testimonials.html",
+    "thumb": "shots/thumbs/45-insights-testimonials.webp",
+    "w": 1280,
+    "h": 2896
   },
   {
     "file": "insights/zero-trust-federal.html",
@@ -457,7 +592,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/zero-trust-federal.html",
     "image": "shots/46-insights-zero-trust-federal.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/zero-trust-federal.html"
+    "url": "https://ravonics.com/insights/zero-trust-federal.html",
+    "thumb": "shots/thumbs/46-insights-zero-trust-federal.webp",
+    "w": 1280,
+    "h": 4391
   },
   {
     "file": "insights/zero-trust-mandates-perspective.html",
@@ -467,7 +605,10 @@
     "captureUrl": "http://127.0.0.1:5500/insights/zero-trust-mandates-perspective.html",
     "image": "shots/47-insights-zero-trust-mandates-perspective.jpg",
     "ok": true,
-    "url": "https://ravonics.com/insights/zero-trust-mandates-perspective.html"
+    "url": "https://ravonics.com/insights/zero-trust-mandates-perspective.html",
+    "thumb": "shots/thumbs/47-insights-zero-trust-mandates-perspective.webp",
+    "w": 1280,
+    "h": 5464
   },
   {
     "file": "privacy.html",
@@ -477,7 +618,10 @@
     "captureUrl": "http://127.0.0.1:5500/privacy.html",
     "image": "shots/48-privacy.jpg",
     "ok": true,
-    "url": "https://ravonics.com/privacy.html"
+    "url": "https://ravonics.com/privacy.html",
+    "thumb": "shots/thumbs/48-privacy.webp",
+    "w": 1280,
+    "h": 5921
   },
   {
     "file": "solutions/ai-platforms.html",
@@ -487,7 +631,10 @@
     "captureUrl": "http://127.0.0.1:5500/solutions/ai-platforms.html",
     "image": "shots/49-solutions-ai-platforms.jpg",
     "ok": true,
-    "url": "https://ravonics.com/solutions/ai-platforms.html"
+    "url": "https://ravonics.com/solutions/ai-platforms.html",
+    "thumb": "shots/thumbs/49-solutions-ai-platforms.webp",
+    "w": 1280,
+    "h": 3061
   },
   {
     "file": "solutions/cloud-native.html",
@@ -497,7 +644,10 @@
     "captureUrl": "http://127.0.0.1:5500/solutions/cloud-native.html",
     "image": "shots/50-solutions-cloud-native.jpg",
     "ok": true,
-    "url": "https://ravonics.com/solutions/cloud-native.html"
+    "url": "https://ravonics.com/solutions/cloud-native.html",
+    "thumb": "shots/thumbs/50-solutions-cloud-native.webp",
+    "w": 1280,
+    "h": 3355
   },
   {
     "file": "solutions/cloud.html",
@@ -507,7 +657,10 @@
     "captureUrl": "http://127.0.0.1:5500/solutions/cloud.html",
     "image": "shots/51-solutions-cloud.jpg",
     "ok": true,
-    "url": "https://ravonics.com/solutions/cloud.html"
+    "url": "https://ravonics.com/solutions/cloud.html",
+    "thumb": "shots/thumbs/51-solutions-cloud.webp",
+    "w": 1280,
+    "h": 3205
   },
   {
     "file": "solutions/digital-transformation.html",
@@ -517,7 +670,10 @@
     "captureUrl": "http://127.0.0.1:5500/solutions/digital-transformation.html",
     "image": "shots/52-solutions-digital-transformation.jpg",
     "ok": true,
-    "url": "https://ravonics.com/solutions/digital-transformation.html"
+    "url": "https://ravonics.com/solutions/digital-transformation.html",
+    "thumb": "shots/thumbs/52-solutions-digital-transformation.webp",
+    "w": 1280,
+    "h": 3013
   },
   {
     "file": "solutions/hud-systems.html",
@@ -527,7 +683,10 @@
     "captureUrl": "http://127.0.0.1:5500/solutions/hud-systems.html",
     "image": "shots/53-solutions-hud-systems.jpg",
     "ok": true,
-    "url": "https://ravonics.com/solutions/hud-systems.html"
+    "url": "https://ravonics.com/solutions/hud-systems.html",
+    "thumb": "shots/thumbs/53-solutions-hud-systems.webp",
+    "w": 1280,
+    "h": 3055
   },
   {
     "file": "solutions/jadc2.html",
@@ -537,7 +696,10 @@
     "captureUrl": "http://127.0.0.1:5500/solutions/jadc2.html",
     "image": "shots/54-solutions-jadc2.jpg",
     "ok": true,
-    "url": "https://ravonics.com/solutions/jadc2.html"
+    "url": "https://ravonics.com/solutions/jadc2.html",
+    "thumb": "shots/thumbs/54-solutions-jadc2.webp",
+    "w": 1280,
+    "h": 3092
   },
   {
     "file": "solutions/zero-trust.html",
@@ -547,7 +709,10 @@
     "captureUrl": "http://127.0.0.1:5500/solutions/zero-trust.html",
     "image": "shots/55-solutions-zero-trust.jpg",
     "ok": true,
-    "url": "https://ravonics.com/solutions/zero-trust.html"
+    "url": "https://ravonics.com/solutions/zero-trust.html",
+    "thumb": "shots/thumbs/55-solutions-zero-trust.webp",
+    "w": 1280,
+    "h": 3157
   },
   {
     "file": "src/capability-statement.html",
@@ -557,7 +722,10 @@
     "captureUrl": "http://127.0.0.1:5500/src/capability-statement.html",
     "image": "shots/56-src-capability-statement.jpg",
     "ok": true,
-    "url": "https://ravonics.com/src/capability-statement.html"
+    "url": "https://ravonics.com/src/capability-statement.html",
+    "thumb": "shots/thumbs/56-src-capability-statement.webp",
+    "w": 1280,
+    "h": 1080
   },
   {
     "file": "src/relevant-experience.html",
@@ -567,7 +735,10 @@
     "captureUrl": "http://127.0.0.1:5500/src/relevant-experience.html",
     "image": "shots/57-src-relevant-experience.jpg",
     "ok": true,
-    "url": "https://ravonics.com/src/relevant-experience.html"
+    "url": "https://ravonics.com/src/relevant-experience.html",
+    "thumb": "shots/thumbs/57-src-relevant-experience.webp",
+    "w": 1280,
+    "h": 1080
   },
   {
     "file": "terms.html",
@@ -577,6 +748,9 @@
     "captureUrl": "http://127.0.0.1:5500/terms.html",
     "image": "shots/58-terms.jpg",
     "ok": true,
-    "url": "https://ravonics.com/terms.html"
+    "url": "https://ravonics.com/terms.html",
+    "thumb": "shots/thumbs/58-terms.webp",
+    "w": 1280,
+    "h": 5378
   }
 ]

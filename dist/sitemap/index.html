@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Visual gallery sitemap of Ravonics public pages with screenshots.">
   <link rel="canonical" href="https://ravonics.com/sitemap/">
   <title>Ravonics - AI, Quantum-Readiness &amp; JADC2 Solutions for Federal Missions Visual Sitemap</title>
   <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Ravonics Visual Sitemap","description":"Visual gallery sitemap of Ravonics public pages with screenshots.","url":"https://ravonics.com/sitemap/"}
+  </script>
   <style>
     :root { color-scheme: light; --ink:#17212b; --muted:#66717d; --line:#cbd1d8; --paper:#fff; --accent:#9d3026; --left-width:80%; --right-width:20%; }
     * { box-sizing:border-box; }
@@ -82,6 +86,12 @@
     .splitter:hover, .splitter.active { background:var(--accent,#9d3026); }
     .loading { padding:40px; color:var(--muted); }
     .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+    .crumbs { display:flex; flex-wrap:wrap; gap:6px 10px; margin:0 0 12px; padding:0; list-style:none; font-size:12px; font-weight:700; }
+    .crumbs li { margin:0; padding:0; }
+    .crumbs li + li::before { content:"/"; margin-right:10px; color:var(--muted); }
+    .crumbs a { color:var(--ink); text-decoration:none; }
+    .crumbs a:hover { color:var(--accent); text-decoration:underline; }
+    .crumbs [aria-current="page"] { color:var(--muted); font-weight:400; }
     @media(max-width:1400px){.grid{grid-template-columns:repeat(var(--cols,12),minmax(0,1fr))}}
     @media(max-width:900px){.grid{grid-template-columns:repeat(var(--cols,8),minmax(0,1fr))}}
     @media(max-width:680px){body{overflow:auto}.app-shell{display:block;height:auto;overflow:visible}.content{height:auto;overflow:visible}main{padding-right:20px}.grid{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr))}.splitter{display:none}.preview-shell{height:70vh;padding:0 20px 24px;border-left:0}}
@@ -91,6 +101,7 @@
   <div class="app-shell">
     <div class="content">
       <header>
+        <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/insights/blog.html">Insights</a></li><li aria-current="page">Visual Sitemap</li></ol></nav>
         <h1>Ravonics - AI, Quantum-Readiness &amp; JADC2 Solutions for Federal Missions Visual Sitemap</h1>
         <p class="meta" id="meta">Loading latest capture metadata…</p>
         <div class="summary" id="summary"></div>
@@ -122,12 +133,77 @@
             <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, <kbd>F</kbd> fullscreen preview, <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears search, <kbd>?</kbd> toggles this panel.</span>
           </div>
         </div>
-        <p>Prefer a static overview? Open the <a href="grid.html">grid view</a>. See also the <a href="/sitemap.html">route-graph sitemap</a>.</p>
+        <p>Prefer a static overview? Open the <a href="grid.html">grid view</a>. See also the <a href="/sitemap/grid.html">static grid listing</a>.</p>
       </header>
       <nav class="directory-wrap" aria-label="Page directory">
         <h2>Numbered page directory</h2>
         <ol class="directory" id="directory"></ol>
       </nav>
+      <noscript>
+        <div class="directory-wrap" aria-label="Static page directory">
+          <h2>All pages</h2>
+          <ul class="directory">
+            <li><a href="/booking.html"><span>01</span> booking.html</a></li>
+            <li><a href="/capabilities/ai.html"><span>02</span> capabilities/ai.html</a></li>
+            <li><a href="/capabilities/autonomous-systems.html"><span>03</span> capabilities/autonomous-systems.html</a></li>
+            <li><a href="/capabilities/computer-vision.html"><span>04</span> capabilities/computer-vision.html</a></li>
+            <li><a href="/capabilities/computing.html"><span>05</span> capabilities/computing.html</a></li>
+            <li><a href="/capabilities/cryptography.html"><span>06</span> capabilities/cryptography.html</a></li>
+            <li><a href="/capabilities/integration.html"><span>07</span> capabilities/integration.html</a></li>
+            <li><a href="/capabilities/intelligence.html"><span>08</span> capabilities/intelligence.html</a></li>
+            <li><a href="/capabilities/quantum.html"><span>09</span> capabilities/quantum.html</a></li>
+            <li><a href="/capabilities/robotics.html"><span>10</span> capabilities/robotics.html</a></li>
+            <li><a href="/capabilities/tactical-comms.html"><span>11</span> capabilities/tactical-comms.html</a></li>
+            <li><a href="/company/about.html"><span>12</span> company/about.html</a></li>
+            <li><a href="/company/careers.html"><span>13</span> company/careers.html</a></li>
+            <li><a href="/company/certifications.html"><span>14</span> company/certifications.html</a></li>
+            <li><a href="/company/doing-business.html"><span>15</span> company/doing-business.html</a></li>
+            <li><a href="/company/partnerships.html"><span>16</span> company/partnerships.html</a></li>
+            <li><a href="/company/team.html"><span>17</span> company/team.html</a></li>
+            <li><a href="/contact.html"><span>18</span> contact.html</a></li>
+            <li><a href="/"><span>19</span> index.html</a></li>
+            <li><a href="/industries/defense.html"><span>20</span> industries/defense.html</a></li>
+            <li><a href="/industries/federal.html"><span>21</span> industries/federal.html</a></li>
+            <li><a href="/industries/intelligence.html"><span>22</span> industries/intelligence.html</a></li>
+            <li><a href="/industries/research.html"><span>23</span> industries/research.html</a></li>
+            <li><a href="/insights/ai-ethics-defense.html"><span>24</span> insights/ai-ethics-defense.html</a></li>
+            <li><a href="/insights/autonomous-swarm.html"><span>25</span> insights/autonomous-swarm.html</a></li>
+            <li><a href="/insights/blog-single.html"><span>26</span> insights/blog-single.html</a></li>
+            <li><a href="/insights/blog.html"><span>27</span> insights/blog.html</a></li>
+            <li><a href="/insights/cmmc-first-award.html"><span>28</span> insights/cmmc-first-award.html</a></li>
+            <li><a href="/insights/digital-twin-multidomain.html"><span>29</span> insights/digital-twin-multidomain.html</a></li>
+            <li><a href="/insights/edge-ai-hardware-evaluation.html"><span>30</span> insights/edge-ai-hardware-evaluation.html</a></li>
+            <li><a href="/insights/edge-computing-tactical.html"><span>31</span> insights/edge-computing-tactical.html</a></li>
+            <li><a href="/insights/federal-cloud-fedramp.html"><span>32</span> insights/federal-cloud-fedramp.html</a></li>
+            <li><a href="/insights/gallery.html"><span>33</span> insights/gallery.html</a></li>
+            <li><a href="/insights/hyperspectral-sensor-fusion.html"><span>34</span> insights/hyperspectral-sensor-fusion.html</a></li>
+            <li><a href="/insights/innovation.html"><span>35</span> insights/innovation.html</a></li>
+            <li><a href="/insights/jadc2-integration.html"><span>36</span> insights/jadc2-integration.html</a></li>
+            <li><a href="/insights/jadc2-interoperability-perspective.html"><span>37</span> insights/jadc2-interoperability-perspective.html</a></li>
+            <li><a href="/insights/perspectives.html"><span>38</span> insights/perspectives.html</a></li>
+            <li><a href="/insights/post-quantum-cryptography.html"><span>39</span> insights/post-quantum-cryptography.html</a></li>
+            <li><a href="/insights/pqc-federal-architecture.html"><span>40</span> insights/pqc-federal-architecture.html</a></li>
+            <li><a href="/insights/quantum-defense-optimization.html"><span>41</span> insights/quantum-defense-optimization.html</a></li>
+            <li><a href="/insights/quantum-threat-pqc-migration.html"><span>42</span> insights/quantum-threat-pqc-migration.html</a></li>
+            <li><a href="/insights/swarm-coordination-concepts.html"><span>43</span> insights/swarm-coordination-concepts.html</a></li>
+            <li><a href="/insights/tactical-edge-ai.html"><span>44</span> insights/tactical-edge-ai.html</a></li>
+            <li><a href="/insights/testimonials.html"><span>45</span> insights/testimonials.html</a></li>
+            <li><a href="/insights/zero-trust-federal.html"><span>46</span> insights/zero-trust-federal.html</a></li>
+            <li><a href="/insights/zero-trust-mandates-perspective.html"><span>47</span> insights/zero-trust-mandates-perspective.html</a></li>
+            <li><a href="/privacy.html"><span>48</span> privacy.html</a></li>
+            <li><a href="/solutions/ai-platforms.html"><span>49</span> solutions/ai-platforms.html</a></li>
+            <li><a href="/solutions/cloud-native.html"><span>50</span> solutions/cloud-native.html</a></li>
+            <li><a href="/solutions/cloud.html"><span>51</span> solutions/cloud.html</a></li>
+            <li><a href="/solutions/digital-transformation.html"><span>52</span> solutions/digital-transformation.html</a></li>
+            <li><a href="/solutions/hud-systems.html"><span>53</span> solutions/hud-systems.html</a></li>
+            <li><a href="/solutions/jadc2.html"><span>54</span> solutions/jadc2.html</a></li>
+            <li><a href="/solutions/zero-trust.html"><span>55</span> solutions/zero-trust.html</a></li>
+            <li><a href="/src/capability-statement.html"><span>56</span> src/capability-statement.html</a></li>
+            <li><a href="/src/relevant-experience.html"><span>57</span> src/relevant-experience.html</a></li>
+            <li><a href="/terms.html"><span>58</span> terms.html</a></li>
+          </ul>
+        </div>
+      </noscript>
       <main>
         <div class="grid" id="grid"><p class="loading">Loading latest sitemap…</p></div>
         <p class="no-results" id="no-results" hidden>No pages match this filter. Clear the search to see every page.</p>
@@ -143,14 +219,14 @@
           <p class="preview-help">Click or focus a thumbnail. Click the large preview to open the full capture.</p>
           <p class="preview-actions"><button class="fs-button" id="fs-open" type="button">View fullscreen</button></p>
         </div>
-        <div class="preview-scroll"><a class="preview-link" id="preview-link" target="_blank" rel="noopener"><img class="preview-image" id="preview-image" alt=""></a></div>
+        <div class="preview-scroll"><a class="preview-link" id="preview-link" target="_blank" rel="noopener"><img class="preview-image" id="preview-image" decoding="async" alt=""></a></div>
       </div>
     </aside>
   </div>
   <p class="sr-only" role="status" id="sr-status"></p>
   <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
     <div class="lightbox-frame">
-      <div class="lightbox-scroll" tabindex="0" role="region" aria-label="Fullscreen page capture, scrollable"><img class="lightbox-image" id="lightbox-image" alt=""></div>
+      <div class="lightbox-scroll" tabindex="0" role="region" aria-label="Fullscreen page capture, scrollable"><img class="lightbox-image" id="lightbox-image" decoding="async" alt=""></div>
       <div class="lightbox-bar">
         <p class="lightbox-caption" id="lightbox-caption"></p>
         <div class="lightbox-buttons">
@@ -319,8 +395,10 @@
       card.append(badge);
       if (entry.ok) {
         const image = document.createElement("img");
-        image.src = entry.image;
+        image.src = entry.thumb || entry.image;
         image.loading = "lazy";
+        image.decoding = "async";
+        if (entry.w && entry.h) { image.width = entry.w; image.height = entry.h; }
         image.alt = `Screenshot of ${entry.file}`;
         card.append(image);
       } else {
