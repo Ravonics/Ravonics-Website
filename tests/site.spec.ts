@@ -93,7 +93,8 @@ test.describe('published route contract', () => {
     await expect(page.locator('.card.is-selected').first()).toHaveId('page-02');
 
     // Fullscreen lightbox preview opens, steps, and dismisses.
-    await page.locator('#fs-open').click();
+    await page.locator('#page-02').focus();
+    await page.keyboard.press('f');
     await expect(page.locator('#lightbox')).toBeVisible();
     await expect(page.locator('#lightbox-caption')).toContainText('Page 02');
     await page.locator('#lightbox-next').click();
