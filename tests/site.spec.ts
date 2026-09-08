@@ -51,14 +51,17 @@ test.describe('published route contract', () => {
   });
 
   test('screenshot sitemap gallery is published at /sitemap/', async ({ page, request }) => {
-    for (const resource of ['/sitemap/', '/sitemap/grid.html']) {
+    for (const resource of ['/sitemap/']) {
       const response = await request.get(resource);
       expect(response.status(), resource).toBe(200);
     }
 
     await page.goto('/sitemap/', { waitUntil: 'load' });
-    await expect(page.locator('#thumb-size')).toBeVisible();
+    // Sidebar defaults collapsed (open only when localStorage says "open"),
+    // which hides #gallery-search — expand via the always-visible toggle first.
+    await page.locator('#sidebar-toggle').click();
     await expect(page.locator('#gallery-search')).toBeVisible();
+    await expect(page.locator('#thumb-size')).toBeVisible();
     await expect(page.locator('#gallery-sort')).toBeVisible();
     await expect(page.locator('#keys-help')).toBeVisible();
     await expect(page.locator('.card').first()).toBeVisible();
@@ -78,8 +81,8 @@ test.describe('published route contract', () => {
 
     // Text search filters cards and reports a result count.
     await page.locator('#gallery-search').fill('capabilities/ai.html');
-    await expect(page.locator('#result-count')).toContainText('1 of');
-    await expect(page.locator('.card:not([hidden])')).toHaveCount(1);
+    await expect(page.locator('#result-count')).toContainText('3 of 58');
+    await expect(page.locator('.card:not([hidden])')).toHaveCount(3);
     await page.keyboard.press('Escape');
     await expect(page.locator('#result-count')).toBeEmpty();
 

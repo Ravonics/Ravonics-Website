@@ -90,10 +90,8 @@ export function collectLiveRoutes() {
   // never enters the insights RSS feed. Kind mirrors src/pages/sitemap.astro.
   // NOTE (2026-09-08): the split-pane viewer IS the gallery index
   // (dist/sitemap/index.html) and the sole preferred gallery URL in
-  // sitemap.xml. The baked 4-column grid (dist/sitemap/grid.html) still ships
-  // and stays linked from the viewer, but carries no sitemap.xml loc: its
-  // canonical consolidates to /sitemap/. Do not reintroduce a compact.html
-  // entry — that URL is retired.
+  // sitemap.xml. The retired static-grid view is gone: do not reintroduce
+  // a grid or compact.html entry — those URLs are retired.
   // Gallery lives at /sitemap/ (directory index). The legacy /sitemap.html
   // route-graph page is now a redirect stub to /sitemap/ and is intentionally
   // absent from the route ledger and /sitemap.xml: GitHub Pages serves a

@@ -31,7 +31,7 @@
 //
 // REGEN-OWNERSHIP WARNING: NEVER re-run the global sitemap skill generator
 // against this repo's dist/sitemap — it would wipe the hand-evolved viewer
-// (index.html, grid.html, LIVE_URL table, section grouping). Capture new pages
+// (index.html, LIVE_URL table, section grouping). Capture new pages
 // via the qa-screenshots flow and hand-maintain the viewer.
 //
 // METHOD (zero-dep, regex-based, in the style of scripts/site-quality.mjs):

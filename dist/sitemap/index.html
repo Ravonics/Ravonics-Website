@@ -16,9 +16,10 @@
     html { scroll-behavior:smooth; }
     body { margin:0; overflow:hidden; background:#eef1f4; color:var(--ink); font:14px/1.45 system-ui,sans-serif; }
     .app-shell { display:grid; grid-template-columns:var(--sidebar-width) minmax(0,1fr) 6px clamp(260px,22vw,420px); width:100%; height:100vh; overflow:hidden; }
-    body.sidebar-collapsed .app-shell { grid-template-columns:minmax(0,1fr) 6px clamp(260px,22vw,420px); }
-    body.sidebar-collapsed .sidebar { display:none; }
-    .sidebar { min-width:0; height:100vh; overflow-y:auto; background:#f8f9fa; border-right:1px solid var(--line); }
+    body.sidebar-anim .app-shell { transition:grid-template-columns .525s ease; }
+    body.sidebar-collapsed .app-shell { grid-template-columns:0 minmax(0,1fr) 6px clamp(260px,22vw,420px); }
+    body.sidebar-collapsed .sidebar { visibility:hidden; }
+    .sidebar { min-width:0; height:100vh; overflow-y:auto; overflow-x:hidden; background:#f8f9fa; border-right:1px solid var(--line); }
     .sidebar-search { position:sticky; top:0; z-index:3; padding:14px 16px 12px; background:#f8f9fa; border-bottom:1px solid var(--line); }
     .sidebar-search .field { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:650; }
     .sidebar-search .field label { font-size:12px; font-weight:700; }
@@ -28,19 +29,28 @@
     .sidebar .directory-wrap { max-height:none; overflow:visible; padding:14px 16px 22px; background:transparent; border-bottom:0; }
     .sidebar .directory { grid-template-columns:minmax(0,1fr); }
     .sidebar .directory a { overflow-wrap:anywhere; }
+    .sidebar .directory a > span:first-child { white-space:nowrap; flex:0 0 auto; min-width:2ch; text-align:right; }
     .directory li.is-active a { color:var(--accent); font-weight:800; text-decoration:underline; }
-    .sidebar-edge { display:none; position:fixed; left:0; top:50%; transform:translateY(-50%); z-index:30; width:22px; height:104px; padding:0; border:1px solid var(--line); border-left:0; border-radius:0 8px 8px 0; background:var(--paper); color:var(--muted); font-size:14px; font-weight:800; cursor:pointer; }
-    body.sidebar-collapsed .sidebar-edge { display:block; }
+    .sidebar-edge { display:block; position:fixed; left:var(--sidebar-width); top:50%; transform:translateY(-50%); z-index:30; width:22px; height:104px; padding:0; border:1px solid var(--line); border-left:0; border-radius:0 8px 8px 0; background:var(--paper); color:var(--muted); font-size:14px; font-weight:800; cursor:pointer; }
+    body.sidebar-anim .sidebar-edge { transition:left .525s ease; }
+    body.sidebar-collapsed .sidebar-edge { left:0; }
     .sidebar-edge:hover { color:var(--accent); border-color:var(--accent); }
     .sidebar-edge:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
     .max-button svg { vertical-align:-2px; }
     .preview-shell.is-max { position:fixed; inset:0; z-index:50; height:100vh; height:100dvh; padding:4vh 4vw; overflow-y:auto; background:rgba(16,22,29,.72); border-left:0; }
     .preview-shell.is-max .preview { max-width:1200px; margin:0 auto; height:calc(100dvh - 8vh); }
     .content { min-width:0; height:100vh; overflow-y:auto; }
-    header { padding:24px clamp(20px,4vw,54px) 20px; background:var(--paper); border-bottom:1px solid var(--line); }
+    header { display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; padding:10px clamp(20px,4vw,54px) 8px; background:var(--paper); border-bottom:1px solid var(--line); }
     h1 { margin:0 0 5px; font:500 clamp(27px,3.2vw,40px)/1.1 Georgia,serif; }
     .meta { margin:0; color:var(--muted); }
     .summary { display:flex; flex-wrap:wrap; gap:7px 20px; margin-top:12px; font-weight:650; }
+    header h1 { order:1; flex:1 1 auto; margin:0; font-size:22px; line-height:1.2; }
+    header h1 img { height:18px; width:auto; margin-right:8px; vertical-align:-4px; }
+    header nav { order:2; margin-left:auto; }
+    header .crumbs { margin:0; }
+    header .meta { order:3; margin:0; font-size:12px; }
+    header .summary { order:4; margin:0; font-size:12px; }
+    header .summary:empty { display:none; }
     .toolbar { display:flex; flex-wrap:nowrap; gap:8px; align-items:center; margin-top:14px; padding:8px 10px; background:#f8f9fa; border:1px solid var(--line); border-radius:8px; }
     .toolbar:has(.help-panel:not([hidden])) { flex-wrap:wrap; }
     @media(max-width:1100px){ .toolbar{ flex-wrap:wrap; } }
@@ -71,7 +81,7 @@
     main { min-width:0; padding:18px 10px 50px clamp(20px,4vw,54px); }
     .grid { display:grid; grid-template-columns:repeat(var(--cols,10),minmax(0,1fr)); align-items:start; gap:5px; }
     .section-head { grid-column:1/-1; margin:14px 0 2px; font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
-    .card { position:relative; min-width:0; overflow:hidden; background:var(--paper); border:1px solid var(--line); border-radius:3px; scroll-margin-top:12px; cursor:zoom-in; }
+    .card { position:relative; min-width:0; overflow:hidden; background:var(--paper); border:1px solid var(--line); border-radius:3px; scroll-margin-top:12px; cursor:zoom-in; container-type:inline-size; content-visibility:auto; contain-intrinsic-size:auto 300px; }
     .card:hover,.card:focus-visible { border-color:var(--accent); outline:2px solid var(--accent); outline-offset:1px; }
     .card.is-selected { outline:3px solid var(--accent); outline-offset:-3px; }
     .card img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
@@ -118,9 +128,9 @@
     .crumbs a:hover { color:var(--accent); text-decoration:underline; }
     .crumbs [aria-current="page"] { color:var(--muted); font-weight:400; }
     .toolbar { position:sticky; top:0; z-index:5; backdrop-filter:blur(8px); background:rgba(248,249,250,.92); }
-    .content > .toolbar { position:sticky; top:0; z-index:5; margin:0; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:8px clamp(20px,4vw,54px); background:rgba(248,249,250,.96); }
+    .content > .toolbar { position:sticky; top:0; z-index:5; margin:0; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:6px clamp(20px,4vw,54px); background:rgba(248,249,250,.96); }
     .content .card { scroll-margin-top:70px; }
-    .card { transition:border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+    .card { transition:border-color .16s ease, box-shadow .16s ease, transform .16s ease, opacity .18s ease; }
     .card:hover { transform:translateY(-2px); box-shadow:0 6px 18px #1c273122; }
     .card:active { transform:translateY(0) scale(.995); }
     .card:focus-visible { transform:translateY(-2px); }
@@ -142,6 +152,10 @@
     .status-dot::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; }
     .status-stale { color:#9a6200; }
     .status-failed { color:#9b1c1c; }
+    .grid:has(.card.is-expanded) .card:not(.is-expanded) { opacity:.55; }
+    .cap:has(.status-failed) { border-top-color:var(--accent); box-shadow:inset 3px 0 0 var(--accent); }
+    @container (max-width:190px) { .cap-title { line-clamp:1; -webkit-line-clamp:1; } }
+    @container (max-width:135px) { .cap-file { display:none; } }
     .more-bar { display:flex; padding:9px 0 1px; }
     .more-toggle { flex:1 1 auto; padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--muted); font:inherit; font-size:11px; font-weight:600; cursor:pointer; }
     .more-toggle:hover { border-color:var(--accent); color:var(--accent); }
@@ -214,6 +228,25 @@
     .mkt-legend { margin:0; padding:0; list-style:none; font-size:11px; display:flex; flex-direction:column; gap:3px; }
     .mkt-legend b { font-variant-numeric:tabular-nums; }
     .mkt-dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
+    .mkt-sev-high { box-shadow:inset 3px 0 0 #9b1c1c; }
+    .mkt-sev-medium { box-shadow:inset 3px 0 0 #8a6d1c; }
+    .mkt-sev-low { box-shadow:inset 3px 0 0 #9d3026; }
+    .mkt-sev-badge { display:inline-block; margin:0 0 4px; padding:1px 7px; border:1px solid currentColor; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.04em; }
+    .mkt-sev-badge-high { color:#9b1c1c; }
+    .mkt-sev-badge-medium { color:#8a6d1c; }
+    .mkt-sev-badge-low { color:#9d3026; }
+    button.mkt-finding-title { display:block; width:100%; padding:0; border:0; background:none; color:inherit; font-family:inherit; text-align:left; cursor:pointer; }
+    button.mkt-finding-title:hover { color:var(--accent); text-decoration:underline; }
+    button.mkt-finding-title:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .mkt-bar-btn { display:grid; grid-template-columns:86px minmax(0,1fr) 34px; gap:8px; align-items:center; width:100%; padding:2px 4px; border:1px solid transparent; border-radius:6px; background:none; color:inherit; font:inherit; font-size:11px; text-align:left; cursor:pointer; }
+    .mkt-bar-btn:hover { border-color:var(--line); }
+    .mkt-bar-btn:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .mkt-legend-btn { display:inline-flex; align-items:center; padding:2px 4px; border:1px solid transparent; border-radius:6px; background:none; color:inherit; font:inherit; font-size:11px; text-align:left; cursor:pointer; }
+    .mkt-legend-btn:hover { border-color:var(--line); }
+    .mkt-legend-btn:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .mkt-delta { display:inline-block; margin-top:4px; padding:1px 7px; border:1px solid var(--line); border-radius:999px; font-size:10px; color:var(--muted); }
+    .mkt-export-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; }
+    .mkt-export-note { margin:6px 0 0; }
     #network-pane { padding:6px 0 18px; }
     #network-pane[hidden], #grid[hidden] { display:none; }
     .network-note { margin:0 0 10px; color:var(--muted); font-size:12px; }
@@ -261,6 +294,24 @@
     .network-path-hop { flex:0 0 auto; color:var(--muted); font-size:11px; }
     .network-path-hop.is-chrome { color:#8a6d1c; font-weight:800; }
     .network-edge.is-path { stroke:var(--accent); stroke-width:2; opacity:.9; }
+    @media (prefers-reduced-motion:no-preference) {
+      .network-edge.is-path { stroke-dasharray:7 5; animation:nv-march 1.1s linear infinite; }
+    }
+    @keyframes nv-march { to { stroke-dashoffset:-12; } }
+    .network-chrome-edge { stroke:#8b95a1; stroke-width:1; opacity:.07; stroke-dasharray:1 4; pointer-events:none; }
+    .network-hist { margin:0 0 10px; padding:10px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+    .network-hist[hidden] { display:none; }
+    .network-hist-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:4px 10px; margin:8px 0 0; padding:0; list-style:none; }
+    .network-hist-bar { display:block; width:100%; padding:5px 8px; border:1px solid transparent; border-radius:6px; background:none; color:inherit; font:inherit; font-size:12px; text-align:left; cursor:pointer; }
+    .network-hist-bar:hover { border-color:var(--line); }
+    .network-hist-bar[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+    .network-hist-bar:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .network-hist-bar .mkt-bar-row { grid-template-columns:64px minmax(0,1fr) 30px; }
+    .network-hist-bar .mkt-bar-track { display:block; }
+    .network-cta-sort { margin:0 0 8px; }
+    .network-cta-bar { display:block; flex:0 0 auto; width:56px; align-self:center; }
+    .network-chrome-toggle { display:flex; align-items:center; gap:6px; margin:8px 0 0; font-size:12px; }
+    .network-chrome-toggle input { min-width:16px; min-height:16px; accent-color:var(--accent); }
     .network-node.is-leaf circle { fill:#fff; stroke:var(--leaf,#475569); stroke-width:2; }
     .network-leaf-tag { font-size:8px; fill:#66717d; }
     .network-node:focus { outline:none; }
@@ -280,11 +331,35 @@
     .journey-step-label { font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; }
     .journey-caption { margin:8px 0 0; font-size:12px; color:var(--ink); }
     .journey-hop.is-missing { color:#9b1c1c; font-weight:800; }
+    .network-edge.is-journey-chrome { stroke:#9a6200; stroke-width:2; opacity:.9; stroke-dasharray:6 4; }
+    .network-edge.is-journey-missing { stroke:#9b1c1c; stroke-width:2; opacity:.9; stroke-dasharray:2 4; }
+    .journey-map-legend { display:flex; flex-wrap:wrap; gap:4px 14px; margin:8px 0 0; padding:0; list-style:none; font-size:11px; color:var(--muted); }
+    .journey-map-legend li { display:flex; align-items:center; gap:6px; }
+    .journey-legend-swatch { display:inline-block; width:26px; height:0; border-top:2px solid var(--accent); }
+    .journey-legend-swatch.is-chrome { border-top-color:#9a6200; border-top-style:dashed; }
+    .journey-legend-swatch.is-missing { border-top-color:#9b1c1c; border-top-style:dashed; }
+    .journey-persona-segs { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; padding:0; list-style:none; }
+    .journey-persona-seg { display:inline-flex; align-items:center; gap:6px; min-width:40px; min-height:30px; padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--ink); font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+    .journey-persona-seg:hover { border-color:var(--accent); color:var(--accent); }
+    .journey-persona-seg:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .journey-persona-seg[aria-checked="true"] { border-color:var(--accent); background:var(--accent); color:#fff; }
+    .journey-persona-seg[aria-checked="true"] .met-dot { outline:1px solid #fff; }
+    .journey-info { min-width:22px; min-height:22px; margin-left:2px; padding:0 5px; border:1px solid var(--line); border-radius:999px; background:var(--paper); color:var(--muted); font:inherit; font-size:10px; font-weight:800; font-style:italic; line-height:1; cursor:pointer; }
+    .journey-info:hover { border-color:var(--accent); color:var(--accent); }
+    .journey-info:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
     .journey-viewbar { display:flex; align-items:center; gap:8px; margin:10px 0 0; }
     .journey-view-label { font-size:12px; font-weight:800; color:var(--muted); }
     #journey-story { margin:12px 0 0; }
     #journey-story[hidden] { display:none; }
-    .journey-story-track { display:flex; align-items:stretch; gap:0; margin:0; padding:6px 2px 14px; list-style:none; overflow-x:auto; scroll-snap-type:x mandatory; }
+    .journey-story-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0 0; }
+    .journey-story-zoom { min-width:32px; min-height:32px; padding:5px 10px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+    .journey-story-zoom:hover { border-color:var(--accent); color:var(--accent); }
+    .journey-story-zoom:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .journey-story-zoom[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+    .journey-story-zoomhint { font-size:11px; color:var(--muted); }
+    .journey-story-viewport { overflow:auto; margin:8px 0 0; border:1px solid var(--line); border-radius:8px; background:#141c24; scroll-snap-type:x mandatory; }
+    .journey-story-viewport.is-panning { cursor:grabbing; }
+    .journey-story-track { display:flex; align-items:stretch; gap:0; width:max-content; min-width:100%; margin:0; padding:6px 2px 14px; list-style:none; overflow:visible; scroll-snap-type:x mandatory; transform-origin:0 0; }
     .journey-story-step { flex:0 0 auto; width:clamp(200px,24vw,280px); scroll-snap-align:center; }
     .journey-story-card { position:relative; height:100%; padding:10px 10px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
     .journey-story-step.is-active .journey-story-card { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
@@ -309,12 +384,14 @@
     .journey-story-gap { display:inline-block; padding:4px 10px; border:1px dashed #9b1c1c; border-radius:999px; color:#9b1c1c; font-size:11px; font-weight:800; white-space:nowrap; }
     @media (prefers-reduced-motion:no-preference) {
       .network-node, .network-edge { transition:opacity .18s ease; }
+      ::view-transition-group(screens-thumb), ::view-transition-group(screens-preview) { animation-duration:.22s; }
     }
     @media (prefers-reduced-motion:reduce) {
       .imgbox { animation:none; }
       .card.enter { opacity:1; transform:none; }
       .card.enter.in { transition:none; }
       .card, .card:hover, .card:focus-visible { transform:none; }
+      .grid:has(.card.is-expanded) .card:not(.is-expanded) { opacity:1; transition:none; }
       .card img.is-sharp { transition:none; }
       html { scroll-behavior:auto; }
     }
@@ -326,7 +403,7 @@
     .met-term:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
     .met-term[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); background:var(--paper); font-weight:800; }
     .mkt-chip[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:800; }
-    .met-table-wrap { overflow-x:auto; margin-top:10px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+    .met-table-wrap { overflow:auto; max-height:min(72vh,780px); margin-top:10px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
     .met-table { border-collapse:collapse; width:100%; font-size:12px; }
     .met-table th, .met-table td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
     .met-table tbody tr:last-child td { border-bottom:0; }
@@ -340,6 +417,25 @@
     .met-table tbody tr[data-file]:hover { background:#eef1f4; }
     .met-table tbody tr.is-selected { background:#eef1f4; box-shadow:inset 3px 0 0 var(--accent); }
     .met-table tbody tr:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+    .met-table thead th { position:sticky; top:0; z-index:2; }
+    .met-table thead th[data-key="file"] { left:0; z-index:3; }
+    .met-table td.met-filecell { position:sticky; left:0; z-index:1; background:var(--paper); }
+    .met-table tbody tr:hover td.met-filecell { background:#eef1f4; }
+    .met-table tbody tr.is-selected td.met-filecell { background:#eef1f4; }
+    .met-statusbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
+    .met-statusbar .network-note { margin:0; flex:1 1 auto; min-width:min(300px,100%); }
+    .met-cols { margin:8px 0 0; padding:8px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; font-size:12px; }
+    .met-cols summary { cursor:pointer; font-weight:800; }
+    .met-cols summary:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .met-cols-list { display:flex; flex-wrap:wrap; gap:4px 14px; margin:8px 0 0; padding:0; list-style:none; }
+    .met-cols-list label { display:inline-flex; gap:6px; align-items:center; cursor:pointer; }
+    .met-cols-list input { accent-color:var(--accent); }
+    .met-bar { position:relative; display:block; width:64px; max-width:100%; height:5px; margin-top:3px; border-radius:3px; background:#eef1f4; }
+    .met-band { position:absolute; top:0; bottom:0; border-radius:3px; background:#c3cfd9; }
+    .met-fill { position:absolute; top:-2px; width:2px; height:9px; background:currentColor; }
+    .met-skel { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+    .met-sk { display:block; height:12px; border-radius:3px; background:linear-gradient(100deg,#dfe3e7 40%,#eef1f4 50%,#dfe3e7 60%); background-size:200% 100%; animation:shimmer 1.4s linear infinite; }
+    @media (prefers-reduced-motion:reduce) { .met-sk { animation:none; } }
     .met-dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
     .met-dot.is-ok { background:#1c7a3d; }
     .met-dot.is-amber { background:#9a6200; }
@@ -359,7 +455,7 @@
     .ops-ev a { color:inherit; }
     .ops-ev a:hover { color:var(--accent); }
     @media(max-width:1400px){.grid{grid-template-columns:repeat(var(--cols,8),minmax(0,1fr))}}
-    @media(max-width:900px){body{overflow:auto}.app-shell{display:block;height:auto;overflow:visible}.sidebar{height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}.sidebar-search{position:static}.sidebar .directory-wrap{max-height:38vh;overflow-y:auto}.content{height:auto;overflow:visible}main{padding-right:20px}.grid{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))}.splitter{display:none}.preview-shell{height:70vh;padding:0 20px 24px;border-left:0}}
+    @media(max-width:900px){body{overflow:auto}.app-shell{display:block;height:auto;overflow:visible}.sidebar{height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}.sidebar-search{position:static}.sidebar .directory-wrap{max-height:38vh;overflow-y:auto}.content{height:auto;overflow:visible}main{padding-right:20px}.grid{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))}.splitter{display:none}.preview-shell{height:70vh;padding:0 20px 24px;border-left:0}body.sidebar-collapsed .sidebar{display:none}.sidebar-edge{left:0}body:not(.sidebar-collapsed) .sidebar-edge{display:none}}
   </style>
 </head>
 <body>
@@ -443,14 +539,13 @@
         </div>
       </noscript>
     </aside>
-    <button class="sidebar-edge" id="sidebar-edge" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show sidebar">»</button>
+    <button class="sidebar-edge" id="sidebar-edge" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show sidebar" title="Show sidebar">&gt;</button>
     <div class="content">
       <header>
         <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/insights/blog.html">Insights</a></li><li aria-current="page">Visual Sitemap</li></ol></nav>
-        <h1>Ravonics - AI, Quantum-Readiness &amp; JADC2 Solutions for Federal Missions Visual Sitemap</h1>
+        <h1><img src="/images/logo/logo.svg" alt="Ravonics" width="1829" height="296">Sitemap</h1>
         <p class="meta" id="meta">Loading latest capture metadata…</p>
         <div class="summary" id="summary"></div>
-        <p>Prefer a static overview? Open the <a href="grid.html">grid view</a>. See also the <a href="/sitemap/grid.html">static grid listing</a>.</p>
       </header>
       <div class="toolbar">
         <div class="field">
@@ -482,7 +577,7 @@
         </div>
         <div class="field">
           <label class="sr-only" for="sidebar-toggle">Sidebar</label>
-          <button class="help-button icon-button" id="sidebar-toggle" type="button" aria-expanded="true" aria-controls="sidebar" aria-label="Hide sidebar" title="Hide sidebar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <button class="help-button icon-button" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show sidebar" title="Show sidebar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.5"/></svg></button>
         </div>
         <div class="field">
           <span class="sr-only" id="view-label">View</span>
@@ -709,7 +804,7 @@
 
     // Pages under src/ are PDF build sources, not published routes. Their cards keep
     // the capture but link out to the closest live page. Keep in sync with the
-    // filename hrefs in grid.html and the noscript directory below.
+    // filename hrefs in the noscript directory below.
     const LIVE_URL = {
       "src/capability-statement.html": "https://ravonics.com/company/doing-business.html",
       "src/relevant-experience.html": "https://ravonics.com/company/about.html"
@@ -720,6 +815,146 @@
     }
 
     const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+// __SHARED_PRIMITIVES_START__
+    // Wave 1 shared zero-dep primitives for the command-center tabs. Later
+    // per-tab waves reuse these; keep the signatures stable.
+    //
+    // 1. viewSwap(fn) — run a DOM swap inside
+    //    document.startViewTransition() when available AND motion is allowed,
+    //    else run fn directly. The swap callback executes synchronously in
+    //    both branches, so sr-status announcements set inside fn fire in the
+    //    same task as the event that caused them. Adopted by setView();
+    //    later waves adopt it for sorts, steps, and filters.
+    function viewSwap(fn) {
+      if (typeof fn !== "function") return undefined;
+      if (!REDUCED_MOTION && typeof document.startViewTransition === "function") {
+        try {
+          return document.startViewTransition(() => { fn(); });
+        } catch {
+          fn();
+          return undefined;
+        }
+      }
+      fn();
+      return undefined;
+    }
+
+    // 2. hintPopover(anchor, text) — attach a native popover="hint" tooltip.
+    //    Attach pattern for later waves (Nav nodes, Ops evidence links,
+    //    Metrics cells, Marketing findings, Journeys rationale):
+    //      hintPopover(nodeEl, "Why this matters: ...");
+    //    Focus shows / blur hides (parity with hover in / hover out), Esc and
+    //    outside clicks light-dismiss for free via the hint type, and the
+    //    ::backdrop gets minimal dimming injected once. When the Popover API
+    //    is missing, the text is preserved as a classic title tooltip.
+    //    Repeat calls on the same anchor update the text in place. Returns
+    //    the popover element, or null when the title fallback was used.
+    const hintTips = new WeakMap();
+    let hintPopoverStyleReady = false;
+    function ensureHintPopoverStyle() {
+      if (hintPopoverStyleReady) return;
+      hintPopoverStyleReady = true;
+      const style = document.createElement("style");
+      style.setAttribute("data-hint-popover", "");
+      style.textContent = '[popover="hint"]::backdrop{background:rgba(15,23,42,.32)}';
+      document.head.append(style);
+    }
+    function hintPopover(anchor, text) {
+      if (!anchor || typeof text !== "string" || !text) return null;
+      if (typeof HTMLElement.prototype.showPopover !== "function") {
+        anchor.setAttribute("title", text);
+        return null;
+      }
+      ensureHintPopoverStyle();
+      let tip = hintTips.get(anchor) || null;
+      if (!tip || !tip.isConnected) {
+        if (anchor.hasAttribute("title")) {
+          anchor.setAttribute("data-hint-title", anchor.getAttribute("title") || "");
+          anchor.removeAttribute("title");
+        }
+        tip = document.createElement("div");
+        tip.setAttribute("popover", "hint");
+        tip.setAttribute("data-hint", "");
+        tip.setAttribute("role", "tooltip");
+        hintTips.set(anchor, tip);
+        anchor.addEventListener("mouseenter", () => showHint(anchor));
+        anchor.addEventListener("mouseleave", () => hideHint(anchor));
+        anchor.addEventListener("focus", () => showHint(anchor));
+        anchor.addEventListener("blur", () => hideHint(anchor));
+      }
+      tip.textContent = text;
+      if (!tip.isConnected) document.body.append(tip);
+      return tip;
+    }
+    function showHint(anchor) {
+      const tip = hintTips.get(anchor);
+      if (!tip || !tip.isConnected) return;
+      const rect = anchor.getBoundingClientRect();
+      tip.style.position = "fixed";
+      tip.style.left = "0px";
+      tip.style.top = "0px";
+      if (!tip.matches(":popover-open")) tip.showPopover();
+      const gap = 8;
+      const width = tip.offsetWidth || 0;
+      const height = tip.offsetHeight || 0;
+      const left = Math.max(gap, Math.min(rect.left, window.innerWidth - width - gap));
+      const below = rect.bottom + gap;
+      const above = rect.top - height - gap;
+      const fitsBelow = below + height <= window.innerHeight - gap;
+      tip.style.left = `${left}px`;
+      tip.style.top = `${fitsBelow ? below : Math.max(gap, above)}px`;
+    }
+    function hideHint(anchor) {
+      const tip = hintTips.get(anchor);
+      if (tip && tip.matches(":popover-open")) tip.hidePopover();
+    }
+
+    // 3. downloadFile(name, text, mime) + copyText(text) — zero-dep export
+    //    helpers. downloadFile() saves text via Blob + object URL (revoked a
+    //    tick after the click so the download can start). copyText() tries
+    //    the async clipboard API, then falls back to a temporary textarea +
+    //    execCommand, resolving true on success and false when neither path
+    //    works. No buttons are wired here; later waves add the
+    //    Marketing/Ops/Metrics export buttons that call these.
+    function downloadFile(name, text, mime) {
+      const blob = new Blob([String(text === undefined || text === null ? "" : text)], {
+        type: mime || "text/plain;charset=utf-8"
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", String(name || "download.txt"));
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return true;
+    }
+    async function copyText(text) {
+      const value = String(text === undefined || text === null ? "" : text);
+      try {
+        await navigator.clipboard.writeText(value);
+        return true;
+      } catch {
+        // Clipboard API unavailable or denied; use the textarea fallback.
+      }
+      try {
+        const fallback = document.createElement("textarea");
+        fallback.value = value;
+        fallback.setAttribute("readonly", "");
+        fallback.style.position = "fixed";
+        fallback.style.opacity = "0";
+        document.body.append(fallback);
+        fallback.select();
+        const ok = document.execCommand("copy");
+        fallback.remove();
+        return ok;
+      } catch {
+        return false;
+      }
+    }
+// __SHARED_PRIMITIVES_END__
 
     // Uniform thumbnail clamp, data-driven from the already-fetched manifest
     // at render time so future regens self-adjust: P45 h/w across entries
@@ -964,14 +1199,34 @@
     }
 
     let hashTimer = null;
+    // Shareable gallery filter state: the search query plus the sort and
+    // status controls mirror into client-only query params (?q=&sort=&status=)
+    // alongside the #page-N hash, following the writeHash() replace/push
+    // pattern below. Restored on load; canonical/JSON-LD/noscript untouched.
+    function filterQueryString() {
+      const params = new URLSearchParams();
+      const query = searchInput.value.trim();
+      if (query) params.set("q", query);
+      if (sortSelect.value && sortSelect.value !== "number") params.set("sort", sortSelect.value);
+      if (typeof statusFilter !== "undefined" && statusFilter && statusFilter.value && statusFilter.value !== "all") params.set("status", statusFilter.value);
+      const text = params.toString();
+      return text ? `?${text}` : "";
+    }
+    function urlWithFilters(hash) {
+      return `${location.pathname}${filterQueryString()}${hash || ""}`;
+    }
+    function mirrorFilterState() {
+      try { history.replaceState(null, "", urlWithFilters(location.hash || "")); }
+      catch { /* file:// or sandboxed preview: keep the local URL as-is */ }
+    }
     function writeHash(number, push) {
       const hash = `#page-${number}`;
       if (push) {
         clearTimeout(hashTimer);
-        hashTimer = setTimeout(() => history.pushState({ file: selectedFile }, "", hash), 250);
+        hashTimer = setTimeout(() => history.pushState({ file: selectedFile }, "", urlWithFilters(`#page-${number}`)), 250);
       } else {
         clearTimeout(hashTimer);
-        history.replaceState(null, "", hash);
+        history.replaceState(null, "", urlWithFilters(hash));
       }
     }
 
@@ -1000,10 +1255,35 @@
       previewImage.classList.remove("is-sharp");
       previewLink.href = entry.image || canonicalHref(entry);
       const nextSrc = entry.image || "";
-      const crossfade = !REDUCED_MOTION && previewImage.getAttribute("src") && previewImage.getAttribute("src") !== nextSrc;
-      if (crossfade) previewImage.classList.add("is-swapping");
-      previewImage.src = nextSrc;
-      previewImage.alt = `Full-page capture of ${entry.file}`;
+      // Shared-element continuity: pair the active card thumbnail with the
+      // preview image for this swap only. viewSwap() runs the swap inside
+      // startViewTransition when motion is allowed and the API exists, and
+      // runs it directly otherwise (REDUCED_MOTION included, which the helper
+      // gates itself). Names clear when the transition settles so later swaps
+      // start clean. Without a shared transition the .viewer-fade /
+      // .is-swapping crossfade below remains the fallback.
+      const activeThumb = card ? card.querySelector("img") : null;
+      const sharePreview = !REDUCED_MOTION
+        && typeof document.startViewTransition === "function"
+        && !!activeThumb && !!nextSrc
+        && previewImage.getAttribute("src") !== nextSrc;
+      const crossfade = !sharePreview && !REDUCED_MOTION && previewImage.getAttribute("src") && previewImage.getAttribute("src") !== nextSrc;
+      const applyPreviewSwap = () => {
+        if (sharePreview && activeThumb) {
+          activeThumb.style.viewTransitionName = "screens-thumb";
+          previewImage.style.viewTransitionName = "screens-preview";
+        }
+        if (crossfade) previewImage.classList.add("is-swapping");
+        previewImage.src = nextSrc;
+        previewImage.alt = `Full-page capture of ${entry.file}`;
+      };
+      const previewSwap = (typeof viewSwap === "function") ? viewSwap(applyPreviewSwap) : (applyPreviewSwap(), undefined);
+      const clearShareNames = () => {
+        if (activeThumb) activeThumb.style.viewTransitionName = "";
+        previewImage.style.viewTransitionName = "";
+      };
+      if (sharePreview && previewSwap && previewSwap.finished && typeof previewSwap.finished.then === "function") previewSwap.finished.then(clearShareNames, clearShareNames);
+      else if (sharePreview) clearShareNames();
       previewImage.onload = () => {
         previewImage.classList.add("is-sharp");
         previewImage.classList.remove("is-swapping");
@@ -1060,6 +1340,15 @@
     let networkPinned = null;
     let ctaExpanded = false;
     const CTA_TOP_N = 12;
+    // Nav-tab wave state: leaderboard sort mode, histogram range pick,
+    // cached layout for the chrome overlay, route playback timer/index,
+    // and the chrome overlay flag (off by default).
+    let ctaSortMode = "total";
+    let networkRangeSel = null;
+    let networkLayoutCache = null;
+    let pathPlayTimer = 0;
+    let pathPlayIndex = -1;
+    let chromeLayerOn = false;
 
     const SECTION_COLORS = {
       "Top level": "#9d3026",
@@ -1218,11 +1507,45 @@
       return at === -1 ? file : file.slice(at + 1);
     }
 
+    // Rich node tips: decode edge-label copy stored with entities, pick the
+    // top inbound body-copy label for a file (deterministic by sender name,
+    // chrome copy as fallback), and build the node tip string.
+    function networkDecodeLabel(text) {
+      const area = document.createElement("textarea");
+      area.innerHTML = String(text);
+      return area.value;
+    }
+
+    function networkTopInbound(file, links) {
+      const labels = (networkGraph && networkGraph.edgeLabels) || {};
+      const senders = [];
+      for (const [from, to] of links) if (to === file) senders.push(from);
+      senders.sort();
+      let fallback = "";
+      for (const from of senders) {
+        const entry = labels[`${from}>${file}`];
+        if (!entry) continue;
+        if (entry.content) return networkDecodeLabel(entry.content);
+        if (!fallback && entry.chrome) fallback = networkDecodeLabel(entry.chrome);
+      }
+      return fallback;
+    }
+
+    function networkNodeTip(file, section, indegN, outdegN, rank, rankTotal, topLabel) {
+      const bits = [`${file}`, section, `in ${indegN}, out ${outdegN} body links`];
+      bits.push(rank ? `CTA ${rank} of ${rankTotal}` : "not a tracked CTA target");
+      if (topLabel) bits.push(`top link: ${topLabel}`);
+      bits.push("Enter for grid");
+      return bits.join("; ");
+    }
+
     function renderNetwork() {
       const live = (networkGraph.nodes || []).filter((node) => !String(node.file || "").startsWith("src/"));
       networkLeafByFile = new Map(live.filter((node) => node.captured === false).map((node) => [node.file, node]));
       networkPinned = null;
       networkPath = null;
+      networkRangeSel = null;
+      pathStopPlayback();
       const layout = networkLayout(
         live.map((node) => ({ file: node.file, number: node.number, section: sectionOf({ file: node.file }) })),
         networkGraph.edges || []
@@ -1258,6 +1581,11 @@
         svg.append(label);
       });
       const edgeLayer = svgEl("g", {});
+      // Content links render as quadratic beziers: same trimmed endpoints
+      // as before, one deterministic perpendicular bend (side fixed by the
+      // sign of dx) so the layout stays identical on every render. The
+      // #nv-arrow marker and dataset pair keys are untouched, so the
+      // pin/dim/route highlight paths keep working.
       for (const [from, to] of layout.links) {
         const a = layout.pos.get(from);
         const b = layout.pos.get(to);
@@ -1265,20 +1593,34 @@
         const dx = b.x - a.x;
         const dy = b.y - a.y;
         const len = Math.hypot(dx, dy) || 1;
-        const line = svgEl("line", {
-          x1: a.x + (dx / len) * (a.r + 1),
-          y1: a.y + (dy / len) * (a.r + 1),
-          x2: b.x - (dx / len) * (b.r + 4),
-          y2: b.y - (dy / len) * (b.r + 4),
+        const x1 = a.x + (dx / len) * (a.r + 1);
+        const y1 = a.y + (dy / len) * (a.r + 1);
+        const x2 = b.x - (dx / len) * (b.r + 4);
+        const y2 = b.y - (dy / len) * (b.r + 4);
+        const ex = x2 - x1;
+        const ey = y2 - y1;
+        const elen = Math.hypot(ex, ey) || 1;
+        const bend = Math.max(4, Math.min(22, elen * 0.12));
+        const side = dx >= 0 ? 1 : -1;
+        const cx = (x1 + x2) / 2 + (-ey / elen) * bend * side;
+        const cy = (y1 + y2) / 2 + (ex / elen) * bend * side;
+        const edge = svgEl("path", {
+          d: `M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`,
           class: "network-edge",
           "marker-end": "url(#nv-arrow)"
         });
-        line.dataset.from = from;
-        line.dataset.to = to;
-        edgeLayer.append(line);
+        edge.dataset.from = from;
+        edge.dataset.to = to;
+        edgeLayer.append(edge);
       }
       svg.append(edgeLayer);
       const nodeLayer = svgEl("g", {});
+      // Directed outdegree plus CTA ranks for the rich node tips below.
+      const outdeg = new Map(live.map((node) => [node.file, 0]));
+      for (const [from] of layout.links) outdeg.set(from, (outdeg.get(from) || 0) + 1);
+      const rankOf = new Map(ctaRows().map((row, index) => [row.target, index + 1]));
+      const ctaTotal = (networkGraph.cta || []).length;
+      networkLayoutCache = layout;
       for (const lane of layout.lanes) {
         const color = sectionColor(lane.section);
         for (const node of lane.nodes) {
@@ -1299,6 +1641,16 @@
           const text = svgEl("text", { x: p.x, y: p.y + p.r + 11, "text-anchor": "middle" });
           text.textContent = basenameOf(node.file);
           g.append(title, dot, text);
+          // Rich tip via the shared hintPopover primitive; the child
+          // title element above stays untouched as the fallback.
+          if (typeof hintPopover === "function") {
+            hintPopover(g, networkNodeTip(
+              node.file, lane.section,
+              layout.indeg.get(node.file) || 0, outdeg.get(node.file) || 0,
+              rankOf.get(node.file) || 0, ctaTotal,
+              networkTopInbound(node.file, layout.links)
+            ));
+          }
           if (leaf) {
             const tag = svgEl("text", { x: p.x, y: p.y + p.r + 21, "text-anchor": "middle", class: "network-leaf-tag" });
             tag.textContent = "no capture";
@@ -1311,8 +1663,11 @@
       networkStage.replaceChildren(svg);
       wireNetworkPanZoom(svg);
       renderCtaStrip();
+      renderNetHist(layout);
       pathPopulate();
       pathHideResult();
+      ensurePathPlay();
+      ensureChromeToggle();
       srStatus.textContent = `Network view: ${live.length} pages${leafSuffix}, ${layout.links.length} links, ${layout.lanes.length} sections.`;
     }
 
@@ -1377,11 +1732,55 @@
     // content/chrome split). Clicking a row pins the existing node-focus
     // dim/highlight path on that target; clicking again or Esc clears it.
     function ctaRows() {
-      return [...(networkGraph.cta || [])]
-        .map((row) => ({ target: row.target, inContent: row.inContent || 0, inChrome: row.inChrome || 0 }))
-        .sort((a, b) => ((b.inContent + b.inChrome) - (a.inContent + a.inChrome))
-          || (b.inContent - a.inContent)
-          || (a.target < b.target ? -1 : 1));
+      const rows = [...(networkGraph.cta || [])]
+        .map((row) => ({ target: row.target, inContent: row.inContent || 0, inChrome: row.inChrome || 0 }));
+      const byName = (a, b) => (a.target < b.target ? -1 : 1);
+      const byTotal = (a, b) => ((b.inContent + b.inChrome) - (a.inContent + a.inChrome));
+      if (ctaSortMode === "content") rows.sort((a, b) => (b.inContent - a.inContent) || byTotal(a, b) || byName(a, b));
+      else if (ctaSortMode === "chrome") rows.sort((a, b) => (b.inChrome - a.inChrome) || byTotal(a, b) || byName(a, b));
+      else rows.sort((a, b) => byTotal(a, b) || (b.inContent - a.inContent) || byName(a, b));
+      return rows;
+    }
+
+    // Leaderboard sort chip: cycles total, content, chrome with a plain
+    // synchronous re-render. Deliberately not wrapped in viewSwap: rapid
+    // clicks during a pending view transition can drop the update, leaving
+    // the chip and rows out of sync.
+    function ensureCtaSort(wrap, list) {
+      if (!wrap || !list || document.querySelector("#network-cta-sort")) { paintCtaSort(); return; }
+      const sort = document.createElement("button");
+      sort.type = "button";
+      sort.id = "network-cta-sort";
+      sort.className = "mkt-chip network-cta-sort";
+      sort.setAttribute("aria-live", "off");
+      sort.addEventListener("click", () => {
+        ctaSortMode = ctaSortMode === "total" ? "content" : ctaSortMode === "content" ? "chrome" : "total";
+        renderCtaStrip();
+        srStatus.textContent = `Leaderboard sorted by ${ctaSortMode} inbound links.`;
+      });
+      list.before(sort);
+      paintCtaSort();
+    }
+
+    function paintCtaSort() {
+      const sort = document.querySelector("#network-cta-sort");
+      if (!sort) return;
+      sort.textContent = `Sort: ${ctaSortMode}`;
+      sort.setAttribute("aria-label", `Sort leaderboard, now ${ctaSortMode}. Activate to change.`);
+    }
+
+    // Row hover/focus preview reuses the node-focus dim path without
+    // stealing the pin; leaving restores pin, route, range, or clear state.
+    function ctaPreview(target, on) {
+      if (networkPinned || networkPath || networkRangeSel) return;
+      networkFocus(target, on);
+    }
+
+    function ctaRestore(target) {
+      if (networkPinned) networkFocus(networkPinned, true);
+      else if (networkPath && !pathPlayTimer) pathShowHighlight(networkPath.steps);
+      else if (networkRangeSel) networkFocusSet(networkRangeSel.files);
+      else networkFocus(target, false);
     }
 
     function renderCtaStrip() {
@@ -1391,7 +1790,9 @@
       if (!wrap || !list || !more) return;
       const rows = ctaRows();
       wrap.hidden = rows.length === 0;
+      ensureCtaSort(wrap, list);
       list.replaceChildren();
+      const peak = rows.length ? Math.max(...rows.map((item) => item.inContent + item.inChrome)) : 0;
       rows.forEach((row, index) => {
         const total = row.inContent + row.inChrome;
         const item = document.createElement("li");
@@ -1407,20 +1808,32 @@
         const file = document.createElement("span");
         file.className = "network-cta-file";
         file.textContent = row.target;
+        const bar = document.createElement("span");
+        bar.className = "mkt-bar-track network-cta-bar";
+        bar.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("span");
+        fill.className = "mkt-bar-fill";
+        fill.style.width = peak ? `${Math.round((total / peak) * 100)}%` : "0%";
+        bar.append(fill);
         const count = document.createElement("span");
         count.className = "network-cta-count";
         count.textContent = String(total);
         const split = document.createElement("span");
         split.className = "network-cta-split";
         split.textContent = `(${row.inContent} content · ${row.inChrome} chrome)`;
-        button.append(file, count, split);
+        button.append(file, bar, count, split);
         button.addEventListener("click", () => pinNetwork(row.target));
+        button.addEventListener("mouseenter", () => ctaPreview(row.target, true));
+        button.addEventListener("mouseleave", () => ctaRestore(row.target));
+        button.addEventListener("focus", () => ctaPreview(row.target, true));
+        button.addEventListener("blur", () => ctaRestore(row.target));
         item.append(button);
         list.append(item);
       });
       more.hidden = rows.length <= CTA_TOP_N;
       more.setAttribute("aria-expanded", String(ctaExpanded));
       more.textContent = ctaExpanded ? "Show fewer" : `Show all ${rows.length}`;
+      paintCtaSort();
     }
 
     function paintCtaRows() {
@@ -1432,6 +1845,7 @@
     function pinNetwork(file) {
       pathClearHighlight();
       pathHideResult();
+      clearNetworkRange();
       if (networkPinned === file) {
         networkFocus(file, false);
         networkPinned = null;
@@ -1450,11 +1864,131 @@
       paintCtaRows();
     }
 
+    // Indegree histogram: buckets over the rendered content indegree map.
+    // Clicking a bucket lights every node in range through the same
+    // is-focus/is-dim classes networkFocus uses; the zero bucket doubles
+    // as the orphan list. Toggle again (or Esc) to clear.
+    const NETHIST_BUCKETS = [
+      { key: "0", label: "0", test: (d) => d === 0 },
+      { key: "1-2", label: "1 to 2", test: (d) => d >= 1 && d <= 2 },
+      { key: "3-5", label: "3 to 5", test: (d) => d >= 3 && d <= 5 },
+      { key: "6+", label: "6 plus", test: (d) => d >= 6 }
+    ];
+
+    function networkFocusSet(files) {
+      const svg = networkStage.querySelector("svg.network-svg");
+      if (!svg) return;
+      const keep = new Set(files);
+      svg.classList.add("is-focus");
+      svg.querySelectorAll(".network-node").forEach((node) => {
+        node.classList.toggle("is-dim", !keep.has(node.dataset.file));
+      });
+      svg.querySelectorAll(".network-edge").forEach((edge) => {
+        const hit = keep.has(edge.dataset.from) && keep.has(edge.dataset.to);
+        edge.classList.toggle("is-dim", !hit);
+      });
+    }
+
+    function clearNetworkRange() {
+      if (!networkRangeSel) return;
+      networkRangeSel = null;
+      const svg = networkStage.querySelector("svg.network-svg");
+      if (svg) {
+        svg.classList.remove("is-focus");
+        svg.querySelectorAll(".is-dim").forEach((el) => el.classList.remove("is-dim"));
+      }
+      paintNetHist();
+    }
+
+    function toggleNetworkRange(key, files) {
+      clearNetworkPin();
+      pathClearHighlight();
+      pathHideResult();
+      if (networkRangeSel && networkRangeSel.key === key) {
+        clearNetworkRange();
+        srStatus.textContent = "Range highlight cleared.";
+        return;
+      }
+      networkRangeSel = { key, files: [...files] };
+      networkFocusSet(files);
+      paintNetHist();
+      const noun = files.length === 1 ? "page" : "pages";
+      srStatus.textContent = `Range ${key}: ${files.length} ${noun} lit in topology.`;
+    }
+
+    function renderNetHist(layout) {
+      let wrap = document.querySelector("#network-hist");
+      if (!wrap) {
+        wrap = document.createElement("div");
+        wrap.className = "network-hist";
+        wrap.id = "network-hist";
+        const head = document.createElement("h2");
+        head.className = "network-cta-head";
+        head.textContent = "Inbound link spread";
+        const note = document.createElement("p");
+        note.className = "network-note";
+        note.textContent = "Body-link indegree per page. Pick a range to light those nodes; 0 is the orphan list.";
+        const list = document.createElement("ol");
+        list.className = "network-hist-list";
+        list.id = "network-hist-list";
+        wrap.append(head, note, list);
+        const anchor = document.querySelector("#network-path");
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(wrap, anchor);
+        else return;
+      }
+      const list = wrap.querySelector("#network-hist-list");
+      if (!list || !layout) return;
+      const counts = NETHIST_BUCKETS.map((bucket) => ({
+        bucket,
+        files: [...layout.indeg.entries()].filter(([, d]) => bucket.test(d)).map(([file]) => file).sort()
+      }));
+      const peak = Math.max(1, ...counts.map((entry) => entry.files.length));
+      wrap.hidden = layout.indeg.size === 0;
+      list.replaceChildren();
+      counts.forEach((entry) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "network-hist-bar";
+        button.dataset.range = entry.bucket.key;
+        button.setAttribute("aria-pressed", String(!!networkRangeSel && networkRangeSel.key === entry.bucket.key));
+        const what = entry.bucket.key === "0" ? `${entry.files.length} orphans` : `${entry.files.length} pages`;
+        button.setAttribute("aria-label", `Indegree ${entry.bucket.label}: ${what}. Activate to light in topology.`);
+        if (entry.bucket.key === "0" && entry.files.length) button.title = `Orphans: ${entry.files.join(", ")}`;
+        const row = document.createElement("span");
+        row.className = "mkt-bar-row";
+        const name = document.createElement("span");
+        name.textContent = entry.bucket.label;
+        const track = document.createElement("span");
+        track.className = "mkt-bar-track";
+        track.setAttribute("aria-hidden", "true");
+        const fill = document.createElement("span");
+        fill.className = "mkt-bar-fill";
+        fill.style.width = `${Math.round((entry.files.length / peak) * 100)}%`;
+        track.append(fill);
+        const num = document.createElement("span");
+        num.className = "mkt-bar-count";
+        num.textContent = String(entry.files.length);
+        row.append(name, track, num);
+        button.append(row);
+        button.addEventListener("click", () => toggleNetworkRange(entry.bucket.key, entry.files));
+        item.append(button);
+        list.append(item);
+      });
+    }
+
+    function paintNetHist() {
+      document.querySelectorAll("#network-hist-list .network-hist-bar").forEach((button) => {
+        button.setAttribute("aria-pressed", String(!!networkRangeSel && networkRangeSel.key === button.dataset.range));
+      });
+    }
+
     // Route finder ("X to booking?"): shortest-path BFS over the same
     // content edges the topology renders, with an opt-in chrome set. The
     // pure search lives between the PATH_BFS markers above; everything below
     // is DOM wiring that reuses the pin/dim highlight classes, srStatus, and
-    // selectByFile. No animation added, so reduced motion is safe.
+    // selectByFile. Route playback and the marching route stroke are
+    // REDUCED_MOTION-gated; reduced motion keeps the instant highlight only.
     let networkPath = null;
     const PATH_FROM_DEFAULT = "index.html";
     const PATH_TO_DEFAULT = "booking.html";
@@ -1518,6 +2052,7 @@
     }
 
     function pathClearHighlight() {
+      pathStopPlayback();
       networkPath = null;
       const svg = networkStage.querySelector("svg.network-svg");
       if (!svg) return;
@@ -1528,7 +2063,7 @@
 
     // Highlight through the existing pin/dim machinery: the svg gets
     // is-focus, everything off the route gets is-dim, and route edges pick
-    // up the static is-path stroke on top.
+    // up the is-path stroke on top (marching when motion is allowed).
     function pathShowHighlight(steps) {
       pathClearHighlight();
       const svg = networkStage.querySelector("svg.network-svg");
@@ -1546,6 +2081,146 @@
         edge.classList.toggle("is-path", hit);
         edge.classList.toggle("is-dim", !hit);
       });
+      pathPaintPlay();
+    }
+
+    // Animated route traversal: Play steps the is-current ring along the
+    // active route while the is-path edges march via stroke-dashoffset.
+    // Fully gated on REDUCED_MOTION: the button never renders then, and
+    // the instant highlight above stays the only behavior.
+    const PATH_PLAY_MS = 700;
+
+    function pathPaintPlay() {
+      const play = document.querySelector("#path-play");
+      if (!play) return;
+      const steps = networkPath ? networkPath.steps : [];
+      const playing = pathPlayTimer !== 0;
+      play.disabled = steps.length === 0;
+      play.setAttribute("aria-pressed", String(playing));
+      if (playing && steps.length) play.textContent = `Stop (${pathPlayIndex + 1} of ${steps.length})`;
+      else play.textContent = "Play route";
+      play.setAttribute("aria-label", steps.length
+        ? `Play route traversal, ${steps.length} steps.`
+        : "Play route traversal. Find a route first.");
+    }
+
+    function pathStopPlayback() {
+      if (pathPlayTimer) {
+        window.clearInterval(pathPlayTimer);
+        pathPlayTimer = 0;
+      }
+      pathPlayIndex = -1;
+      const svg = networkStage.querySelector("svg.network-svg");
+      if (svg) svg.querySelectorAll(".network-node.is-current").forEach((node) => node.classList.remove("is-current"));
+      pathPaintPlay();
+    }
+
+    function pathTickPlayback() {
+      const svg = networkStage.querySelector("svg.network-svg");
+      const steps = networkPath ? networkPath.steps : [];
+      if (!svg || !steps.length) { pathStopPlayback(); return; }
+      pathPlayIndex += 1;
+      if (pathPlayIndex >= steps.length) {
+        pathStopPlayback();
+        srStatus.textContent = `Route traversal done: ${steps.join(", ")}.`;
+        return;
+      }
+      svg.querySelectorAll(".network-node.is-current").forEach((node) => node.classList.remove("is-current"));
+      const at = svg.querySelector(`.network-node[data-file="${CSS.escape(steps[pathPlayIndex])}"]`);
+      if (at) at.classList.add("is-current");
+      pathPaintPlay();
+    }
+
+    function pathTogglePlayback() {
+      if (REDUCED_MOTION) return;
+      if (pathPlayTimer) {
+        pathStopPlayback();
+        srStatus.textContent = "Route traversal stopped.";
+        return;
+      }
+      const steps = networkPath ? networkPath.steps : [];
+      if (!steps.length) return;
+      pathPlayIndex = -1;
+      pathTickPlayback();
+      pathPlayTimer = window.setInterval(pathTickPlayback, PATH_PLAY_MS);
+      pathPaintPlay();
+    }
+
+    function ensurePathPlay() {
+      if (REDUCED_MOTION) return;
+      if (document.querySelector("#path-play")) { pathPaintPlay(); return; }
+      const actions = document.querySelector(".network-path-actions");
+      if (!actions) return;
+      const play = document.createElement("button");
+      play.type = "button";
+      play.id = "path-play";
+      play.className = "fs-button";
+      play.textContent = "Play route";
+      play.disabled = true;
+      play.setAttribute("aria-pressed", "false");
+      play.setAttribute("aria-label", "Play route traversal. Find a route first.");
+      play.addEventListener("click", pathTogglePlayback);
+      actions.append(play);
+      pathPaintPlay();
+    }
+
+    // Chrome-edge overlay: the site-nav/footer links as an ultra-faint
+    // dotted layer, off by default. Built once on first toggle from the
+    // cached layout positions; static straight lines, no markers on the
+    // layer, no animation, so the 2036-edge cost is one static paint.
+    function networkChromePairs() {
+      if (!networkGraph) return [];
+      const kept = new Set(
+        (networkGraph.nodes || [])
+          .filter((node) => !String(node.file || "").startsWith("src/"))
+          .map((node) => node.file)
+      );
+      const raw = (networkGraph.zones && Array.isArray(networkGraph.zones.chrome)) ? networkGraph.zones.chrome : [];
+      return raw.filter(([from, to]) => from !== to && kept.has(from) && kept.has(to));
+    }
+
+    function ensureChromeLayer() {
+      const svg = networkStage.querySelector("svg.network-svg");
+      if (!svg || !networkLayoutCache) return null;
+      let layer = svg.querySelector("#nv-chrome-layer");
+      if (layer) return layer;
+      layer = svgEl("g", { id: "nv-chrome-layer" });
+      layer.setAttribute("aria-hidden", "true");
+      const pos = networkLayoutCache.pos;
+      for (const [from, to] of networkChromePairs()) {
+        const a = pos.get(from);
+        const b = pos.get(to);
+        if (!a || !b) continue;
+        layer.append(svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "network-chrome-edge" }));
+      }
+      layer.style.display = chromeLayerOn ? "" : "none";
+      const defs = svg.querySelector("defs");
+      if (defs && defs.nextSibling) defs.parentNode.insertBefore(layer, defs.nextSibling);
+      else svg.prepend(layer);
+      return layer;
+    }
+
+    function ensureChromeToggle() {
+      if (document.querySelector("#network-chrome-toggle")) return;
+      const stage = document.querySelector("#network-stage");
+      const pane = document.querySelector("#network-pane");
+      if (!stage || !pane) return;
+      const label = document.createElement("label");
+      label.className = "network-chrome-toggle";
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.id = "network-chrome-toggle";
+      box.checked = false;
+      const text = document.createElement("span");
+      text.textContent = `Show chrome link overlay (${networkChromePairs().length} nav and footer links, dotted)`;
+      box.addEventListener("change", () => {
+        chromeLayerOn = box.checked === true;
+        const layer = ensureChromeLayer();
+        if (layer) layer.style.display = chromeLayerOn ? "" : "none";
+        srStatus.textContent = chromeLayerOn ? "Chrome link overlay on." : "Chrome link overlay off.";
+      });
+      label.append(box, text);
+      pane.insertBefore(label, stage);
     }
 
     function pathStepButton(file) {
@@ -1574,6 +2249,7 @@
       const chrome = pathChromeEdges(universe);
       const mode = allowChrome ? "content or chrome" : "content";
       clearNetworkPin();
+      clearNetworkRange();
       stepsOl.replaceChildren();
       if (!from || !to) {
         pathClearHighlight();
@@ -1668,6 +2344,27 @@
     // motion needs no extra gating.
     let mktIncludeSrc = false;
     const MKT_REACH_COLORS = ["#9d3026", "#1f6f8b", "#8a6d1c", "#66717d"];
+    // Honesty line, verbatim with the pane legend: this tab shows link-graph
+    // wiring, never traffic. Reused on the export row note and in the
+    // exported Markdown header and footer.
+    const MKT_HONESTY = "Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.";
+    // Severity in existing implicit finding order: text badges P1-P7 plus the
+    // rail below reuse the accent, amber, and red tones already in use.
+    const MKT_SEV = [
+      { level: "high", label: "High" },
+      { level: "high", label: "High" },
+      { level: "medium", label: "Medium" },
+      { level: "medium", label: "Medium" },
+      { level: "medium", label: "Medium" },
+      { level: "low", label: "Low" },
+      { level: "low", label: "Low" }
+    ];
+    // Regen-delta ring state: the last rendered rollup only, capped to five
+    // small fields. First visit writes with no delta UI, never zeros-as-data.
+    const MKT_ROLLUP_KEY = "sitemap-mkt-last";
+    let mktLastReport = [];
+    let mktLastMeta = null;
+    let mktKpiPlayed = false;
 
     function mktContentEdges() {
       if (networkGraph.zones && Array.isArray(networkGraph.zones.content)) return networkGraph.zones.content;
@@ -1775,6 +2472,7 @@
       const n = document.createElement("span");
       n.className = "mkt-kpi-num";
       n.textContent = String(num);
+      n.setAttribute("data-mkt-final", String(num));
       const l = document.createElement("span");
       l.className = "mkt-kpi-label";
       l.textContent = label;
@@ -1797,7 +2495,8 @@
     function mktFinding(title, observed, fix, files, opts) {
       const item = document.createElement("li");
       item.className = "mkt-finding";
-      const h = document.createElement("p");
+      const h = document.createElement("button");
+      h.type = "button";
       h.className = "mkt-finding-title";
       h.textContent = title;
       const o = document.createElement("p");
@@ -1828,13 +2527,292 @@
         s.textContent = opts.suffix;
         item.append(s);
       }
+      mktLastReport.push({ title, observed, fix, files: Array.isArray(files) ? [...files] : [] });
       return item;
+    }
+
+    // KPI count-ups: ease-out rAF tween from 0, played once via
+    // IntersectionObserver when the pane unhides. Reduced motion renders the
+    // finals instantly, and re-renders keep finals without replay.
+    function mktAnimateKpis(kpis) {
+      const nums = [...kpis.querySelectorAll(".mkt-kpi-num")];
+      if (!nums.length) return;
+      const finals = nums.map((node) => Number.parseInt(node.getAttribute("data-mkt-final") || node.textContent, 10));
+      if (finals.some((value) => !Number.isFinite(value))) return;
+      if (REDUCED_MOTION || mktKpiPlayed || !("IntersectionObserver" in window)) return;
+      nums.forEach((node) => { node.textContent = "0"; });
+      const run = () => {
+        mktKpiPlayed = true;
+        const duration = 700;
+        let start = 0;
+        const step = (now) => {
+          if (!start) start = now;
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          nums.forEach((node, index) => { node.textContent = String(Math.round(finals[index] * eased)); });
+          if (progress < 1) requestAnimationFrame(step);
+          else nums.forEach((node, index) => { node.textContent = String(finals[index]); });
+        };
+        requestAnimationFrame(step);
+      };
+      const pane = document.querySelector("#marketing-pane");
+      if (!pane) { run(); return; }
+      try {
+        const watcher = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) { watcher.disconnect(); run(); }
+        }, { threshold: 0.2 });
+        watcher.observe(pane);
+      } catch { run(); }
+    }
+
+    // Capped per-file hub mapping for the orphan finding popover.
+    function mktOrphanHubText(files, indeg) {
+      const live = files.filter((file) => !String(file).startsWith("src/"));
+      const shown = live.slice(0, 5).map((file) => `${file} -> ${mktHubFor(file, indeg) || "index.html"}`);
+      const rest = live.length - shown.length;
+      return `Suggested hubs: ${shown.join("; ")}${rest > 0 ? `, and ${rest} more` : ""}.`;
+    }
+
+    // Severity badges plus finding popovers plus copy-fix buttons. Finding
+    // copy and order stay untouched; this only enriches the rendered rows.
+    function mktEnrichFindings(findings, indeg) {
+      const items = [...findings.children];
+      items.forEach((item, index) => {
+        const sev = MKT_SEV[index];
+        const title = item.querySelector(".mkt-finding-title");
+        if (sev && title && !item.querySelector(".mkt-sev-badge")) {
+          item.classList.add(`mkt-sev-${sev.level}`);
+          const badge = document.createElement("span");
+          badge.className = `mkt-sev-badge mkt-sev-badge-${sev.level}`;
+          badge.textContent = `P${index + 1} ${sev.label}`;
+          title.before(badge);
+        }
+        const entry = mktLastReport[index];
+        if (!title || !entry) return;
+        const files = entry.files || [];
+        const hubText = index === 1
+          ? (files.length ? mktOrphanHubText(files, indeg) : "Suggested hubs: none.")
+          : (files.length
+            ? `Suggested hub: ${mktHubFor(files[0], indeg) || "none higher-authority in section; link from index.html"}.`
+            : "Suggested hub: none.");
+        const detail = `Observed: ${entry.observed} Fix: ${entry.fix} Files: ${files.length ? files.join(", ") : "none"}. ${hubText} Activate to open this detail.`;
+        let tip = null;
+        if (typeof hintPopover === "function") tip = hintPopover(title, detail);
+        else title.setAttribute("title", detail);
+        title.setAttribute("aria-label", `${entry.title}. Activate to open finding detail.`);
+        title.addEventListener("click", () => {
+          if (tip && typeof tip.showPopover === "function") {
+            try {
+              if (!tip.matches(":popover-open")) tip.showPopover();
+            } catch { /* already open: keep showing */ }
+          }
+        });
+        if (tip && typeof tip.addEventListener === "function") {
+          tip.addEventListener("toggle", (event) => {
+            if (event.newState === "closed" && tip.contains(document.activeElement)) title.focus({ preventScroll: true });
+          });
+        }
+        if (!item.querySelector(".mkt-copy-fix")) {
+          const copy = document.createElement("button");
+          copy.type = "button";
+          copy.className = "mkt-chip mkt-copy-fix";
+          copy.textContent = "Copy fix";
+          copy.setAttribute("aria-label", `Copy fix for finding P${index + 1}: ${entry.title}`);
+          copy.addEventListener("click", async () => {
+            const payload = `Fix for "${entry.title}": ${entry.fix}`;
+            let ok = false;
+            if (typeof copyText === "function") ok = await copyText(payload);
+            else {
+              try { await navigator.clipboard.writeText(payload); ok = true; }
+              catch { ok = false; }
+            }
+            copy.textContent = ok ? "Copied fix" : "Copy failed";
+            srStatus.textContent = ok ? `Fix copied for finding P${index + 1}.` : `Fix copy failed for finding P${index + 1}.`;
+            window.clearTimeout(copy._timer);
+            copy._timer = window.setTimeout(() => { copy.textContent = "Copy fix"; }, 1600);
+          });
+          const chips = item.querySelector(".mkt-chips");
+          if (chips) {
+            const slot = document.createElement("li");
+            slot.append(copy);
+            chips.append(slot);
+          } else {
+            item.append(copy);
+          }
+        }
+      });
+    }
+
+    // Funnel pin path: single files reuse the existing pin helper; buckets
+    // light the whole set through the existing range-light path so the
+    // highlight survives node focus and hover like the Nav histogram does.
+    // The view swap may commit asynchronously, and the network render resets
+    // range state while rebuilding, so the pin waits for the fresh svg.
+    function mktFocusFiles(files, label) {
+      const list = (files || []).filter((file) => !String(file).startsWith("src/"));
+      if (!list.length) return;
+      if (list.length === 1) { mktFocusFile(list[0]); return; }
+      setView("network");
+      let tries = 0;
+      const pin = () => {
+        // applyView sets currentView and renders synchronously in one task,
+        // so once the swap commits the svg is fresh and safe to highlight.
+        if (currentView !== "network") {
+          if (tries >= 60) return;
+          tries += 1;
+          requestAnimationFrame(pin);
+          return;
+        }
+        if (!networkGraph) return;
+        const svg = networkStage.querySelector("svg.network-svg");
+        if (svg && typeof toggleNetworkRange === "function") {
+          toggleNetworkRange(`mkt:${label || "bucket"}`, list);
+          const first = networkStage.querySelector(`.network-node[data-file="${CSS.escape(list[0])}"]`);
+          if (first) first.focus({ preventScroll: true });
+        }
+      };
+      requestAnimationFrame(pin);
+    }
+
+    // Finding report export: the 7 findings as observed, fix, files, plus a
+    // footer stamping the graph capture stamp, page and edge counts, and the
+    // honesty line verbatim. Download plus clipboard variants share one body.
+    function mktExportFindings() {
+      const lines = [];
+      lines.push("# Marketing findings - link-graph wiring report");
+      lines.push("");
+      lines.push(MKT_HONESTY);
+      lines.push("");
+      lines.push(`## Findings (${mktLastReport.length})`);
+      lines.push("");
+      mktLastReport.forEach((entry, index) => {
+        const sev = MKT_SEV[index];
+        lines.push(`### P${index + 1}${sev ? ` (${sev.label})` : ""} ${entry.title}`);
+        lines.push("");
+        lines.push(`Observed: ${entry.observed}`);
+        lines.push("");
+        lines.push(`Fix: ${entry.fix}`);
+        lines.push("");
+        lines.push(`Files: ${entry.files.length ? entry.files.join(", ") : "none"}`);
+        lines.push("");
+      });
+      lines.push("## Freshness");
+      lines.push("");
+      lines.push(`- graph.json generatedAt: ${(mktLastMeta && mktLastMeta.generatedAt) || "unknown"}`);
+      lines.push(`- Pages: ${(mktLastMeta && mktLastMeta.pages) || 0}, content edges: ${(mktLastMeta && mktLastMeta.edges) || 0}`);
+      lines.push(`- ${MKT_HONESTY}`);
+      return lines.join("\n");
+    }
+
+    function mktFindingsName() {
+      const stamp = ((mktLastMeta && mktLastMeta.generatedAt) || new Date().toISOString()).slice(0, 10);
+      return `marketing-findings-${stamp}.md`;
+    }
+
+    function mktSaveFindings() {
+      const body = mktExportFindings();
+      const name = mktFindingsName();
+      if (typeof downloadFile === "function") {
+        downloadFile(name, body, "text/markdown;charset=utf-8");
+      } else {
+        const blob = new Blob([body], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.setAttribute("download", name);
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      srStatus.textContent = `Marketing findings exported: ${mktLastReport.length} findings with freshness stamps to ${name}.`;
+    }
+
+    function mktRenderExport(host) {
+      if (!host) return;
+      const oldRow = host.querySelector(".mkt-export-row");
+      if (oldRow) oldRow.remove();
+      const oldNote = host.querySelector(".mkt-export-note");
+      if (oldNote) oldNote.remove();
+      const row = document.createElement("div");
+      row.className = "mkt-export-row";
+      const save = document.createElement("button");
+      save.type = "button";
+      save.className = "mkt-chip";
+      save.textContent = "Export findings (Markdown)";
+      save.addEventListener("click", mktSaveFindings);
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "mkt-chip";
+      copy.textContent = "Copy findings";
+      copy.setAttribute("aria-label", "Copy findings report to clipboard");
+      copy.addEventListener("click", async () => {
+        const body = mktExportFindings();
+        let ok = false;
+        if (typeof copyText === "function") ok = await copyText(body);
+        else {
+          try { await navigator.clipboard.writeText(body); ok = true; }
+          catch { ok = false; }
+        }
+        copy.textContent = ok ? "Copied" : "Copy failed";
+        srStatus.textContent = ok ? "Marketing findings copied to clipboard." : "Marketing findings copy failed.";
+        window.clearTimeout(copy._timer);
+        copy._timer = window.setTimeout(() => { copy.textContent = "Copy findings"; }, 1600);
+      });
+      row.append(save, copy);
+      const note = document.createElement("p");
+      note.className = "network-note mkt-export-note";
+      note.textContent = `Exports the 7 findings as observed, fix, and files with freshness stamps. ${MKT_HONESTY}`;
+      host.append(row, note);
+    }
+
+    // Regen deltas: compare the previous stored rollup with this render and
+    // chip the KPI tiles, then persist this rollup. First visit, same-capture
+    // re-renders, and toggle flips show no delta UI, never zeros-as-data.
+    function mktReadRollup() {
+      try {
+        const raw = localStorage.getItem(MKT_ROLLUP_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (!data || typeof data.generatedAt !== "string" || !Array.isArray(data.depth)) return null;
+        return data;
+      } catch { return null; }
+    }
+
+    function mktApplyDeltas(kpis, rollup) {
+      const prev = mktReadRollup();
+      if (prev && prev.generatedAt && prev.generatedAt !== rollup.generatedAt && prev.includeSrc === rollup.includeSrc) {
+        const when = String(prev.generatedAt).slice(0, 10);
+        const wanted = [
+          { key: "Orphans", noun: "orphans", one: "orphan", delta: Number.isFinite(prev.orphans) ? rollup.orphans - prev.orphans : 0 },
+          { key: "Reach booking in 2 clicks", noun: "pages in reach", one: "page in reach", delta: Number.isFinite(prev.reach2) ? rollup.reach2 - prev.reach2 : 0 },
+          { key: "Content edges", noun: "content edges", one: "content edge", delta: Number.isFinite(prev.edges) ? rollup.edges - prev.edges : 0 }
+        ];
+        for (const chip of wanted) {
+          if (!chip.delta) continue;
+          const word = chip.delta < 0 ? "fewer" : "more";
+          const magnitude = Math.abs(chip.delta);
+          const tile = [...kpis.children].find((node) => {
+            const label = node.querySelector(".mkt-kpi-label");
+            return label && label.textContent === chip.key;
+          });
+          if (!tile || tile.querySelector(".mkt-delta")) continue;
+          const delta = document.createElement("span");
+          delta.className = "mkt-delta";
+          delta.textContent = `${magnitude} ${word} ${magnitude === 1 ? chip.one : chip.noun} since ${when} capture`;
+          tile.append(delta);
+        }
+      }
+      try {
+        localStorage.setItem(MKT_ROLLUP_KEY, JSON.stringify(rollup));
+      } catch { /* private mode: deltas unavailable this visit */ }
     }
 
     function renderMarketing() {
       const kpis = document.querySelector("#mkt-kpis");
       const findings = document.querySelector("#mkt-findings");
       if (!kpis || !findings || !networkGraph) return;
+      mktLastReport = [];
       const live = mktLiveNodes();
       const marketing = live.filter((node) => !node.file.startsWith("src/"));
       const edges = mktContentEdges();
@@ -1866,6 +2844,8 @@
         mktKpi(reach2, "Reach booking in 2 clicks", `of ${live.length} pages`, `${directPct}% direct (${direct} link booking in body)`),
         mktKpi(cta.length, "CTAs tracked", "inbound targets", "content plus chrome indegree above zero")
       );
+      mktLastMeta = { generatedAt: networkGraph.generatedAt || "", pages: live.length, edges: edges.length };
+      mktAnimateKpis(kpis);
 
       const caps = live.filter((node) => node.file.startsWith("capabilities/")).map((node) => node.file).sort();
       const capsNoBooking = caps.filter((file) => !edgeSet.has(`${file} -> booking.html`));
@@ -1946,19 +2926,21 @@
           navOnly
         )
       );
+      mktEnrichFindings(findings, indeg);
 
-      const depthBuckets = [
-        ["0 (index)", live.filter((node) => distFromIndex.get(node.file) === 0).length],
-        ["1 click", live.filter((node) => distFromIndex.get(node.file) === 1).length],
-        ["2 clicks", live.filter((node) => distFromIndex.get(node.file) === 2).length],
-        ["3 clicks", live.filter((node) => distFromIndex.get(node.file) === 3).length],
-        ["Unreached", live.filter((node) => !distFromIndex.has(node.file)).length]
+      const depthGroups = [
+        ["0 (index)", live.filter((node) => distFromIndex.get(node.file) === 0)],
+        ["1 click", live.filter((node) => distFromIndex.get(node.file) === 1)],
+        ["2 clicks", live.filter((node) => distFromIndex.get(node.file) === 2)],
+        ["3 clicks", live.filter((node) => distFromIndex.get(node.file) === 3)],
+        ["Unreached", live.filter((node) => !distFromIndex.has(node.file))]
       ];
       const depthList = document.querySelector("#mkt-depth-bars");
       if (depthList) {
         depthList.replaceChildren();
-        const max = Math.max(1, ...depthBuckets.map(([, n]) => n));
-        for (const [label, count] of depthBuckets) {
+        const max = Math.max(1, ...depthGroups.map(([, nodes]) => nodes.length));
+        for (const [label, nodes] of depthGroups) {
+          const count = nodes.length;
           const row = document.createElement("li");
           row.className = "mkt-bar-row";
           const name = document.createElement("span");
@@ -1972,7 +2954,19 @@
           const num = document.createElement("span");
           num.className = "mkt-bar-count";
           num.textContent = String(count);
-          row.append(name, track, num);
+          const focusable = nodes.map((node) => node.file).filter((file) => !String(file).startsWith("src/"));
+          if (!focusable.length) {
+            row.append(name, track, num);
+          } else {
+            const pin = document.createElement("button");
+            pin.type = "button";
+            pin.className = "mkt-bar-btn";
+            pin.setAttribute("aria-describedby", "mkt-depth-note");
+            pin.setAttribute("aria-label", `${label}: ${count} pages. Activate to pin these pages in the topology.`);
+            pin.append(name, track, num);
+            pin.addEventListener("click", () => mktFocusFiles(nodes.map((node) => node.file), label));
+            row.append(pin);
+          }
           depthList.append(row);
         }
       }
@@ -1981,10 +2975,10 @@
 
       const others = live.filter((node) => node.file !== "booking.html");
       const buckets = [
-        ["Direct", others.filter((node) => distToBooking.get(node.file) === 1).length],
-        ["2-click", others.filter((node) => distToBooking.get(node.file) === 2).length],
-        ["3 plus", others.filter((node) => { const d = distToBooking.get(node.file); return d !== undefined && d >= 3; }).length],
-        ["Never", others.filter((node) => !distToBooking.has(node.file)).length]
+        ["Direct", others.filter((node) => distToBooking.get(node.file) === 1)],
+        ["2-click", others.filter((node) => distToBooking.get(node.file) === 2)],
+        ["3 plus", others.filter((node) => { const d = distToBooking.get(node.file); return d !== undefined && d >= 3; })],
+        ["Never", others.filter((node) => !distToBooking.has(node.file))]
       ];
       const donut = document.querySelector("#mkt-donut");
       const hole = document.querySelector("#mkt-donut-hole");
@@ -1993,7 +2987,8 @@
         const total = Math.max(1, others.length);
         let acc = 0;
         const stops = [];
-        buckets.forEach(([label, count], i) => {
+        buckets.forEach(([label, nodes], i) => {
+          const count = nodes.length;
           if (count <= 0) return;
           const start = (acc / total) * 100;
           acc += count;
@@ -2001,10 +2996,11 @@
           stops.push(`${MKT_REACH_COLORS[i]} ${start.toFixed(1)}% ${end.toFixed(1)}%`);
         });
         donut.style.background = stops.length ? `conic-gradient(${stops.join(", ")})` : "#eef1f4";
-        donut.setAttribute("aria-label", `Booking reach: ${buckets.map(([label, count]) => `${label} ${count}`).join(", ")}. Booking page excluded, ${others.length} pages shown.`);
+        donut.setAttribute("aria-label", `Booking reach: ${buckets.map(([label, nodes]) => `${label} ${nodes.length}`).join(", ")}. Booking page excluded, ${others.length} pages shown.`);
         hole.textContent = `${direct + twoClick} of ${others.length} in 2`;
         legend.replaceChildren();
-        buckets.forEach(([label, count], i) => {
+        buckets.forEach(([label, nodes], i) => {
+          const count = nodes.length;
           const row = document.createElement("li");
           const dot = document.createElement("span");
           dot.className = "mkt-dot";
@@ -2013,12 +3009,34 @@
           const b = document.createElement("b");
           b.textContent = String(count);
           text.append(b, ` ${label}`);
-          row.append(dot, text);
+          const focusable = nodes.map((node) => node.file).filter((file) => !String(file).startsWith("src/"));
+          if (!focusable.length) {
+            row.append(dot, text);
+          } else {
+            const pin = document.createElement("button");
+            pin.type = "button";
+            pin.className = "mkt-legend-btn";
+            pin.setAttribute("aria-describedby", "mkt-reach-note");
+            pin.setAttribute("aria-label", `${label}: ${count} pages reach booking. Activate to pin these pages in the topology.`);
+            pin.append(dot, text);
+            pin.addEventListener("click", () => mktFocusFiles(nodes.map((node) => node.file), label));
+            row.append(pin);
+          }
           legend.append(row);
         });
       }
       const reachNote = document.querySelector("#mkt-reach-note");
       if (reachNote) reachNote.textContent = "Steps to booking.html over content edges. Booking page excluded.";
+
+      if (findings.parentElement) mktRenderExport(findings.parentElement);
+      mktApplyDeltas(kpis, {
+        generatedAt: networkGraph.generatedAt || "",
+        orphans: orphanFiles.length,
+        reach2,
+        edges: edges.length,
+        depth: depthGroups.map(([, nodes]) => nodes.length),
+        includeSrc: mktIncludeSrc
+      });
 
       srStatus.textContent = `Marketing view: ${live.length} pages, ${edges.length} content edges, ${orphansMkt.length} marketing orphans, ${findings.children.length} findings.`;
     }
@@ -2044,7 +3062,11 @@
     let metricsStaticBuilt = false;
     let metricsSort = { key: "file", dir: 1 };
     let metricsSection = "all";
-    let metricsTerm = null;
+    // Metrics SOTA state: multi-term AND filter capped at 3 plus the hidden
+    // metric set persisted across visits. Terms stay lowercase single words
+    // matching the metricsPageTerms() word split further below.
+    let metricsTerms = [];
+    let metricsHidden = [];
 
     function metAltPct(page) {
       const total = page.media.imgTotal || 0;
@@ -2071,6 +3093,77 @@
       { key: "rollup", label: "Rollup", value: (p) => metRollupRank(p), dot: true }
     ];
 
+    // Advisory magnitude bands for the in-cell bars. Typical ranges only;
+    // the layout gate owns pass and fail, never this tab.
+    const MET_BARS = {
+      title: { min: 0, max: 100, lo: 50, hi: 60 },
+      desc: { min: 0, max: 320, lo: 150, hi: 160 },
+      words: { min: 0, max: 1500, lo: 300, hi: 1000 },
+      alt: { min: 0, max: 100, lo: 90, hi: 100 }
+    };
+    const MET_COLS_KEY = "sitemap-metrics-cols";
+    const MET_TERMS_MAX = 3;
+    // DEFER (explicit scope cut): row virtualization returns only past about
+    // 500 pages or 1MB of metrics JSON. Pin-to-compare and a true grid
+    // keyboard model stay deferred with it; rows keep Enter and Space use.
+    function loadMetricsHidden() {
+      metricsHidden = [];
+      try {
+        const raw = JSON.parse(localStorage.getItem(MET_COLS_KEY) || "[]");
+        if (Array.isArray(raw)) metricsHidden = raw.filter((key) => MET_COLS.some((col) => col.key === key));
+      } catch { /* private mode: every metric stays visible */ }
+    }
+    function saveMetricsHidden() {
+      try { localStorage.setItem(MET_COLS_KEY, JSON.stringify(metricsHidden)); }
+      catch { /* private mode: keep the session default */ }
+    }
+    function metricsVisibleCols() {
+      return MET_COLS.filter((col) => !metricsHidden.includes(col.key));
+    }
+    // Per-cell extras for native popovers. Null means no tip; the visible
+    // cell text never changes here.
+    function metCellTip(key, page) {
+      if (key === "file") return page.seo.title || page.url || null;
+      if (key === "alt") {
+        const total = page.media.imgTotal || 0;
+        if (!total) return null;
+        return `${page.media.imgMissingAlt || 0} missing alt, ${page.media.imgEmptyAlt || 0} empty alt of ${total} images.`;
+      }
+      if (key === "title") return page.seo.title || null;
+      if (key === "desc") {
+        const kind = page.seo.descMissing ? "missing" : "present";
+        return `Meta description ${kind}, length ${page.seo.descLen}.`;
+      }
+      if (key === "words") return `${page.seo.wordCountMain} main-body words.`;
+      return null;
+    }
+    function metBarValue(key, page) {
+      if (key === "alt") return metAltPct(page);
+      const col = MET_COLS.find((c) => c.key === key);
+      const raw = col ? col.value(page) : NaN;
+      return typeof raw === "number" ? raw : null;
+    }
+    function metBarCell(td, key, page) {
+      const band = MET_BARS[key];
+      const value = band ? metBarValue(key, page) : null;
+      if (!band || value === null || Number.isNaN(value)) return;
+      const span = band.max - band.min || 1;
+      const clamp = (num) => Math.max(band.min, Math.min(band.max, num));
+      const pct = (num) => ((clamp(num) - band.min) / span) * 100;
+      const bar = document.createElement("span");
+      bar.className = "met-bar";
+      bar.setAttribute("aria-hidden", "true");
+      const shade = document.createElement("span");
+      shade.className = "met-band";
+      shade.style.left = `${pct(band.lo)}%`;
+      shade.style.width = `${Math.max(0, pct(band.hi) - pct(band.lo))}%`;
+      const fill = document.createElement("span");
+      fill.className = "met-fill";
+      fill.style.left = `calc(${pct(value)}% - 1px)`;
+      bar.append(shade, fill);
+      td.append(bar);
+    }
+
     // Per-page term set from meta phrases plus heading and body tops, used
     // for the site-term cloud filter. siteTerms[].pages is a count, not a
     // page list, so membership is derived client-side here.
@@ -2091,10 +3184,13 @@
       dot.className = `met-dot is-${page.rollup}`;
       dot.setAttribute("aria-hidden", "true");
       const reasons = (page.rollupReasons || []).filter(Boolean);
-      if (reasons.length) dot.title = reasons.join("; ");
       const label = document.createElement("span");
       label.textContent = page.rollup;
-      if (reasons.length) label.title = reasons.join("; ");
+      if (reasons.length) {
+        const why = reasons.join("; ");
+        if (typeof hintPopover === "function") { hintPopover(dot, why); hintPopover(label, why); }
+        else { dot.title = why; label.title = why; }
+      }
       frag.append(dot, label);
       if (page.rollup === "excluded") {
         const tag = document.createElement("span");
@@ -2105,19 +3201,23 @@
       return frag;
     }
 
-    function metricsRowMatches(page, query) {
+    function metricsSectionQueryMatches(page, query) {
       if (metricsSection !== "all" && page.section !== metricsSection) return false;
-      if (metricsTerm && !metricsPageTerms(page).has(metricsTerm.toLowerCase())) return false;
       if (query) {
         const pseudo = { file: page.file, title: page.seo.title || "", url: page.url || "" };
         if (!matchEntry(pseudo, query).show) return false;
       }
       return true;
     }
-
-    function renderMetricsRows() {
-      const tbody = document.querySelector("#metrics-rows");
-      if (!tbody || !metricsData) return;
+    function metricsRowMatches(page, query) {
+      if (!metricsSectionQueryMatches(page, query)) return false;
+      if (metricsTerms.length && !metricsTerms.every((term) => metricsPageTerms(page).has(term))) return false;
+      return true;
+    }
+    // Single source of truth for the visible table: the filtered and sorted
+    // row order. Both the status line and the CSV export read from here so
+    // the export always matches what the tab reports.
+    function metricsCurrentView() {
       const query = searchInput.value.trim();
       const col = MET_COLS.find((c) => c.key === metricsSort.key) || MET_COLS[0];
       const rows = metricsData.pages.filter((page) => metricsRowMatches(page, query));
@@ -2128,11 +3228,113 @@
         if (cmp !== 0) return metricsSort.dir > 0 ? cmp : -cmp;
         return a.number - b.number;
       });
+      return { rows, query, col };
+    }
+    function metricsBasePages(query) {
+      return metricsData.pages.filter((page) => metricsSectionQueryMatches(page, query));
+    }
+    function refreshMetricsTerms() {
+      const cloud = document.querySelector("#metrics-terms");
+      if (!cloud || !metricsData) return;
+      const query = searchInput.value.trim();
+      const base = metricsBasePages(query);
+      const matchesAll = (page, terms) => terms.every((term) => metricsPageTerms(page).has(term));
+      const current = base.filter((page) => matchesAll(page, metricsTerms)).length;
+      for (const button of cloud.querySelectorAll(".met-term")) {
+        const term = button.dataset.term;
+        const active = metricsTerms.includes(term);
+        const rest = active ? metricsTerms.filter((item) => item !== term) : [...metricsTerms, term];
+        const narrowed = base.filter((page) => matchesAll(page, rest)).length;
+        button.setAttribute("aria-pressed", String(active));
+        const capped = !active && metricsTerms.length >= MET_TERMS_MAX;
+        if (capped) button.setAttribute("aria-disabled", "true");
+        else button.removeAttribute("aria-disabled");
+        const scope = `${term}, ${button.dataset.count} hits across ${button.dataset.pages} pages.`;
+        button.setAttribute("aria-label", active
+          ? `${scope} Active filter. Removing widens the current ${current} rows to ${narrowed}.`
+          : `${scope}${capped ? ` Term cap of ${MET_TERMS_MAX} reached. Would narrow` : " Adding narrows"} the current ${current} rows to ${narrowed}.`);
+      }
+    }
+    function applyMetricsColVisibility() {
+      const table = document.querySelector("#metrics-table");
+      const tbody = document.querySelector("#metrics-rows");
+      const summary = document.querySelector("#metrics-cols-summary");
+      if (summary) {
+        const shown = metricsVisibleCols().length;
+        summary.textContent = `Columns (${shown} of ${MET_COLS.length} shown)`;
+      }
+      if (!table || !tbody) return;
+      const head = table.querySelector("thead tr");
+      MET_COLS.forEach((col, index) => {
+        const hide = metricsHidden.includes(col.key);
+        if (head && head.children[index]) head.children[index].style.display = hide ? "none" : "";
+      });
+      for (const tr of tbody.rows) {
+        if (tr.children.length !== MET_COLS.length) continue;
+        MET_COLS.forEach((col, index) => {
+          tr.children[index].style.display = metricsHidden.includes(col.key) ? "none" : "";
+        });
+      }
+    }
+    function csvCell(text) {
+      const value = String(text === undefined || text === null ? "" : text);
+      return /[",\r\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+    }
+    function exportMetricsCsv() {
+      if (!metricsData) return;
+      const { rows } = metricsCurrentView();
+      const visible = metricsVisibleCols();
+      const cellText = (col, page) => (col.dot ? page.rollup : col.text(page));
+      const lines = [visible.map((col) => csvCell(col.label)).join(",")];
+      for (const page of rows) lines.push(visible.map((col) => csvCell(cellText(col, page))).join(","));
+      const stamp = new Date().toISOString().slice(0, 10);
+      const name = `page-metrics-${stamp}.csv`;
+      const payload = `${lines.join("\r\n")}\r\n`;
+      if (typeof downloadFile === "function") downloadFile(name, payload, "text/csv;charset=utf-8");
+      else {
+        const blob = new Blob([payload], { type: "text/csv;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.setAttribute("download", name);
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      srStatus.textContent = `Exported ${rows.length} metric rows to ${name}.`;
+    }
+    function renderMetricsSkeleton() {
+      const body = document.querySelector("#metrics-body");
+      if (!body || metricsData || metricsStaticBuilt) return;
+      body.replaceChildren();
+      const note = document.createElement("p");
+      note.className = "network-note";
+      note.setAttribute("role", "status");
+      note.textContent = "Loading page metrics…";
+      const skel = document.createElement("div");
+      skel.className = "met-skel";
+      skel.setAttribute("aria-hidden", "true");
+      for (let i = 0; i < 8; i += 1) {
+        const bar = document.createElement("span");
+        bar.className = "met-sk";
+        bar.style.width = `${94 - (i % 3) * 11}%`;
+        skel.append(bar);
+      }
+      body.append(note, skel);
+    }
+
+    function renderMetricsRows(animate) {
+      const tbody = document.querySelector("#metrics-rows");
+      if (!tbody || !metricsData) return;
+      const build = () => {
+      const { rows, query } = metricsCurrentView();
       tbody.replaceChildren();
+      const visible = metricsVisibleCols();
       if (!rows.length) {
         const tr = document.createElement("tr");
         const td = document.createElement("td");
-        td.colSpan = MET_COLS.length;
+        td.colSpan = Math.max(1, visible.length);
         td.textContent = "No pages match. Clear the search or filters to see every page.";
         tr.append(td);
         tbody.append(tr);
@@ -2149,6 +3351,10 @@
           else {
             td.textContent = c.text(page);
             if (c.mono) td.classList.add("met-file");
+            if (c.key === "file") td.classList.add("met-filecell");
+            const tip = metCellTip(c.key, page);
+            if (tip && typeof hintPopover === "function") hintPopover(td, tip);
+            metBarCell(td, c.key, page);
           }
           tr.append(td);
         }
@@ -2175,10 +3381,26 @@
       if (status) {
         const bits = [`Showing ${rows.length} of ${metricsData.pages.length} pages`];
         if (metricsSection !== "all") bits.push(`section ${metricsSection}`);
-        if (metricsTerm) bits.push(`term ${metricsTerm}`);
+        if (metricsTerms.length) bits.push(`terms ${metricsTerms.join(" + ")}`);
         if (query) bits.push(`search ${query}`);
         status.textContent = `${bits.join(", ")}.`;
       }
+      applyMetricsColVisibility();
+      refreshMetricsTerms();
+      };
+      // Sorts animate through the shared viewSwap() primitive, which gates
+      // reduced motion itself. Filters render instantly so rapid term and
+      // search input never collides with a transition snapshot, and skipped
+      // transition promises settle quietly instead of surfacing page errors.
+      if (animate) {
+        const swap = viewSwap(build);
+        if (swap && typeof swap === "object") {
+          for (const key of ["ready", "updateCallbackDone", "finished"]) {
+            const pending = swap[key];
+            if (pending && typeof pending.catch === "function") pending.catch(() => {});
+          }
+        }
+      } else build();
     }
 
     function metDetailBlock(box, title, lines) {
@@ -2235,6 +3457,7 @@
       const body = document.querySelector("#metrics-body");
       if (!body || !metricsData || metricsStaticBuilt) return;
       metricsStaticBuilt = true;
+      loadMetricsHidden();
       body.replaceChildren();
       const pages = metricsData.pages;
       const excludedCount = pages.filter((page) => page.rollup === "excluded").length;
@@ -2271,10 +3494,11 @@
       cloudHead.textContent = "Site terms";
       const cloudNote = document.createElement("p");
       cloudNote.className = "network-note";
-      cloudNote.textContent = "Top site-wide terms, sized by hit count. Activate a term to filter the table to pages containing it; activate again to clear.";
+      cloudNote.textContent = "Top site-wide terms, sized by hit count. Activate up to 3 terms to keep pages containing all of them; activate again to clear.";
       body.append(cloudHead, cloudNote);
       const cloud = document.createElement("ul");
       cloud.className = "met-cloud";
+      cloud.id = "metrics-terms";
       const terms = (metricsData.siteTerms || []).slice(0, 24);
       const counts = terms.map((row) => row.count);
       const lo = Math.min(...counts);
@@ -2284,16 +3508,22 @@
         const button = document.createElement("button");
         button.type = "button";
         button.className = "met-term";
-        button.dataset.term = row.term;
-        button.setAttribute("aria-pressed", String(metricsTerm === row.term));
+        button.dataset.term = row.term.toLowerCase();
+        button.dataset.count = String(row.count);
+        button.dataset.pages = String(row.pages);
+        button.setAttribute("aria-pressed", "false");
         button.setAttribute("aria-label", `${row.term}, ${row.count} hits across ${row.pages} pages. Activate to filter.`);
         button.style.fontSize = `${(11 + (hi === lo ? 4 : ((row.count - lo) / (hi - lo)) * 9)).toFixed(1)}px`;
         button.textContent = row.term;
         button.addEventListener("click", () => {
-          metricsTerm = metricsTerm === row.term ? null : row.term;
-          cloud.querySelectorAll(".met-term").forEach((other) => other.setAttribute("aria-pressed", String(other.dataset.term === metricsTerm)));
+          const term = row.term.toLowerCase();
+          if (metricsTerms.includes(term)) metricsTerms = metricsTerms.filter((item) => item !== term);
+          else if (metricsTerms.length >= MET_TERMS_MAX) {
+            srStatus.textContent = `Term cap reached: remove a term before adding ${row.term}. At most ${MET_TERMS_MAX} terms combine.`;
+            return;
+          } else metricsTerms = [...metricsTerms, term];
           renderMetricsRows();
-          srStatus.textContent = metricsTerm ? `Metrics filtered by term ${metricsTerm}.` : "Metrics term filter cleared.";
+          srStatus.textContent = metricsTerms.length ? `Metrics filtered by terms ${metricsTerms.join(" + ")}.` : "Metrics term filter cleared.";
         });
         item.append(button);
         cloud.append(item);
@@ -2334,10 +3564,53 @@
       tableHead.className = "network-cta-head";
       tableHead.textContent = "Pages";
       body.append(tableHead);
+      const statusBar = document.createElement("div");
+      statusBar.className = "met-statusbar";
       const status = document.createElement("p");
       status.className = "network-note";
       status.id = "metrics-status";
-      body.append(status);
+      const csvButton = document.createElement("button");
+      csvButton.type = "button";
+      csvButton.className = "fs-button";
+      csvButton.id = "metrics-csv";
+      csvButton.textContent = "Export CSV";
+      csvButton.setAttribute("aria-label", "Export the filtered and sorted table to CSV");
+      csvButton.addEventListener("click", exportMetricsCsv);
+      statusBar.append(status, csvButton);
+      body.append(statusBar);
+      const colsDetails = document.createElement("details");
+      colsDetails.className = "met-cols";
+      const colsSummary = document.createElement("summary");
+      colsSummary.id = "metrics-cols-summary";
+      colsSummary.textContent = `Columns (${MET_COLS.length} of ${MET_COLS.length} shown)`;
+      const colsList = document.createElement("ul");
+      colsList.className = "met-cols-list";
+      for (const col of MET_COLS) {
+        const item = document.createElement("li");
+        const label = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox";
+        box.checked = !metricsHidden.includes(col.key);
+        box.dataset.key = col.key;
+        box.setAttribute("aria-label", `Toggle ${col.label} metric`);
+        box.addEventListener("change", () => {
+          const key = col.key;
+          if (box.checked) metricsHidden = metricsHidden.filter((entry) => entry !== key);
+          else if (metricsHidden.length >= MET_COLS.length - 1) {
+            box.checked = true;
+            srStatus.textContent = "At least one metric stays visible.";
+            return;
+          } else metricsHidden = [...metricsHidden, key];
+          saveMetricsHidden();
+          applyMetricsColVisibility();
+          srStatus.textContent = box.checked ? `${col.label} metric shown.` : `${col.label} metric hidden.`;
+        });
+        label.append(box, document.createTextNode(col.label));
+        item.append(label);
+        colsList.append(item);
+      }
+      colsDetails.append(colsSummary, colsList);
+      body.append(colsDetails);
       const wrap = document.createElement("div");
       wrap.className = "met-table-wrap";
       const table = document.createElement("table");
@@ -2366,7 +3639,7 @@
         sortButton.addEventListener("click", () => {
           if (metricsSort.key === col.key) metricsSort.dir *= -1;
           else metricsSort = { key: col.key, dir: 1 };
-          renderMetricsRows();
+          renderMetricsRows(true);
           srStatus.textContent = `Metrics sorted by ${col.label} ${metricsSort.dir > 0 ? "ascending" : "descending"}.`;
         });
         th.append(sortButton);
@@ -2379,6 +3652,10 @@
       table.append(tbody);
       wrap.append(table);
       body.append(wrap);
+      const barNote = document.createElement("p");
+      barNote.className = "network-note";
+      barNote.textContent = "Cell bars show value magnitude; the shaded band marks the typical range for creator triage only, never pass or fail.";
+      body.append(barNote);
 
       const detail = document.createElement("div");
       detail.className = "met-detail";
@@ -2458,6 +3735,7 @@
     }
 
     function loadMetrics() {
+      renderMetricsSkeleton();
       ensureMetrics()
         .then(() => {
           if (currentView === "metrics") renderMetrics();
@@ -2781,9 +4059,19 @@
         node.classList.toggle("is-journey", onPath);
         node.classList.toggle("is-current", node.dataset.file === current);
       });
+      // Per-hop health paints verified edges only: body-copy hops keep the
+      // solid accent route stroke, chrome hops get a dashed amber stroke,
+      // and hops with no link in either zone get a red dashed stroke when
+      // the topology actually draws that edge. Missing hops never gain a
+      // new line here, so gaps stay visibly broken instead of bridged.
+      const hopSets = networkGraph ? journeyZoneSets() : null;
       svg.querySelectorAll(".network-edge").forEach((edge) => {
-        const hit = edgeKeys.has(`${edge.dataset.from} -> ${edge.dataset.to}`);
-        edge.classList.toggle("is-journey-edge", hit);
+        const key = `${edge.dataset.from} -> ${edge.dataset.to}`;
+        const hit = edgeKeys.has(key);
+        const kind = hit && hopSets ? journeyHopKind(hopSets, edge.dataset.from, edge.dataset.to) : "content";
+        edge.classList.toggle("is-journey-edge", hit && kind === "content");
+        edge.classList.toggle("is-journey-chrome", hit && kind === "chrome");
+        edge.classList.toggle("is-journey-missing", hit && kind === "missing");
         edge.classList.toggle("is-dim", !hit);
       });
     }
@@ -2793,8 +4081,8 @@
       const svg = stage ? stage.querySelector("svg.network-svg") : null;
       if (!svg) return;
       svg.classList.remove("is-focus");
-      svg.querySelectorAll(".is-dim, .is-journey, .is-current, .is-journey-edge").forEach((el) => {
-        el.classList.remove("is-dim", "is-journey", "is-current", "is-journey-edge");
+      svg.querySelectorAll(".is-dim, .is-journey, .is-current, .is-journey-edge, .is-journey-chrome, .is-journey-missing").forEach((el) => {
+        el.classList.remove("is-dim", "is-journey", "is-current", "is-journey-edge", "is-journey-chrome", "is-journey-missing");
       });
       srStatus.textContent = "Journey highlight cleared.";
     }
@@ -2837,9 +4125,12 @@
       terminal.textContent = `Terminal check: ends at ${last}, ${last === "booking.html" ? "a conversion" : "no conversion"}. ${journey.terminalNote}`;
     }
 
-    function journeyShowStep(next) {
+    function journeyShowStep(next, options) {
       const journey = currentJourney();
       if (!journey) return;
+      // The autoplay tick passes { tour: true }; every other caller is a
+      // manual step, so a running tour pauses before the step lands.
+      if (!(options && options.tour)) stopJourneyTour(false);
       journeyStep = Math.max(0, Math.min(journey.steps.length - 1, next));
       const file = journey.steps[journeyStep];
       const dots = document.querySelector("#journey-dots");
@@ -2849,6 +4140,7 @@
       const nextBtn = document.querySelector("#journey-next");
       if (dots) {
         dots.replaceChildren();
+        const sets = networkGraph ? journeyZoneSets() : null;
         journey.steps.forEach((step, index) => {
           const item = document.createElement("li");
           const dot = document.createElement("button");
@@ -2859,6 +4151,31 @@
           if (index === journeyStep) dot.setAttribute("aria-current", "step");
           dot.addEventListener("click", () => journeyShowStep(index));
           item.append(dot);
+          // Rationale popover per step: the caption line keeps the full
+          // rationale text for screen readers, while this info button
+          // offers the same rationale plus hop kind and signpost on hover,
+          // focus, or tap through the shared hintPopover helper.
+          const info = document.createElement("button");
+          info.type = "button";
+          info.className = "journey-info";
+          info.textContent = "i";
+          info.setAttribute("aria-label", `Why step ${index + 1} goes to ${step}`);
+          info.setAttribute("aria-expanded", "false");
+          info.setAttribute("title", (journey.rationale || [])[index] || step);
+          const popText = journeyStepPopoverText(journey, sets, index);
+          info.addEventListener("click", () => {
+            const tip = hintPopover(info, popText);
+            if (!tip) return;
+            if (tip.matches(":popover-open")) {
+              hideHint(info);
+              info.setAttribute("aria-expanded", "false");
+            } else {
+              showHint(info);
+              info.setAttribute("aria-expanded", "true");
+            }
+          });
+          info.addEventListener("blur", () => info.setAttribute("aria-expanded", "false"));
+          item.append(info);
           dots.append(item);
         });
       }
@@ -2870,11 +4187,30 @@
       if (nextBtn) nextBtn.disabled = journeyStep === journey.steps.length - 1;
       if (focusPrev && prev && prev.disabled && nextBtn) nextBtn.focus();
       else if (focusNext && nextBtn && nextBtn.disabled && prev) prev.focus();
-      applyJourneyHighlight();
-      const leaf = journeyLeafByFile.get(file);
-      if (leaf) selectNetworkLeaf(leaf);
-      else selectByFile(file, false, {});
-      updateJourneyStory();
+      // One camera: map highlight, preview pane, and filmstrip advance in a
+      // single viewSwap. The swap callback can run async under a live view
+      // transition, so the journey hash is written inside the same swap,
+      // after the preview plumbing (which writes its own #page-N hash):
+      // that keeps the address bar on the journey step even when the swap
+      // lands a task later. With reduced motion or no transition support
+      // the helper runs the swap at once, so this stays instant there.
+      const swap = viewSwap(() => {
+        applyJourneyHighlight();
+        const leaf = journeyLeafByFile.get(file);
+        if (leaf) selectNetworkLeaf(leaf);
+        else selectByFile(file, false, {});
+        updateJourneyStory();
+        writeJourneyHash();
+      });
+      // A swap superseded by a newer one rejects its transition promises;
+      // swallow those here so rapid steps (notably the tour) never surface
+      // console noise. The shared helper itself stays untouched.
+      if (swap && typeof swap === "object") {
+        for (const key of ["ready", "finished"]) {
+          const pending = swap[key];
+          if (pending && typeof pending.catch === "function") pending.catch(() => {});
+        }
+      }
     }
 
     function journeyPick(personaId, nextJourneyId) {
@@ -2897,6 +4233,7 @@
       renderJourneyHealth();
       renderJourneyStory();
       journeyShowStep(0);
+      paintPersonaSegments();
     }
 
     function renderJourneys() {
@@ -2909,11 +4246,18 @@
         return;
       }
       const stored = journeyStored();
-      const personaId = personas.some((entry) => entry.id === journeyPersonaId)
-        ? journeyPersonaId
-        : (stored && personas.some((entry) => entry.id === stored.persona) ? stored.persona : personas[0].id);
+      // A journey deep link from the address bar wins over stored state;
+      // broken segments resolve to the journey start inside the resolver.
+      const pendingLink = pendingJourneyDeepLink ? resolveJourneyLink(pendingJourneyDeepLink) : null;
+      pendingJourneyDeepLink = null;
+      const personaId = pendingLink ? pendingLink.personaId
+        : (personas.some((entry) => entry.id === journeyPersonaId)
+          ? journeyPersonaId
+          : (stored && personas.some((entry) => entry.id === stored.persona) ? stored.persona : personas[0].id));
       const persona = personas.find((entry) => entry.id === personaId);
-      const wantedJourney = journeyId || (stored && stored.persona === persona.id ? stored.journey : null);
+      const wantedJourney = (pendingLink && pendingLink.personaId === persona.id)
+        ? pendingLink.journeyId
+        : (journeyId || (stored && stored.persona === persona.id ? stored.journey : null));
       personaSel.replaceChildren();
       for (const entry of personas) personaSel.append(new Option(entry.label, entry.id));
       personaSel.value = persona.id;
@@ -2931,7 +4275,10 @@
       renderJourneyStage();
       renderJourneyHealth();
       renderJourneyStory();
-      journeyShowStep(0);
+      ensureJourneyMapLegend();
+      ensureJourneyTour();
+      ensurePersonaSegments();
+      journeyShowStep(pendingLink && pendingLink.journeyId === journeyId ? pendingLink.step : 0);
       const count = personas.reduce((total, entry) => total + entry.journeys.length, 0);
       srStatus.textContent = `Journeys view: ${personas.length} personas, ${count} journeys.`;
     }
@@ -2960,6 +4307,9 @@
       else if (event.key === "ArrowLeft") { event.preventDefault(); journeyShowStep(journeyStep - 1); }
       else if (event.key === "Home") { event.preventDefault(); journeyShowStep(0); }
       else if (event.key === "End") { event.preventDefault(); journeyShowStep(journey.steps.length - 1); }
+      else if ((event.key === "+" || event.key === "=") && isStoryZoomActive()) { event.preventDefault(); zoomStoryBy(1.25); }
+      else if ((event.key === "-" || event.key === "_") && isStoryZoomActive()) { event.preventDefault(); zoomStoryBy(1 / 1.25); }
+      else if (event.key === "0" && isStoryZoomActive()) { event.preventDefault(); fitStoryZoom(); }
     });
     // Journey story view: an isolated screenshot filmstrip for the active
     // journey, one card per step with a CTA chip between cards. Step state
@@ -2979,9 +4329,39 @@
     // and non-terminal trail ends render as honest gap cards, never as
     // continuity. No animation added beyond instant state swaps, so reduced
     // motion only gates the scroll-into-view behavior.
+    // Story zoom/pan (fit-first filmstrip): renderJourneyStory wraps the
+    // .journey-story-track in a .journey-story-viewport scroller plus a
+    // .journey-story-bar (zoom out / zoom in / Fit buttons). Every journey
+    // starts in fit mode: scale = viewport.clientWidth / track.scrollWidth
+    // (clamped to a max of 1 so short journeys never upscale), applied as a
+    // CSS transform scale with a top-left origin, so the entire journey fits
+    // the visible width. Fit recomputes on window resize and on every journey
+    // change while at fit; a new journey always returns to fit. Any manual
+    // zoom (buttons, +/- keys, wheel) or drag-pan exits fit mode; the Fit
+    // button (or the 0 key) returns. Zoom clamps to [fitScale, 4]. Wheel
+    // choice: plain wheel over the viewport zooms (preventDefault, passive
+    // false) but ONLY while Story view is active and visible; otherwise the
+    // event is untouched so page scroll never traps. Drag-to-pan uses native
+    // viewport scrolling via pointer events, active only when not at fit; a
+    // moved-drag suppresses the follow-up click so thumb buttons never fire
+    // after a pan. Stepper-to-strip sync is untouched: updateJourneyStory
+    // still marks the active card and scrollIntoView still works through the
+    // viewport ancestor (a no-op at fit, where nothing overflows). The
+    // scroll-snap-type declaration stays on the track and is mirrored onto
+    // the viewport, which is the scroll container now. While zoomed (fit
+    // mode off) the viewport suppresses snap via inline "none": mandatory
+    // snap would otherwise re-target zoom anchors and drag pans to the
+    // nearest card center. At fit the inline value clears, restoring the
+    // mandatory rule where, with the scroller locked, it is inert. Zoom transitions via
+    // transform .18s ease unless the REDUCED_MOTION const is set, in which
+    // case zoom snaps instantly. Vanilla only, no new dependencies.
     let journeyViewMode = "map";
     const JOURNEY_VIEW_MAP = "map";
     const JOURNEY_VIEW_STORY = "story";
+    let storyFitMode = true;
+    let storyScale = 1;
+    let storyFitScale = 1;
+    let storyPanMoved = false;
 
     function journeyEntryByFile(file) {
       return (allEntries || []).find((entry) => entry.file === file) || null;
@@ -3091,12 +4471,201 @@
       return item;
     }
 
+    function storyViewportEl() {
+      return document.querySelector("#journey-story .journey-story-viewport");
+    }
+
+    function storyTrackEl() {
+      return document.querySelector("#journey-story .journey-story-track");
+    }
+
+    function isStoryZoomActive() {
+      const story = document.querySelector("#journey-story");
+      return journeyViewMode === JOURNEY_VIEW_STORY && !!story && !story.hidden;
+    }
+
+    function applyStoryZoom(announce) {
+      const viewport = storyViewportEl();
+      const track = storyTrackEl();
+      if (!viewport || !track) return;
+      track.style.transformOrigin = "0 0";
+      track.style.transition = REDUCED_MOTION ? "none" : "transform .18s ease";
+      track.style.transform = `scale(${storyScale})`;
+      // At fit the layout box still overflows (transforms never shrink
+      // layout), so lock the scroller: otherwise the inherited
+      // scrollIntoView sync, scrollbars, and keyboard scrolling could slide
+      // the fitted strip sideways. Zoomed-out means overflow:auto again.
+      viewport.style.overflow = storyFitMode ? "hidden" : "auto";
+      // Mandatory snap would re-target every programmatic scroll (zoom
+      // anchors, drag pans) to the nearest card center, so it only applies
+      // at fit (where, with the scroller locked, it is present but inert).
+      // Clearing the inline value restores the stylesheet mandatory rule.
+      viewport.style.scrollSnapType = storyFitMode ? "" : "none";
+      // Transforms leave layout height unscaled, so pull the trailing gap
+      // closed while zoomed out; at/above 1 no compensation is needed.
+      const layoutH = track.offsetHeight;
+      track.style.marginBottom = storyScale < 1 ? `${-Math.max(0, layoutH * (1 - storyScale))}px` : "0px";
+      const fitBtn = document.querySelector("#story-zoom-fit");
+      if (fitBtn) fitBtn.setAttribute("aria-pressed", String(storyFitMode));
+      if (announce && srStatus) {
+        srStatus.textContent = storyFitMode
+          ? "Story view: journey fit to width."
+          : `Story view: zoom ${Math.round(storyScale * 100)} percent.`;
+      }
+    }
+
+    function fitStoryZoom(announce) {
+      const viewport = storyViewportEl();
+      const track = storyTrackEl();
+      storyFitMode = true;
+      if (!viewport || !track || !viewport.clientWidth || !track.scrollWidth) {
+        storyScale = 1;
+        storyFitScale = 1;
+        applyStoryZoom(false);
+        return;
+      }
+      storyFitScale = Math.min(1, viewport.clientWidth / track.scrollWidth);
+      storyScale = storyFitScale;
+      viewport.scrollLeft = 0;
+      viewport.scrollTop = 0;
+      applyStoryZoom(announce !== false);
+    }
+
+    function zoomStoryTo(nextScale, anchorX, anchorY) {
+      const viewport = storyViewportEl();
+      const track = storyTrackEl();
+      if (!viewport || !track || !isStoryZoomActive()) return;
+      const clamped = Math.max(storyFitScale, Math.min(4, nextScale));
+      const oldVisualW = Math.max(1, track.scrollWidth * storyScale);
+      const oldVisualH = Math.max(1, track.scrollHeight * storyScale);
+      const pivotX = anchorX === undefined ? viewport.clientWidth / 2 : anchorX;
+      const ratioX = (viewport.scrollLeft + pivotX) / oldVisualW;
+      storyScale = clamped;
+      storyFitMode = (clamped === storyFitScale);
+      applyStoryZoom(true);
+      const newVisualW = Math.max(1, track.scrollWidth * storyScale);
+      viewport.scrollLeft = storyFitMode ? 0 : Math.max(0, ratioX * newVisualW - pivotX);
+      if (anchorY !== undefined) {
+        const ratioY = (viewport.scrollTop + anchorY) / oldVisualH;
+        const newVisualH = Math.max(1, track.scrollHeight * storyScale);
+        viewport.scrollTop = storyFitMode ? 0 : Math.max(0, ratioY * newVisualH - anchorY);
+      }
+    }
+
+    function zoomStoryBy(factor) {
+      zoomStoryTo(storyScale * factor);
+    }
+
+    function buildStoryZoomBar() {
+      const bar = document.createElement("div");
+      bar.className = "journey-story-bar";
+      bar.setAttribute("role", "group");
+      bar.setAttribute("aria-label", "Story filmstrip zoom");
+      const out = document.createElement("button");
+      out.type = "button";
+      out.id = "story-zoom-out";
+      out.className = "journey-story-zoom";
+      out.textContent = "-";
+      out.setAttribute("aria-label", "Zoom story out (- key)");
+      out.addEventListener("click", () => zoomStoryBy(1 / 1.25));
+      const zoomIn = document.createElement("button");
+      zoomIn.type = "button";
+      zoomIn.id = "story-zoom-in";
+      zoomIn.className = "journey-story-zoom";
+      zoomIn.textContent = "+";
+      zoomIn.setAttribute("aria-label", "Zoom story in (+ key)");
+      zoomIn.addEventListener("click", () => zoomStoryBy(1.25));
+      const fit = document.createElement("button");
+      fit.type = "button";
+      fit.id = "story-zoom-fit";
+      fit.className = "journey-story-zoom";
+      fit.textContent = "Fit";
+      fit.setAttribute("aria-label", "Fit whole journey to width (0 key)");
+      fit.setAttribute("aria-pressed", "true");
+      fit.addEventListener("click", () => fitStoryZoom(true));
+      const hint = document.createElement("span");
+      hint.className = "journey-story-zoomhint";
+      hint.textContent = "Scroll, drag to pan, or press + / - to zoom";
+      bar.append(out, zoomIn, fit, hint);
+      return bar;
+    }
+
+    function wireStoryViewport(viewport) {
+      viewport.addEventListener("wheel", (event) => {
+        if (!isStoryZoomActive()) return;
+        event.preventDefault();
+        const delta = event.deltaY === 0 ? event.deltaX : event.deltaY;
+        if (delta === 0) return;
+        const rect = viewport.getBoundingClientRect();
+        zoomStoryTo(
+          storyScale * (delta < 0 ? 1.15 : 1 / 1.15),
+          event.clientX - rect.left,
+          event.clientY - rect.top
+        );
+      }, { passive: false });
+      viewport.addEventListener("dragstart", (event) => event.preventDefault());
+      viewport.addEventListener("load", () => {
+        if (storyFitMode && isStoryZoomActive()) fitStoryZoom(false);
+      }, true);
+      viewport.addEventListener("pointerdown", (event) => {
+        if (storyFitMode || !isStoryZoomActive()) return;
+        if (event.button !== undefined && event.button !== 0) return;
+        const startX = event.clientX;
+        const startY = event.clientY;
+        const startScrollX = viewport.scrollLeft;
+        const startScrollY = viewport.scrollTop;
+        let panning = false;
+        storyPanMoved = false;
+        const move = (moveEvent) => {
+          const dx = moveEvent.clientX - startX;
+          const dy = moveEvent.clientY - startY;
+          if (!panning && Math.hypot(dx, dy) > 6) {
+            panning = true;
+            storyPanMoved = true;
+            viewport.classList.add("is-panning");
+            try { viewport.setPointerCapture(moveEvent.pointerId); } catch { /* no capture */ }
+          }
+          if (panning) {
+            moveEvent.preventDefault();
+            viewport.scrollLeft = startScrollX - dx;
+            viewport.scrollTop = startScrollY - dy;
+          }
+        };
+        const up = () => {
+          viewport.removeEventListener("pointermove", move);
+          viewport.removeEventListener("pointerup", up);
+          viewport.removeEventListener("pointercancel", up);
+          viewport.classList.remove("is-panning");
+          if (storyPanMoved) {
+            storyFitMode = false;
+            applyStoryZoom(true);
+          }
+        };
+        viewport.addEventListener("pointermove", move);
+        viewport.addEventListener("pointerup", up);
+        viewport.addEventListener("pointercancel", up);
+      });
+      viewport.addEventListener("click", (event) => {
+        if (storyPanMoved) {
+          storyPanMoved = false;
+          event.stopPropagation();
+          event.preventDefault();
+        }
+      }, true);
+    }
+
     function renderJourneyStory() {
       const story = document.querySelector("#journey-story");
       const journey = currentJourney();
       if (!story || !journey) return;
       story.style.setProperty("--clamp-ar", `1 / ${clampRatio.toFixed(4)}`);
       story.replaceChildren();
+      story.append(buildStoryZoomBar());
+      const viewport = document.createElement("div");
+      viewport.className = "journey-story-viewport";
+      viewport.setAttribute("tabindex", "0");
+      viewport.setAttribute("role", "region");
+      viewport.setAttribute("aria-label", `Story filmstrip: ${journey.title}. Scroll or drag to pan, plus and minus keys zoom.`);
       const track = document.createElement("ol");
       track.className = "journey-story-track";
       track.setAttribute("aria-label", `Story: ${journey.title}`);
@@ -3116,7 +4685,11 @@
         end.append(cap);
         track.append(end);
       }
-      story.append(track);
+      viewport.append(track);
+      story.append(viewport);
+      wireStoryViewport(viewport);
+      storyFitMode = true;
+      fitStoryZoom(false);
       updateJourneyStory();
     }
 
@@ -3155,7 +4728,10 @@
         btn.setAttribute("aria-selected", String(on));
         btn.setAttribute("aria-pressed", String(on));
       }
-      if (isStory) updateJourneyStory();
+      if (isStory) {
+        if (storyFitMode) fitStoryZoom(false);
+        updateJourneyStory();
+      }
       srStatus.textContent = isStory
         ? "Journey story view: screenshot filmstrip."
         : "Journey map view: topology.";
@@ -3165,6 +4741,301 @@
     if (journeyMapBtn) journeyMapBtn.addEventListener("click", () => setJourneyViewMode(JOURNEY_VIEW_MAP));
     const journeyStoryBtn = document.querySelector("#journey-story-toggle");
     if (journeyStoryBtn) journeyStoryBtn.addEventListener("click", () => setJourneyViewMode(JOURNEY_VIEW_STORY));
+    window.addEventListener("resize", () => {
+      if (storyFitMode && isStoryZoomActive()) fitStoryZoom(false);
+    });
+
+    // Map-view upgrades: overlay key, autoplay tour, persona health
+    // segments, and deep-linkable steps. Item two (the single-camera
+    // viewSwap) lives in journeyShowStep above; everything below is built
+    // here at runtime, so the static pane markup stays untouched.
+
+    // Overlay key: three swatches naming the edge paint used by
+    // applyJourneyHighlight. Missing hops have no drawn edge to paint,
+    // and this legend never draws one either.
+    function ensureJourneyMapLegend() {
+      const stage = document.querySelector("#journeys-stage");
+      if (!stage || document.querySelector("#journey-map-legend")) return;
+      const legend = document.createElement("ul");
+      legend.id = "journey-map-legend";
+      legend.className = "journey-map-legend";
+      legend.setAttribute("aria-label", "Journey map edge key");
+      const rows = [
+        ["", "Body-copy hop (solid)"],
+        ["is-chrome", "Chrome hop, site navigation only (dashed amber)"],
+        ["is-missing", "Missing hop, no link (red dashed, never bridged)"]
+      ];
+      for (const [mod, label] of rows) {
+        const item = document.createElement("li");
+        const swatch = document.createElement("span");
+        swatch.className = mod ? `journey-legend-swatch ${mod}` : "journey-legend-swatch";
+        swatch.setAttribute("aria-hidden", "true");
+        const text = document.createElement("span");
+        text.textContent = label;
+        item.append(swatch, text);
+        legend.append(item);
+      }
+      stage.before(legend);
+    }
+
+    // Autoplay tour: Play/Pause beside the stepper, one step per 2.8
+    // seconds. Any manual step, a hidden tab, a journey switch, a view
+    // change, or the last step stops the timer. Reduced motion keeps
+    // manual-only stepping with the button parked disabled.
+    let journeyTourTimer = 0;
+    function journeyTourActive() {
+      return journeyTourTimer !== 0;
+    }
+    function paintJourneyTour() {
+      const btn = document.querySelector("#journey-tour");
+      if (!btn) return;
+      if (REDUCED_MOTION) {
+        btn.disabled = true;
+        btn.textContent = "Play tour";
+        btn.setAttribute("aria-pressed", "false");
+        btn.title = "Autoplay tour is off while reduced motion is on. Step manually with Previous and Next.";
+        btn.setAttribute("aria-label", "Play tour, off while reduced motion is on");
+        return;
+      }
+      btn.disabled = false;
+      btn.title = "Autoplay the journey steps on a timer";
+      const playing = journeyTourActive();
+      btn.textContent = playing ? "Pause tour" : "Play tour";
+      btn.setAttribute("aria-pressed", String(playing));
+      btn.setAttribute("aria-label", playing ? "Pause the autoplay tour" : "Play the journey as an autoplay tour");
+    }
+    function stopJourneyTour(announce) {
+      if (!journeyTourActive()) {
+        paintJourneyTour();
+        return;
+      }
+      clearInterval(journeyTourTimer);
+      journeyTourTimer = 0;
+      paintJourneyTour();
+      if (announce !== false && srStatus) srStatus.textContent = "Journey tour paused.";
+    }
+    function startJourneyTour() {
+      if (REDUCED_MOTION || journeyTourActive()) return;
+      const journey = currentJourney();
+      if (!journey) return;
+      if (journeyStep >= journey.steps.length - 1) journeyShowStep(0, { tour: true });
+      journeyTourTimer = setInterval(() => {
+        if (currentView !== "journeys") {
+          stopJourneyTour(false);
+          return;
+        }
+        const live = currentJourney();
+        if (!live) {
+          stopJourneyTour(false);
+          return;
+        }
+        if (journeyStep >= live.steps.length - 1) {
+          stopJourneyTour(false);
+          if (srStatus) srStatus.textContent = "Journey tour finished at the last step.";
+          return;
+        }
+        journeyShowStep(journeyStep + 1, { tour: true });
+      }, 2800);
+      paintJourneyTour();
+      if (srStatus) srStatus.textContent = "Journey tour playing. Manual input pauses it.";
+    }
+    function ensureJourneyTour() {
+      if (document.querySelector("#journey-tour")) {
+        paintJourneyTour();
+        return;
+      }
+      const stepper = document.querySelector("#journey-stepper");
+      const nextBtn = document.querySelector("#journey-next");
+      if (!stepper) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "journey-tour";
+      btn.className = "fs-button journey-tour";
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", () => {
+        if (REDUCED_MOTION) return;
+        if (journeyTourActive()) stopJourneyTour(true);
+        else startJourneyTour();
+      });
+      if (nextBtn && nextBtn.parentNode === stepper) nextBtn.after(btn);
+      else stepper.append(btn);
+      paintJourneyTour();
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopJourneyTour(false);
+    });
+
+    // Step rationale text for the dot info buttons: rationale plus the
+    // incoming hop kind and its signpost label. Step one has no incoming
+    // hop, so it reads as the route start.
+    function journeyStepPopoverText(journey, sets, index) {
+      const step = journey.steps[index];
+      const rationale = String((journey.rationale || [])[index] || step);
+      if (index === 0) return `${rationale} Start of the route.`;
+      const from = journey.steps[index - 1];
+      const kind = sets ? journeyHopKind(sets, from, step) : "content";
+      const kindLabel = kind === "content"
+        ? "Body-copy link"
+        : (kind === "chrome" ? "Chrome link (site navigation)" : "No verified link (gap stays open)");
+      return `${rationale} Hop ${index}: ${kindLabel}. Signpost: ${journeyEdgeLabel(from, step)}.`;
+    }
+
+    // Persona health segments: initials only, no faces. Aggregate hop
+    // health per persona is computed a single time from the shared hop
+    // classifier once the graph and journey data are both in memory.
+    let journeyPersonaHealthCache = null;
+    function journeyPersonaHealthMap() {
+      if (journeyPersonaHealthCache) return journeyPersonaHealthCache;
+      const out = new Map();
+      if (journeysData && networkGraph) {
+        const sets = journeyZoneSets();
+        for (const persona of journeyEntries()) {
+          let worst = "content";
+          for (const journey of persona.journeys || []) {
+            const steps = journey.steps || [];
+            for (let i = 0; i + 1 < steps.length; i += 1) {
+              const kind = journeyHopKind(sets, steps[i], steps[i + 1]);
+              if (kind === "missing") worst = "missing";
+              else if (kind === "chrome" && worst === "content") worst = "chrome";
+            }
+          }
+          out.set(persona.id, worst);
+        }
+      }
+      journeyPersonaHealthCache = out;
+      return out;
+    }
+    function journeyPersonaDot(kind) {
+      const dot = document.createElement("span");
+      dot.className = kind === "missing" ? "met-dot is-red" : (kind === "chrome" ? "met-dot is-amber" : "met-dot is-ok");
+      dot.setAttribute("aria-hidden", "true");
+      dot.title = kind === "missing"
+        ? "Broken: a hop has no link"
+        : (kind === "chrome" ? "Needs CTAs: a hop runs on site navigation" : "Healthy: every hop runs over body copy");
+      return dot;
+    }
+    function ensurePersonaSegments() {
+      const box = document.querySelector("#journey-box");
+      if (!box) return;
+      let list = document.querySelector("#journey-persona-segs");
+      if (!list) {
+        list = document.createElement("ol");
+        list.id = "journey-persona-segs";
+        list.className = "journey-persona-segs";
+        list.setAttribute("role", "radiogroup");
+        list.setAttribute("aria-label", "Persona");
+        const row = box.querySelector(".network-path-row");
+        if (row && row.parentNode === box) row.after(list);
+        else box.prepend(list);
+        // Arrow-key parity with native radios. Stop the event here so the
+        // pane-wide arrow stepping never fires on the same keypress.
+        list.addEventListener("keydown", (event) => {
+          const current = event.target && event.target.closest
+            ? event.target.closest(".journey-persona-seg")
+            : null;
+          if (!current) return;
+          const segs = [...list.querySelectorAll(".journey-persona-seg")];
+          const at = segs.indexOf(current);
+          let next = -1;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (at + 1) % segs.length;
+          else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (at - 1 + segs.length) % segs.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = segs.length - 1;
+          if (next < 0 || !segs[next]) return;
+          event.preventDefault();
+          event.stopPropagation();
+          segs[next].focus();
+          if (segs[next].dataset.persona) journeyPick(segs[next].dataset.persona, null);
+        });
+      }
+      const health = journeyPersonaHealthMap();
+      list.replaceChildren();
+      for (const persona of journeyEntries()) {
+        const item = document.createElement("li");
+        const seg = document.createElement("button");
+        seg.type = "button";
+        seg.className = "journey-persona-seg";
+        seg.dataset.persona = persona.id;
+        seg.setAttribute("role", "radio");
+        const checked = persona.id === journeyPersonaId;
+        seg.setAttribute("aria-checked", String(checked));
+        seg.tabIndex = checked ? 0 : -1;
+        seg.title = persona.goal || persona.label;
+        seg.setAttribute("aria-label", `${persona.label} persona. Goal: ${persona.goal || "not stated"}.`);
+        const initial = document.createElement("span");
+        initial.className = "journey-persona-initial";
+        initial.textContent = String(persona.label || persona.id || "?").trim().charAt(0).toUpperCase();
+        initial.setAttribute("aria-hidden", "true");
+        seg.append(initial, journeyPersonaDot(health.get(persona.id) || "content"));
+        seg.addEventListener("click", () => journeyPick(persona.id, null));
+        item.append(seg);
+        list.append(item);
+      }
+    }
+    function paintPersonaSegments() {
+      const list = document.querySelector("#journey-persona-segs");
+      if (!list) return;
+      list.querySelectorAll(".journey-persona-seg").forEach((seg) => {
+        const checked = seg.dataset.persona === journeyPersonaId;
+        seg.setAttribute("aria-checked", String(checked));
+        seg.tabIndex = checked ? 0 : -1;
+      });
+    }
+
+    // Deep-linkable steps beside the grid #page-N scheme:
+    // #/journeys/<persona>/<journey>/<step>, step counted from one.
+    // Reads replace nothing the grid scheme owns; writes happen only
+    // while the Journeys view is active, via replaceState so Back and
+    // forward keep working through pushed grid entries only.
+    let pendingJourneyDeepLink = null;
+    function parseJourneyHash() {
+      const hash = location.hash || "";
+      const prefix = "#/journeys/";
+      if (!hash.startsWith(prefix)) return null;
+      const parts = hash.slice(prefix.length).split("/").map((part) => {
+        try {
+          return decodeURIComponent(part);
+        } catch {
+          return part;
+        }
+      });
+      return { persona: parts[0] || "", journey: parts[1] || "", step: parts[2] || "" };
+    }
+    function resolveJourneyLink(link) {
+      if (!link || !journeysData) return null;
+      const personas = journeyEntries();
+      if (!personas.length) return null;
+      const persona = personas.find((entry) => entry.id === link.persona) || personas[0];
+      const journeys = persona.journeys || [];
+      if (!journeys.length) return null;
+      const journey = journeys.find((entry) => entry.id === link.journey) || journeys[0];
+      const wanted = Number.parseInt(link.step, 10);
+      // Out-of-range or non-numeric steps are invalid segments, so they
+      // fall back to the journey start instead of clamping elsewhere.
+      const step = Number.isFinite(wanted) && wanted >= 1 && wanted <= journey.steps.length
+        ? wanted - 1
+        : 0;
+      return { personaId: persona.id, journeyId: journey.id, step };
+    }
+    function writeJourneyHash() {
+      if (currentView !== "journeys") return;
+      const journey = currentJourney();
+      if (!journey || !journeyPersonaId) return;
+      const hash = `#/journeys/${encodeURIComponent(journeyPersonaId)}/${encodeURIComponent(journey.id)}/${journeyStep + 1}`;
+      if ((location.hash || "") !== hash) history.replaceState(null, "", hash);
+    }
+    function applyJourneyHashLink(link) {
+      if (currentView !== "journeys" || !journeysData || !networkGraph) {
+        pendingJourneyDeepLink = link;
+        if (currentView !== "journeys") setView("journeys");
+        else loadJourneys();
+        return;
+      }
+      const resolved = resolveJourneyLink(link);
+      if (!resolved) return;
+      journeyPick(resolved.personaId, resolved.journeyId);
+      journeyShowStep(resolved.step);
+    }
 // __JOURNEYS_END__
 
 // __OPS_START__
@@ -3185,55 +5056,232 @@
       INFO: { label: "Info", dot: null }
     };
     // Row shape: [family index, requirement, status key, evidence text,
-    // live-route href or "", amber sub-note or ""]. Statuses below are the
-    // verified research consensus; do not upgrade one without new evidence.
+    // live-route href or "", amber sub-note or "", freshness stamp].
+    // Freshness stamps are static strings baked per row from the refs already
+    // named in the evidence text (d74f7fb, ca0137c) or from 99e070b, the
+    // commit that refreshed this table to verified outcomes. Never stamp with
+    // a generated date: Date.now and friends are banned here on purpose.
+    // Statuses below are the verified research consensus; do not upgrade one
+    // without new evidence.
     const OPS_ROWS = [
-      [0, "Legal entity Ravonics LLC", "PRESENT", "Named on the doing-business page", "/company/doing-business.html", ""],
-      [0, "SAM.gov UEI YCBDVKN1A9G7", "PRESENT", "Printed on the doing-business page", "/company/doing-business.html", ""],
-      [0, "CAGE code 20DS8", "PRESENT", "Printed on the doing-business page", "/company/doing-business.html", ""],
-      [0, "SAM.gov phrasing registered (Active), no expiry printed", "PRESENT", "Phrasing holds on the doing-business page", "/company/doing-business.html", ""],
-      [0, "NAICS, all 9 registered codes", "PRESENT", "Full 9-code list on the contact page", "/contact.html", ""],
-      [0, "PSC, all 8 codes", "PRESENT", "PSC section on the doing-business page", "/company/doing-business.html", ""],
-      [0, "HUBZone held only, no end date printed", "PRESENT", "SBA HUBZone Certified with no date shown", "/company/doing-business.html", ""],
-      [0, "Explicit non-set-asides list", "PRESENT", "No 8(a)/SDVOSB/WOSB held, stated on the doing-business page (d74f7fb)", "/company/doing-business.html", ""],
-      [0, "HQ address, district, and phone", "PRESENT", "Address and district on the contact page", "/contact.html", ""],
-      [0, "POC emails plus D365 intake", "PRESENT", "Contact page plus booking page wired to the D365 lead intake", "/contact.html", ""],
-      [0, "EIN", "PRESENT", "ON FILE: SAM.gov entity record + signed W-9 to CO/payer on request. Never on public site.", "", ""],
-      [1, "Held versus roadmap split stated", "PRESENT", "Certifications page separates the one held cert from roadmap items", "/company/certifications.html", ""],
-      [1, "GSA Schedule", "ROADMAP", "Roadmap only, nothing held", "/company/certifications.html", ""],
-      [1, "CMMC", "ROADMAP", "Alignment underway; assessment planned, nothing held", "/company/certifications.html", ""],
-      [1, "FedRAMP", "ROADMAP", "Aligned architecture only, no authorization held", "/company/certifications.html", ""],
-      [1, "ITAR", "ROADMAP", "Roadmap intent only, no registration claimed", "/company/certifications.html", ""],
-      [1, "AS9100", "ROADMAP", "Roadmap intent only, no certification claimed", "/company/certifications.html", ""],
-      [1, "Clearances stated honestly", "PRESENT", "Founder Public Trust only; no team clearance claimed", "/company/certifications.html", ""],
-      [1, "DUNS retired, UEI only", "PRESENT", "No DUNS displayed; UEI on the doing-business page", "/company/doing-business.html", ""],
-      [2, "Capability PDFs downloadable", "PRESENT", "Both PDFs linked from the doing-business page; rebuilt 2026-09-08 from current sources (ca0137c)", "/company/doing-business.html", ""],
-      [2, "Competencies stated", "PRESENT", "Competency copy on the doing-business page", "/company/doing-business.html", ""],
-      [2, "Past performance, honest newco", "PRESENT", "No corporate past performance claimed; founder history only", "/company/about.html", ""],
-      [2, "Discriminators", "PARTIAL", "Present but thin versus the template slot budget", "/company/doing-business.html", ""],
-      [2, "Doing-business page live", "PRESENT", "Doing-business page serves as the buyer front door", "/company/doing-business.html", ""],
-      [2, "Briefs and reports", "PARTIAL", "Live in the Astro build only, outside the static capture", "", ""],
-      [2, "Briefs to squeeze page path", "MISSING", "No capture path from briefs into a squeeze page", "", ""],
-      [3, "RFP intake with file attachments", "PRESENT", "Booking page intake wired through the Logic App to D365", "/booking.html", ""],
-      [3, "Careers page live", "PRESENT", "Careers page with open-role framing", "/company/careers.html", ""],
-      [3, "Responsive layout", "PRESENT", "Viewport meta plus Bootstrap grid on every page (1400/900/680 are viewer-only widths, not device claims)", "/", ""],
-      [3, "OG and Twitter tags", "PRESENT", "Tags verified present site-wide; the stale brief assumption was wrong", "/", ""],
-      [3, "Content-Security-Policy", "PRESENT", "CSP meta on live pages covering fonts and the booking endpoint", "/", ""],
-      [3, "Sitemap and robots", "PRESENT", "Machine sitemap plus robots plus this visual viewer", "/sitemap.xml", ""],
-      [3, "Feeds", "PRESENT", "RSS feed served at the site root", "/rss.xml", ""],
-      [3, "Framework: hand-built static plus Astro 7 editorial", "INFO", "Static pages plus Astro briefs/reports/topics pipeline", "", ""],
-      [3, "Core Web Vitals", "UNMEASURED", "Never measured; path is PageSpeed Insights on live routes", "", ""],
-      [4, "Leadership, real people only", "PRESENT", "Sean Hackney is the sole staff card on the team page; alt text scrubbed to org-only language (d74f7fb)", "/company/team.html", ""],
-      [4, "Partner set, four named", "PRESENT", "Dream Limited, Droid Ops Inc, Viper Dynamics, INSTAR Lab; no FocusApiary", "/company/partnerships.html", ""],
-      [4, "No fabricated proof", "PRESENT", "No invented testimonials, faces, or aggregate ratings", "/insights/testimonials.html", ""],
-      [4, "DoW terminology, never DoD", "PRESENT", "Department of War standard holds across mission pages", "/industries/defense.html", ""],
-      [4, "Privacy and terms pages", "PRESENT", "Both policy pages published", "/privacy.html", ""],
-      [5, "CI pipeline on every push", "PRESENT", "Launch-sequence static-site pipeline owns builds; no local builds", "", ""],
-      [5, "gh-pages publish guard", "PRESENT", "Scrubbed-overlay publish guarded by verify-ghpages-clean", "", ""],
-      [5, "QA screenshot gate", "PRESENT", "Manual Playwright screenshot review before any publish", "", ""]
+      [0, "Legal entity Ravonics LLC", "PRESENT", "Named on the doing-business page", "/company/doing-business.html", "", "verified 2026-09-08 · 99e070b"],
+      [0, "SAM.gov UEI YCBDVKN1A9G7", "PRESENT", "Printed on the doing-business page", "/company/doing-business.html", "", "verified 2026-09-08 · 99e070b"],
+      [0, "CAGE code 20DS8", "PRESENT", "Printed on the doing-business page", "/company/doing-business.html", "", "verified 2026-09-08 · 99e070b"],
+      [0, "SAM.gov phrasing registered (Active), no expiry printed", "PRESENT", "Phrasing holds on the doing-business page", "/company/doing-business.html", "", "verified 2026-09-08 · 99e070b"],
+      [0, "NAICS, all 9 registered codes", "PRESENT", "Full 9-code list on the contact page", "/contact.html", "", "verified 2026-09-08 · 99e070b"],
+      [0, "PSC, all 8 codes", "PRESENT", "PSC section on the doing-business page", "/company/doing-business.html", "", "verified 2026-09-08 · 99e070b"],
+      [0, "HUBZone held only, no end date printed", "PRESENT", "SBA HUBZone Certified with no date shown", "/company/doing-business.html", "", "verified 2026-09-08 · 99e070b"],
+      [0, "Explicit non-set-asides list", "PRESENT", "No 8(a)/SDVOSB/WOSB held, stated on the doing-business page (d74f7fb)", "/company/doing-business.html", "", "verified 2026-09-08 · d74f7fb"],
+      [0, "HQ address, district, and phone", "PRESENT", "Address and district on the contact page", "/contact.html", "", "verified 2026-09-08 · 99e070b"],
+      [0, "POC emails plus D365 intake", "PRESENT", "Contact page plus booking page wired to the D365 lead intake", "/contact.html", "", "verified 2026-09-08 · 99e070b"],
+      [0, "EIN", "PRESENT", "ON FILE: SAM.gov entity record + signed W-9 to CO/payer on request. Never on public site.", "", "", "verified 2026-09-08 · 99e070b"],
+      [1, "Held versus roadmap split stated", "PRESENT", "Certifications page separates the one held cert from roadmap items", "/company/certifications.html", "", "verified 2026-09-08 · 99e070b"],
+      [1, "GSA Schedule", "ROADMAP", "Roadmap only, nothing held", "/company/certifications.html", "", "verified 2026-09-08 · 99e070b"],
+      [1, "CMMC", "ROADMAP", "Alignment underway; assessment planned, nothing held", "/company/certifications.html", "", "verified 2026-09-08 · 99e070b"],
+      [1, "FedRAMP", "ROADMAP", "Aligned architecture only, no authorization held", "/company/certifications.html", "", "verified 2026-09-08 · 99e070b"],
+      [1, "ITAR", "ROADMAP", "Roadmap intent only, no registration claimed", "/company/certifications.html", "", "verified 2026-09-08 · 99e070b"],
+      [1, "AS9100", "ROADMAP", "Roadmap intent only, no certification claimed", "/company/certifications.html", "", "verified 2026-09-08 · 99e070b"],
+      [1, "Clearances stated honestly", "PRESENT", "Founder Public Trust only; no team clearance claimed", "/company/certifications.html", "", "verified 2026-09-08 · 99e070b"],
+      [1, "DUNS retired, UEI only", "PRESENT", "No DUNS displayed; UEI on the doing-business page", "/company/doing-business.html", "", "verified 2026-09-08 · 99e070b"],
+      [2, "Capability PDFs downloadable", "PRESENT", "Both PDFs linked from the doing-business page; rebuilt 2026-09-08 from current sources (ca0137c)", "/company/doing-business.html", "", "verified 2026-09-08 · ca0137c"],
+      [2, "Competencies stated", "PRESENT", "Competency copy on the doing-business page", "/company/doing-business.html", "", "verified 2026-09-08 · 99e070b"],
+      [2, "Past performance, honest newco", "PRESENT", "No corporate past performance claimed; founder history only", "/company/about.html", "", "verified 2026-09-08 · 99e070b"],
+      [2, "Discriminators", "PARTIAL", "Present but thin versus the template slot budget", "/company/doing-business.html", "", "verified 2026-09-08 · 99e070b"],
+      [2, "Doing-business page live", "PRESENT", "Doing-business page serves as the buyer front door", "/company/doing-business.html", "", "verified 2026-09-08 · 99e070b"],
+      [2, "Briefs and reports", "PARTIAL", "Live in the Astro build only, outside the static capture", "", "", "verified 2026-09-08 · 99e070b"],
+      [2, "Briefs to squeeze page path", "MISSING", "No capture path from briefs into a squeeze page", "", "", "verified 2026-09-08 · 99e070b"],
+      [3, "RFP intake with file attachments", "PRESENT", "Booking page intake wired through the Logic App to D365", "/booking.html", "", "verified 2026-09-08 · 99e070b"],
+      [3, "Careers page live", "PRESENT", "Careers page with open-role framing", "/company/careers.html", "", "verified 2026-09-08 · 99e070b"],
+      [3, "Responsive layout", "PRESENT", "Viewport meta plus Bootstrap grid on every page (1400/900/680 are viewer-only widths, not device claims)", "/", "", "verified 2026-09-08 · 99e070b"],
+      [3, "OG and Twitter tags", "PRESENT", "Tags verified present site-wide; the stale brief assumption was wrong", "/", "", "verified 2026-09-08 · 99e070b"],
+      [3, "Content-Security-Policy", "PRESENT", "CSP meta on live pages covering fonts and the booking endpoint", "/", "", "verified 2026-09-08 · 99e070b"],
+      [3, "Sitemap and robots", "PRESENT", "Machine sitemap plus robots plus this visual viewer", "/sitemap.xml", "", "verified 2026-09-08 · 99e070b"],
+      [3, "Feeds", "PRESENT", "RSS feed served at the site root", "/rss.xml", "", "verified 2026-09-08 · 99e070b"],
+      [3, "Framework: hand-built static plus Astro 7 editorial", "INFO", "Static pages plus Astro briefs/reports/topics pipeline", "", "", "verified 2026-09-08 · 99e070b"],
+      [3, "Core Web Vitals", "UNMEASURED", "Never measured; path is PageSpeed Insights on live routes", "", "", "verified 2026-09-08 · 99e070b"],
+      [4, "Leadership, real people only", "PRESENT", "Sean Hackney is the sole staff card on the team page; alt text scrubbed to org-only language (d74f7fb)", "/company/team.html", "", "verified 2026-09-08 · d74f7fb"],
+      [4, "Partner set, four named", "PRESENT", "Dream Limited, Droid Ops Inc, Viper Dynamics, INSTAR Lab; no FocusApiary", "/company/partnerships.html", "", "verified 2026-09-08 · 99e070b"],
+      [4, "No fabricated proof", "PRESENT", "No invented testimonials, faces, or aggregate ratings", "/insights/testimonials.html", "", "verified 2026-09-08 · 99e070b"],
+      [4, "DoW terminology, never DoD", "PRESENT", "Department of War standard holds across mission pages", "/industries/defense.html", "", "verified 2026-09-08 · 99e070b"],
+      [4, "Privacy and terms pages", "PRESENT", "Both policy pages published", "/privacy.html", "", "verified 2026-09-08 · 99e070b"],
+      [5, "CI pipeline on every push", "PRESENT", "Launch-sequence static-site pipeline owns builds; no local builds", "", "", "verified 2026-09-08 · 99e070b"],
+      [5, "gh-pages publish guard", "PRESENT", "Scrubbed-overlay publish guarded by verify-ghpages-clean", "", "", "verified 2026-09-08 · 99e070b"],
+      [5, "QA screenshot gate", "PRESENT", "Manual Playwright screenshot review before any publish", "", "", "verified 2026-09-08 · 99e070b"]
     ];
     let opsBuilt = false;
     let opsFamily = "all";
+    let opsStatus = "all";
+    // Honesty legend, single-sourced: the same string renders in the DOM and
+    // ships verbatim in the Markdown export, so the two cannot drift apart.
+    // This stays the loudest thing on the tab under every filter state.
+    const OPS_LEGEND = "ROADMAP = honestly future, not held. UNMEASURED/UNVERIFIED = unknown, never assumed. Green never implies certified where only static signals exist.";
+    const OPS_VERIFY_BOUNDARY = "Boundary: static signal only. No live probing, no certification implied.";
+    // Status-key filter groups for the second chip row. ATTN folds the three
+    // unknown states into one chip; "all" is the default unfiltered view.
+    const OPS_STATUS_GROUPS = [
+      ["all", "All"],
+      ["PRESENT", "Present"],
+      ["PARTIAL", "Partial"],
+      ["ROADMAP", "Roadmap"],
+      ["ATTN", "Missing, unverified, unmeasured"],
+      ["INFO", "Info"]
+    ];
+    const OPS_STATUS_GROUP_LABEL = {
+      all: "unfiltered",
+      PRESENT: "status Present",
+      PARTIAL: "status Partial",
+      ROADMAP: "status Roadmap",
+      ATTN: "status Missing, unverified, or unmeasured",
+      INFO: "status Info"
+    };
+    let opsFamilyChips = null;
+    let opsStatusChips = null;
+    let opsLitRow = null;
+
+    function opsSyncChips() {
+      if (opsFamilyChips) opsFamilyChips.querySelectorAll("button").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.family === opsFamily)));
+      if (opsStatusChips) opsStatusChips.querySelectorAll("button").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.statuskey === opsStatus)));
+    }
+
+    function opsStatusMatches(status) {
+      if (opsStatus === "all") return true;
+      if (opsStatus === "ATTN") return status === "MISSING" || status === "UNVERIFIED" || status === "UNMEASURED";
+      return status === opsStatus;
+    }
+
+    function opsSlugOf(requirement) {
+      const slug = String(requirement || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 64);
+      return slug || "row";
+    }
+
+    function opsIndexForHash(hash) {
+      const match = String(hash || "").match(/^#ops\/([a-z0-9-]{1,64})$/);
+      if (!match) return -1;
+      return OPS_ROWS.findIndex((row) => opsSlugOf(row[1]) === match[1]);
+    }
+
+    // Short factual method line per status. Every row carries the same
+    // boundary: attested from static signals, never a certification claim.
+    function opsVerifyMethod(row) {
+      const status = row[2];
+      if (status === "PRESENT") return "Seen on the live route named in evidence";
+      if (status === "PARTIAL") return "Signal present but thin or partly outside the static capture";
+      if (status === "ROADMAP") return "Roadmap wording read on the live route, nothing held";
+      if (status === "INFO") return "Context only, not a readiness claim";
+      return "No confirming signal in the static capture";
+    }
+
+    // Steady highlight for deep-link arrival: a plain outline swap with no
+    // transition and no keyframes, so there is nothing to flash and nothing
+    // for reduced motion to gate beyond the instant state itself.
+    function opsLightRow(tr, on) {
+      if (!tr) return;
+      if (on) {
+        tr.style.outline = "2px solid var(--accent)";
+        tr.style.outlineOffset = "-2px";
+      } else {
+        tr.style.outline = "";
+        tr.style.outlineOffset = "";
+      }
+    }
+
+    function opsRevealIndex(index, move) {
+      const row = OPS_ROWS[index];
+      if (!row) return false;
+      if (!opsBuilt) buildOps();
+      opsFamily = "all";
+      opsStatus = "all";
+      opsSyncChips();
+      renderOpsRows();
+      const tbody = document.querySelector("#ops-rows");
+      const tr = tbody ? tbody.querySelector(`tr[data-idx="${index}"]`) : null;
+      if (!tr) return false;
+      if (opsLitRow && opsLitRow !== tr) opsLightRow(opsLitRow, false);
+      opsLitRow = tr;
+      opsLightRow(tr, true);
+      try {
+        if (REDUCED_MOTION) tr.scrollIntoView({ block: "nearest" });
+        else tr.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      } catch { /* highlight still stands when the scroll cannot run */ }
+      if (move !== false && typeof tr.focus === "function") {
+        try { tr.focus({ preventScroll: true }); } catch { /* focus is a nicety, not the signal */ }
+      }
+      const label = OPS_STATUS[row[2]] ? OPS_STATUS[row[2]].label : row[2];
+      srStatus.textContent = `Ops row: ${row[1]}. ${label}. ${row[6] || ""}`;
+      return true;
+    }
+
+    function opsApplyHash() {
+      const index = opsIndexForHash(location.hash);
+      if (index === -1) return false;
+      if (typeof setView === "function" && currentView !== "ops") setView("ops");
+      else if (!opsBuilt) buildOps();
+      return opsRevealIndex(index);
+    }
+    window.addEventListener("hashchange", () => {
+      if (opsIndexForHash(location.hash) !== -1) opsApplyHash();
+    });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { opsApplyHash(); });
+    else opsApplyHash();
+
+    // Export rule: an export without the honesty legend, the counts, and the
+    // freshness stamps is a defect, not a lighter brief. The three blocks are
+    // appended unconditionally below, outside any filter or option, so every
+    // Markdown file this button emits carries them verbatim.
+    function opsExportBrief() {
+      const counts = {};
+      for (const row of OPS_ROWS) counts[row[2]] = (counts[row[2]] || 0) + 1;
+      const lines = [];
+      lines.push("# Ops readiness - compliance brief");
+      lines.push("");
+      lines.push("Static signals only. Nothing here implies certification.");
+      lines.push("");
+      lines.push("## Honesty legend");
+      lines.push("");
+      lines.push(OPS_LEGEND);
+      lines.push("");
+      lines.push("Present means verified on a live route. Partial means real but thin, stale, or an honest-add candidate. Roadmap means honestly future, not held, never a failure. Missing, unverified, or unmeasured means unknown, never assumed.");
+      lines.push("");
+      lines.push(`## Counts (${OPS_ROWS.length} rows checked)`);
+      lines.push("");
+      for (const key of ["PRESENT", "PARTIAL", "ROADMAP", "MISSING", "UNVERIFIED", "UNMEASURED", "INFO"]) {
+        lines.push(`- ${OPS_STATUS[key].label}: ${counts[key] || 0}`);
+      }
+      lines.push("");
+      lines.push("## Rows by family");
+      lines.push("");
+      OPS_FAMILIES.forEach((family) => {
+        lines.push(`### ${family}`);
+        lines.push("");
+        OPS_ROWS.forEach((row) => {
+          if (OPS_FAMILIES[row[0]] !== family) return;
+          const label = OPS_STATUS[row[2]] ? OPS_STATUS[row[2]].label : row[2];
+          const route = row[4] ? ` (route: ${row[4]})` : " (no live route)";
+          const sub = row[5] ? ` Note: ${row[5]}` : "";
+          lines.push(`- [${label}] ${row[1]} - ${row[3]}${route}. ${row[6] || ""}.${sub} How verified: ${opsVerifyMethod(row)}. ${OPS_VERIFY_BOUNDARY}`);
+        });
+        lines.push("");
+      });
+      return lines.join("\n");
+    }
+
+    function opsSaveBrief() {
+      const body = opsExportBrief();
+      const name = "ops-compliance-brief.md";
+      if (typeof downloadFile === "function") downloadFile(name, body, "text/markdown;charset=utf-8");
+      else {
+        const blob = new Blob([body], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.setAttribute("download", name);
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      srStatus.textContent = `Ops compliance brief exported: ${OPS_ROWS.length} rows with legend, counts, and freshness stamps.`;
+    }
 
     function opsStatusCell(status) {
       const meta = OPS_STATUS[status] || OPS_STATUS.INFO;
@@ -3255,6 +5303,7 @@
 
     function opsRowMatches(row, query) {
       if (opsFamily !== "all" && OPS_FAMILIES[row[0]] !== opsFamily) return false;
+      if (!opsStatusMatches(row[2])) return false;
       if (query) {
         const pseudo = { file: row[1], title: row[3] || "", url: "" };
         if (!matchEntry(pseudo, query).show) return false;
@@ -3281,10 +5330,15 @@
       tbody.querySelectorAll("tr.ops-family").forEach((tr) => {
         tr.hidden = !seen.has(tr.dataset.family);
       });
+      if (opsLitRow && opsLitRow.hidden) {
+        opsLightRow(opsLitRow, false);
+        opsLitRow = null;
+      }
       const status = document.querySelector("#ops-status");
       if (status) {
         const bits = [`Showing ${visible} of ${OPS_ROWS.length} rows`];
         if (opsFamily !== "all") bits.push(`family ${opsFamily}`);
+        if (opsStatus !== "all") bits.push(OPS_STATUS_GROUP_LABEL[opsStatus]);
         if (query) bits.push(`search ${query}`);
         status.textContent = `${bits.join(", ")}.`;
       }
@@ -3312,7 +5366,8 @@
       body.append(kpis);
       const legend = document.createElement("p");
       legend.className = "network-note";
-      legend.textContent = "ROADMAP = honestly future, not held. UNMEASURED/UNVERIFIED = unknown, never assumed. Green never implies certified where only static signals exist.";
+      legend.id = "ops-legend";
+      legend.textContent = OPS_LEGEND;
       body.append(legend);
       const dotLegend = document.createElement("ul");
       dotLegend.className = "mkt-legend";
@@ -3333,6 +5388,15 @@
         dotLegend.append(item);
       }
       body.append(dotLegend);
+      const exportBtn = document.createElement("button");
+      exportBtn.type = "button";
+      exportBtn.className = "mkt-chip";
+      exportBtn.textContent = "Export compliance brief (Markdown)";
+      exportBtn.addEventListener("click", () => opsSaveBrief());
+      const exportNote = document.createElement("p");
+      exportNote.className = "network-note";
+      exportNote.textContent = "Exports the full table with the honesty legend, counts, and freshness stamps. Filter state never narrows the export.";
+      body.append(exportBtn, exportNote);
       const chipHead = document.createElement("h2");
       chipHead.className = "network-cta-head";
       chipHead.textContent = "Families";
@@ -3350,14 +5414,43 @@
         button.textContent = family === "all" ? `All (${count})` : `${family} (${count})`;
         button.addEventListener("click", () => {
           opsFamily = family;
-          chips.querySelectorAll(".mkt-chip").forEach((other) => other.setAttribute("aria-pressed", String(other.dataset.family === opsFamily)));
+          opsSyncChips();
           renderOpsRows();
           srStatus.textContent = family === "all" ? "Ops family filter cleared." : `Ops filtered to family ${family}.`;
         });
         item.append(button);
         chips.append(item);
       }
+      opsFamilyChips = chips;
       body.append(chipHead, chips);
+      const statusHead = document.createElement("h2");
+      statusHead.className = "network-cta-head";
+      statusHead.textContent = "Status";
+      const statusChips = document.createElement("ul");
+      statusChips.className = "mkt-chips";
+      statusChips.setAttribute("aria-label", "Ops status-key filters");
+      for (const [group, label] of OPS_STATUS_GROUPS) {
+        const present = OPS_ROWS.filter((row) => row[2] === group).length;
+        const unknown = OPS_ROWS.filter((row) => row[2] === "MISSING" || row[2] === "UNVERIFIED" || row[2] === "UNMEASURED").length;
+        const count = group === "all" ? OPS_ROWS.length : group === "ATTN" ? unknown : present;
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "mkt-chip";
+        button.dataset.statuskey = group;
+        button.setAttribute("aria-pressed", String(opsStatus === group));
+        button.textContent = group === "all" ? `All (${count})` : `${label} (${count})`;
+        button.addEventListener("click", () => {
+          opsStatus = group;
+          opsSyncChips();
+          renderOpsRows();
+          srStatus.textContent = group === "all" ? "Ops status filter cleared." : `Ops filtered to ${OPS_STATUS_GROUP_LABEL[group]}.`;
+        });
+        item.append(button);
+        statusChips.append(item);
+      }
+      opsStatusChips = statusChips;
+      body.append(statusHead, statusChips);
       const tableHead = document.createElement("h2");
       tableHead.className = "network-cta-head";
       tableHead.textContent = "Rows";
@@ -3373,11 +5466,11 @@
       table.id = "ops-table";
       const caption = document.createElement("caption");
       caption.className = "sr-only";
-      caption.textContent = "Operations readiness rows grouped by family. Status, requirement, and evidence with live-route links where a route exists.";
+      caption.textContent = "Operations readiness rows grouped by family. Status, requirement, evidence with live-route links where a route exists, and a static verified stamp per row.";
       table.append(caption);
       const thead = document.createElement("thead");
       const headRow = document.createElement("tr");
-      for (const label of ["Status", "Requirement", "Evidence"]) {
+      for (const label of ["Status", "Requirement", "Evidence", "Verified"]) {
         const th = document.createElement("th");
         th.scope = "col";
         th.textContent = label;
@@ -3392,18 +5485,49 @@
         famRow.className = "ops-family";
         famRow.dataset.family = family;
         const famCell = document.createElement("td");
-        famCell.colSpan = 3;
+        famCell.colSpan = 4;
         famCell.textContent = `${family} (${OPS_ROWS.filter((row) => OPS_FAMILIES[row[0]] === family).length})`;
         famRow.append(famCell);
         tbody.append(famRow);
         OPS_ROWS.forEach((row, index) => {
           if (OPS_FAMILIES[row[0]] !== family) return;
+          const slug = opsSlugOf(row[1]);
           const tr = document.createElement("tr");
           tr.dataset.idx = String(index);
+          tr.id = `ops-${slug}`;
+          tr.tabIndex = -1;
           const st = document.createElement("td");
           st.append(opsStatusCell(row[2]));
           const req = document.createElement("td");
-          req.textContent = row[1];
+          const reqLink = document.createElement("a");
+          reqLink.href = `#ops/${slug}`;
+          reqLink.textContent = row[1];
+          const reqTip = `Deep link to this Ops row: ${row[1]}.`;
+          if (typeof hintPopover === "function") hintPopover(reqLink, reqTip);
+          else reqLink.setAttribute("title", reqTip);
+          const copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "mkt-chip";
+          copyBtn.textContent = "Copy link";
+          copyBtn.setAttribute("aria-label", `Copy link to Ops row: ${row[1]}`);
+          copyBtn.addEventListener("click", async () => {
+            const url = `${location.origin}${location.pathname}#ops/${slug}`;
+            let ok = false;
+            if (typeof copyText === "function") ok = await copyText(url);
+            else {
+              try {
+                await navigator.clipboard.writeText(url);
+                ok = true;
+              } catch {
+                ok = false;
+              }
+            }
+            copyBtn.textContent = ok ? "Copied" : "Copy failed";
+            srStatus.textContent = ok ? `Ops row link copied: ${row[1]}.` : `Ops row link copy failed: ${row[1]}.`;
+            window.clearTimeout(copyBtn._timer);
+            copyBtn._timer = window.setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1600);
+          });
+          req.append(reqLink, document.createTextNode(" "), copyBtn);
           const ev = document.createElement("td");
           ev.className = "ops-ev";
           const evText = document.createElement("span");
@@ -3416,6 +5540,9 @@
             link.target = "_blank";
             link.rel = "noopener";
             link.textContent = row[4];
+            const tip = `Route ${row[4]}: ${row[3]}. ${row[6] || ""}.`;
+            if (typeof hintPopover === "function") hintPopover(link, tip);
+            else link.setAttribute("title", tip);
             ev.append(link);
           }
           if (row[5]) {
@@ -3424,7 +5551,16 @@
             sub.textContent = row[5];
             ev.append(sub);
           }
-          tr.append(st, req, ev);
+          const verify = document.createElement("details");
+          const sum = document.createElement("summary");
+          sum.textContent = "How verified";
+          const how = document.createElement("p");
+          how.textContent = `${opsVerifyMethod(row)}. ${OPS_VERIFY_BOUNDARY}`;
+          verify.append(sum, how);
+          ev.append(verify);
+          const fresh = document.createElement("td");
+          fresh.textContent = row[6] || "";
+          tr.append(st, req, ev, fresh);
           tbody.append(tr);
         });
       });
@@ -3478,6 +5614,14 @@
     }
 
     function setView(view) {
+      // Tab switches animate through the shared viewSwap() primitive; the
+      // swap callback runs synchronously so sr-status announcements stay in
+      // the same task as the toggle that caused them. Per-tab render bodies
+      // are untouched below; later waves adopt viewSwap() for sorts/steps.
+      viewSwap(() => applyView(view));
+    }
+
+    function applyView(view) {
       currentView = view;
       const net = view === "network";
       const mkt = view === "marketing";
@@ -3602,7 +5746,7 @@
         }
       });
       svg.addEventListener("mouseover", (event) => {
-        if (networkPinned || networkPath) return;
+        if (networkPinned || networkPath || networkRangeSel) return;
         const node = event.target.closest(".network-node");
         if (node) networkFocus(node.dataset.file, true);
       });
@@ -3610,12 +5754,13 @@
         const node = event.target.closest(".network-node");
         if (node && !(event.relatedTarget && node.contains(event.relatedTarget))) {
           if (networkPinned) networkFocus(networkPinned, true);
-          else if (networkPath) pathShowHighlight(networkPath.steps);
+          else if (networkPath && !pathPlayTimer) pathShowHighlight(networkPath.steps);
+          else if (networkRangeSel) networkFocusSet(networkRangeSel.files);
           else networkFocus(node.dataset.file, false);
         }
       });
       svg.addEventListener("focusin", (event) => {
-        if (networkPinned || networkPath) return;
+        if (networkPinned || networkPath || networkRangeSel) return;
         const node = event.target.closest(".network-node");
         if (node) networkFocus(node.dataset.file, true);
       });
@@ -3623,7 +5768,8 @@
         const node = event.target.closest(".network-node");
         if (node && !(event.relatedTarget && event.relatedTarget.closest && event.relatedTarget.closest(".network-node") === node)) {
           if (networkPinned) networkFocus(networkPinned, true);
-          else if (networkPath) pathShowHighlight(networkPath.steps);
+          else if (networkPath && !pathPlayTimer) pathShowHighlight(networkPath.steps);
+          else if (networkRangeSel) networkFocusSet(networkRangeSel.files);
           else networkFocus(node.dataset.file, false);
         }
       });
@@ -3741,6 +5887,10 @@
         image.src = entry.thumb || entry.image;
         image.loading = "lazy";
         image.decoding = "async";
+        // Render-skipping companion: the first row at default density paints
+        // sooner with a priority boost; every thumb stays lazy so discipline
+        // holds and below-the-fold fetches never jump the queue.
+        if (index < 10) image.fetchPriority = "high";
         image.className = "is-blur";
         if (entry.w && entry.h) { image.width = entry.w; image.height = entry.h; }
         image.alt = `Screenshot of ${entry.file}`;
@@ -3933,6 +6083,7 @@
         if (currentView === "metrics" && metricsData) renderMetricsRows();
         else if (currentView === "ops" && opsBuilt) renderOpsRows();
         else flipReflow(applyFilter);
+        mirrorFilterState();
       }, 120);
     });
     searchInput.addEventListener("keydown", (event) => {
@@ -3940,13 +6091,14 @@
         if (isPreviewMax()) { setPreviewMax(false); return; }
         searchInput.value = "";
         applyFilter();
+        mirrorFilterState();
         if (currentView === "metrics" && metricsData) renderMetricsRows();
         if (currentView === "ops" && opsBuilt) renderOpsRows();
       }
     });
 
-    sortSelect.addEventListener("change", () => flipReflow(render));
-    statusFilter.addEventListener("change", () => flipReflow(applyFilter));
+    sortSelect.addEventListener("change", () => { flipReflow(render); mirrorFilterState(); });
+    statusFilter.addEventListener("change", () => { flipReflow(applyFilter); mirrorFilterState(); });
 
     function applyCols(value, persist) {
       grid.style.setProperty("--cols", String(value));
@@ -3976,22 +6128,36 @@
       } else if (event.key === "Escape" && !helpPanel.hidden && !inField) {
         setHelp(false);
         helpButton.focus();
-      } else if (event.key === "Escape" && !inField && networkShown && (networkPinned || networkPath)) {
+      } else if (event.key === "Escape" && !inField && networkShown && (networkPinned || networkPath || networkRangeSel)) {
+        const hadRange = !!networkRangeSel;
         clearNetworkPin();
+        clearNetworkRange();
         if (networkPath) {
           pathClearHighlight();
           srStatus.textContent = "Route highlight cleared.";
+        } else if (hadRange) {
+          srStatus.textContent = "Range highlight cleared.";
         }
       }
     });
 
     window.addEventListener("hashchange", () => {
+      const journeyLink = parseJourneyHash();
+      if (journeyLink) {
+        applyJourneyHashLink(journeyLink);
+        return;
+      }
       const entry = entryForHash();
       if (entry && entry.file !== selectedFile) selectByFile(entry.file, true, { writeHash: "none" });
     });
 
     // Back/forward through pushState entries keeps the preview in sync.
     window.addEventListener("popstate", () => {
+      const journeyLink = parseJourneyHash();
+      if (journeyLink) {
+        applyJourneyHashLink(journeyLink);
+        return;
+      }
       const entry = entryForHash();
       if (entry && entry.file !== selectedFile) selectByFile(entry.file, true, { writeHash: "none" });
     });
@@ -3999,7 +6165,7 @@
     copyLink.addEventListener("click", async () => {
       if (!selectedEntry) return;
       const number = numberFor(selectedEntry, allEntries.length);
-      const link = `${location.origin}${location.pathname}#page-${number}`;
+      const link = `${location.origin}${urlWithFilters(`#page-${number}`)}`;
       try {
         await navigator.clipboard.writeText(link);
       } catch {
@@ -4249,7 +6415,23 @@
         paletteList.append(empty);
         return;
       }
+      let lastPaletteSection = null;
       paletteRows.forEach((row, index) => {
+        // Section grouping under the existing .palette-head style via the
+        // shared sectionOf(): a label opens each contiguous section run, so
+        // row order (recency/score) never changes. Recents keep their own head.
+        if (!row.recent) {
+          const section = sectionOf(row.entry);
+          if (section !== lastPaletteSection) {
+            lastPaletteSection = section;
+            const head = document.createElement("li");
+            const label = document.createElement("p");
+            label.className = "palette-head";
+            label.textContent = section;
+            head.append(label);
+            paletteList.append(head);
+          }
+        }
         const number = numberFor(row.entry, count);
         const item = document.createElement("li");
         item.setAttribute("role", "option");
@@ -4271,6 +6453,7 @@
           button.append(title);
         }
         button.addEventListener("click", () => {
+          palettePreviewDirty = false;
           palette.close();
           selectByFile(row.entry.file, true, { push: true });
         });
@@ -4290,32 +6473,83 @@
       });
     }
 
+    // Palette live preview: the highlighted row paints a transient preview
+    // (number, names, thumbnail) without committing the selection — commit
+    // stays Enter/click via selectByFile. Debounced so arrow-key travel fires
+    // one paint, thumbnails only so highlight travel never starts a full-jpg
+    // fetch storm, and the reduced-motion-gated crossfade is reused. Closing
+    // without committing restores the committed preview via select().
+    let palettePreviewTimer = 0;
+    let palettePreviewDirty = false;
+    function paintPalettePreview(entry, transient) {
+      if (!entry) return;
+      const count = allEntries.length;
+      previewNumber.textContent = `Page ${numberFor(entry, count)}`;
+      previewName.textContent = entry.file;
+      previewTitle.textContent = entry.title || "Untitled";
+      const nextSrc = entry.thumb || entry.image || "";
+      if (nextSrc) {
+        const crossfade = !REDUCED_MOTION && previewImage.getAttribute("src") && previewImage.getAttribute("src") !== nextSrc;
+        if (crossfade) previewImage.classList.add("is-swapping");
+        previewImage.classList.remove("is-sharp");
+        previewImage.src = nextSrc;
+        previewImage.alt = `Preview of ${entry.file}`;
+        previewImage.onload = () => {
+          previewImage.classList.add("is-sharp");
+          previewImage.classList.remove("is-swapping");
+        };
+        previewImage.onerror = () => previewImage.classList.remove("is-swapping");
+      }
+      if (transient !== false) palettePreviewDirty = true;
+    }
+    function schedulePalettePreview() {
+      window.clearTimeout(palettePreviewTimer);
+      palettePreviewTimer = window.setTimeout(() => {
+        const row = paletteRows[paletteIndex];
+        if (row) paintPalettePreview(row.entry, true);
+      }, 120);
+    }
+    palette.addEventListener("close", () => {
+      window.clearTimeout(palettePreviewTimer);
+      if (!palettePreviewDirty) return;
+      palettePreviewDirty = false;
+      if (selectedEntry && selectedFile) {
+        const card = grid.querySelector(`.card[data-file="${CSS.escape(selectedFile)}"]`);
+        if (card) select(selectedEntry, allEntries.length, card, { writeHash: "none", announce: false });
+      }
+    });
+
     function openPalette() {
       if (!allEntries.length) return;
       if (!palette.open) palette.showModal();
       paletteInput.value = "";
       renderPalette("");
       paletteInput.focus();
+      schedulePalettePreview();
     }
 
     paletteOpen.addEventListener("click", openPalette);
     paletteInput.addEventListener("input", () => {
       renderPalette(paletteInput.value.trim());
       paintPaletteActive();
+      schedulePalettePreview();
     });
     paletteInput.addEventListener("keydown", (event) => {
       if (event.key === "ArrowDown") {
         event.preventDefault();
         paletteIndex = Math.min(paletteRows.length - 1, paletteIndex + 1);
         paintPaletteActive();
+        schedulePalettePreview();
       } else if (event.key === "ArrowUp") {
         event.preventDefault();
         paletteIndex = Math.max(0, paletteIndex - 1);
         paintPaletteActive();
+        schedulePalettePreview();
       } else if (event.key === "Enter") {
         const row = paletteRows[paletteIndex];
         if (row) {
           event.preventDefault();
+          palettePreviewDirty = false;
           palette.close();
           selectByFile(row.entry.file, true, { push: true });
         }
@@ -4341,10 +6575,9 @@
       const stale = entries.filter((entry) => statusOf(entry) === "stale").length;
       const failed = entries.filter((entry) => !entry.ok).length;
       metaLine.textContent = `Generated ${new Date(metadata.generatedAt).toLocaleString()} from ${metadata.base}`;
-      const summaryTexts = [
-        `${redirects} legacy redirects`
-      ];
+      const summaryTexts = [];
       searchInput.placeholder = `Search ${entries.length} pages`;
+      if (redirects) summaryTexts.push(`${redirects} legacy redirects`);
       if (stale) summaryTexts.push(`${stale} stale captures`);
       if (failed) summaryTexts.push(`${failed} failed captures`);
       summary.replaceChildren(...summaryTexts.map((text) => Object.assign(document.createElement("span"), { textContent: text })));
@@ -4356,15 +6589,35 @@
 
       let storedSidebar = null;
       try { storedSidebar = localStorage.getItem(SIDEBAR_KEY); } catch { /* private mode */ }
-      applySidebarCollapsed(storedSidebar === "collapsed", false);
+      // Fresh visits (no stored preference) start collapsed; a stored
+      // "open" still wins and "collapsed" stays collapsed.
+      applySidebarCollapsed(storedSidebar !== "open", false);
+
+      // Shared filter links (?q=&sort=&status=) restore the controls before
+      // the first render; unknown values fall back to control defaults.
+      try {
+        const shared = new URLSearchParams(location.search);
+        const sharedQuery = shared.get("q");
+        if (sharedQuery) searchInput.value = sharedQuery;
+        const sharedSort = shared.get("sort");
+        if (sharedSort && [...sortSelect.options].some((option) => option.value === sharedSort)) sortSelect.value = sharedSort;
+        const sharedStatus = shared.get("status");
+        if (sharedStatus && [...statusFilter.options].some((option) => option.value === sharedStatus)) statusFilter.value = sharedStatus;
+      } catch { /* malformed query: keep control defaults */ }
 
       clampRatio = computeClampRatio(entries);
       grid.style.setProperty("--clamp-ar", `1 / ${clampRatio.toFixed(4)}`);
 
       render();
       renderRecents();
-      const deepLinked = entryForHash();
-      if (deepLinked) selectByFile(deepLinked.file, true);
+      // Journey deep links win over the grid #page-N scheme on load; the
+      // pending link is consumed by renderJourneys once graph data lands.
+      const deepLinkedJourney = parseJourneyHash();
+      const deepLinked = deepLinkedJourney ? null : entryForHash();
+      if (deepLinkedJourney) {
+        pendingJourneyDeepLink = deepLinkedJourney;
+        setView("journeys");
+      } else if (deepLinked) selectByFile(deepLinked.file, true);
       else if (entries.length) select(entries[0], entries.length, grid.querySelector(".card"));
     }).catch((error) => {
       const message = document.createElement("p");
@@ -4399,16 +6652,39 @@
       return appShell.getBoundingClientRect().width - sidebarTrackWidth() - 6;
     }
 
+    // Edge-tab slide pacing: the .525s grid/left transitions live behind the
+    // transient sidebar-anim class so splitter drags (which rewrite the same
+    // grid tracks per mousemove) never animate. The class is only added when
+    // the REDUCED_MOTION const is unset, so reduced motion gets an instant
+    // toggle with zero extra branches at the call sites.
+    let sidebarAnimTimer = 0;
+
     function applySidebarCollapsed(collapsed, persist) {
       document.body.classList.toggle("sidebar-collapsed", collapsed);
-      if (sidebar) sidebar.hidden = collapsed;
+      // The aside stays in the grid during the slide (collapsed track is 0px
+      // with visibility:hidden clipping it from sight, focus, and AT); the
+      // hidden attribute is always cleared so it never display:nones the
+      // track mid-transition. sidebarTrackWidth still resolves 0 collapsed
+      // via the zero rect.
+      if (sidebar) sidebar.hidden = false;
       if (sidebarToggle) {
         sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
         const sidebarLabel = collapsed ? "Show sidebar" : "Hide sidebar";
         sidebarToggle.setAttribute("aria-label", sidebarLabel);
         sidebarToggle.setAttribute("title", sidebarLabel);
       }
-      if (sidebarEdge) sidebarEdge.setAttribute("aria-expanded", String(!collapsed));
+      if (sidebarEdge) {
+        sidebarEdge.setAttribute("aria-expanded", String(!collapsed));
+        const edgeLabel = collapsed ? "Show sidebar" : "Hide sidebar";
+        sidebarEdge.setAttribute("aria-label", edgeLabel);
+        sidebarEdge.setAttribute("title", edgeLabel);
+        sidebarEdge.textContent = collapsed ? ">" : "<";
+      }
+      if (!REDUCED_MOTION) {
+        document.body.classList.add("sidebar-anim");
+        window.clearTimeout(sidebarAnimTimer);
+        sidebarAnimTimer = window.setTimeout(() => document.body.classList.remove("sidebar-anim"), 600);
+      }
       // A stored drag width names every track explicitly, so re-assert it and
       // let the fixed sidebar track drop out while collapsed.
       if (appShell.style.gridTemplateColumns && previewShell) {
@@ -4423,7 +6699,7 @@
     }
 
     if (sidebarToggle) sidebarToggle.addEventListener("click", () => applySidebarCollapsed(!isSidebarCollapsed(), true));
-    if (sidebarEdge) sidebarEdge.addEventListener("click", () => applySidebarCollapsed(false, true));
+    if (sidebarEdge) sidebarEdge.addEventListener("click", () => applySidebarCollapsed(!isSidebarCollapsed(), true));
 
     function isPreviewMax() {
       return document.body.classList.contains("preview-max");
@@ -4453,7 +6729,7 @@
       const total = rightWidth + centerWidth;
       const preview = `${Math.round(rightWidth)}px`;
       appShell.style.gridTemplateColumns = isSidebarCollapsed()
-        ? `minmax(0,1fr) 6px ${preview}`
+        ? `0px minmax(0,1fr) 6px ${preview}`
         : `280px minmax(0,1fr) 6px ${preview}`;
       const percent = total > 0 ? (rightWidth / total) * 100 : 20;
       splitter.setAttribute('aria-valuenow', String(Math.round(percent)));
