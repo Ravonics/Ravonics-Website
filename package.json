@@ -17,6 +17,7 @@
     "lint": "eslint astro.config.mjs eslint.config.mjs scripts src tests",
     "routes:generate": "node scripts/generate-site-index.mjs --write",
     "routes:check": "node scripts/generate-site-index.mjs --check",
+    "journeys:check": "node scripts/check-journeys.mjs",
     "sitemap:graph": "node scripts/build-link-graph.mjs",
     "metrics:build": "node scripts/build-page-metrics.mjs",
     "media:check": "node scripts/validate-media-manifest.mjs",
@@ -27,7 +28,7 @@
     "test:proxy": "npm --prefix proxy test",
     "test:browser": "playwright test",
     "test:journeys": "playwright test tests/customer-journeys.spec.ts",
-    "test:all": "npm run check && npm run lint && npm run format:check && npm run routes:check && npm run media:check && npm test && npm run site:check && npm run test:browser"
+    "test:all": "npm run check && npm run lint && npm run format:check && npm run routes:check && npm run journeys:check && npm run media:check && npm test && npm run site:check && npm run test:browser"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.19",
