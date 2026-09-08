@@ -280,6 +280,33 @@
     .journey-step-label { font-size:12px; font-weight:800; font-variant-numeric:tabular-nums; }
     .journey-caption { margin:8px 0 0; font-size:12px; color:var(--ink); }
     .journey-hop.is-missing { color:#9b1c1c; font-weight:800; }
+    .journey-viewbar { display:flex; align-items:center; gap:8px; margin:10px 0 0; }
+    .journey-view-label { font-size:12px; font-weight:800; color:var(--muted); }
+    #journey-story { margin:12px 0 0; }
+    #journey-story[hidden] { display:none; }
+    .journey-story-track { display:flex; align-items:stretch; gap:0; margin:0; padding:6px 2px 14px; list-style:none; overflow-x:auto; scroll-snap-type:x mandatory; }
+    .journey-story-step { flex:0 0 auto; width:clamp(200px,24vw,280px); scroll-snap-align:center; }
+    .journey-story-card { position:relative; height:100%; padding:10px 10px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+    .journey-story-step.is-active .journey-story-card { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+    .journey-story-num { position:absolute; top:6px; left:6px; z-index:1; min-width:24px; height:24px; padding:0 6px; border:1px solid var(--line); border-radius:999px; background:#eef1f4; color:var(--ink); font-size:11px; font-weight:800; line-height:22px; text-align:center; font-variant-numeric:tabular-nums; }
+    .journey-story-step.is-active .journey-story-num { border-color:var(--accent); background:var(--accent); color:#fff; }
+    .journey-story-thumb { width:100%; padding:0; border:0; border-radius:4px; font:inherit; cursor:pointer; }
+    .journey-story-thumb:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .journey-story-thumb img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
+    .journey-story-thumb.is-leaf { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+    .journey-story-leafdot { width:16px; height:16px; border-radius:50%; background:#fff; border:2px solid var(--accent); }
+    .journey-story-uncaptured { font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+    .journey-story-title { margin:8px 0 0; font-size:12px; font-weight:700; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .journey-story-file { margin:4px 0 0; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .journey-story-file a { color:inherit; }
+    .journey-story-hop { flex:0 0 auto; align-self:center; display:flex; align-items:center; gap:6px; padding:0 10px; }
+    .journey-story-arrow { color:var(--accent); font-weight:800; }
+    .journey-story-cta { max-width:170px; padding:4px 10px; border:1px solid var(--line); border-radius:999px; background:#f8f9fa; color:var(--ink); font:inherit; font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; }
+    .journey-story-cta:hover { border-color:var(--accent); color:var(--accent); }
+    .journey-story-cta:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .journey-story-cta.is-chrome { border-style:dashed; color:#8a6d1c; }
+    .journey-story-end { flex:0 0 auto; align-self:center; padding:0 10px; }
+    .journey-story-gap { display:inline-block; padding:4px 10px; border:1px dashed #9b1c1c; border-radius:999px; color:#9b1c1c; font-size:11px; font-weight:800; white-space:nowrap; }
     @media (prefers-reduced-motion:no-preference) {
       .network-node, .network-edge { transition:opacity .18s ease; }
     }
@@ -460,8 +487,8 @@
         <div class="field">
           <span class="sr-only" id="view-label">View</span>
           <div class="view-switch" role="tablist" aria-label="View">
-            <button class="help-button icon-button view-seg" id="grid-toggle" type="button" role="tab" aria-selected="true" aria-controls="grid" aria-label="Grid view" title="Grid view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="view-seg-label">Grid</span></button>
-            <button class="help-button icon-button view-seg" id="network-toggle" type="button" role="tab" aria-selected="false" aria-pressed="false" aria-controls="network-pane" aria-label="Network topology view" title="Network topology view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 7.1l4.9-2.7M5.3 8.9l4.9 2.7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Network</span></button>
+            <button class="help-button icon-button view-seg" id="grid-toggle" type="button" role="tab" aria-selected="true" aria-controls="grid" aria-label="Screens view" title="Screens view">><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="view-seg-label">Screens</span></button>
+            <button class="help-button icon-button view-seg" id="network-toggle" type="button" role="tab" aria-selected="false" aria-pressed="false" aria-controls="network-pane" aria-label="Nav topology view" title="Nav topology view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 7.1l4.9-2.7M5.3 8.9l4.9 2.7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Nav</span></button>
             <button class="help-button icon-button view-seg" id="marketing-toggle" type="button" role="tab" aria-selected="false" aria-controls="marketing-pane" aria-label="Marketing view" title="Marketing view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5V8M6.5 13.5V5M11 13.5V2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="view-seg-label">Marketing</span></button>
             <button class="help-button icon-button view-seg" id="metrics-toggle" type="button" role="tab" aria-selected="false" aria-controls="metrics-pane" aria-label="Metrics view" title="Metrics view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M2 10h12M7.5 6.5v7" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span class="view-seg-label">Metrics</span></button>
             <button class="help-button icon-button view-seg" id="journeys-toggle" type="button" role="tab" aria-selected="false" aria-controls="journeys-pane" aria-label="Journeys view" title="Journeys view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="3" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 13h5a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Journeys</span></button>
@@ -539,6 +566,13 @@
         </section>
         <section id="journeys-pane" hidden aria-label="Customer journeys">
           <h2 class="network-cta-head">Customer journeys</h2>
+          <div class="journey-viewbar">
+            <span class="journey-view-label" id="journey-view-label">Layout</span>
+            <div class="view-switch" role="tablist" aria-labelledby="journey-view-label">
+              <button class="help-button icon-button view-seg" id="journey-map-toggle" type="button" role="tab" aria-selected="true" aria-pressed="true" aria-controls="journeys-stage" title="Journey map: route on the topology"><span class="view-seg-label">Map</span></button>
+              <button class="help-button icon-button view-seg" id="journey-story-toggle" type="button" role="tab" aria-selected="false" aria-pressed="false" aria-controls="journey-story" title="Journey story: screenshot filmstrip"><span class="view-seg-label">Story</span></button>
+            </div>
+          </div>
           <p class="network-note">Persona paths verified hop by hop against the link graph. The route lights up in the topology, and every step previews its page.</p>
           <div class="network-path" id="journey-box">
             <div class="network-path-row">
@@ -567,6 +601,7 @@
           </div>
           <p class="network-error" id="journey-error" hidden></p>
           <div id="journeys-stage"><p class="loading">Journey topology loads when this view opens.</p></div>
+          <div id="journey-story" hidden><p class="loading">Journey story loads when this view opens.</p></div>
         </section>
         <section id="ops-pane" hidden aria-label="Operations readiness">
           <h2 class="network-cta-head">Operations readiness</h2>
@@ -2839,6 +2874,7 @@
       const leaf = journeyLeafByFile.get(file);
       if (leaf) selectNetworkLeaf(leaf);
       else selectByFile(file, false, {});
+      updateJourneyStory();
     }
 
     function journeyPick(personaId, nextJourneyId) {
@@ -2859,6 +2895,7 @@
       const goal = document.querySelector("#journey-goal");
       if (goal) goal.textContent = persona.goal || "";
       renderJourneyHealth();
+      renderJourneyStory();
       journeyShowStep(0);
     }
 
@@ -2893,6 +2930,7 @@
       journeyPersist();
       renderJourneyStage();
       renderJourneyHealth();
+      renderJourneyStory();
       journeyShowStep(0);
       const count = personas.reduce((total, entry) => total + entry.journeys.length, 0);
       srStatus.textContent = `Journeys view: ${personas.length} personas, ${count} journeys.`;
@@ -2923,6 +2961,210 @@
       else if (event.key === "Home") { event.preventDefault(); journeyShowStep(0); }
       else if (event.key === "End") { event.preventDefault(); journeyShowStep(journey.steps.length - 1); }
     });
+    // Journey story view: an isolated screenshot filmstrip for the active
+    // journey, one card per step with a CTA chip between cards. Step state
+    // stays in journeyStep, so the existing stepper (Prev/Next/dots plus the
+    // pane arrow/Home/End keys) drives both views: journeyShowStep ends in
+    // updateJourneyStory, which marks the active card and scrolls it into
+    // view. Thumbnails reuse the manifest thumb webp plus the uniform
+    // .imgbox clamp (same --clamp-ar ratio as the grid, set on the story
+    // container at render time). A thumb click steps to that card and opens
+    // the lightbox when a full capture exists, otherwise the step preview
+    // (captured page or uncaptured-leaf metadata) already driven by
+    // journeyShowStep covers it. Uncaptured leaves render no img at all, so
+    // no broken image can appear. CTA copy reads graph.json edgeLabels
+    // ("from>to" key, content then chrome) when the sibling edgeLabels work
+    // lands, and falls back to an arrow plus target basename until then, so
+    // this view works fully before and after that data arrives. Missing hops
+    // and non-terminal trail ends render as honest gap cards, never as
+    // continuity. No animation added beyond instant state swaps, so reduced
+    // motion only gates the scroll-into-view behavior.
+    let journeyViewMode = "map";
+    const JOURNEY_VIEW_MAP = "map";
+    const JOURNEY_VIEW_STORY = "story";
+
+    function journeyEntryByFile(file) {
+      return (allEntries || []).find((entry) => entry.file === file) || null;
+    }
+
+    function journeyEdgeLabel(from, to) {
+      const labels = (networkGraph && networkGraph.edgeLabels) || {};
+      const rec = labels[`${from}>${to}`] || labels[`${from} -> ${to}`] || null;
+      const text = rec && (rec.content || rec.chrome);
+      return text ? String(text) : `→ ${basenameOf(to)}`;
+    }
+
+    function journeyStoryCard(file, index, total) {
+      const item = document.createElement("li");
+      item.className = "journey-story-step";
+      item.dataset.file = file;
+      item.dataset.step = String(index);
+      const card = document.createElement("div");
+      card.className = "journey-story-card";
+      const badge = document.createElement("span");
+      badge.className = "journey-story-num";
+      badge.textContent = String(index + 1);
+      badge.setAttribute("aria-hidden", "true");
+      card.append(badge);
+      const entry = journeyEntryByFile(file);
+      const leaf = journeyLeafByFile.get(file) || null;
+      const title = entry ? (entry.title || file) : (leaf && leaf.title ? leaf.title : file);
+      const thumbBtn = document.createElement("button");
+      thumbBtn.type = "button";
+      thumbBtn.className = "journey-story-thumb imgbox";
+      if (entry && (entry.thumb || entry.image)) {
+        thumbBtn.setAttribute("aria-label", `Step ${index + 1} of ${total}: ${file}. Activate to open the full capture.`);
+        const img = document.createElement("img");
+        img.src = entry.thumb || entry.image;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.alt = `Screenshot thumbnail of ${file}`;
+        img.addEventListener("load", () => thumbBtn.classList.add("is-loaded"), { once: true });
+        if (img.complete && img.naturalWidth) thumbBtn.classList.add("is-loaded");
+        thumbBtn.append(img);
+        thumbBtn.addEventListener("click", () => {
+          journeyShowStep(index);
+          const live = journeyEntryByFile(file);
+          if (live && live.image) openLightbox(live);
+        });
+      } else {
+        thumbBtn.classList.add("is-leaf", "is-loaded");
+        thumbBtn.setAttribute("aria-label", `Step ${index + 1} of ${total}: ${file}, no capture. Activate to show page metadata.`);
+        const dot = document.createElement("span");
+        dot.className = "journey-story-leafdot";
+        dot.setAttribute("aria-hidden", "true");
+        const tag = document.createElement("span");
+        tag.className = "journey-story-uncaptured";
+        tag.textContent = "no capture";
+        thumbBtn.append(dot, tag);
+        thumbBtn.addEventListener("click", () => journeyShowStep(index));
+      }
+      card.append(thumbBtn);
+      const titleEl = document.createElement("p");
+      titleEl.className = "journey-story-title";
+      titleEl.textContent = title;
+      const fileEl = document.createElement("p");
+      fileEl.className = "journey-story-file";
+      if (leaf && !entry) {
+        const link = document.createElement("a");
+        link.href = leaf.url;
+        link.textContent = file;
+        link.title = leaf.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        fileEl.append(link);
+      } else {
+        fileEl.textContent = basenameOf(file);
+        fileEl.title = file;
+      }
+      card.append(titleEl, fileEl);
+      item.append(card);
+      return item;
+    }
+
+    function journeyStoryHop(sets, from, to, index) {
+      const item = document.createElement("li");
+      const kind = journeyHopKind(sets, from, to);
+      if (kind === "missing") {
+        item.className = "journey-story-end";
+        const gap = document.createElement("span");
+        gap.className = "journey-story-gap";
+        gap.textContent = `No link: ${basenameOf(from)} to ${basenameOf(to)}`;
+        gap.title = `No link from ${from} to ${to} in body copy or site navigation`;
+        item.append(gap);
+        return item;
+      }
+      item.className = "journey-story-hop";
+      const arrow = document.createElement("span");
+      arrow.className = "journey-story-arrow";
+      arrow.textContent = "→";
+      arrow.setAttribute("aria-hidden", "true");
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = kind === "chrome" ? "journey-story-cta is-chrome" : "journey-story-cta";
+      const label = journeyEdgeLabel(from, to);
+      chip.textContent = label;
+      chip.title = kind === "chrome" ? `Site navigation link: ${label}` : `Body copy link: ${label}`;
+      chip.setAttribute("aria-label", `Step ${index + 1}: they click "${label}" to reach ${to}`);
+      chip.addEventListener("click", () => journeyShowStep(index));
+      item.append(arrow, chip);
+      return item;
+    }
+
+    function renderJourneyStory() {
+      const story = document.querySelector("#journey-story");
+      const journey = currentJourney();
+      if (!story || !journey) return;
+      story.style.setProperty("--clamp-ar", `1 / ${clampRatio.toFixed(4)}`);
+      story.replaceChildren();
+      const track = document.createElement("ol");
+      track.className = "journey-story-track";
+      track.setAttribute("aria-label", `Story: ${journey.title}`);
+      const sets = journeyZoneSets();
+      const steps = journey.steps;
+      steps.forEach((file, index) => {
+        if (index > 0) track.append(journeyStoryHop(sets, steps[index - 1], file, index));
+        track.append(journeyStoryCard(file, index, steps.length));
+      });
+      if (!journey.terminal) {
+        const end = document.createElement("li");
+        end.className = "journey-story-end";
+        const cap = document.createElement("span");
+        cap.className = "journey-story-gap";
+        cap.textContent = "End of trail, no conversion";
+        cap.title = journey.terminalNote || "This trail ends with no conversion step";
+        end.append(cap);
+        track.append(end);
+      }
+      story.append(track);
+      updateJourneyStory();
+    }
+
+    function updateJourneyStory() {
+      const story = document.querySelector("#journey-story");
+      const journey = currentJourney();
+      if (!story || !journey) return;
+      let activeLi = null;
+      story.querySelectorAll(".journey-story-step").forEach((li) => {
+        const active = Number(li.dataset.step) === journeyStep;
+        li.classList.toggle("is-active", active);
+        const thumb = li.querySelector(".journey-story-thumb");
+        if (thumb) {
+          if (active) thumb.setAttribute("aria-current", "step");
+          else thumb.removeAttribute("aria-current");
+        }
+        if (active) activeLi = li;
+      });
+      if (activeLi && journeyViewMode === JOURNEY_VIEW_STORY && !story.hidden) {
+        if (REDUCED_MOTION) activeLi.scrollIntoView({ block: "nearest", inline: "center" });
+        else activeLi.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      }
+    }
+
+    function setJourneyViewMode(mode) {
+      journeyViewMode = mode === JOURNEY_VIEW_STORY ? JOURNEY_VIEW_STORY : JOURNEY_VIEW_MAP;
+      const isStory = journeyViewMode === JOURNEY_VIEW_STORY;
+      const story = document.querySelector("#journey-story");
+      const stage = document.querySelector("#journeys-stage");
+      const mapBtn = document.querySelector("#journey-map-toggle");
+      const storyBtn = document.querySelector("#journey-story-toggle");
+      if (story) story.hidden = !isStory;
+      if (stage) stage.hidden = isStory;
+      for (const [btn, on] of [[mapBtn, !isStory], [storyBtn, isStory]]) {
+        if (!btn) continue;
+        btn.setAttribute("aria-selected", String(on));
+        btn.setAttribute("aria-pressed", String(on));
+      }
+      if (isStory) updateJourneyStory();
+      srStatus.textContent = isStory
+        ? "Journey story view: screenshot filmstrip."
+        : "Journey map view: topology.";
+    }
+
+    const journeyMapBtn = document.querySelector("#journey-map-toggle");
+    if (journeyMapBtn) journeyMapBtn.addEventListener("click", () => setJourneyViewMode(JOURNEY_VIEW_MAP));
+    const journeyStoryBtn = document.querySelector("#journey-story-toggle");
+    if (journeyStoryBtn) journeyStoryBtn.addEventListener("click", () => setJourneyViewMode(JOURNEY_VIEW_STORY));
 // __JOURNEYS_END__
 
 // __OPS_START__
