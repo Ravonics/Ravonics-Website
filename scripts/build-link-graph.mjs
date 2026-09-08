@@ -8,7 +8,8 @@
 //   { generatedAt, base, nodes: [{file,url,title,section,number[,redirect][,captured]}],
 //     edges: [[fromFile,toFile]],
 //     zones: { content: [[fromFile,toFile]], chrome: [[fromFile,toFile]] },
-//     cta: [{target, inContent, inChrome}] }
+//     cta: [{target, inContent, inChrome}],
+//     edgeLabels: {"fromFile>toFile": {"content": "text", "chrome": "text"}} }
 // Edge/node keys are manifest `file` paths (numbers shift on regen, files don't).
 // `edges` is the content-zone set (identical to zones.content): the same
 // content-topology shape the viewer has always rendered, so the existing network
@@ -16,7 +17,13 @@
 // from/to pair). `cta` ranks every node with indegree>0 by total distinct-source
 // indegree (inContent+inChrome desc, filename asc) so the topology view can track
 // chrome-driven CTAs (e.g. contact.html is linked from ~56 chromes but only one
-// <main>). The viewer (a sibling track) reads zones/cta at render time.
+// <main>). `edgeLabels` carries the anchor text behind each from→to pair so the
+// journeys Story view can show WHAT the user clicks at each hop: keyed
+// "fromFile>toFile" with separate `content` (first <main>-zone text seen) and
+// `chrome` (first header/footer-zone text seen) slots. Only pairs with captured
+// text are emitted and empty slots are omitted; text is inner-tag-stripped,
+// whitespace-collapsed, and capped at 80 chars. The viewer (a sibling track)
+// reads zones/cta/edgeLabels at render time.
 //
 // WHEN TO RUN: after any capture regen (scripts/qa-screenshots.mjs flow, which
 // rewrites manifest.json), before or together with `npm run routes:generate`
@@ -113,6 +120,25 @@ function addEdge(edgeSets, zone, from, to) {
   if (!perTarget.has(from)) perTarget.set(from, from);
 }
 
+// Anchor text behind one HREF_PATTERN match: inner HTML between the end of the
+// opening <a ...> tag and its </a>, with inner tags stripped, whitespace
+// collapsed, and capped at 80 chars. Returns '' when no usable text is found
+// (unclosed anchor, or another <a> opens first — bail rather than misattribute).
+function anchorText(zoneHtml, match) {
+  const tagEnd = zoneHtml.indexOf('>', match.index + match[0].length);
+  if (tagEnd === -1) return '';
+  const rest = zoneHtml.slice(tagEnd + 1);
+  const close = rest.match(/<\/a\s*>/i);
+  if (!close) return '';
+  const inner = rest.slice(0, close.index);
+  if (/<a\b/i.test(inner)) return '';
+  return inner
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80);
+}
+
 const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
 const knownFiles = new Set(manifest.map((entry) => entry.file));
 const base = new URL(manifest[0].url).origin;
@@ -120,6 +146,10 @@ const base = new URL(manifest[0].url).origin;
 // Per-zone link index: zone -> target file -> Map(fromFile -> fromFile).
 // Content edges mirror the historic `edges` output (deduped from/to pairs).
 const edgeSets = { content: new Map(), header: new Map(), footer: new Map() };
+// Anchor text per from→to pair: key "fromFile>toFile" -> { content, chrome }.
+// First-wins per slot: content-zone text fills `content`, header/footer text
+// fills `chrome`. Slots stay unset until a non-empty text is seen.
+const edgeLabels = new Map();
 const dirRoutesSkipped = new Map(); // directory href (e.g. /sitemap/) -> occurrence count
 
 for (const entry of manifest) {
@@ -153,6 +183,17 @@ for (const entry of manifest) {
         continue;
       }
       addEdge(edgeSets, zone, entry.file, target.file);
+      const slot = zone === 'content' ? 'content' : 'chrome';
+      const labelKey = `${entry.file}>${target.file}`;
+      const seen = edgeLabels.get(labelKey);
+      if (!seen || !seen[slot]) {
+        const text = anchorText(zoneHtml, match);
+        if (text) {
+          const rec = seen ?? {};
+          rec[slot] = text;
+          edgeLabels.set(labelKey, rec);
+        }
+      }
     }
   }
 }
@@ -179,6 +220,9 @@ const keptLeaves = rankedLeaves.slice(0, LEAF_CAP).map((leaf) => leaf.file);
 const droppedLeaves = rankedLeaves.slice(LEAF_CAP);
 for (const dropped of droppedLeaves) {
   for (const zone of ['content', 'header', 'footer']) edgeSets[zone].delete(dropped.file);
+  for (const key of [...edgeLabels.keys()]) {
+    if (key.endsWith(`>${dropped.file}`)) edgeLabels.delete(key);
+  }
 }
 
 function pairsOf(zoneMap) {
@@ -261,7 +305,8 @@ const graph = {
   nodes,
   edges: contentPairs,
   zones: { content: contentPairs, chrome: chromePairs },
-  cta
+  cta,
+  edgeLabels: Object.fromEntries([...edgeLabels.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)))
 };
 fs.writeFileSync(OUT, `${JSON.stringify(graph, null, 2)}\n`);
 
@@ -279,6 +324,7 @@ if (droppedLeaves.length > 0) {
       droppedLeaves.map((leaf) => `${leaf.file} (${leaf.total})`).join(', ')
   );
 }
+console.log(`Edge labels captured: ${edgeLabels.size} from→to pairs with anchor text`);
 if (dirRoutesSkipped.size > 0) {
   console.log(
     `Directory routes skipped (no file key): ` +
