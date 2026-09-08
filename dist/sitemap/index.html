@@ -274,6 +274,38 @@
       .card img.is-sharp { transition:none; }
       html { scroll-behavior:auto; }
     }
+    #metrics-pane { padding:6px 0 18px; }
+    #metrics-pane[hidden] { display:none; }
+    .met-cloud { display:flex; flex-wrap:wrap; gap:6px; align-items:baseline; margin:8px 0 0; padding:0; list-style:none; }
+    .met-term { padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:#f8f9fa; color:var(--ink); font:inherit; line-height:1.5; cursor:pointer; }
+    .met-term:hover { border-color:var(--accent); color:var(--accent); }
+    .met-term:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .met-term[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); background:var(--paper); font-weight:800; }
+    .mkt-chip[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); font-weight:800; }
+    .met-table-wrap { overflow-x:auto; margin-top:10px; border:1px solid var(--line); border-radius:8px; background:var(--paper); }
+    .met-table { border-collapse:collapse; width:100%; font-size:12px; }
+    .met-table th, .met-table td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+    .met-table tbody tr:last-child td { border-bottom:0; }
+    .met-table thead th { background:#f8f9fa; }
+    .met-num { text-align:right; font-variant-numeric:tabular-nums; }
+    .met-file { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; }
+    .met-sort { padding:0; border:0; background:none; color:inherit; font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+    .met-sort:hover { color:var(--accent); }
+    .met-sort:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .met-table tbody tr[data-file] { cursor:pointer; }
+    .met-table tbody tr[data-file]:hover { background:#eef1f4; }
+    .met-table tbody tr.is-selected { background:#eef1f4; box-shadow:inset 3px 0 0 var(--accent); }
+    .met-table tbody tr:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+    .met-dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
+    .met-dot.is-ok { background:#1c7a3d; }
+    .met-dot.is-amber { background:#9a6200; }
+    .met-dot.is-red { background:#9b1c1c; }
+    .met-dot.is-excluded { background:#66717d; }
+    .met-tag { display:inline-block; margin-left:6px; padding:1px 7px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:10px; font-weight:800; }
+    .met-detail { margin-top:12px; padding:10px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; font-size:12px; }
+    .met-detail h4 { margin:10px 0 4px; font-size:12px; }
+    .met-detail p, .met-detail ol, .met-detail ul { margin:4px 0; }
+    .met-detail ol, .met-detail ul { padding-left:20px; }
     @media(max-width:1400px){.grid{grid-template-columns:repeat(var(--cols,8),minmax(0,1fr))}}
     @media(max-width:900px){body{overflow:auto}.app-shell{display:block;height:auto;overflow:visible}.sidebar{height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}.sidebar-search{position:static}.sidebar .directory-wrap{max-height:38vh;overflow-y:auto}.content{height:auto;overflow:visible}main{padding-right:20px}.grid{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))}.splitter{display:none}.preview-shell{height:70vh;padding:0 20px 24px;border-left:0}}
   </style>
@@ -404,6 +436,7 @@
               <button class="help-button icon-button view-seg" id="grid-toggle" type="button" role="tab" aria-selected="true" aria-controls="grid" aria-label="Grid view" title="Grid view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="view-seg-label">Grid</span></button>
               <button class="help-button icon-button view-seg" id="network-toggle" type="button" role="tab" aria-selected="false" aria-pressed="false" aria-controls="network-pane" aria-label="Network topology view" title="Network topology view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="3.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12.5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.3 7.1l4.9-2.7M5.3 8.9l4.9 2.7" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Network</span></button>
               <button class="help-button icon-button view-seg" id="marketing-toggle" type="button" role="tab" aria-selected="false" aria-controls="marketing-pane" aria-label="Marketing view" title="Marketing view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13.5V8M6.5 13.5V5M11 13.5V2.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span class="view-seg-label">Marketing</span></button>
+              <button class="help-button icon-button view-seg" id="metrics-toggle" type="button" role="tab" aria-selected="false" aria-controls="metrics-pane" aria-label="Metrics view" title="Metrics view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M2 10h12M7.5 6.5v7" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span class="view-seg-label">Metrics</span></button>
             </div>
           </div>
           <div class="field">
@@ -471,6 +504,11 @@
               <p class="network-note" id="mkt-reach-note">Steps to booking.html over content edges.</p>
             </div>
           </div>
+        </section>
+        <section id="metrics-pane" hidden aria-label="Page metrics">
+          <h2 class="network-cta-head">Page metrics</h2>
+          <p class="network-note">Per-page layout, media, SEO, keyword, and landmark metrics from the static metrics build. Lazy-loaded on first visit. Report-only triage for creator and SEO review; the site quality gate owns pass and fail.</p>
+          <div id="metrics-body"><p class="loading">Page metrics load when this view opens.</p></div>
         </section>
         <p class="no-results" id="no-results" hidden>No pages match this filter. Clear the search to see every page.</p>
       </main>
@@ -1863,6 +1901,447 @@
       if (networkGraph && currentView === "marketing") renderMarketing();
     });
 
+    // Page-metrics view: bird's-eye counters, site-term cloud, sortable
+    // table, and detail drawer from page-metrics.json. Lazy-fetched on first
+    // visit like graph.json. Report-only triage; the quality gate owns pass
+    // and fail. Static visuals only, so reduced motion needs no extra gating.
+    const metricsToggle = document.querySelector("#metrics-toggle");
+    const metricsPane = document.querySelector("#metrics-pane");
+    let metricsPromise = null;
+    let metricsData = null;
+    let metricsStaticBuilt = false;
+    let metricsSort = { key: "file", dir: 1 };
+    let metricsSection = "all";
+    let metricsTerm = null;
+
+    function metAltPct(page) {
+      const total = page.media.imgTotal || 0;
+      if (!total) return null;
+      const bad = (page.media.imgMissingAlt || 0) + (page.media.imgEmptyAlt || 0);
+      return ((total - bad) / total) * 100;
+    }
+
+    function metRollupRank(page) {
+      return { red: 0, amber: 1, ok: 2, excluded: 3 }[page.rollup] ?? 4;
+    }
+
+    const MET_COLS = [
+      { key: "file", label: "File", value: (p) => p.file.toLowerCase(), text: (p) => p.file, mono: true },
+      { key: "section", label: "Section", value: (p) => p.section.toLowerCase(), text: (p) => p.section },
+      { key: "layout", label: "Layout", value: (p) => p.layout.headerVariant, text: (p) => p.layout.headerVariant, mono: true },
+      { key: "imgs", label: "Imgs", num: true, value: (p) => p.media.imgTotal, text: (p) => String(p.media.imgTotal) },
+      { key: "alt", label: "Alt %", num: true, value: (p) => metAltPct(p) ?? -1, text: (p) => { const v = metAltPct(p); return v === null ? "n/a" : v.toFixed(1); } },
+      { key: "title", label: "Title len", num: true, value: (p) => p.seo.titleLen, text: (p) => String(p.seo.titleLen) },
+      { key: "desc", label: "Desc len", num: true, value: (p) => p.seo.descLen, text: (p) => (p.seo.descMissing ? `${p.seo.descLen} (missing)` : String(p.seo.descLen)) },
+      { key: "h", label: "H1/H2", num: true, value: (p) => p.seo.h1Count * 1000 + p.seo.h2Count, text: (p) => `${p.seo.h1Count} / ${p.seo.h2Count}` },
+      { key: "jsonld", label: "JSON-LD", num: true, value: (p) => p.seo.jsonldCount, text: (p) => String(p.seo.jsonldCount) },
+      { key: "words", label: "Words", num: true, value: (p) => p.seo.wordCountMain, text: (p) => String(p.seo.wordCountMain) },
+      { key: "rollup", label: "Rollup", value: (p) => metRollupRank(p), dot: true }
+    ];
+
+    // Per-page term set from meta phrases plus heading and body tops, used
+    // for the site-term cloud filter. siteTerms[].pages is a count, not a
+    // page list, so membership is derived client-side here.
+    function metricsPageTerms(page) {
+      if (page._terms) return page._terms;
+      const set = new Set();
+      const add = (text) => String(text || "").toLowerCase().split(/[^a-z0-9]+/).forEach((word) => { if (word) set.add(word); });
+      (page.keywords.meta || []).forEach(add);
+      (page.keywords.h1h2Top || []).forEach((row) => add(row.term));
+      (page.keywords.mainTop || []).forEach((row) => add(row.term));
+      page._terms = set;
+      return set;
+    }
+
+    function metRollupCell(page) {
+      const frag = document.createDocumentFragment();
+      const dot = document.createElement("span");
+      dot.className = `met-dot is-${page.rollup}`;
+      dot.setAttribute("aria-hidden", "true");
+      const reasons = (page.rollupReasons || []).filter(Boolean);
+      if (reasons.length) dot.title = reasons.join("; ");
+      const label = document.createElement("span");
+      label.textContent = page.rollup;
+      if (reasons.length) label.title = reasons.join("; ");
+      frag.append(dot, label);
+      if (page.rollup === "excluded") {
+        const tag = document.createElement("span");
+        tag.className = "met-tag";
+        tag.textContent = "excluded";
+        frag.append(tag);
+      }
+      return frag;
+    }
+
+    function metricsRowMatches(page, query) {
+      if (metricsSection !== "all" && page.section !== metricsSection) return false;
+      if (metricsTerm && !metricsPageTerms(page).has(metricsTerm.toLowerCase())) return false;
+      if (query) {
+        const pseudo = { file: page.file, title: page.seo.title || "", url: page.url || "" };
+        if (!matchEntry(pseudo, query).show) return false;
+      }
+      return true;
+    }
+
+    function renderMetricsRows() {
+      const tbody = document.querySelector("#metrics-rows");
+      if (!tbody || !metricsData) return;
+      const query = searchInput.value.trim();
+      const col = MET_COLS.find((c) => c.key === metricsSort.key) || MET_COLS[0];
+      const rows = metricsData.pages.filter((page) => metricsRowMatches(page, query));
+      rows.sort((a, b) => {
+        const va = col.value(a);
+        const vb = col.value(b);
+        const cmp = (typeof va === "number" && typeof vb === "number") ? va - vb : String(va).localeCompare(String(vb));
+        if (cmp !== 0) return metricsSort.dir > 0 ? cmp : -cmp;
+        return a.number - b.number;
+      });
+      tbody.replaceChildren();
+      if (!rows.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = MET_COLS.length;
+        td.textContent = "No pages match. Clear the search or filters to see every page.";
+        tr.append(td);
+        tbody.append(tr);
+      }
+      for (const page of rows) {
+        const tr = document.createElement("tr");
+        tr.tabIndex = 0;
+        tr.dataset.file = page.file;
+        if (page.file === selectedFile) tr.classList.add("is-selected");
+        for (const c of MET_COLS) {
+          const td = document.createElement("td");
+          if (c.num) td.classList.add("met-num");
+          if (c.dot) td.append(metRollupCell(page));
+          else {
+            td.textContent = c.text(page);
+            if (c.mono) td.classList.add("met-file");
+          }
+          tr.append(td);
+        }
+        const open = () => {
+          selectByFile(page.file, false, { writeHash: "push" });
+          tbody.querySelectorAll("tr.is-selected").forEach((row) => row.classList.remove("is-selected"));
+          tr.classList.add("is-selected");
+          renderMetricsDetail(page);
+        };
+        tr.addEventListener("click", open);
+        tr.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+        });
+        tbody.append(tr);
+      }
+      document.querySelectorAll("#metrics-table th").forEach((th) => {
+        const active = th.dataset.key === metricsSort.key;
+        if (active) th.setAttribute("aria-sort", metricsSort.dir > 0 ? "ascending" : "descending");
+        else th.removeAttribute("aria-sort");
+        const arrow = th.querySelector(".met-arrow");
+        if (arrow) arrow.textContent = active ? (metricsSort.dir > 0 ? " ▲" : " ▼") : "";
+      });
+      const status = document.querySelector("#metrics-status");
+      if (status) {
+        const bits = [`Showing ${rows.length} of ${metricsData.pages.length} pages`];
+        if (metricsSection !== "all") bits.push(`section ${metricsSection}`);
+        if (metricsTerm) bits.push(`term ${metricsTerm}`);
+        if (query) bits.push(`search ${query}`);
+        status.textContent = `${bits.join(", ")}.`;
+      }
+    }
+
+    function metDetailBlock(box, title, lines) {
+      const h = document.createElement("h4");
+      h.textContent = title;
+      box.append(h);
+      const list = document.createElement("ul");
+      for (const line of lines) {
+        const item = document.createElement("li");
+        item.textContent = line;
+        list.append(item);
+      }
+      box.append(list);
+    }
+
+    function renderMetricsDetail(page) {
+      const box = document.querySelector("#metrics-detail");
+      if (!box) return;
+      box.replaceChildren();
+      const h = document.createElement("h3");
+      h.className = "network-cta-head";
+      h.textContent = `Detail: ${page.file}`;
+      box.append(h);
+      const meta = document.createElement("p");
+      meta.className = "network-note";
+      const reasons = (page.rollupReasons || []).filter(Boolean);
+      meta.textContent = `Page ${page.number}, section ${page.section}, layout ${page.layout.headerVariant}, rollup ${page.rollup}${reasons.length ? ` (${reasons.join("; ")})` : ""}.`;
+      box.append(meta);
+      const h2s = page.seo.h2Texts || [];
+      metDetailBlock(box, `Headings: H1 ${page.seo.h1Count}, H2 ${page.seo.h2Count}`, h2s.length ? h2s : ["No H2 headings on this page."]);
+      const tops = (rows) => (rows || []).slice(0, 5).map((row) => `${row.term} (${row.count})`);
+      const kwLines = [];
+      kwLines.push(`Meta: ${(page.keywords.meta || []).length ? page.keywords.meta.join("; ") : "none"}.`);
+      const h1h2 = tops(page.keywords.h1h2Top);
+      if (h1h2.length) kwLines.push(`Heading tops: ${h1h2.join(", ")}.`);
+      const main = tops(page.keywords.mainTop);
+      if (main.length) kwLines.push(`Body tops: ${main.join(", ")}.`);
+      metDetailBlock(box, `Keywords (${page.keywords.mainWords} body words)`, kwLines);
+      const marks = page.a11y.landmarks || {};
+      metDetailBlock(box, "Landmarks and forms", [
+        `Landmarks: main ${marks.main || 0}, nav ${marks.nav || 0}, header ${marks.header || 0}, footer ${marks.footer || 0}.`,
+        `Skip link: ${page.a11y.skipLink ? `yes (${page.a11y.skipHref || "no href"})` : "none"}. Orphan inputs: ${page.a11y.orphanInputs || 0}. Short alt flags: ${(page.a11y.altShortReview || []).length}.`
+      ]);
+      metDetailBlock(box, "Media", [
+        `Images: ${page.media.imgTotal} total (hero ${page.media.imgHero}, content ${page.media.imgContent}, footer ${page.media.imgFooter}); missing alt ${page.media.imgMissingAlt}, empty alt ${page.media.imgEmptyAlt}; background images ${page.media.bgimageCount}.`
+      ]);
+      const notes = [];
+      if (page.seo.twitterPropertyCount > 0) notes.push(`Twitter quirk applies here: standard twitter tags absent, ${page.seo.twitterPropertyCount} non-standard property variants present. Site-wide note, not a per-page failure.`);
+      if (page.rollup === "excluded") notes.push("Excluded: PDF build source, not a published route. Metrics shown for reference only.");
+      if (notes.length) metDetailBlock(box, "Notes", notes);
+    }
+
+    function renderMetricsStatic() {
+      const body = document.querySelector("#metrics-body");
+      if (!body || !metricsData || metricsStaticBuilt) return;
+      metricsStaticBuilt = true;
+      body.replaceChildren();
+      const pages = metricsData.pages;
+      const excludedCount = pages.filter((page) => page.rollup === "excluded").length;
+
+      const layouts = new Map();
+      let imgTotal = 0;
+      let imgBad = 0;
+      let ogPages = 0;
+      for (const page of pages) {
+        layouts.set(page.layout.headerVariant, (layouts.get(page.layout.headerVariant) || 0) + 1);
+        imgTotal += page.media.imgTotal || 0;
+        imgBad += (page.media.imgMissingAlt || 0) + (page.media.imgEmptyAlt || 0);
+        if (page.seo.ogCount > 0) ogPages += 1;
+      }
+      const topLayout = [...layouts.entries()].sort((a, b) => b[1] - a[1])[0];
+      const altPct = imgTotal ? (((imgTotal - imgBad) / imgTotal) * 100).toFixed(1) : "n/a";
+      const red = (metricsData.rollups.red || []).length;
+      const amber = (metricsData.rollups.amber || []).length;
+
+      const kpis = document.createElement("ol");
+      kpis.className = "mkt-kpis";
+      kpis.setAttribute("aria-label", "Page metrics counters");
+      kpis.append(
+        mktKpi(pages.length, "Pages", "numbered metric records", excludedCount ? `${excludedCount} are src build sources` : ""),
+        mktKpi(layouts.size, "Layouts", "distinct header variants", topLayout ? `${topLayout[1]} use ${topLayout[0]}` : ""),
+        mktKpi(`${altPct}%`, "Alt coverage", `${imgBad} missing or empty of ${imgTotal} imgs`, ""),
+        mktKpi(`${ogPages} of ${pages.length}`, "OG coverage", "pages with og tags", ""),
+        mktKpi(amber, "Amber pages", `${red} red`, "report-only triage, not pass or fail")
+      );
+      body.append(kpis);
+
+      const cloudHead = document.createElement("h2");
+      cloudHead.className = "network-cta-head";
+      cloudHead.textContent = "Site terms";
+      const cloudNote = document.createElement("p");
+      cloudNote.className = "network-note";
+      cloudNote.textContent = "Top site-wide terms, sized by hit count. Activate a term to filter the table to pages containing it; activate again to clear.";
+      body.append(cloudHead, cloudNote);
+      const cloud = document.createElement("ul");
+      cloud.className = "met-cloud";
+      const terms = (metricsData.siteTerms || []).slice(0, 24);
+      const counts = terms.map((row) => row.count);
+      const lo = Math.min(...counts);
+      const hi = Math.max(...counts);
+      for (const row of terms) {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "met-term";
+        button.dataset.term = row.term;
+        button.setAttribute("aria-pressed", String(metricsTerm === row.term));
+        button.setAttribute("aria-label", `${row.term}, ${row.count} hits across ${row.pages} pages. Activate to filter.`);
+        button.style.fontSize = `${(11 + (hi === lo ? 4 : ((row.count - lo) / (hi - lo)) * 9)).toFixed(1)}px`;
+        button.textContent = row.term;
+        button.addEventListener("click", () => {
+          metricsTerm = metricsTerm === row.term ? null : row.term;
+          cloud.querySelectorAll(".met-term").forEach((other) => other.setAttribute("aria-pressed", String(other.dataset.term === metricsTerm)));
+          renderMetricsRows();
+          srStatus.textContent = metricsTerm ? `Metrics filtered by term ${metricsTerm}.` : "Metrics term filter cleared.";
+        });
+        item.append(button);
+        cloud.append(item);
+      }
+      body.append(cloud);
+
+      const chipHead = document.createElement("h2");
+      chipHead.className = "network-cta-head";
+      chipHead.textContent = "Sections";
+      const chips = document.createElement("ul");
+      chips.className = "mkt-chips";
+      const sections = [];
+      for (const page of pages) {
+        if (!sections.includes(page.section)) sections.push(page.section);
+      }
+      const chipTargets = ["all", ...sections];
+      for (const section of chipTargets) {
+        const count = section === "all" ? pages.length : pages.filter((page) => page.section === section).length;
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "mkt-chip";
+        button.dataset.section = section;
+        button.setAttribute("aria-pressed", String(metricsSection === section));
+        button.textContent = section === "all" ? `All (${count})` : `${section} (${count})`;
+        button.addEventListener("click", () => {
+          metricsSection = section;
+          chips.querySelectorAll(".mkt-chip").forEach((other) => other.setAttribute("aria-pressed", String(other.dataset.section === metricsSection)));
+          renderMetricsRows();
+          srStatus.textContent = section === "all" ? "Metrics section filter cleared." : `Metrics filtered to section ${section}.`;
+        });
+        item.append(button);
+        chips.append(item);
+      }
+      body.append(chipHead, chips);
+
+      const tableHead = document.createElement("h2");
+      tableHead.className = "network-cta-head";
+      tableHead.textContent = "Pages";
+      body.append(tableHead);
+      const status = document.createElement("p");
+      status.className = "network-note";
+      status.id = "metrics-status";
+      body.append(status);
+      const wrap = document.createElement("div");
+      wrap.className = "met-table-wrap";
+      const table = document.createElement("table");
+      table.className = "met-table";
+      table.id = "metrics-table";
+      const caption = document.createElement("caption");
+      caption.className = "sr-only";
+      caption.textContent = "Per-page layout, media, SEO, and rollup metrics. Activate a column heading to sort. Activate a row to preview the page and show detail.";
+      table.append(caption);
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      for (const col of MET_COLS) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.dataset.key = col.key;
+        const sortButton = document.createElement("button");
+        sortButton.type = "button";
+        sortButton.className = "met-sort";
+        sortButton.setAttribute("aria-label", `Sort by ${col.label}`);
+        const label = document.createElement("span");
+        label.textContent = col.label;
+        const arrow = document.createElement("span");
+        arrow.className = "met-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        sortButton.append(label, arrow);
+        sortButton.addEventListener("click", () => {
+          if (metricsSort.key === col.key) metricsSort.dir *= -1;
+          else metricsSort = { key: col.key, dir: 1 };
+          renderMetricsRows();
+          srStatus.textContent = `Metrics sorted by ${col.label} ${metricsSort.dir > 0 ? "ascending" : "descending"}.`;
+        });
+        th.append(sortButton);
+        headRow.append(th);
+      }
+      thead.append(headRow);
+      table.append(thead);
+      const tbody = document.createElement("tbody");
+      tbody.id = "metrics-rows";
+      table.append(tbody);
+      wrap.append(table);
+      body.append(wrap);
+
+      const detail = document.createElement("div");
+      detail.className = "met-detail";
+      detail.id = "metrics-detail";
+      const detailHead = document.createElement("h3");
+      detailHead.className = "network-cta-head";
+      detailHead.textContent = "Detail";
+      const detailNote = document.createElement("p");
+      detailNote.className = "network-note";
+      detailNote.textContent = "Select a table row to see per-page detail here. The preview pane updates as well.";
+      detail.append(detailHead, detailNote);
+      body.append(detail);
+
+      const legHead = document.createElement("h2");
+      legHead.className = "network-cta-head";
+      legHead.textContent = "Legend";
+      body.append(legHead);
+      const legend = document.createElement("ul");
+      legend.className = "mkt-legend";
+      const legRows = [
+        ["#1c7a3d", "ok: no advisory flags on this page."],
+        ["#9a6200", "amber: advisory flags (for example title length) worth a creator or SEO pass."],
+        ["#9b1c1c", "red: strong advisory flags needing attention."],
+        ["#66717d", "excluded: src build source, not a published route; shown for reference only."]
+      ];
+      for (const [color, text] of legRows) {
+        const row = document.createElement("li");
+        const dot = document.createElement("span");
+        dot.className = "mkt-dot";
+        dot.style.background = color;
+        const label = document.createElement("span");
+        label.textContent = text;
+        row.append(dot, label);
+        legend.append(row);
+      }
+      body.append(legend);
+      const gate = document.createElement("p");
+      gate.className = "network-note";
+      gate.textContent = "Report-only: rollups are informational magnitudes for creator and SEO triage. The site quality gate owns pass and fail, never this tab.";
+      body.append(gate);
+      const limits = document.createElement("p");
+      limits.className = "network-note";
+      limits.textContent = `Static-analysis limits: ${metricsData.comment || "not provided"}`;
+      body.append(limits);
+      const twZero = pages.filter((page) => (page.seo.twitterCount || 0) === 0).length;
+      const twProp = pages.filter((page) => (page.seo.twitterPropertyCount || 0) > 0).length;
+      const tw = document.createElement("p");
+      tw.className = "network-note";
+      tw.id = "metrics-twitter-note";
+      tw.textContent = `Twitter tags, site-wide: standard name twitter tags are absent on all ${twZero} pages; ${twProp} pages carry non-standard property twitter variants instead. Recorded here once as a template quirk, never graded per page.`;
+      body.append(tw);
+    }
+
+    function renderMetrics() {
+      renderMetricsStatic();
+      renderMetricsRows();
+      srStatus.textContent = `Metrics view: ${metricsData ? metricsData.pages.length : 0} pages with creator and SEO metrics.`;
+    }
+
+    function ensureMetrics() {
+      if (metricsData) return Promise.resolve(metricsData);
+      if (metricsPromise) return metricsPromise;
+      metricsPromise = fetch("page-metrics.json", { cache: "no-store" })
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .then((data) => {
+          metricsData = data;
+          return data;
+        })
+        .catch((error) => {
+          metricsPromise = null;
+          throw error;
+        });
+      return metricsPromise;
+    }
+
+    function loadMetrics() {
+      ensureMetrics()
+        .then(() => {
+          if (currentView === "metrics") renderMetrics();
+        })
+        .catch((error) => {
+          const body = document.querySelector("#metrics-body");
+          if (body) {
+            const note = document.createElement("p");
+            note.className = "network-error";
+            note.textContent = `Could not load page metrics: ${error.message}`;
+            body.replaceChildren(note);
+          }
+          srStatus.textContent = "Metrics view unavailable: page metrics failed to load.";
+        });
+    }
+
     function loadNetwork() {
       ensureGraph()
         .then(() => {
@@ -1889,10 +2368,11 @@
         });
     }
 
-    // Segmented view switch: Grid, Network, and Marketing share one
-    // tablist. Selecting Grid is the toggle-back path. All three views reuse
-    // one lazy graph promise, so graph.json fetches at most once, on the
-    // first visit to Network or Marketing. Grid never fetches.
+    // Segmented view switch: Grid, Network, Marketing, and Metrics share
+    // one tablist. Selecting Grid is the toggle-back path. Network and
+    // Marketing share one lazy graph promise, so graph.json fetches at most
+    // once, on the first visit to either. Metrics lazy-fetches
+    // page-metrics.json on its own first visit. Grid never fetches.
     function syncViewTabs() {
       if (gridToggle) gridToggle.setAttribute("aria-selected", String(currentView === "grid"));
       if (networkToggle) {
@@ -1900,6 +2380,7 @@
         networkToggle.setAttribute("aria-pressed", String(currentView === "network"));
       }
       if (marketingToggle) marketingToggle.setAttribute("aria-selected", String(currentView === "marketing"));
+      if (metricsToggle) metricsToggle.setAttribute("aria-selected", String(currentView === "metrics"));
     }
 
     // Shared lazy load: Network and Marketing both resolve the link graph
@@ -1930,11 +2411,13 @@
       currentView = view;
       const net = view === "network";
       const mkt = view === "marketing";
+      const met = view === "metrics";
       networkShown = net;
       syncViewTabs();
-      grid.hidden = net || mkt;
+      grid.hidden = net || mkt || met;
       networkPane.hidden = !net;
       if (marketingPane) marketingPane.hidden = !mkt;
+      if (metricsPane) metricsPane.hidden = !met;
       if (net) {
         noResults.hidden = true;
         if (networkGraph) renderNetwork();
@@ -1948,6 +2431,13 @@
         else {
           srStatus.textContent = "Marketing view loading.";
           loadMarketing();
+        }
+      } else if (met) {
+        noResults.hidden = true;
+        if (metricsData) renderMetrics();
+        else {
+          srStatus.textContent = "Metrics view loading.";
+          loadMetrics();
         }
       } else {
         applyFilter();
@@ -2056,9 +2546,10 @@
     if (gridToggle) gridToggle.addEventListener("click", () => setView("grid"));
     if (networkToggle) networkToggle.addEventListener("click", () => setView(currentView === "network" ? "grid" : "network"));
     if (marketingToggle) marketingToggle.addEventListener("click", () => setView(currentView === "marketing" ? "grid" : "marketing"));
+    if (metricsToggle) metricsToggle.addEventListener("click", () => setView(currentView === "metrics" ? "grid" : "metrics"));
     syncViewTabs();
     if (viewSwitch) viewSwitch.addEventListener("keydown", (event) => {
-      const tabs = [gridToggle, networkToggle, marketingToggle].filter(Boolean);
+      const tabs = [gridToggle, networkToggle, marketingToggle, metricsToggle].filter(Boolean);
       const at = tabs.indexOf(document.activeElement);
       if (at === -1) return;
       let next = null;
@@ -2345,13 +2836,17 @@
     let filterTimer = null;
     searchInput.addEventListener("input", () => {
       clearTimeout(filterTimer);
-      filterTimer = setTimeout(() => flipReflow(applyFilter), 120);
+      filterTimer = setTimeout(() => {
+        if (currentView === "metrics" && metricsData) renderMetricsRows();
+        else flipReflow(applyFilter);
+      }, 120);
     });
     searchInput.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
         if (isPreviewMax()) { setPreviewMax(false); return; }
         searchInput.value = "";
         applyFilter();
+        if (currentView === "metrics" && metricsData) renderMetricsRows();
       }
     });
 
