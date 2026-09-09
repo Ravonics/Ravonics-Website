@@ -366,6 +366,7 @@ const codes = [
   }
   .federal-report__hero-facts {
     display: grid;
+    align-self: start;
     align-content: start;
     gap: 1px;
     background: var(--fr-line);
@@ -453,6 +454,10 @@ const codes = [
     background: var(--fr-line);
     border: 1px solid var(--fr-line);
   }
+  .federal-report__facts::after {
+    content: '';
+    background: #fff;
+  }
   .federal-report__facts div {
     padding: 11px 13px;
     background: #fff;
@@ -524,6 +529,9 @@ const codes = [
     }
     .federal-report__facts {
       grid-template-columns: 1fr;
+    }
+    .federal-report__facts::after {
+      display: none;
     }
     .federal-report__hero-facts span {
       justify-content: flex-start;

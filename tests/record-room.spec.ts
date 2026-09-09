@@ -84,8 +84,10 @@ test.describe('Record Room route and metadata contract', () => {
   }) => {
     await page.goto(recordRoute('facts'), { waitUntil: 'domcontentloaded' });
     const leadershipRoute = recordRoute('leadership');
-    const leadershipLink = page.locator(`nav.record-tabs a[href="${leadershipRoute}"]`);
+    await page.locator('#record-tab-start').click();
+    const leadershipLink = page.locator(`#record-menu-start a[href="${leadershipRoute}"]`);
     await leadershipLink.focus();
+    await expect(leadershipLink).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(new RegExp(`${leadershipRoute.replaceAll('/', '\\/')}$`));
     await expect(page.locator('body')).toHaveAttribute('data-record-page', 'leadership');
@@ -96,9 +98,10 @@ test.describe('Record Room route and metadata contract', () => {
     await expect(page).toHaveURL(new RegExp(`${leadershipRoute.replaceAll('/', '\\/')}$`));
 
     await page.goto(recordRoute('facts'), { waitUntil: 'domcontentloaded' });
+    await page.locator('#record-tab-trust').click();
     const popupPromise = context.waitForEvent('page');
     await page
-      .locator(`nav.record-tabs a[href="${recordRoute('verify')}"]`)
+      .locator(`#record-menu-trust a[href="${recordRoute('verify')}"]`)
       .click({ modifiers: ['Control'] });
     const popup = await popupPromise;
     await popup.waitForLoadState('domcontentloaded');

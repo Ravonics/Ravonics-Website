@@ -26,7 +26,8 @@ const fillerPatterns: RegExp[] = [
   /\brecheck before filing\b/i
 ];
 
-const noteTakingSelectors = ['textarea', '[contenteditable="true"]', 'form'].join(', ');
+const editableNoteSelectors = ['textarea', '[contenteditable="true"]'].join(', ');
+const allowedReportFormSelectors = 'form[data-explorer-controls], form[data-metrics-controls]';
 
 test.describe('Record Room factual report contract', () => {
   test('report pages are self-contained static information with no note-taking controls or filler copy', async ({
@@ -56,9 +57,12 @@ test.describe('Record Room factual report contract', () => {
         expect(text, `${recordPage.route} contains disallowed filler: ${pattern}`).not.toMatch(pattern);
       }
       await expect(
-        article.locator(noteTakingSelectors),
+        article.locator(editableNoteSelectors),
         `${recordPage.route} note-taking controls`
       ).toHaveCount(0);
+      const formCount = await article.locator('form').count();
+      const allowedFormCount = await article.locator(allowedReportFormSelectors).count();
+      expect(formCount, `${recordPage.route} contains an unapproved form`).toBe(allowedFormCount);
 
       const shortSections = await article.locator('section').evaluateAll((sections) =>
         sections

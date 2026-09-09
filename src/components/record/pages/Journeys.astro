@@ -107,11 +107,11 @@ const briefs: DecisionBrief[] = [
             <header>
               <p class="record-journeys__brief-number">{String(index + 1).padStart(2, '0')}</p>
               <RecordIcon name={brief.icon} size={20} />
-              <h3>{brief.title}</h3>
+              <h3 id={`${brief.id}-title`}>{brief.title}</h3>
               <p>{brief.remit}</p>
             </header>
             <div class="record-journeys__brief-body">
-              <section aria-labelledby={`${brief.id}-facts`}>
+              <section aria-labelledby={`${brief.id}-title ${brief.id}-facts`}>
                 <h4 id={`${brief.id}-facts`}>Recorded facts</h4>
                 <ul>
                   {brief.facts.map((fact) => (

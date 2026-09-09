@@ -4040,6 +4040,11 @@
       }
     });
 
+    // Declared before the editorial fast path invokes applySidebarCollapsed.
+    // Editorial routes skip the archive fetch and therefore reach that call
+    // before the archive initialization block below.
+    let sidebarAnimTimer = 0;
+
     if (document.body.dataset.recordView === "editorial") {
       // Editorial routes are self-contained static reports. Avoid loading the
       // screenshot manifest or capture metadata until a reader opens one of
@@ -4135,8 +4140,6 @@
     // grid tracks per mousemove) never animate. The class is only added when
     // the REDUCED_MOTION const is unset, so reduced motion gets an instant
     // toggle with zero extra branches at the call sites.
-    let sidebarAnimTimer = 0;
-
     function applySidebarCollapsed(collapsed, persist) {
       document.body.classList.toggle("sidebar-collapsed", collapsed);
       // The aside stays in the grid during the slide (collapsed track is 0px

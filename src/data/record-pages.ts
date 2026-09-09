@@ -171,7 +171,7 @@ export const RECORD_PAGES: readonly RecordPage[] = [
     sections: [
       { id: 'record-marketing-company-title', label: 'Market position' },
       { id: 'record-marketing-channels-title', label: 'Public information channels' },
-      { id: 'record-marketing-seo-title', label: 'Published search metadata' }
+      { id: 'record-marketing-metadata-title', label: 'Published search metadata' }
     ]
   },
   {
