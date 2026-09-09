@@ -124,6 +124,18 @@ test.describe('Record Room presentation and accessibility contracts', () => {
     expect(width.document).toBeLessThanOrEqual(width.viewport + 1);
     await context.close();
   });
+
+  test('the Metrics secondary view renders page-metric content after its lazy load', async ({ page }) => {
+    const runtimeErrors: string[] = [];
+    page.on('pageerror', (error) => runtimeErrors.push(error.message));
+    await page.goto('/record/metrics/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#metrics-toggle')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#metrics-body .mkt-kpis')).toBeVisible();
+    await expect(page.locator('#metrics-body .mkt-kpi-num').first()).not.toHaveText('…');
+    await expect(page.locator('#metrics-body')).not.toContainText('Could not load page metrics');
+    await expect(page.locator('#metrics-body .met-table')).toBeVisible();
+    expect(runtimeErrors, 'Metrics runtime errors').toEqual([]);
+  });
 });
 
 test.describe('Record Room optional USAspending connector', () => {

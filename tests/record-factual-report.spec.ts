@@ -152,6 +152,26 @@ test.describe('Record Room factual report contract', () => {
     expect(live).toEqual(registered);
   });
 
+  test('marketing metadata inventory renders the three source HTML records', async ({ page }) => {
+    const expected = collectLiveRoutes()
+      .filter((route) => ['/', '/capabilities/ai.html', '/company/doing-business.html'].includes(route.route))
+      .sort((left, right) => left.route.localeCompare(right.route));
+    expect(expected).toHaveLength(3);
+
+    await page.goto('/record/marketing/', { waitUntil: 'domcontentloaded' });
+    const rows = page.locator('.record-marketing__metadata-table tbody tr');
+    await expect(rows).toHaveCount(expected.length);
+    const rendered = await rows.evaluateAll((elements) =>
+      elements.map((row) => [
+        row.querySelector('th')?.textContent?.trim() || '',
+        ...Array.from(row.querySelectorAll('td')).map((cell) => cell.textContent?.trim() || '')
+      ])
+    );
+    expect(rendered).toEqual(
+      expected.map((route) => [route.route, route.source, route.title, route.description, route.canonical])
+    );
+  });
+
   test('the report keeps substantive text available with scripts and external services unavailable', async ({
     browser
   }) => {

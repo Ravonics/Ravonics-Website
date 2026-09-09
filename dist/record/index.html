@@ -291,6 +291,11 @@
     }
     #metrics-pane { padding:6px 0 18px; }
     #metrics-pane[hidden] { display:none; }
+    .mkt-kpis { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin:0 0 12px; padding:0; list-style:none; }
+    .mkt-kpi { display:flex; flex-direction:column; gap:2px; padding:10px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+    .mkt-kpi-num { display:block; font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; }
+    .mkt-kpi-label { display:block; font-size:12px; font-weight:700; }
+    .mkt-kpi-sub, .mkt-kpi-note { display:block; color:var(--muted); font-size:11px; }
     .met-cloud { display:flex; flex-wrap:wrap; gap:6px; align-items:baseline; margin:8px 0 0; padding:0; list-style:none; }
     .met-term { padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:#f8f9fa; color:var(--ink); font:inherit; line-height:1.5; cursor:pointer; }
     .met-term:hover { border-color:var(--accent); color:var(--accent); }
@@ -2774,6 +2779,34 @@
       grid.append(secPanel);
 
       body.append(grid);
+    }
+
+    // Shared KPI tile builder retained for the Metrics view after the legacy
+    // marketing pane was removed. Metrics uses the same compact tile shape,
+    // but creates it from the static page-metrics payload.
+    function mktKpi(num, label, sub, note) {
+      const item = document.createElement("li");
+      item.className = "mkt-kpi";
+      const value = document.createElement("span");
+      value.className = "mkt-kpi-num";
+      value.textContent = String(num);
+      const title = document.createElement("span");
+      title.className = "mkt-kpi-label";
+      title.textContent = label;
+      item.append(value, title);
+      if (sub) {
+        const detail = document.createElement("span");
+        detail.className = "mkt-kpi-sub";
+        detail.textContent = sub;
+        item.append(detail);
+      }
+      if (note) {
+        const noteText = document.createElement("span");
+        noteText.className = "mkt-kpi-note";
+        noteText.textContent = note;
+        item.append(noteText);
+      }
+      return item;
     }
 
     function renderMetricsStatic() {

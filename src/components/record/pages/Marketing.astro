@@ -1,5 +1,6 @@
 ---
-import { collectLiveRoutes } from '../../../../scripts/site-routes.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const channels = [
   {
@@ -34,16 +35,28 @@ const channels = [
   }
 ] as const;
 
-const metadataRoutes = new Set(['/', '/capabilities/ai.html', '/company/doing-business.html']);
-const metadataRecords = collectLiveRoutes()
-  .filter((record) => metadataRoutes.has(record.route))
-  .map(({ source, route, title, description, canonical }) => ({
+const metadataSources = [
+  { source: 'index.html', route: '/' },
+  { source: 'capabilities/ai.html', route: '/capabilities/ai.html' },
+  { source: 'company/doing-business.html', route: '/company/doing-business.html' }
+] as const;
+
+function first(html: string, expression: RegExp) {
+  return html.match(expression)?.[1]?.trim() || '';
+}
+
+const metadataRecords = metadataSources.map(({ source, route }) => {
+  const html = fs.readFileSync(path.resolve(process.cwd(), source), 'utf8');
+  return {
     source,
     route,
-    title,
-    description,
-    canonical
-  }));
+    title: first(html, /<title[^>]*>([\s\S]*?)<\/title>/i),
+    description:
+      first(html, /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i) ||
+      first(html, /<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i),
+    canonical: first(html, /<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']*)["']/i)
+  };
+});
 ---
 
 <section class="record-marketing" id="record-marketing" aria-labelledby="record-marketing-title">
@@ -207,9 +220,8 @@ const metadataRecords = collectLiveRoutes()
       <p class="record-marketing__label">03 / Actual route metadata</p>
       <h2 id="record-marketing-metadata-title">Current title, description, and canonical values.</h2>
       <p>
-        These strings are copied from the current source HTML for the three routes shown below. The values
-        were measured through <code>collectLiveRoutes()</code> in <code>scripts/site-routes.mjs</code> on 9 September
-        2026; they record what the site publishes rather than suggested SEO copy.
+        These title, description, and canonical values are copied from the source HTML for the three named
+        routes in the 9 September 2026 build.
       </p>
     </div>
     <div class="record-marketing__table-wrap">
