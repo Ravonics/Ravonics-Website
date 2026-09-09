@@ -36,6 +36,16 @@
     body.sidebar-collapsed .sidebar-edge { left:0; }
     .sidebar-edge:hover { color:var(--accent); border-color:var(--accent); }
     .sidebar-edge:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    /* __PREVIEW_CSS__ owner-ordered preview-pane collapse (additive; sidebar rules untouched). Mirrors the drawer: same ~525ms ease behind a transient -anim class, same floating edge-chevron pattern. */
+    body.preview-anim .app-shell { transition:grid-template-columns .525s ease; }
+    body.preview-collapsed .app-shell { grid-template-columns:var(--sidebar-width) minmax(0,1fr) 6px 0; }
+    body.sidebar-collapsed.preview-collapsed .app-shell { grid-template-columns:0 minmax(0,1fr) 6px 0; }
+    body.preview-collapsed .preview-shell:not(.is-max) { visibility:hidden; padding:0; border-left:0; }
+    .preview-edge { display:block; position:fixed; right:clamp(260px,22vw,420px); top:50%; transform:translateY(-50%); z-index:30; width:22px; height:104px; padding:0; border:1px solid var(--line); border-right:0; border-radius:8px 0 0 8px; background:var(--paper); color:var(--muted); font-size:14px; font-weight:800; cursor:pointer; }
+    body.preview-anim .preview-edge { transition:right .525s ease; }
+    body.preview-collapsed .preview-edge { right:0; }
+    .preview-edge:hover { color:var(--accent); border-color:var(--accent); }
+    .preview-edge:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
     .max-button svg { vertical-align:-2px; }
     .preview-shell.is-max { position:fixed; inset:0; z-index:50; height:100vh; height:100dvh; padding:4vh 4vw; overflow-y:auto; background:rgba(16,22,29,.72); border-left:0; }
     .preview-shell.is-max .preview { max-width:1200px; margin:0 auto; height:calc(100dvh - 8vh); }
@@ -515,6 +525,40 @@
     .gov-status.is-live { color:#1c7a3d; }
     .gov-status.is-unreachable { color:#9b1c1c; }
     .gov-awards { margin:6px 0 0; padding-left:20px; }
+    /* __STYLE_CSS__ owner-ordered brand style pane (additive; existing rules untouched) */
+    #style-pane { padding:6px 0 18px; }
+    #style-pane[hidden] { display:none; }
+    .sty-grid { display:grid; gap:10px; margin:12px 0 0; padding:0; list-style:none; }
+    .sty-card { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:12px; }
+    .sty-card h3 { margin:0 0 4px; font-size:12px; }
+    .sty-card p { margin:4px 0; }
+    .sty-note { color:var(--muted); font-size:11px; }
+    .sty-swatches { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:8px 0 0; padding:0; }
+    .sty-swatch { margin:0; border:1px solid var(--line); border-radius:6px; padding:14px 12px; text-align:center; }
+    .sty-swatch.is-light { background:#ffffff; color:#181D24; }
+    .sty-swatch.is-dark { background:#181D24; color:#ffffff; }
+    .sty-swatch img { max-width:200px; width:100%; height:auto; }
+    .sty-swatch figcaption { margin-top:8px; font-size:11px; opacity:.8; }
+    .sty-type { text-align:left; }
+    .sty-fontname { margin:0 0 6px; font-size:12px; font-weight:800; }
+    .sty-sample { font-family:"Manrope",Helvetica,Arial,sans-serif; margin:2px 0; color:inherit; }
+    .sty-h1 { font-size:64px; font-weight:500; letter-spacing:-0.02em; line-height:1.15; }
+    .sty-h2 { font-size:56px; font-weight:500; letter-spacing:-0.015em; line-height:1.3; }
+    .sty-h3 { font-size:28px; font-weight:600; line-height:1.5; }
+    .sty-h4 { font-size:20px; font-weight:600; line-height:1.6; }
+    .sty-h5 { font-size:18px; font-weight:600; line-height:1.6; }
+    .sty-h6 { font-size:16px; font-weight:600; line-height:1.6; }
+    .sty-body { font-size:16px; font-weight:500; line-height:1.9; color:inherit; }
+    .sty-lvl { display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:10px; opacity:.7; }
+    .sty-btnrow { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; align-items:center; justify-content:center; }
+    .sty-btn { display:inline-block; font-family:"Manrope",Helvetica,Arial,sans-serif; font-size:15px; font-weight:700; padding:6px 25px; border-radius:30px; text-decoration:none; line-height:1.9; }
+    .sty-btn.is-primary { background:#93242A; color:#fff; border:0; }
+    .sty-btn.is-secondary { background:none; color:#35404e; border:1px solid rgba(53,64,78,.5); }
+    .sty-swatch.is-dark .sty-btn.is-secondary { color:#fff; border-color:rgba(255,255,255,.5); }
+    .sty-code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11px; }
+    .sty-cloud { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; padding:0; list-style:none; }
+    .sty-term { padding:3px 10px; border:1px solid var(--line); border-radius:999px; background:#f8f9fa; font-size:12px; }
+    .sty-term b { font-variant-numeric:tabular-nums; }
     @media(max-width:1400px){.grid{grid-template-columns:repeat(var(--cols,8),minmax(0,1fr))}}
     @media(max-width:900px){body{overflow:auto}.app-shell{display:block;height:auto;overflow:visible}.sidebar{height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}.sidebar-search{position:static}.sidebar .directory-wrap{max-height:38vh;overflow-y:auto}.content{height:auto;overflow:visible}main{padding-right:20px}.grid{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))}.splitter{display:none}.preview-shell{height:70vh;padding:0 20px 24px;border-left:0}body.sidebar-collapsed .sidebar{display:none}.sidebar-edge{left:0}body:not(.sidebar-collapsed) .sidebar-edge{display:none}}
   </style>
@@ -641,6 +685,10 @@
           <button class="help-button icon-button" id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar" aria-label="Show sidebar" title="Show sidebar"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="6" y1="2.5" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.5"/></svg></button>
         </div>
         <div class="field">
+          <label class="sr-only" for="preview-toggle">Preview</label>
+          <button class="help-button icon-button" id="preview-toggle" type="button" aria-expanded="true" aria-controls="preview-pane" aria-label="Hide preview" title="Hide preview"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="2.5" x2="10" y2="13.5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+        <div class="field">
           <span class="sr-only" id="view-label">View</span>
           <div class="view-switch" role="tablist" aria-label="View">
             <button class="help-button icon-button view-seg" id="grid-toggle" type="button" role="tab" aria-selected="true" aria-controls="grid" aria-label="Screens view" title="Screens view">><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="view-seg-label">Screens</span></button>
@@ -650,6 +698,7 @@
             <button class="help-button icon-button view-seg" id="journeys-toggle" type="button" role="tab" aria-selected="false" aria-controls="journeys-pane" aria-label="Journeys view" title="Journeys view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="3" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 13h5a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Journeys</span></button>
             <button class="help-button icon-button view-seg" id="ops-toggle" type="button" role="tab" aria-selected="false" aria-controls="ops-pane" aria-label="Ops view" title="Ops view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="view-seg-label">Ops</span></button>
             <button class="help-button icon-button view-seg" id="gov-toggle" type="button" role="tab" aria-selected="false" aria-controls="gov-pane" aria-label="Federal records view" title="Federal records view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8L1.8 5.2h12.4L8 1.8zM3.4 6.2v4.6M6.1 6.2v4.6M9.9 6.2v4.6M12.6 6.2v4.6M2.4 11.8h11.2M1.5 14h13" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="view-seg-label">Federal</span></button>
+            <button class="help-button icon-button view-seg" id="style-toggle" type="button" role="tab" aria-selected="false" aria-controls="style-pane" aria-label="Style view" title="Style view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13.5L8 2.5l5 11M4.9 9.5h6.2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="view-seg-label">Style</span></button>
           </div>
         </div>
         <div class="field">
@@ -742,12 +791,17 @@
               <p class="network-note" id="mkt-terms-note">Site-wide term frequency from page-metrics.json, counts matched to live link-graph pages; activating a term pins the pages that carry it. Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.</p>
             </div>
             <div class="mkt-panel">
+              <h3 class="network-cta-head">Site quality signals</h3>
+              <ol class="mkt-kpis" id="mkt-more-kpis" aria-label="More wiring metrics"><li class="mkt-kpi"><span class="mkt-kpi-label">More metrics render when page metrics load.</span></li></ol>
+              <p class="network-note" id="mkt-more-note">Computed client-side from page-metrics.json matched to live link-graph pages. Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.</p>
+            </div>
+            <div class="mkt-panel">
               <h3 class="network-cta-head">Live demand and performance (third-party)</h3>
               <p class="network-note">Live third-party data, not our measurement. Nothing below is a Ravonics traffic claim.</p>
               <figure class="mkt-ext-fig">
                 <figcaption><span class="mkt-src-label">Source: Google Trends (live embed)</span></figcaption>
-                <iframe class="mkt-ext-frame" id="mkt-trends" title="Google Trends interest for Ravonics, Sean Hackney, INSTAR Lab, Dream Pilot and Viper Dynamics in the US, past 12 months" src="https://trends.google.com/trends/embed/explore/TIMESERIES?req=%7B%22comparisonItem%22%3A%5B%7B%22keyword%22%3A%22Ravonics%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22Sean%20Hackney%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22INSTAR%20Lab%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22Dream%20Pilot%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22Viper%20Dynamics%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%5D%2C%22category%22%3A0%2C%22property%22%3A%22%22%7D&amp;tz=-240" loading="lazy" referrerpolicy="no-referrer"></iframe>
-                <p class="network-note">Company-specific terms only (Ravonics, Sean Hackney, INSTAR Lab, Dream Pilot, Viper Dynamics). Flat or low-volume lines mean insufficient search volume - typical for a 2026-founded company - and are shown as data, never hidden or swapped for generic terms. Live third-party data, not our measurement. If the chart is blank, trends.google.com is unreachable or blocked. <a href="https://trends.google.com/trends/explore?geo=US&amp;q=Ravonics,Sean%20Hackney,INSTAR%20Lab,Dream%20Pilot,Viper%20Dynamics" target="_blank" rel="noopener">Open the live Trends chart</a>.</p>
+                <iframe class="mkt-ext-frame" id="mkt-trends" title="Google Trends interest for Ravonics, Droid Ops, INSTAR Lab, Dream Pilot and Viper Dynamics in the US, past 12 months" src="https://trends.google.com/trends/embed/explore/TIMESERIES?req=%7B%22comparisonItem%22%3A%5B%7B%22keyword%22%3A%22Ravonics%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22Droid%20Ops%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22INSTAR%20Lab%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22Dream%20Pilot%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22Viper%20Dynamics%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%5D%2C%22category%22%3A0%2C%22property%22%3A%22%22%7D&amp;tz=-240" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                <p class="network-note">Company-specific terms only (Ravonics, Droid Ops, INSTAR Lab, Dream Pilot, Viper Dynamics). Flat or low-volume lines mean insufficient search volume - typical for a 2026-founded company - and are shown as data, never hidden or swapped for generic terms. Live third-party data, not our measurement. If the chart is blank, trends.google.com is unreachable or blocked. <a href="https://trends.google.com/trends/explore?geo=US&amp;q=Ravonics,Droid%20Ops,INSTAR%20Lab,Dream%20Pilot,Viper%20Dynamics" target="_blank" rel="noopener">Open the live Trends chart</a>.</p>
               </figure>
               <ul class="mkt-ext-cards">
                 <li class="mkt-ext-card"><a href="https://pagespeed.web.dev/analysis?url=https://ravonics.com/" target="_blank" rel="noopener">PageSpeed Insights: ravonics.com</a> <span class="mkt-src-label">Source: Google (live link)</span><p>Live lab plus CrUX field data on Google's side. Link only: no keyless embed exists, and scores are never hardcoded here.</p></li>
@@ -810,6 +864,64 @@
           <p class="network-note">Public federal records about Ravonics LLC, fetched live in this browser. Every block below names its source and fetch date: live third-party data, not our measurement.</p>
           <div id="gov-body"><p class="loading">Federal records load when this view opens.</p></div>
         </section>
+        <section id="style-pane" hidden aria-label="Brand style guide">
+          <h2 class="network-cta-head">Brand style guide</h2>
+          <p class="network-note">Living style reference derived from the live site. Button samples are pane-scoped approximations, not the site stylesheets. No new claims are made here.</p>
+          <ul class="sty-grid">
+            <li class="sty-card">
+              <h3>Company summary</h3>
+              <p>Ravonics LLC is a Ravenswood, West Virginia small business delivering AI platforms, post-quantum readiness, JADC2 integration, and autonomous systems for the U.S. Department of War (DoW), the Intelligence Community, and federal agencies. SAM.gov registered; HUBZone certified (SBA).</p>
+              <p class="sty-note">Copied from the home page meta description. Legal name Ravonics LLC. Founded 2026.</p>
+            </li>
+            <li class="sty-card">
+              <h3>Logo</h3>
+              <p class="sty-note">Live assets by reference. Standard logo on white, reversed logo on brand dark.</p>
+              <div class="sty-swatches">
+                <figure class="sty-swatch is-light"><img src="/images/logo/logo.svg" alt="Ravonics logo on a light swatch" loading="lazy"><figcaption><span class="sty-code">/images/logo/logo.svg</span></figcaption></figure>
+                <figure class="sty-swatch is-dark"><img src="/images/logo/logo-white.svg" alt="Ravonics reversed logo on a dark swatch" loading="lazy"><figcaption><span class="sty-code">/images/logo/logo-white.svg</span></figcaption></figure>
+              </div>
+            </li>
+            <li class="sty-card">
+              <h3>Type specimen</h3>
+              <p class="sty-note">One live stack for headings and body: <span class="sty-code">"Manrope", Helvetica, Arial, sans-serif</span>. Samples below render in that stack, so Manrope appears where installed and the listed fallback elsewhere. H1 to H3 carry the home and about pages; H4 to H6 sizes come from the stylesheet.</p>
+              <div class="sty-swatches">
+                <div class="sty-swatch is-light sty-type">
+                  <p class="sty-fontname">Manrope, Helvetica, Arial, sans-serif</p>
+                  <p class="sty-sample sty-h1">Ravonics<span class="sty-lvl">H1 64px, weight 500</span></p>
+                  <p class="sty-sample sty-h2">Ravonics<span class="sty-lvl">H2 56px, weight 500</span></p>
+                  <p class="sty-sample sty-h3">Ravonics<span class="sty-lvl">H3 28px, weight 600</span></p>
+                  <p class="sty-sample sty-h4">Ravonics<span class="sty-lvl">H4 20px, weight 600</span></p>
+                  <p class="sty-sample sty-h5">Ravonics<span class="sty-lvl">H5 18px, weight 600</span></p>
+                  <p class="sty-sample sty-h6">Ravonics<span class="sty-lvl">H6 16px, weight 600</span></p>
+                  <p class="sty-sample sty-body">Body 16px, weight 500. Federal missions, plainly stated.<span class="sty-lvl">Body 16px, weight 500, line height 1.9</span></p>
+                </div>
+                <div class="sty-swatch is-dark sty-type">
+                  <p class="sty-fontname">Manrope, Helvetica, Arial, sans-serif</p>
+                  <p class="sty-sample sty-h1">Ravonics<span class="sty-lvl">H1 64px, weight 500</span></p>
+                  <p class="sty-sample sty-h2">Ravonics<span class="sty-lvl">H2 56px, weight 500</span></p>
+                  <p class="sty-sample sty-h3">Ravonics<span class="sty-lvl">H3 28px, weight 600</span></p>
+                  <p class="sty-sample sty-h4">Ravonics<span class="sty-lvl">H4 20px, weight 600</span></p>
+                  <p class="sty-sample sty-h5">Ravonics<span class="sty-lvl">H5 18px, weight 600</span></p>
+                  <p class="sty-sample sty-h6">Ravonics<span class="sty-lvl">H6 16px, weight 600</span></p>
+                  <p class="sty-sample sty-body">Body 16px, weight 500. Federal missions, plainly stated.<span class="sty-lvl">Body 16px, weight 500, line height 1.9</span></p>
+                </div>
+              </div>
+            </li>
+            <li class="sty-card">
+              <h3>Buttons</h3>
+              <p class="sty-note">Approximations rebuilt in pane-scoped CSS. Live primary class: <span class="sty-code">btn-main fx-slide</span> (solid <span class="sty-code">#93242A</span>). Live secondary class: <span class="sty-code">btn-main btn-line fx-slide</span> (outline, dark text on light, white text on dark). Live type: 15px bold Manrope, 6px 25px padding, 30px radius.</p>
+              <div class="sty-swatches">
+                <div class="sty-swatch is-light"><div class="sty-btnrow"><span class="sty-btn is-primary">Get started</span><span class="sty-btn is-secondary">Learn more</span></div><p class="sty-note">Approximations on light</p></div>
+                <div class="sty-swatch is-dark"><div class="sty-btnrow"><span class="sty-btn is-primary">Get started</span><span class="sty-btn is-secondary">Learn more</span></div><p class="sty-note">Approximations on dark</p></div>
+              </div>
+            </li>
+            <li class="sty-card">
+              <h3>Keyword square</h3>
+              <p class="sty-note">Exact top site terms from <span class="sty-code">page-metrics.json</span> siteTerms, the same source as the Marketing top terms strip. Counts are site-wide term frequency.</p>
+              <ul class="sty-cloud" id="sty-terms"><li class="sty-note">Top terms load when this view opens.</li></ul>
+            </li>
+          </ul>
+        </section>
         <p class="no-results" id="no-results" hidden>No pages match this filter. Clear the search to see every page.</p>
       </main>
     </div>
@@ -827,6 +939,7 @@
         <div class="preview-scroll"><a class="preview-link" id="preview-link" target="_blank" rel="noopener"><img class="preview-image viewer-fade" id="preview-image" decoding="async" alt=""></a></div>
       </div>
     </aside>
+    <button class="preview-edge" id="preview-edge" type="button" aria-expanded="true" aria-controls="preview-pane" aria-label="Hide preview" title="Hide preview">&gt;</button>
   </div>
   <p class="sr-only" role="status" id="sr-status"></p>
   <dialog class="palette" id="palette" aria-label="Jump to page">
@@ -2600,6 +2713,41 @@
       return item;
     }
 
+    // Pinnable KPI tile: same tile styles as mktKpi, but the content sits
+    // inside a native button (reusing the .mkt-sev-pin styling) so hub and
+    // coverage tiles pin their pages in the topology by click or keyboard.
+    function mktKpiPin(num, label, sub, note, pinLabel, onPin) {
+      const item = document.createElement("li");
+      item.className = "mkt-kpi";
+      const pin = document.createElement("button");
+      pin.type = "button";
+      pin.className = "mkt-sev-pin";
+      pin.setAttribute("aria-label", pinLabel);
+      const n = document.createElement("span");
+      n.className = "mkt-kpi-num";
+      n.textContent = String(num);
+      n.setAttribute("data-mkt-final", String(num));
+      const l = document.createElement("span");
+      l.className = "mkt-kpi-label";
+      l.textContent = label;
+      pin.append(n, l);
+      if (sub) {
+        const s = document.createElement("span");
+        s.className = "mkt-kpi-sub";
+        s.textContent = sub;
+        pin.append(s);
+      }
+      if (note) {
+        const t = document.createElement("span");
+        t.className = "mkt-kpi-note";
+        t.textContent = note;
+        pin.append(t);
+      }
+      pin.addEventListener("click", onPin);
+      item.append(pin);
+      return item;
+    }
+
     function mktFinding(title, observed, fix, files, opts) {
       const item = document.createElement("li");
       item.className = "mkt-finding";
@@ -2641,16 +2789,20 @@
 
     // KPI count-ups: ease-out rAF tween from 0, played once via
     // IntersectionObserver when the pane unhides. Reduced motion renders the
-    // finals instantly, and re-renders keep finals without replay.
-    function mktAnimateKpis(kpis) {
+    // finals instantly, and re-renders keep finals without replay. The
+    // optional flag gives a second tile row its own play-once state; without
+    // it the shared mktKpiPlayed global applies as before.
+    function mktAnimateKpis(kpis, flag) {
       const nums = [...kpis.querySelectorAll(".mkt-kpi-num")];
       if (!nums.length) return;
       const finals = nums.map((node) => Number.parseInt(node.getAttribute("data-mkt-final") || node.textContent, 10));
       if (finals.some((value) => !Number.isFinite(value))) return;
-      if (REDUCED_MOTION || mktKpiPlayed || !("IntersectionObserver" in window)) return;
+      const played = flag ? flag.done : mktKpiPlayed;
+      if (REDUCED_MOTION || played || !("IntersectionObserver" in window)) return;
       nums.forEach((node) => { node.textContent = "0"; });
       const run = () => {
-        mktKpiPlayed = true;
+        if (flag) flag.done = true;
+        else mktKpiPlayed = true;
         const duration = 700;
         let start = 0;
         const step = (now) => {
@@ -3242,6 +3394,52 @@
         });
     }
 
+    // More wiring metrics: page-metrics.json counters matched client-side
+    // to live link-graph pages. Same zero-dep tile styles and honest
+    // UNMEASURED fallback as the terms strip, with its own animation flag
+    // so the main KPI row keeps its play-once behavior. Static numbers, so
+    // reduced motion needs no extra gating beyond mktAnimateKpis.
+    const mktMoreAnim = { done: false };
+    function mktRenderMore() {
+      const host = document.querySelector("#mkt-more-kpis");
+      if (!host) return;
+      mktEnsureMetrics()
+        .then((data) => {
+          if (currentView !== "marketing") return;
+          const liveSet = new Set(
+            mktLiveNodes().filter((node) => !String(node.file).startsWith("src/")).map((node) => node.file)
+          );
+          const pages = (data.pages || []).filter((page) => liveSet.has(page.file));
+          host.replaceChildren();
+          if (!pages.length) {
+            const li = document.createElement("li");
+            li.className = "network-note";
+            li.textContent = "More metrics UNMEASURED: no page-metrics.json records match live link-graph pages.";
+            host.append(li);
+            return;
+          }
+          const jsonld = pages.filter((page) => ((page.seo || {}).jsonldCount || 0) > 0).length;
+          const jsonldPct = Math.round((jsonld / pages.length) * 100);
+          const altGaps = pages.reduce((sum, page) => sum + (((page.media || {}).imgMissingAlt || 0) + ((page.media || {}).imgEmptyAlt || 0)), 0);
+          const words = pages.map((page) => (page.seo || {}).wordCountMain || 0);
+          const avgWords = Math.round(words.reduce((sum, value) => sum + value, 0) / pages.length);
+          host.append(
+            mktKpi(jsonldPct, "JSON-LD coverage %", `${jsonld} of ${pages.length} live pages carry JSON-LD`, "wiring, not traffic"),
+            mktKpi(altGaps, "Alt gaps", "imgs missing or empty alt text", "wiring, not traffic"),
+            mktKpi(avgWords, "Avg words", "per page main copy", "wiring, not traffic")
+          );
+          mktAnimateKpis(host, mktMoreAnim);
+        })
+        .catch((error) => {
+          if (currentView !== "marketing") return;
+          host.replaceChildren();
+          const li = document.createElement("li");
+          li.className = "network-note";
+          li.textContent = `More metrics UNMEASURED: page-metrics.json failed to load (${error.message}). No counts are shown rather than zeros.`;
+          host.append(li);
+        });
+    }
+
     // Findings window: all 7 findings keep their order, severity badges,
     // popovers, copy-fix buttons, and export rows; rows past the top 5 move
     // into a fixed-height internal scroll window so the section stays
@@ -3384,6 +3582,22 @@
       }).length;
       const mktHubs = live.filter((node) => (indeg.get(node.file) || 0) >= 5).length;
 
+      // CTA coverage: marketing pages (booking page excluded) carrying a
+      // body-copy edge to booking.html. Most-linked hub: highest content
+      // indegree over marketing pages, alpha tie-break like mktHubFor.
+      const mktCtaPages = marketing
+        .filter((node) => node.file !== "booking.html" && edgeSet.has(`${node.file} -> booking.html`))
+        .map((node) => node.file)
+        .sort();
+      const mktCtaDenom = marketing.filter((node) => node.file !== "booking.html").length;
+      const mktCtaPct = mktCtaDenom ? Math.round((mktCtaPages.length / mktCtaDenom) * 100) : 0;
+      let mktTopHub = null;
+      let mktTopHubIn = 0;
+      for (const node of marketing) {
+        const d = indeg.get(node.file) || 0;
+        if (d > mktTopHubIn || (d === mktTopHubIn && mktTopHub !== null && node.file < mktTopHub)) { mktTopHub = node.file; mktTopHubIn = d; }
+      }
+
       kpis.replaceChildren(
         mktKpi(live.length, "Pages", "numbered captures", "2 are src/* build sources"),
         mktKpi(edges.length, "Content edges", "body-copy links", "chrome links excluded"),
@@ -3391,7 +3605,11 @@
         mktKpi(reach2, "Reach booking in 2 clicks", `of ${live.length} pages`, `${directPct}% direct (${direct} link booking in body)`),
         mktKpi(cta.length, "CTAs tracked", "inbound targets", "content plus chrome indegree above zero"),
         mktKpi(mktHubs, "Hubs", "5+ inbound body links", "wiring concentration, not traffic"),
-        mktKpi(mktDeep, "Beyond 2 clicks", "from index, unreached included", "body-copy depth, not traffic")
+        mktKpi(mktDeep, "Beyond 2 clicks", "from index, unreached included", "body-copy depth, not traffic"),
+        mktKpiPin(mktCtaPct, "CTA coverage %", `${mktCtaPages.length} of ${mktCtaDenom} pages link booking`, "wiring, not traffic", `CTA coverage: ${mktCtaPct} percent of ${mktCtaDenom} pages link booking in body copy. Activate to pin these pages in the topology.`, () => mktFocusFiles(mktCtaPages, "cta-coverage")),
+        mktTopHub
+          ? mktKpiPin(mktTopHubIn, "Top hub inbound", `${mktTopHub}`, "wiring, not traffic", `Top hub ${mktTopHub} with ${mktTopHubIn} inbound body links. Activate to pin this page in the topology.`, () => mktFocusFile(mktTopHub))
+          : mktKpi(0, "Top hub inbound", "no live pages", "wiring, not traffic")
       );
       mktLastMeta = { generatedAt: networkGraph.generatedAt || "", pages: live.length, edges: edges.length };
       mktAnimateKpis(kpis);
@@ -3583,6 +3801,7 @@
       mktRenderFlow(orphanFiles, indeg);
       mktRenderSeverity();
       mktRenderTerms();
+      mktRenderMore();
       mktBuildVizNav();
 
       if (findings.closest(".mkt-panel")) mktRenderExport(findings.closest(".mkt-panel"));
@@ -6586,6 +6805,81 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 else govApplyHash();
 // __GOV_END__
 
+// __STYLE_START__
+// Owner-ordered brand style pane. Additive only: reuses the Wave 1
+// viewSwap()/setView()/applyView() switcher, syncViewTabs(), srStatus, and
+// the reduced-motion posture (static specimens, no animation, so the
+// REDUCED_MOTION gate needs no extra branch). The keyword cloud
+// lazy-fetches page-metrics.json siteTerms on first visit, the same source
+// as the Marketing top terms strip; the strip itself stays untouched. No
+// persistence, no social widgets.
+const styleToggle = document.querySelector("#style-toggle");
+const stylePane = document.querySelector("#style-pane");
+let styleBuilt = false;
+let styleTermsCache = null;
+function paintStyleTerms(terms) {
+  const host = document.querySelector("#sty-terms");
+  if (!host) return;
+  host.replaceChildren();
+  if (!terms.length) {
+    const empty = document.createElement("li");
+    empty.className = "sty-note";
+    empty.textContent = "No site terms listed.";
+    host.append(empty);
+    return;
+  }
+  for (const entry of terms) {
+    const item = document.createElement("li");
+    item.className = "sty-term";
+    item.textContent = `${entry.term} `;
+    const count = document.createElement("b");
+    count.textContent = String(entry.count);
+    item.append(count);
+    host.append(item);
+  }
+}
+function loadStyleTerms() {
+  const host = document.querySelector("#sty-terms");
+  if (!host) return;
+  if (styleTermsCache) { paintStyleTerms(styleTermsCache); return; }
+  fetch("page-metrics.json", { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
+    .then((data) => {
+      const terms = Array.isArray(data && data.siteTerms) ? data.siteTerms.slice(0, 16) : [];
+      styleTermsCache = terms;
+      paintStyleTerms(terms);
+    })
+    .catch(() => {
+      host.replaceChildren();
+      const note = document.createElement("li");
+      note.className = "sty-note";
+      note.textContent = "Top terms unavailable: page metrics failed to load.";
+      host.append(note);
+    });
+}
+function buildStyle() {
+  styleBuilt = true;
+  loadStyleTerms();
+  srStatus.textContent = "Style view: brand style guide.";
+}
+function renderStyle() {
+  if (styleTermsCache) paintStyleTerms(styleTermsCache);
+  srStatus.textContent = "Style view: brand style guide.";
+}
+function styleApplyHash() {
+  if ((location.hash || "") !== "#view-style") return false;
+  if (typeof setView === "function" && currentView !== "style") setView("style");
+  else if (!styleBuilt) buildStyle();
+  return true;
+}
+window.addEventListener("hashchange", () => { styleApplyHash(); });
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { styleApplyHash(); });
+else styleApplyHash();
+// __STYLE_END__
+
     // Segmented view switch: Grid, Network, Marketing, Metrics, Journeys, Ops,
     // and Gov share one tablist. Selecting Grid is the toggle-back path. Network,
     // Marketing share one lazy graph promise, so graph.json fetches at most
@@ -6603,6 +6897,7 @@ else govApplyHash();
       if (journeysToggle) journeysToggle.setAttribute("aria-selected", String(currentView === "journeys"));
       if (opsToggle) opsToggle.setAttribute("aria-selected", String(currentView === "ops"));
       if (govToggle) govToggle.setAttribute("aria-selected", String(currentView === "gov"));
+      if (styleToggle) styleToggle.setAttribute("aria-selected", String(currentView === "style"));
     }
 
     // Shared lazy load: Network, Marketing, and Journeys all resolve the link
@@ -6645,15 +6940,19 @@ else govApplyHash();
       const jny = view === "journeys";
       const ops = view === "ops";
       const gov = view === "gov";
+      const sty = view === "style";
+      const pvw = view === "grid" || view === "network" || view === "journeys";
       networkShown = net;
       syncViewTabs();
-      grid.hidden = net || mkt || met || jny || ops || gov;
+      syncPreviewForView(pvw);
+      grid.hidden = net || mkt || met || jny || ops || gov || sty;
       networkPane.hidden = !net;
       if (marketingPane) marketingPane.hidden = !mkt;
       if (metricsPane) metricsPane.hidden = !met;
       if (journeysPane) journeysPane.hidden = !jny;
       if (opsPane) opsPane.hidden = !ops;
       if (govPane) govPane.hidden = !gov;
+      if (stylePane) stylePane.hidden = !sty;
       if (net) {
         noResults.hidden = true;
         if (networkGraph) renderNetwork();
@@ -6692,6 +6991,11 @@ else govApplyHash();
         if (!govBuilt) buildGov();
         else renderGov();
         srStatus.textContent = "Federal records view: public third-party records by UEI.";
+      } else if (sty) {
+        noResults.hidden = true;
+        if (!styleBuilt) buildStyle();
+        else renderStyle();
+        srStatus.textContent = "Style view: brand style guide.";
       } else {
         applyFilter();
       }
@@ -6805,9 +7109,10 @@ else govApplyHash();
     if (journeysToggle) journeysToggle.addEventListener("click", () => setView(currentView === "journeys" ? "grid" : "journeys"));
     if (opsToggle) opsToggle.addEventListener("click", () => setView(currentView === "ops" ? "grid" : "ops"));
     if (govToggle) govToggle.addEventListener("click", () => setView(currentView === "gov" ? "grid" : "gov"));
+    if (styleToggle) styleToggle.addEventListener("click", () => setView(currentView === "style" ? "grid" : "style"));
     syncViewTabs();
     if (viewSwitch) viewSwitch.addEventListener("keydown", (event) => {
-      const tabs = [gridToggle, networkToggle, marketingToggle, metricsToggle, journeysToggle, opsToggle, govToggle].filter(Boolean);
+      const tabs = [gridToggle, networkToggle, marketingToggle, metricsToggle, journeysToggle, opsToggle, govToggle, styleToggle].filter(Boolean);
       const at = tabs.indexOf(document.activeElement);
       if (at === -1) return;
       let next = null;
@@ -7655,6 +7960,7 @@ else govApplyHash();
     let isResizing = false;
 
     splitter.addEventListener('mousedown', (e) => {
+      if (isPreviewCollapsed()) applyPreviewCollapsed(false, true);
       isResizing = true;
       splitter.classList.add('active');
       document.body.style.cursor = 'col-resize';
@@ -7757,6 +8063,7 @@ else govApplyHash();
         : `280px minmax(0,1fr) 6px ${preview}`;
       const percent = total > 0 ? (rightWidth / total) * 100 : 20;
       splitter.setAttribute('aria-valuenow', String(Math.round(percent)));
+      syncPreviewEdge(rightWidth);
     }
 
     function rightWidthForClientX(clientX) {
@@ -7781,6 +8088,7 @@ else govApplyHash();
     // Keyboard operation for the splitter (matching the aria-valuemin/max range)
     splitter.addEventListener('keydown', (e) => {
       const step = 2;
+      if (isPreviewCollapsed()) applyPreviewCollapsed(false, true);
       const current = Number(splitter.getAttribute('aria-valuenow')) || 20;
       let next = null;
       if (e.key === 'ArrowLeft') next = current + step;
@@ -7803,6 +8111,86 @@ else govApplyHash();
         document.body.style.userSelect = '';
       }
     });
+
+    // __PREVIEW_START__
+    // Owner-ordered preview-pane collapse. Additive only: mirrors the left
+    // drawer's collapse system (same ~525ms ease behind a transient
+    // -anim class, same floating edge-chevron pattern, instant when the
+    // REDUCED_MOTION const is set) and hooks view changes through the two
+    // additive branches in applyView() above; setView()/syncViewTabs() and
+    // the Style tab registration are untouched.
+    // Precedence (kept simple): every view switch wins: Screens (grid),
+    // Nav (network), and Journeys auto-expand; Marketing, Metrics, Ops,
+    // Federal, and Style auto-collapse. The chevron and the toolbar toggle
+    // work on every view, and a manual toggle holds only until the next
+    // view switch. Session-only body class; no localStorage (no preview
+    // key exists to reuse). The pane keeps its last preview content, so no
+    // empty states. Splitter drags never animate (that path never adds
+    // preview-anim, the same guard the drawer uses) and a drag that starts
+    // while collapsed expands instantly so the drag has a live track.
+    const previewToggle = document.querySelector("#preview-toggle");
+    const previewEdge = document.querySelector("#preview-edge");
+    let previewAnimTimer = 0;
+    let previewRestoreWidth = 0; // session-only px width to restore on expand
+    function isPreviewCollapsed() {
+      return document.body.classList.contains("preview-collapsed");
+    }
+    function syncPreviewEdge(px) {
+      if (!previewEdge) return;
+      previewEdge.style.right = (px === null || px === undefined) ? "" : `${Math.max(0, Math.round(px))}px`;
+    }
+    function applyPreviewCollapsed(collapsed, instant) {
+      const changed = isPreviewCollapsed() !== collapsed;
+      document.body.classList.toggle("preview-collapsed", collapsed);
+      // Chevron points where the pane will travel: right on collapse, left
+      // on expand (mirror of the drawer, which travels left on collapse).
+      const edgeGlyph = collapsed ? "<" : ">";
+      const label = collapsed ? "Show preview" : "Hide preview";
+      if (previewToggle) {
+        previewToggle.setAttribute("aria-expanded", String(!collapsed));
+        previewToggle.setAttribute("aria-label", label);
+        previewToggle.setAttribute("title", label);
+      }
+      if (previewEdge) {
+        previewEdge.setAttribute("aria-expanded", String(!collapsed));
+        previewEdge.setAttribute("aria-label", label);
+        previewEdge.setAttribute("title", label);
+        previewEdge.textContent = edgeGlyph;
+      }
+      if (!instant && !REDUCED_MOTION && changed) {
+        document.body.classList.add("preview-anim");
+        window.clearTimeout(previewAnimTimer);
+        previewAnimTimer = window.setTimeout(() => document.body.classList.remove("preview-anim"), 600);
+      }
+      // A stored drag width names every track explicitly, so re-assert it
+      // and let the preview track drop out (collapse) or return (expand),
+      // exactly like applySidebarCollapsed() does for the sidebar track.
+      if (appShell.style.gridTemplateColumns && previewShell) {
+        const usable = splitUsableWidth();
+        if (collapsed) {
+          const current = previewShell.getBoundingClientRect().width;
+          if (current > 0) previewRestoreWidth = current;
+          applyRightWidth(0, usable);
+          syncPreviewEdge(0);
+        } else if (previewRestoreWidth > 0) {
+          const maxRight = Math.max(260, usable * 0.5);
+          const rightWidth = Math.max(0, Math.min(maxRight, previewRestoreWidth));
+          applyRightWidth(rightWidth, Math.max(0, usable - rightWidth));
+          syncPreviewEdge(rightWidth);
+        } else {
+          appShell.style.gridTemplateColumns = "";
+          syncPreviewEdge(null);
+        }
+      } else {
+        syncPreviewEdge(null);
+      }
+    }
+    function syncPreviewForView(inPreviewView) {
+      applyPreviewCollapsed(!inPreviewView, false);
+    }
+    if (previewToggle) previewToggle.addEventListener("click", () => applyPreviewCollapsed(!isPreviewCollapsed(), false));
+    if (previewEdge) previewEdge.addEventListener("click", () => applyPreviewCollapsed(!isPreviewCollapsed(), false));
+    // __PREVIEW_END__
   </script>
 </body>
 </html>
