@@ -1,0 +1,136 @@
+{
+  "retrievedAt": "2026-09-09T21:14:06Z",
+  "sources": [
+    {
+      "id": "wv-sos-613119",
+      "publisher": "West Virginia Secretary of State",
+      "url": "https://apps.sos.wv.gov/business/corporations/organization.aspx?org=613119",
+      "access": "Public organization search and detail page using browser; web text extraction failed but page retrieved directly",
+      "findings": {
+        "organization": "RAVONICS LLC",
+        "organizationId": "613119",
+        "type": "Limited Liability Company",
+        "filingDate": "2026-01-13",
+        "effectiveDate": "2026-01-13",
+        "charter": "Domestic",
+        "class": "Profit",
+        "charterCounty": "Jackson",
+        "charterState": "WV",
+        "principalOffice": "313 Walnut St, Ravenswood, WV 26164"
+      },
+      "limits": [
+        "Established Date column blank; do not equate with exact establishment date",
+        "State record does not establish federal registration/certification",
+        "Officer/contact personal details deliberately excluded"
+      ]
+    },
+    {
+      "id": "sba-profile",
+      "publisher": "U.S. Small Business Administration",
+      "url": "https://search.certifications.sba.gov/profile/YCBDVKN1A9G7/20DS8",
+      "access": "Public search by UEI and profile, rendered browser on retrieval date",
+      "profileUpdated": "2026-09-01",
+      "findings": {
+        "name": "RAVONICS LLC",
+        "uei": "YCBDVKN1A9G7",
+        "cage": "20DS8",
+        "samRegistrationStatus": "Active",
+        "currentSbaCertifications": [
+          "HUBZone"
+        ],
+        "hubzoneEntranceDate": "2026-06-22",
+        "yearEstablished": 2026,
+        "district": "01",
+        "primaryNaics": "541512",
+        "displayedUniqueNaics": [
+          "541512",
+          "518210",
+          "541330",
+          "541511",
+          "541513",
+          "541519",
+          "541690",
+          "611420"
+        ],
+        "bonding": "Not Provided",
+        "qualityAssuranceStandards": "Not Provided",
+        "performanceHistory": "Not Provided",
+        "exporterStatus": "Not an exporter"
+      },
+      "limits": [
+        "Profile narrative, ownership and size fields include business self-attestations; not independent validation of delivery capability",
+        "541715 from company list absent in retrieved SBA profile",
+        "Private person/contact details excluded",
+        "No direct SAM entity API receipt claimed"
+      ]
+    },
+    {
+      "id": "instar-consortium",
+      "publisher": "INSTAR Lab",
+      "url": "https://instarlab.org/research/consortium/",
+      "findings": {
+        "ravonicsRole": "Federal information-technology contributor to INSTAR Consortium"
+      },
+      "limits": [
+        "Affiliated organization description; no proof of contract or staff allocation"
+      ]
+    },
+    {
+      "id": "owner-current-brief",
+      "publisher": "Ravonics owner",
+      "locator": "User instruction dated 2026-09-09",
+      "findings": {
+        "corporatePastPerformance": "None; new company",
+        "financials": "None provided"
+      },
+      "limits": [
+        "Owner-confirmed company status; future business records require actual source artifacts"
+      ]
+    },
+    {
+      "id": "far-hubzone-setaside",
+      "publisher": "Acquisition.gov / FAR",
+      "url": "https://www.acquisition.gov/far/19.1305",
+      "retrievedAt": "2026-09-09",
+      "version": "FAC 2026-01, effective 2026-03-13",
+      "findings": {
+        "setAside": "Reasonable expectation of at least two HUBZone offers and fair market price"
+      },
+      "limits": [
+        "Subject to agency and solicitation applicable rules; certification does not guarantee award"
+      ]
+    },
+    {
+      "id": "far-hubzone-solesource",
+      "publisher": "Acquisition.gov / FAR",
+      "url": "https://www.acquisition.gov/far/19.1306",
+      "retrievedAt": "2026-09-09",
+      "version": "FAC 2026-01, effective 2026-03-13",
+      "findings": {
+        "nonManufacturingCeilingIncludingOptions": "USD 5.5 million",
+        "conditions": "No reasonable expectation of two HUBZone offers; responsible contractor and fair reasonable price; exclusions including existing/accepted 8(a) requirement"
+      },
+      "limits": [
+        "Ceiling is not a Ravonics vehicle or award; agency applicable rules govern"
+      ]
+    },
+    {
+      "id": "far-hubzone-evaluation",
+      "publisher": "Acquisition.gov / FAR",
+      "url": "https://www.acquisition.gov/far/19.1307",
+      "retrievedAt": "2026-09-09",
+      "version": "FAC 2026-01, effective 2026-03-13",
+      "findings": {
+        "fullOpenEvaluation": "10 percent adjustment to applicable competing offers with stated exceptions"
+      },
+      "limits": [
+        "Not a price discount or universal advantage; otherwise successful small businesses excepted"
+      ]
+    }
+  ],
+  "reviewStatus": "Approved: Astra high editorial review of all twelve Record pages and both repaired company PDFs, 2026-09-09",
+  "approvedPdfSha256": {
+    "Ravonics-Capability-Statement.pdf": "7f76f5a0762e89557a1959c47369c6f3d23d859803a30d6d912aba8e70b259a7",
+    "Ravonics-Relevant-Experience.pdf": "7373438edd9149684c0b9faf29982bfc02bf2ed87165bba9d1d8384788136cee"
+  }
+}

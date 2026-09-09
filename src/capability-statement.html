@@ -22,7 +22,7 @@
 	    height: 11in;
 	    margin: 0;
 	    font-family: 'Open Sans', Arial, sans-serif;
-	    font-size: 7.8pt;
+	    font-size: 7.5pt;
 	    color: #1a1a1a;
 	    background: #fff;
 	  }
@@ -87,23 +87,23 @@
   }
 
   /* LEFT COLUMN */
-	  .left-col {
+	.left-col {
 	    flex: 0 0 62%;
-	    padding: 8px 10px 6px 0;
+	    padding: 6px 10px 4px 0;
 	    display: flex;
 	    flex-direction: column;
-	    gap: 6px;
+	    gap: 4px;
 	    border-right: 2px solid #D98F4E;
 	    padding-right: 12px;
 	  }
 
   /* RIGHT COLUMN */
-	  .right-col {
+	.right-col {
 	    flex: 0 0 38%;
-	    padding: 8px 0 6px 12px;
+	    padding: 6px 0 4px 12px;
 	    display: flex;
 	    flex-direction: column;
-	    gap: 6px;
+	    gap: 4px;
 	  }
 
   /* SECTION HEADERS */
@@ -150,10 +150,10 @@
     flex-direction: column;
 	    gap: 2px;
 	  }
-  ul.competencies li {
+	ul.competencies li {
     padding-left: 10px;
     position: relative;
-	    line-height: 1.28;
+	    line-height: 1.2;
 	  }
   ul.competencies li::before {
     content: "\25B6";
@@ -176,10 +176,10 @@
     flex-direction: column;
 	    gap: 2px;
 	  }
-  ul.diff li {
+	ul.diff li {
     padding-left: 10px;
     position: relative;
-	    line-height: 1.28;
+	    line-height: 1.2;
 	  }
   ul.diff li::before {
     content: "\25CF";
@@ -214,9 +214,9 @@
 	  }
 
   /* NAICS / PSC */
-  .naics-block {
+	.naics-block {
 	    font-size: 7.1pt;
-	    line-height: 1.32;
+	    line-height: 1.22;
   }
   .naics-block .naics-row {
     display: flex;
@@ -238,10 +238,10 @@
     flex-direction: column;
 	    gap: 2px;
 	  }
-  ul.partners li {
+	ul.partners li {
     padding-left: 10px;
     position: relative;
-	    line-height: 1.28;
+	    line-height: 1.2;
 	  }
   ul.partners li::before {
     content: "\2022";
@@ -265,10 +265,14 @@
     flex-direction: column;
 	    gap: 1px;
 	  }
-  ul.roadmap li {
-    padding-left: 10px;
-    position: relative;
-	    line-height: 1.28;
+	ul.roadmap li {
+	    padding-left: 10px;
+	    position: relative;
+	    line-height: 1.2;
+	  }
+	.right-col ul.partners li,
+	.right-col ul.roadmap li {
+	    font-size: 7.2pt;
 	  }
 
 	  .two-col-list {
@@ -407,7 +411,7 @@
 	      <div>
 	        <div class="section-title">Federal Mission Fit</div>
 	        <div class="summary-box">
-	          <strong>Ravonics LLC</strong> is an SBA-certified small business delivering AI/ML, autonomy, edge AI, and applied R&amp;D for defense, intelligence, and federal civilian missions. We pair founder-led AI and federal capture experience with production-mature partner technology and the INSTAR Lab research bench to move prototypes toward compliant, deployable mission systems.
+          <strong>Ravonics LLC</strong> is an SBA HUBZone-certified small business delivering AI/ML, autonomy, edge AI, and applied R&amp;D for defense, intelligence, and federal civilian missions. We pair founder-led AI and federal capture experience with production-mature partner technology and the INSTAR Lab research bench to move prototypes toward compliant, deployable mission systems.
 	        </div>
 	      </div>
 
@@ -415,23 +419,23 @@
 	        <div class="section-title-tan">Core Capability Clusters</div>
 	        <ul class="competencies">
 	          <li><strong>Agentic AI &amp; Responsible Decision Systems</strong> - explainable models, decision audit trails, lifecycle model governance, mission-tuned AI workflows</li>
-	          <li><strong>Edge AI, HPC &amp; GPU Orchestration</strong> - MoE-compressed, OpenAI-compatible federated GPU inference, air-gapped deployment, policy-driven GPU scheduling</li>
-	          <li><strong>Computer Vision &amp; Sensor Fusion</strong> - multi-spectral detection, ISR imagery triage, LiDAR/radar/IR fusion, edge-validated perception pipelines</li>
-	          <li><strong>Autonomous Systems &amp; Robotics Software</strong> - GPS-denied SLAM, swarm coordination, adaptive mission planning, human-robot teaming frameworks</li>
-	          <li><strong>Multi-Domain Intelligence &amp; C2</strong> - common operating picture, AIS/ADS-B/satellite/weather/hazard fusion, DIS interoperability, decision support</li>
-	          <li><strong>Agentic Security Solutions &amp; Implementation</strong> - full cATO support, eMASS real-time integration, ServiceNow security workflows</li>
+          <li><strong>Edge AI, HPC &amp; GPU Orchestration</strong> - MoE-compressed, OpenAI-compatible federated GPU inference, air-gapped operation, policy-driven GPU scheduling</li>
+          <li><strong>Computer Vision &amp; Sensor Fusion</strong> - multi-domain sensor fusion, imagery triage, and constrained-edge inference</li>
+          <li><strong>Autonomy &amp; Robotics Software</strong> - autonomy workflows, robotics software, mission planning support</li>
+          <li><strong>Multi-Domain Intelligence &amp; C2</strong> - common operating picture, multi-domain data fusion, and decision support</li>
+          <li><strong>Security Evidence Automation</strong> - control traceability, signed artifacts, and continuous evidence workflows</li>
 	          <li><strong>Post-Quantum Cryptography &amp; Applied R&amp;D</strong> - ML-KEM, ML-DSA, SLH-DSA; FIPS 203/204/205 readiness, key management, cryptographic agility</li>
-	          <li><strong>Systems Engineering &amp; Integration</strong> - JADC2-compatible data exchange, legacy modernization, API/data fabric design, tactical network integration</li>
+          <li><strong>Systems Engineering &amp; Integration</strong> - mission data exchange, legacy modernization, API/data fabric design, and deployment planning</li>
 	        </ul>
 	      </div>
 
 	      <div>
         <div class="section-title">Founder &amp; Key Personnel</div>
         <ul class="partners">
-          <li><strong>Federal capture &amp; key personnel:</strong> co-authored $36M+ in federal prime wins (DHS USCIS BADSSD $18.9M; HHS ACF OHS $18M); positioned firm onto the $249M CDAO AI Talent 2.0 BOA; DoW CDAO Tradewinds "Awardable" status (2025)</li>
-          <li><strong>Enterprise AI product leadership:</strong> Head of AI Product Development, PROS Inc. $250M AI-driven CPQ pricing program (Gartner Magic Quadrant-recognized)</li>
-          <li><strong>Venture AI founder, TechStars:</strong> CTO &amp; co-founder of Divercity.io (TechStars HR Tech) - AI-driven facial-recognition platform for candidate sourcing and workforce development on AWS Bedrock/SageMaker; named TechStars #1 AI HR App (2020)</li>
-          <li><strong>Cleared dual-cloud architect:</strong> active U.S. Public Trust; Azure Solutions Architect Expert + AWS SA Professional; 30+ yrs CS, 20+ yrs AI/ML</li>
+          <li><strong>Sean Hackney, company-reported prior roles:</strong> co-authored $36M+ in federal prime contract wins as key personnel</li>
+          <li><strong>Enterprise AI product leadership, company-reported prior role:</strong> enterprise AI product leadership</li>
+          <li><strong>Venture AI founder, company-reported prior role:</strong> CTO &amp; co-founder of Divercity.io; TechStars HR Tech AI application recognition</li>
+          <li><strong>Founder credentials, company-reported:</strong> Sean Hackney holds an active U.S. Public Trust, which is not a security clearance; Azure Solutions Architect Expert and AWS SA Professional certifications (confirm current status independently); 30+ yrs CS, 20+ yrs AI/ML</li>
         </ul>
       </div>
 
@@ -449,19 +453,16 @@
         <div class="section-title">Ecosystem Assets Available Through Ravonics</div>
         <ul class="partners">
           <li><strong>Dream Limited:</strong> capture automation, proposal workflows, opportunity operations</li>
-          <li><strong>Droid Ops Inc:</strong> Kubernetes &amp; multi-cloud management (AWS, Azure, GCP); agentic security; 150+ NIST 800-53 controls</li>
-          <li><strong>Viper Dynamics:</strong> ISTAR, drone intelligence, swarm intelligence systems; ITAR-regulated</li>
-          <li><strong>INSTAR Lab Inc:</strong> 501(c)(3) applied physics, AI/ML, SBIR/STTR R&amp;D</li>
+          <li><strong>Droid Ops Inc, company-reported:</strong> Kubernetes &amp; multi-cloud management (AWS, Azure, GCP); agentic security; a platform mapping 150+ NIST 800-53 controls, not a Ravonics certification</li>
+          <li><strong>Viper Dynamics:</strong> ISTAR, drone intelligence, and swarm intelligence systems</li>
+          <li><strong>INSTAR Lab Inc:</strong> affiliated 501(c)(3) research partner for applied physics and AI/ML R&amp;D; potential technology transition depends on the applicable opportunity</li>
           <li><strong>Cloud &amp; Infrastructure:</strong> Azure Government / AWS GovCloud architecture; zero-trust patterns</li>
         </ul>
       </div>
 
       <div>
         <div class="section-title-tan">Delivery Footprint</div>
-        <ul class="partners">
-          <li><strong>Worldwide delivery:</strong> CONUS and OCONUS, remote and on-site</li>
-          <li><strong>Disconnected-ready:</strong> air-gapped and tactical-edge delivery</li>
-        </ul>
+        <div class="domains-text"><strong>Deployment posture:</strong> declared capability for disconnected, hybrid-cloud, and air-gapped environments.</div>
       </div>
 
     </div>
@@ -478,7 +479,8 @@
 		          <tr><td>Entity</td><td>Ravonics LLC</td></tr>
 		          <tr><td>Founded</td><td>2026, West Virginia LLC</td></tr>
 		          <tr><td>Status</td><td>Small Business; <strong style="color:#93242A;">SBA HUBZone Certified</strong></td></tr>
-		          	        </table>
+		        </table>
+		        <div style="margin-top:3px; font-size:6.6pt; color:#555;">Sources checked 2026-09-09; SBA profile updated 2026-09-01; HUBZone entrance date 2026-06-22.</div>
 	      </div>
 
 	      <div>
@@ -486,7 +488,7 @@
 	        <ul class="roadmap">
 	          <li>10% price-evaluation preference and set-aside/sole-source eligibility per FAR 19.13; subcontracting credit available</li>
 	          <li>Prime, subcontractor, or technical team member</li>
-	          <li>SBIR/STTR Phase I/II through INSTAR Lab; Phase III transition support</li>
+          <li>INSTAR Lab is an affiliated research partner for applied R&amp;D and potential technology transition; no SBIR/STTR award eligibility is claimed</li>
 	          <li>OTA rapid-prototyping and IDIQ task-order teaming</li>
 	          <li>GSA MAS and relevant IDIQs on near-term roadmap</li>
 	        </ul>
@@ -495,13 +497,15 @@
 	      <div>
 	        <div class="section-title">NAICS / PSC Fit</div>
 	        <div class="naics-block">
-	          <div class="naics-row"><span class="naics-code">541512</span><span>Computer Systems Design Services</span></div>
-	          <div class="naics-row"><span class="naics-code">541330</span><span>Engineering Services</span></div>
-	          <div class="naics-row"><span class="naics-code">541715</span><span>R&amp;D in Physical, Engineering &amp; Life Sciences</span></div>
-	        </div>
-	        <div style="margin-top:3px; font-size:6.9pt;">
-	          <strong style="color:#93242A;">Additional:</strong> 518210 / 541511 / 541513 / 541519 / 541690 / 611420
-	        </div>
+		          <div class="naics-row"><span class="naics-code">541512</span><span>Computer Systems Design Services (primary)</span></div>
+		          <div class="naics-row"><span class="naics-code">518210</span><span>Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services</span></div>
+		          <div class="naics-row"><span class="naics-code">541330</span><span>Engineering Services</span></div>
+		          <div class="naics-row"><span class="naics-code">541511</span><span>Custom Computer Programming Services</span></div>
+		          <div class="naics-row"><span class="naics-code">541513</span><span>Computer Facilities Management Services</span></div>
+		          <div class="naics-row"><span class="naics-code">541519</span><span>Other Computer Related Services</span></div>
+		          <div class="naics-row"><span class="naics-code">541690</span><span>Other Scientific and Technical Consulting Services</span></div>
+		          <div class="naics-row"><span class="naics-code">611420</span><span>Computer Training</span></div>
+		        </div>
 	        <div style="margin-top:2px; font-size:6.9pt;">
 	          <strong style="color:#93242A;">PSC:</strong> AC11, AC12, DA10, DG10, DJ10, DK10, R408, R425
 	        </div>
@@ -511,32 +515,24 @@
 	        <div class="section-title-tan">Security &amp; Compliance Posture</div>
 	        <ul class="roadmap">
 	          <li>NIST 800-207 zero-trust architecture patterns</li>
-	          <li>NIST 800-53 control mapping, cATO evidence; continuous ATO evidence pipeline with control inheritance automation and real-time posture validation</li>
+	          <li>Droid Ops platform, company-reported: 150+ NIST 800-53 control mappings, cATO evidence, and continuous posture validation; this is a partner capability, not a Ravonics certification</li>
 	          <li>CMMC and NIST 800-171 alignment planning</li>
 	          <li>Post-quantum cryptography readiness aligned to FIPS 203/204/205</li>
 	          <li>Facility Clearance sponsorship: intent to pursue when sponsored</li>
 	        </ul>
 	      </div>
 
-		      <div>
-		        <div class="section-title">Delivery Artifacts</div>
-		        <ul class="partners">
-		          <li><strong>Architecture package:</strong> interfaces, data flows, deployment topology, threat model</li>
-		          <li><strong>Security evidence:</strong> SBOM generation, signed artifacts, SLSA provenance, cryptographic attestation</li>
-		          <li><strong>AI governance:</strong> model cards, evaluation traces, audit logs, human oversight</li>
-		          <li><strong>Transition plan:</strong> pilot metrics, backlog, risk register, ATO/cATO roadmap</li>
-		        </ul>
-		      </div>
+	      <div>
+	        <div class="section-title">Delivery Artifacts</div>
+	        <div class="mini-note"><strong>Architecture:</strong> interfaces, data flows, deployment topology, and threat model. <strong>Security:</strong> SBOM generation, signed artifacts, SLSA provenance, and cryptographic attestation. <strong>AI governance:</strong> model cards, evaluation traces, audit logs, and human oversight. <strong>Transition:</strong> pilot metrics, backlog, risk register, and ATO/cATO roadmap.</div>
+	      </div>
 
 	      <div class="poc-section">
 	        <div class="section-title">Point of Contact</div>
         <div class="poc-box">
-          <div class="poc-name">Matthew S. Hackney</div>
-          <div class="poc-title">Founder</div>
-          <div>mrhackney@ravonics.com | contact@ravonics.com</div>
-          <div>+1 (304) 927-2600</div>
-          <div>https://ravonics.com</div>
-          <div>313 Walnut St, Ravenswood, WV 26164</div>
+	          <div class="poc-name">Sean Hackney · Founder</div>
+	          <div>contact@ravonics.com · +1 (304) 927-2600</div>
+	          <div>ravonics.com · Ravenswood, WV</div>
         </div>
       </div>
 
@@ -546,6 +542,7 @@
   <!-- FOOTER STRIP -->
   <div class="footer">
     Ravonics LLC<span class="sep">|</span>UEI: YCBDVKN1A9G7<span class="sep">|</span>CAGE: 20DS8<span class="sep">|</span>SBA HUBZone Certified Small Business
+    <div class="disclaimer">This statement combines public company facts, company-reported founder prior-role experience, and partner capability descriptions. Ravonics LLC is new; no corporate past performance or financials are claimed.</div>
   </div>
 
 </div>
