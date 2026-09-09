@@ -1,0 +1,532 @@
+---
+import RecordIcon from '../RecordIcon.astro';
+import RecordAwardLookup from '../RecordAwardLookup.astro';
+const reportDate = 'September 9, 2026';
+const companyFacts = [
+  ['Legal name', 'Ravonics LLC'],
+  ['UEI', 'YCBDVKN1A9G7'],
+  ['CAGE Code', '20DS8'],
+  ['Entity', 'West Virginia LLC; for-profit small business'],
+  ['Formation record', 'WV filing effective January 13, 2026'],
+  ['Headquarters', '313 Walnut St, Ravenswood, WV 26164'],
+  ['Congressional district', 'WV-01'],
+  ['SAM.gov', 'Registered & Active'],
+  ['SBA status', 'HUBZone Certified; profile checked Sep 9, 2026'],
+  ['Public contact', 'contact@ravonics.com'],
+  ['WV SOS record', 'Organization 613119; domestic for-profit LLC']
+] as const;
+
+const codes = [
+  [
+    'Primary NAICS',
+    '541512',
+    'Computer Systems Design Services; displayed as primary in the SBA profile checked Sep 9, 2026'
+  ],
+  [
+    'SBA profile NAICS',
+    '518210',
+    'Computing Infrastructure Providers, Data Processing, Web Hosting, and Related Services; displayed Sep 9, 2026'
+  ],
+  ['SBA profile NAICS', '541330', 'Engineering Services; displayed Sep 9, 2026'],
+  ['SBA profile NAICS', '541511', 'Custom Computer Programming Services; displayed Sep 9, 2026'],
+  ['SBA profile NAICS', '541513', 'Computer Facilities Management Services; displayed Sep 9, 2026'],
+  ['SBA profile NAICS', '541519', 'Other Computer Related Services; displayed Sep 9, 2026'],
+  [
+    'SBA profile NAICS',
+    '541690',
+    'Other Scientific and Technical Consulting Services; displayed Sep 9, 2026'
+  ],
+  ['SBA profile NAICS', '611420', 'Computer Training; displayed Sep 9, 2026'],
+  [
+    'Company-listed NAICS',
+    '541715',
+    'R&D in Physical, Engineering & Life Sciences; listed in Ravonics materials but not displayed in that SBA profile check'
+  ],
+  ['PSC AC11 / AC12', 'AC11 · AC12', 'DoD military national-defense R&D: basic research / applied research'],
+  [
+    'PSC DA10 / DG10',
+    'DA10 · DG10',
+    'Business application/application-development SaaS / Network as a Service'
+  ],
+  ['PSC DJ10 / DK10', 'DJ10 · DK10', 'Security and Compliance as a Service / Storage as a Service'],
+  [
+    'PSC R408 / R425',
+    'R408 · R425',
+    'Professional program management/support / professional engineering/technical support'
+  ]
+] as const;
+---
+
+<section class="federal-report" aria-labelledby="federal-title">
+  <header class="federal-report__hero">
+    <div>
+      <p class="federal-report__eyebrow"><RecordIcon name="federal" size={15} /> 03 · Record / Federal</p>
+      <h1 id="federal-title">Ravonics LLC in federal records</h1>
+      <p class="federal-report__dek">
+        A dated reference sheet for entity identity, classification, acquisition codes, and federal policy
+        context. The page states the available facts directly and keeps company record, founder experience,
+        partner capability, and external policy publications in separate categories.
+      </p>
+      <p class="federal-report__stamp">
+        <RecordIcon name="calendar" size={14} /> Report release: {reportDate}; static at build time
+      </p>
+    </div>
+    <div class="federal-report__hero-facts" aria-label="Primary federal identifiers">
+      <span>UEI <strong>YCBDVKN1A9G7</strong></span>
+      <span>CAGE <strong>20DS8</strong></span>
+      <span><strong>SAM.gov registered (Active)</strong></span>
+      <span><strong>SBA HUBZone Certified</strong></span>
+    </div>
+  </header>
+
+  <section class="federal-report__section" aria-labelledby="map-title">
+    <p class="federal-report__label"><RecordIcon name="facts" size={14} /> Entity profile</p>
+    <h2 id="map-title">The canonical Ravonics entity record</h2>
+    <div class="federal-report__fact-grid">
+      <dl class="federal-report__facts">
+        {
+          companyFacts.map(([term, value]) => (
+            <div>
+              <>
+                <dt>{term}</dt>
+                <dd>{value}</dd>
+              </>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="federal-report__callout">
+        <h3>Primary classification set</h3>
+        <p>
+          The primary NAICS is <strong>541512 — Computer Systems Design Services</strong>. The SBA profile
+          checked September 9, 2026 displayed eight codes: 541512, 518210, 541330, 541511, 541513, 541519,
+          541690, and 611420. Ravonics materials also list 541715 — R&amp;D in Physical, Engineering &amp;
+          Life Sciences; that code was not displayed in the SBA profile check and is retained here as a
+          documented source discrepancy.
+        </p>
+        <p>
+          <strong>Congressional district:</strong> WV-01. <strong>Operating model:</strong> federal go-to-market
+          and compliance bridge for affiliated commercial technology and INSTAR Lab research.
+        </p>
+      </div>
+    </div>
+    <div class="federal-report__table-wrap">
+      <table class="federal-report__table federal-report__table--codes">
+        <thead
+          ><tr
+            ><th scope="col">Code family</th><th scope="col">Code</th><th scope="col">Description / scope</th
+            ></tr
+          ></thead
+        >
+        <tbody
+          >{
+            codes.map(([family, code, description]) => (
+              <tr>
+                <>
+                  <th scope="row">{family}</th>
+                  <td>
+                    <code>{code}</code>
+                  </td>
+                  <td>{description}</td>
+                </>
+              </tr>
+            ))
+          }</tbody
+        >
+      </table>
+    </div>
+    <p class="federal-report__source-note">
+      PSC descriptions: <a href="https://www.acquisition.gov/psc-manual" target="_blank" rel="noopener"
+        >Acquisition.gov Product and Service Code Manual</a
+      >. The NAICS and PSC entries above describe Ravonics’ registered or company-listed classifications; they
+      do not establish contract performance.
+    </p>
+  </section>
+
+  <section
+    class="federal-report__section federal-report__section--border"
+    id="federal-awards"
+    aria-labelledby="awards-title"
+  >
+    <p class="federal-report__label"><RecordIcon name="briefcase" size={14} /> Awards and past performance</p>
+    <h2 id="awards-title">Corporate award history and financial record</h2>
+    <div class="federal-report__status-grid">
+      <article>
+        <span class="federal-report__status federal-report__status--clear">Company record</span><h3>
+          No corporate past performance exists
+        </h3><p>
+          Ravonics confirms it has no corporate past performance. Founder accomplishments from prior roles and
+          affiliated-partner product maturity are relevant context, but they are not Ravonics contract
+          history.
+        </p>
+      </article>
+      <article>
+        <span class="federal-report__status federal-report__status--neutral">Financial record</span><h3>
+          No public financials are published
+        </h3><p>
+          This static Record Room does not invent revenue, rates, employee counts, balance-sheet values, or
+          contract ceilings. Financial information is unavailable in the public company record.
+        </p>
+      </article>
+    </div>
+    <RecordAwardLookup />
+  </section>
+
+  <section class="federal-report__section" aria-labelledby="policy-title">
+    <p class="federal-report__label">
+      <RecordIcon name="shield" size={14} /> Acquisition and compliance posture
+    </p>
+    <h2 id="policy-title">Current status language and forward-looking work</h2>
+    <div class="federal-report__table-wrap">
+      <table class="federal-report__table">
+        <thead
+          ><tr
+            ><th scope="col">Area</th><th scope="col">Current statement</th><th scope="col">Boundary</th></tr
+          ></thead
+        >
+        <tbody>
+          <tr
+            ><th scope="row">SAM registration</th><td><strong>Registered &amp; Active</strong></td><td
+              >Public wording is “SAM.gov registered (Active)”; the agency record controls at transaction
+              time.</td
+            ></tr
+          >
+          <tr
+            ><th scope="row">SBA HUBZone</th><td
+              ><strong>SBA HUBZone Certified</strong>; entrance June 22, 2026</td
+            ><td
+              >Certification is shown in the SBA profile checked September 9, 2026. No public end date is
+              printed here.</td
+            ></tr
+          >
+          <tr
+            ><th scope="row">Set-aside certifications</th><td
+              >No additional set-aside certification is listed</td
+            ><td>HUBZone status is recorded separately; no other certification is inferred.</td></tr
+          >
+          <tr
+            ><th scope="row">Security alignment</th><td
+              >Pursuing CMMC alignment; building toward NIST 800-171 practices</td
+            ><td>Roadmap language; no CMMC or NIST certification/compliance is asserted.</td></tr
+          >
+          <tr
+            ><th scope="row">Facility Clearance</th><td>Intent to pursue sponsorship</td><td
+              >Forward-looking intent; no facility clearance is held.</td
+            ></tr
+          >
+          <tr
+            ><th scope="row">Acquisition role</th><td
+              >Prime, subcontractor, or technical team member described in the capability statement</td
+            ><td>A potential role is not an award, vehicle, or past-performance record.</td></tr
+          >
+          <tr
+            ><th scope="row">HUBZone set-aside</th><td>FAR 19.1305</td><td
+              >A contracting officer may set aside an acquisition when there is a reasonable expectation of at
+              least two qualified HUBZone offers and award at a fair market price; solicitation facts and
+              responsibility still control.</td
+            ></tr
+          >
+          <tr
+            ><th scope="row">HUBZone sole source</th><td>FAR 19.1306</td><td
+              >For nonmanufacturing requirements, the ceiling is $5.5 million including options. The
+              contracting officer must not reasonably expect two or more HUBZone offers, must find the
+              contractor responsible and the price fair and reasonable, and the requirement cannot already be
+              performed by an 8(a) participant or accepted by SBA under that program. Other FAR exclusions
+              also apply.</td
+            ></tr
+          >
+          <tr
+            ><th scope="row">HUBZone price evaluation</th><td>FAR 19.1307</td><td
+              >In full and open competition, a 10% evaluation factor applies to offers except HUBZone offers
+              retaining the preference and otherwise successful small-business offers. It is not used when
+              price is not a selection factor, when all fair and reasonable offers are accepted, or for a
+              reserved portion of a multiple-award solicitation. This is an evaluation adjustment, not a price
+              discount.</td
+            ></tr
+          >
+        </tbody>
+      </table>
+    </div>
+    <p class="federal-report__source-note">
+      Sources: <a
+        href="https://search.certifications.sba.gov/profile/YCBDVKN1A9G7/20DS8?page=1"
+        target="_blank"
+        rel="noopener">SBA profile</a
+      >, <a href="/company/certifications.html">Security &amp; Compliance Roadmap</a>, the <a
+        href="/Ravonics-Capability-Statement.pdf">Ravonics Capability Statement</a
+      >, and <a href="https://www.acquisition.gov/far/19.1305" target="_blank" rel="noopener">FAR 19.1305</a>, <a
+        href="https://www.acquisition.gov/far/19.1306"
+        target="_blank"
+        rel="noopener">19.1306</a
+      >, and <a href="https://www.acquisition.gov/far/19.1307" target="_blank" rel="noopener">19.1307</a> (current
+      text checked September 9, 2026).
+    </p>
+  </section>
+
+  <section class="federal-report__section federal-report__limits" aria-labelledby="next-title">
+    <p class="federal-report__label"><RecordIcon name="info" size={14} /> Interpretation boundary</p>
+    <h2 id="next-title">Record scope and limits</h2>
+    <ul>
+      <li>
+        <strong>Establishes:</strong> the canonical company identifiers, location, legal form, public status wording,
+        agency-displayed code set, documented 541715 discrepancy, and declared operating model retained in the build.
+      </li>
+      <li>
+        <strong>Does not establish:</strong> an award, customer, financial result, security authorization, certification
+        beyond the stated SBA HUBZone status, or production outcome.
+      </li>
+      <li>
+        <strong>Source date:</strong> government and company findings shown here were reviewed for {
+          reportDate
+        }; a current procurement decision still requires a transaction-time agency record.
+      </li>
+    </ul>
+  </section>
+</section>
+
+<style>
+  .federal-report {
+    --fr-ink: #18232f;
+    --fr-muted: #556372;
+    --fr-line: #c9d2da;
+    --fr-soft: #f4f7f9;
+    --fr-blue: #205a75;
+    color: var(--fr-ink);
+    font:
+      15px/1.58 system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    padding: clamp(12px, 2vw, 28px) 0 56px;
+  }
+  .federal-report * {
+    box-sizing: border-box;
+  }
+  .federal-report h1,
+  .federal-report h2,
+  .federal-report h3,
+  .federal-report p {
+    margin-top: 0;
+  }
+  .federal-report h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.07;
+    letter-spacing: -0.04em;
+    max-width: 15ch;
+    margin-bottom: 16px;
+  }
+  .federal-report h2 {
+    font-size: clamp(21px, 2.5vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+  .federal-report h3 {
+    font-size: 17px;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .federal-report a {
+    color: var(--fr-blue);
+    text-underline-offset: 3px;
+  }
+  .federal-report__hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+    gap: 28px;
+    padding: 4px 0 24px;
+    border-bottom: 1px solid var(--fr-line);
+  }
+  .federal-report__eyebrow,
+  .federal-report__label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--fr-blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .federal-report__dek {
+    max-width: 68ch;
+    font-size: 17px;
+    color: var(--fr-muted);
+    margin-bottom: 12px;
+  }
+  .federal-report__stamp {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--fr-muted);
+    font-size: 12px;
+    margin-bottom: 0;
+  }
+  .federal-report__hero-facts {
+    display: grid;
+    align-content: start;
+    gap: 1px;
+    background: var(--fr-line);
+    border: 1px solid var(--fr-line);
+  }
+  .federal-report__hero-facts span {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 12px;
+    background: white;
+    font-size: 12px;
+    color: var(--fr-muted);
+  }
+  .federal-report__hero-facts strong {
+    color: var(--fr-ink);
+    text-align: right;
+  }
+  .federal-report__section {
+    margin-top: 42px;
+  }
+  .federal-report__section--border {
+    padding-top: 28px;
+    border-top: 1px solid var(--fr-line);
+  }
+  .federal-report__table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--fr-line);
+  }
+  .federal-report__table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+    background: #fff;
+  }
+  .federal-report__table caption {
+    padding: 12px 14px;
+    background: var(--fr-soft);
+    text-align: left;
+    color: var(--fr-muted);
+    font-size: 12px;
+  }
+  .federal-report__table th,
+  .federal-report__table td {
+    padding: 11px 13px;
+    border-top: 1px solid var(--fr-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .federal-report__table thead th {
+    border-top: 0;
+    background: var(--fr-soft);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .federal-report__table tbody th {
+    width: 20%;
+    font-size: 14px;
+  }
+  .federal-report__table code {
+    font:
+      600 13px ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    white-space: nowrap;
+  }
+  .federal-report__source-note {
+    color: var(--fr-muted);
+    font-size: 13px;
+    margin: 12px 0 0;
+  }
+  .federal-report__fact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  .federal-report__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    background: var(--fr-line);
+    border: 1px solid var(--fr-line);
+  }
+  .federal-report__facts div {
+    padding: 11px 13px;
+    background: #fff;
+  }
+  .federal-report__facts dt {
+    color: var(--fr-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .federal-report__facts dd {
+    margin: 3px 0 0;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  .federal-report__callout {
+    padding: 18px;
+    background: var(--fr-soft);
+    border-left: 4px solid var(--fr-blue);
+  }
+  .federal-report__callout p {
+    color: var(--fr-muted);
+  }
+  .federal-report__callout p:last-child {
+    margin-bottom: 0;
+  }
+  .federal-report__status-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .federal-report__status-grid article {
+    padding: 16px;
+    border: 1px solid var(--fr-line);
+    background: #fff;
+  }
+  .federal-report__status-grid p {
+    color: var(--fr-muted);
+    margin-bottom: 0;
+  }
+  .federal-report__status {
+    display: inline-block;
+    margin-bottom: 11px;
+    color: var(--fr-blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .federal-report__limits {
+    padding: 18px 20px;
+    background: var(--fr-soft);
+  }
+  .federal-report__limits ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .federal-report__limits li {
+    margin: 7px 0;
+  }
+  @media (max-width: 760px) {
+    .federal-report__hero,
+    .federal-report__fact-grid {
+      grid-template-columns: 1fr;
+    }
+    .federal-report__status-grid {
+      grid-template-columns: 1fr;
+    }
+    .federal-report__facts {
+      grid-template-columns: 1fr;
+    }
+    .federal-report__hero-facts span {
+      justify-content: flex-start;
+    }
+  }
+</style>

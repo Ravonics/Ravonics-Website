@@ -1,0 +1,40 @@
+---
+import type { RecordPage } from '../../data/record-pages';
+import { readRecordDocument, splitRecordDocument } from '../../lib/record-document';
+import '../../styles/record.css';
+
+interface Props {
+  page: RecordPage;
+}
+
+const { page } = Astro.props;
+const source = await readRecordDocument();
+const { before, after } = splitRecordDocument(source, page);
+const toolIds: Record<string, string> = {
+  grid: 'grid',
+  network: 'network-pane',
+  metrics: 'metrics-pane'
+};
+const toolId = toolIds[page.initialView];
+---
+
+<Fragment set:html={before} />
+<div class="record-editorial" id="record-editorial" data-record-slug={page.slug}>
+  <div class="record-editorial-page">
+    {
+      toolId && (
+        <p class="record-tool-link" data-record-tool-link hidden>
+          <a href={`#${toolId}`}>Open the {page.label} data view ↓</a>
+        </p>
+      )
+    }
+    <slot />
+    <noscript
+      ><p>
+        The reference content and page links work without JavaScript. Interactive inspection tools require
+        JavaScript.
+      </p></noscript
+    >
+  </div>
+</div>
+<Fragment set:html={after} />

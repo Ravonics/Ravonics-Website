@@ -1,0 +1,11 @@
+---
+import Facts from '../../components/record/pages/Facts.astro';
+import RecordDocument from '../../components/record/RecordDocument.astro';
+import { RECORD_PAGE_BY_SLUG } from '../../data/record-pages';
+
+const page = RECORD_PAGE_BY_SLUG.facts;
+---
+
+<RecordDocument page={page}>
+  <Facts />
+</RecordDocument>

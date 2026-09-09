@@ -3,7 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ROOT } from './site-routes.mjs';
+import { ROOT, collectLiveRoutes } from './site-routes.mjs';
 import { artifactDigest, currentSourceCommit, RELEASE_MANIFEST_PATH } from './release-provenance.mjs';
 
 const output = path.join(ROOT, 'build', 'site');
@@ -121,6 +121,16 @@ try {
   // the tree currently being served by Playwright or a local preview process.
   runAstroBuild(staging);
 
+  // The legacy site uses Astro's file output format. Record Room deliberately
+  // keeps directory URLs, so promote only these generated documents to index
+  // files before copying their adjacent data and captures.
+  for (const { route } of collectLiveRoutes().filter(({ route }) => route.startsWith('/record/'))) {
+    const file = path.join(staging, `${route.slice(1).replace(/\/$/, '')}.html`);
+    const target = path.join(staging, route.slice(1), 'index.html');
+    await fs.mkdir(path.dirname(target), { recursive: true });
+    await fs.rename(file, target);
+  }
+
   for (const directory of ['css', 'images', 'js']) {
     await fs.cp(path.join(ROOT, directory), path.join(staging, directory), { recursive: true });
   }
@@ -135,12 +145,16 @@ try {
   ]) {
     await fs.copyFile(path.join(ROOT, file), path.join(staging, file));
   }
-  // Durability: ship the committed record viewer inside the published
-  // artifact so future publishes cannot silently drop /record/.
+  // Durability: ship the committed record viewer assets inside the published
+  // artifact so future publishes cannot silently drop /record/. The Astro
+  // RecordDocument routes already rendered the bridge pages into staging;
+  // preserve each generated index.html while merging the viewer's manifest,
+  // data, and captures beside those routes.
   // Narrow copy of these two directories only; the forbidden-entry check below
   // (CLAUDE.md, scripts, src, template, styles, dist, ...) stays intact.
   await fs.cp(path.join(ROOT, 'dist', 'record'), path.join(staging, 'record'), {
-    recursive: true
+    recursive: true,
+    filter: (source) => path.resolve(source) !== path.join(ROOT, 'dist', 'record', 'index.html')
   });
   // Keep publishing the thin /sitemap/ stub so legacy footer/header links
   // keep resolving (canonical + instant refresh to /record/).

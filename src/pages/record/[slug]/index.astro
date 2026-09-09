@@ -1,0 +1,55 @@
+---
+import Federal from '../../../components/record/pages/Federal.astro';
+import Files from '../../../components/record/pages/Files.astro';
+import Journeys from '../../../components/record/pages/Journeys.astro';
+import Leadership from '../../../components/record/pages/Leadership.astro';
+import Marketing from '../../../components/record/pages/Marketing.astro';
+import Metrics from '../../../components/record/pages/Metrics.astro';
+import Nav from '../../../components/record/pages/Nav.astro';
+import Ops from '../../../components/record/pages/Ops.astro';
+import RecordDocument from '../../../components/record/RecordDocument.astro';
+import Screens from '../../../components/record/pages/Screens.astro';
+import Style from '../../../components/record/pages/Style.astro';
+import Verify from '../../../components/record/pages/Verify.astro';
+import { RECORD_PAGE_BY_SLUG, RECORD_PAGES, type RecordPage } from '../../../data/record-pages';
+
+export function getStaticPaths() {
+  return RECORD_PAGES.filter((page) => page.slug !== 'facts').map((page) => ({
+    params: { slug: page.slug },
+    props: { page }
+  }));
+}
+
+const { page } = Astro.props as { page: RecordPage };
+const resolvedPage = RECORD_PAGE_BY_SLUG[page.slug];
+---
+
+<RecordDocument page={resolvedPage}>
+  {
+    resolvedPage.slug === 'leadership' ? (
+      <Leadership />
+    ) : resolvedPage.slug === 'federal' ? (
+      <Federal />
+    ) : resolvedPage.slug === 'verify' ? (
+      <Verify />
+    ) : resolvedPage.slug === 'files' ? (
+      <Files />
+    ) : resolvedPage.slug === 'marketing' ? (
+      <Marketing />
+    ) : resolvedPage.slug === 'journeys' ? (
+      <Journeys />
+    ) : resolvedPage.slug === 'nav' ? (
+      <Nav />
+    ) : resolvedPage.slug === 'metrics' ? (
+      <Metrics />
+    ) : resolvedPage.slug === 'ops' ? (
+      <Ops />
+    ) : resolvedPage.slug === 'screens' ? (
+      <Screens />
+    ) : resolvedPage.slug === 'style' ? (
+      <Style />
+    ) : (
+      <Verify />
+    )
+  }
+</RecordDocument>

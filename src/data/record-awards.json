@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-09-09T21:15:03.000Z",
+  "source": "USAspending.gov",
+  "endpoint": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+  "query": {
+    "recipientUei": "YCBDVKN1A9G7",
+    "awardTypeCodes": ["A", "B", "C", "D"],
+    "fields": [
+      "Award ID",
+      "Recipient Name",
+      "Recipient UEI",
+      "Award Amount",
+      "Awarding Agency",
+      "Start Date",
+      "Description"
+    ],
+    "timePeriod": {
+      "startDate": "2007-10-01",
+      "endDate": "2026-09-09"
+    },
+    "spendingLevel": "awards",
+    "subawards": false,
+    "page": 1,
+    "limit": 10,
+    "sort": "Award Amount",
+    "order": "desc"
+  },
+  "result": {
+    "spendingLevel": "awards",
+    "page": 1,
+    "limit": 10,
+    "hasNext": false,
+    "records": [],
+    "messages": [
+      "For searches, time period start and end dates are currently limited to an earliest date of 2007-10-01. For data going back to 2000-10-01, use one of the download or bulk_download API endpoints."
+    ]
+  },
+  "finding": "No matching prime contract award rows were returned for Ravonics LLC in the September 9, 2026 USAspending query. This result does not cover subawards, assistance, IDVs, or awards absent from that dataset."
+}

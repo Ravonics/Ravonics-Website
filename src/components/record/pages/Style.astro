@@ -1,0 +1,640 @@
+---
+import RecordIcon from '../RecordIcon.astro';
+
+const contrastPairs = [
+  ['Maroon on white', '#93242A', '#FFFFFF', '8.3:1', 'Primary actions and emphasis'],
+  ['White on maroon', '#FFFFFF', '#93242A', '8.3:1', 'Reversed action controls'],
+  ['Heading on white', '#181D24', '#FFFFFF', '16.9:1', 'Display type on light fields'],
+  ['Body on white', '#5D6371', '#FFFFFF', '6.0:1', 'Long-form public copy'],
+  ['Amber on near-black', '#D98F4E', '#101010', '7.2:1', 'Supporting accent on dark fields'],
+  ['Record red on white', '#9D3026', '#FFFFFF', '7.3:1', 'Record links and focus states'],
+  ['Record muted on white', '#66717D', '#FFFFFF', '5.0:1', 'Record captions and metadata']
+] as const;
+
+const lockups = [
+  {
+    title: 'Horizontal lockup',
+    path: '/images/logo/logo.svg',
+    file: 'SVG · primary signature · light fields'
+  },
+  {
+    title: 'Reversed lockup',
+    path: '/images/logo/logo-white.svg',
+    file: 'SVG · dark fields · footers and end cards'
+  },
+  {
+    title: 'Icon mark',
+    path: '/images/logo-icon.webp',
+    file: 'WebP · avatars and section markers · 455 × 292'
+  },
+  { title: 'Favicon 32', path: '/images/favicon-32.png', file: 'PNG · browser chrome · 32 × 32' },
+  { title: 'Favicon 16', path: '/images/favicon-16.png', file: 'PNG · browser chrome · 16 × 16' },
+  { title: 'Social share image', path: '/images/og-image.avif', file: 'AVIF · Open Graph link previews' }
+] as const;
+
+const pressAssets = [
+  [
+    '/images/press/billboard-mockup-1920x1080.png',
+    'Billboard concept',
+    '1920 × 1080',
+    'Layout mockup; not documentary photography.'
+  ],
+  [
+    '/images/press/ad-trade-fullpage-1700x2200.png',
+    'Trade full-page ad',
+    '1700 × 2200',
+    'Layout mockup; use published capability copy only.'
+  ],
+  [
+    '/images/press/ad-leaderboard-970x250.png',
+    'Leaderboard banner',
+    '970 × 250',
+    'Layout mockup for a short message and direct route.'
+  ],
+  ['/images/press/social-linkedin-1584x336.png', 'LinkedIn banner', '1584 × 336', 'Company banner asset.'],
+  ['/images/press/social-x-1500x500.png', 'X profile header', '1500 × 500', 'Profile header asset.'],
+  [
+    '/images/press/lifestyle-cap-rack-1920x1280.png',
+    'Lifestyle texture',
+    '1920 × 1280',
+    'AI-generated concept art; no real person or facility depicted.'
+  ]
+] as const;
+---
+
+<section class="record-style" id="record-style" aria-labelledby="record-style-title">
+  <header class="record-style__intro">
+    <div>
+      <p class="record-style__eyebrow"><span aria-hidden="true">12</span> Record / Style</p>
+      <h1 id="record-style-title">Ravonics visual system and public assets.</h1>
+      <p class="record-style__dek">
+        This reference records observable public-site values: the maroon and amber color system, Manrope
+        typography, logo files, Record Room shell colors, and available press assets. It also records the
+        public company description and wording boundaries required for accurate federal marketing.
+      </p>
+    </div>
+    <aside class="record-style__key" aria-labelledby="record-style-key-title">
+      <p class="record-style__label" id="record-style-key-title">Source status</p>
+      <p><strong>Observed:</strong> values and assets present in the public build.</p>
+      <p><strong>Concept:</strong> generated press art marked as a layout asset.</p>
+    </aside>
+  </header>
+
+  <section
+    class="record-style__section"
+    id="record-style-palette"
+    aria-labelledby="record-style-palette-title"
+  >
+    <div class="record-style__section-heading">
+      <p class="record-style__label"><RecordIcon name="palette" size={15} /> 01 / Color values</p>
+      <h2 id="record-style-palette-title">Public theme and Record Room shell.</h2>
+      <p>Hex values are the durable reference when display, print, or color vision changes the appearance.</p>
+    </div>
+    <div class="record-style__palette-grid">
+      <article>
+        <h3>Public site theme</h3><dl>
+          <div><dt>Primary</dt><dd><code>#93242A</code> · action fills and emphasis</dd></div>
+          <div><dt>Secondary</dt><dd><code>#D98F4E</code> · warm companion accent</dd></div>
+          <div><dt>Heading</dt><dd><code>#181D24</code> · display and heading ink</dd></div>
+          <div><dt>Body</dt><dd><code>#5D6371</code> · long-form copy</dd></div>
+          <div><dt>Dark field</dt><dd><code>#101010</code> · dark sections and footer</dd></div>
+          <div><dt>Light field</dt><dd><code>#F8F9FA</code> · light backgrounds</dd></div>
+        </dl>
+      </article>
+      <article>
+        <h3>Record Room shell</h3><dl>
+          <div><dt>Accent</dt><dd><code>#9D3026</code> · links and focus state</dd></div>
+          <div><dt>Ink</dt><dd><code>#17212B</code> · reading text</dd></div>
+          <div><dt>Muted</dt><dd><code>#66717D</code> · captions and metadata</dd></div>
+          <div><dt>Rule</dt><dd><code>#CBD1D8</code> · boundaries and tables</dd></div>
+          <div><dt>Canvas</dt><dd><code>#EEF1F4</code> · shell background</dd></div>
+          <div><dt>Paper</dt><dd><code>#FFFFFF</code> · cards and reading panels</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section
+    class="record-style__section"
+    id="record-style-workbench"
+    aria-labelledby="record-style-workbench-title"
+  >
+    <div class="record-style__section-heading">
+      <p class="record-style__label"><RecordIcon name="eye" size={15} /> 02 / Contrast reference</p>
+      <h2 id="record-style-workbench-title">Calculated text pairs in the published palette.</h2>
+      <p>
+        Ratios below use WCAG relative luminance for the listed sRGB foreground and background values. They
+        describe the pair only, not a full-page conformance result.
+      </p>
+    </div>
+    <div class="record-style__table-wrap">
+      <table class="record-style__table">
+        <caption>Published color pairs and calculated contrast</caption><thead
+          ><tr
+            ><th scope="col">Pair</th><th scope="col">Foreground</th><th scope="col">Background</th><th
+              scope="col">Ratio</th
+            ><th scope="col">Role</th></tr
+          ></thead
+        ><tbody>
+          {
+            contrastPairs.map((pair) => (
+              <tr>
+                <>
+                  <th scope="row">{pair[0]}</th>
+                  <td>
+                    <code>{pair[1]}</code>
+                  </td>
+                  <td>
+                    <code>{pair[2]}</code>
+                  </td>
+                  <td>{pair[3]}</td>
+                  <td>{pair[4]}</td>
+                </>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="record-style__source-line">
+      Source method: WCAG 2.2 contrast calculation for sRGB foreground/background pairs. Recheck text over
+      photography or gradients against the actual pixels.
+    </p>
+  </section>
+
+  <section class="record-style__section" id="record-style-type" aria-labelledby="record-style-type-title">
+    <div class="record-style__section-heading">
+      <p class="record-style__label"><RecordIcon name="document" size={15} /> 03 / Typography</p>
+      <h2 id="record-style-type-title">Manrope hierarchy used by the public site.</h2>
+      <p>The source stylesheet defines the following type levels and leading values.</p>
+    </div>
+    <div class="record-style__type-layout">
+      <div class="record-style__type-specimen">
+        <span class="display">Mission clarity</span><span class="section">Evidence in context</span><span
+          class="subsection">A useful next step</span
+        ><span class="body">Plain language supports a careful reading.</span>
+      </div>
+      <table class="record-style__table">
+        <caption>Public site type values</caption><thead
+          ><tr
+            ><th scope="col">Level</th><th scope="col">Size</th><th scope="col">Weight</th><th scope="col"
+              >Leading</th
+            ></tr
+          ></thead
+        ><tbody>
+          <tr><th scope="row">H1</th><td>64px</td><td>500</td><td>1.15</td></tr><tr
+            ><th scope="row">H2</th><td>56px</td><td>500</td><td>1.3</td></tr
+          ><tr><th scope="row">H3</th><td>28px</td><td>600</td><td>1.5</td></tr><tr
+            ><th scope="row">H4–H6</th><td>20 / 18 / 16px</td><td>600</td><td>1.6</td></tr
+          ><tr><th scope="row">Body</th><td>16px</td><td>500</td><td>1.9</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section
+    class="record-style__section"
+    id="record-style-lockups"
+    aria-labelledby="record-style-lockups-title"
+  >
+    <div class="record-style__section-heading">
+      <p class="record-style__label"><RecordIcon name="download" size={15} /> 04 / Logo files</p>
+      <h2 id="record-style-lockups-title">Current lockups and direct downloads.</h2>
+      <p>Use the file that matches the field and placement. Asset paths are local to the published site.</p>
+    </div>
+    <div class="record-style__asset-grid">
+      {
+        lockups.map((asset) => (
+          <a href={asset.path} download>
+            <>
+              <img src={asset.path} alt={`${asset.title} preview`} loading="lazy" />
+              <span>
+                <>
+                  <strong>{asset.title}</strong>
+                  <small>{asset.file}</small>
+                  <code>{asset.path}</code>
+                </>
+              </span>
+            </>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="record-style__section" id="record-style-voice" aria-labelledby="record-style-voice-title">
+    <div class="record-style__section-heading">
+      <p class="record-style__label"><RecordIcon name="briefcase" size={15} /> 05 / Public wording</p>
+      <h2 id="record-style-voice-title">Public company description.</h2>
+      <p>
+        This paragraph records the public company description and its identifiers. It describes Ravonics
+        capabilities and current facts without claiming past performance.
+      </p>
+    </div>
+    <blockquote>
+      Ravonics LLC is a West Virginia small business and SBA HUBZone Certified federal technology company
+      headquartered at 313 Walnut St, Ravenswood, WV 26164. Established in 2026, Ravonics connects secure
+      software delivery, AI, operations, intelligence, and applied research to federal mission needs through a
+      federal go-to-market and compliance bridge. Ravonics is SAM.gov registered (Active), UEI YCBDVKN1A9G7,
+      CAGE 20DS8. Primary NAICS: 541512 — Computer Systems Design Services.
+    </blockquote>
+    <div class="record-style__word-grid">
+      <article>
+        <h3>Permitted roadmap language</h3><p>
+          “Pursuing CMMC alignment.” “Building toward NIST 800-171 practices.” “Designed to align with
+          zero-trust guidance.” “Intend to pursue FCL sponsorship.”
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="record-style__section" id="record-style-media" aria-labelledby="record-style-media-title">
+    <div class="record-style__section-heading">
+      <p class="record-style__label"><RecordIcon name="screens" size={15} /> 06 / Press assets</p>
+      <h2 id="record-style-media-title">Available creative files and their limits.</h2>
+      <p>
+        The following files are available from the public build. Concept art is clearly labeled and does not
+        depict a Ravonics person, facility, or product.
+      </p>
+    </div>
+    <div class="record-style__press-grid">
+      {
+        pressAssets.map((asset) => (
+          <article>
+            <>
+              <img src={asset[0]} alt={`${asset[1]} concept asset`} loading="lazy" />
+              <h3>{asset[1]}</h3>
+              <p>{asset[3]}</p>
+              <a href={asset[0]} download>
+                <code>{asset[0]}</code> · {asset[2]}
+              </a>
+            </>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section
+    class="record-style__section"
+    id="record-style-presskit"
+    aria-labelledby="record-style-presskit-title"
+  >
+    <div class="record-style__section-heading">
+      <p class="record-style__label"><RecordIcon name="source" size={15} /> 07 / Contact routing</p>
+      <h2 id="record-style-presskit-title">Public email and RFP/RFI intake.</h2>
+      <p>These are the contact channels published in the Ravonics site record.</p>
+    </div>
+    <div class="record-style__contact-grid">
+      <article>
+        <h3>Public email</h3><p><a href="mailto:contact@ravonics.com">contact@ravonics.com</a></p><p>
+          General and media inquiries.
+        </p>
+      </article><article>
+        <h3>RFP / RFI intake</h3><p><a href="/booking.html">Open the booking route</a></p><p>
+          Published route for RFP and RFI submissions.
+        </p>
+      </article><article>
+        <h3>Source register</h3><p><a href="/record/verify/">Open the verification record</a></p><p>
+          Public identifiers and status sources.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <footer
+    class="record-style__sources"
+    id="record-style-sources"
+    aria-labelledby="record-style-sources-title"
+  >
+    <p class="record-style__label"><RecordIcon name="source" size={15} /> Source basis</p>
+    <h2 id="record-style-sources-title">Observable values and canonical company facts.</h2>
+    <p>
+      Visual values and asset paths are read from the published site build and its Record Room shell. Company
+      identifiers, status phrasing, capability boundaries, attribution rules, and roadmap language follow the
+      canonical Ravonics company record. WCAG ratio definitions follow the <a
+        href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+        target="_blank"
+        rel="noopener">W3C contrast explanation</a
+      >.
+    </p>
+  </footer>
+</section>
+
+<style>
+  .record-style {
+    --ink: #17212b;
+    --muted: #66717d;
+    --line: #cbd1d8;
+    --paper: #fff;
+    --canvas: #eef1f4;
+    --accent: #9d3026;
+    --wash: #f7ecea;
+    color: var(--ink);
+    font:
+      14px/1.55 system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+  }
+  .record-style * {
+    box-sizing: border-box;
+  }
+  .record-style h1,
+  .record-style h2,
+  .record-style h3,
+  .record-style p,
+  .record-style dl,
+  .record-style ul,
+  .record-style figure {
+    margin-top: 0;
+  }
+  .record-style a {
+    color: var(--accent);
+    text-underline-offset: 0.16em;
+  }
+  .record-style a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .record-style__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
+    gap: clamp(18px, 4vw, 40px);
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .record-style__eyebrow,
+  .record-style__label {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+  .record-style__eyebrow span {
+    color: var(--accent);
+  }
+  .record-style h1 {
+    max-width: 23ch;
+    margin-bottom: 12px;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .record-style h2 {
+    margin-bottom: 9px;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+  .record-style h3 {
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+    line-height: 1.2;
+  }
+  .record-style__dek,
+  .record-style__section-heading > p:last-child {
+    max-width: 76ch;
+    color: var(--muted);
+  }
+  .record-style__key {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    background: var(--canvas);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .record-style__key p:last-child {
+    margin-bottom: 0;
+  }
+  .record-style :global(.record-scene) {
+    margin: 22px 0;
+  }
+  .record-style__section {
+    margin-top: 42px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+  }
+  .record-style__section-heading {
+    margin-bottom: 18px;
+  }
+  .record-style__palette-grid,
+  .record-style__type-layout,
+  .record-style__word-grid,
+  .record-style__contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .record-style__palette-grid article,
+  .record-style__word-grid article,
+  .record-style__contact-grid article {
+    padding: 16px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .record-style__palette-grid dl {
+    margin-bottom: 0;
+  }
+  .record-style__palette-grid dl div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+  .record-style__palette-grid dt {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 750;
+  }
+  .record-style__palette-grid dd {
+    margin: 0;
+    font-size: 13px;
+  }
+  .record-style__table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+  }
+  .record-style__table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .record-style__table caption {
+    padding: 11px 13px;
+    background: var(--canvas);
+    color: var(--muted);
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .record-style__table th,
+  .record-style__table td {
+    padding: 10px 12px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .record-style__table thead th {
+    background: var(--canvas);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .record-style__table tbody th {
+    color: var(--accent);
+  }
+  .record-style__source-line,
+  .record-style__sources p {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .record-style__type-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .record-style__type-specimen {
+    display: grid;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    background: var(--canvas);
+  }
+  .record-style__type-specimen span {
+    display: block;
+  }
+  .record-style__type-specimen .display {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .record-style__type-specimen .section {
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    line-height: 1.1;
+  }
+  .record-style__type-specimen .subsection {
+    font-size: 1.45rem;
+    font-weight: 600;
+  }
+  .record-style__type-specimen .body {
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+  .record-style__asset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .record-style__asset-grid a {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    text-decoration: none;
+  }
+  .record-style__asset-grid img {
+    width: 62px;
+    height: 50px;
+    object-fit: contain;
+    flex: none;
+  }
+  .record-style__asset-grid strong,
+  .record-style__asset-grid small,
+  .record-style__asset-grid code {
+    display: block;
+  }
+  .record-style__asset-grid small {
+    margin: 3px 0 5px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .record-style__asset-grid code {
+    overflow-wrap: anywhere;
+    font-size: 10px;
+  }
+  .record-style blockquote {
+    margin: 0 0 14px;
+    padding: 18px;
+    border-left: 3px solid var(--accent);
+    background: var(--wash);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .record-style__word-grid h3,
+  .record-style__contact-grid h3 {
+    color: var(--accent);
+  }
+  .record-style__word-grid p,
+  .record-style__contact-grid p {
+    margin-bottom: 0;
+    color: var(--muted);
+  }
+  .record-style__press-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .record-style__press-grid article {
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .record-style__press-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background: var(--canvas);
+  }
+  .record-style__press-grid h3,
+  .record-style__press-grid p,
+  .record-style__press-grid a {
+    display: block;
+    margin: 12px 12px 0;
+  }
+  .record-style__press-grid p {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .record-style__press-grid a {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+  }
+  .record-style__sources {
+    margin-top: 42px;
+    padding: 18px;
+    border-left: 3px solid var(--accent);
+    background: var(--canvas);
+  }
+  .record-style__sources p:last-child {
+    margin-bottom: 0;
+  }
+  @media (max-width: 800px) {
+    .record-style__intro,
+    .record-style__type-layout,
+    .record-style__palette-grid,
+    .record-style__word-grid,
+    .record-style__contact-grid {
+      grid-template-columns: 1fr;
+    }
+    .record-style__asset-grid,
+    .record-style__press-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 500px) {
+    .record-style__asset-grid,
+    .record-style__press-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,491 @@
+---
+import { collectLiveRoutes } from '../../../../scripts/site-routes.mjs';
+
+const channels = [
+  {
+    route: '/',
+    readers: 'General and executive readers',
+    content: 'Mission, company identity, capabilities, and primary calls to action.'
+  },
+  {
+    route: '/capabilities/ai.html',
+    readers: 'Technical evaluators and program teams',
+    content: 'AI platform, explainability, real-time decision-system, and secure data-processing claims.'
+  },
+  {
+    route: '/company/doing-business.html',
+    readers: 'Contracting officers and prime contractors',
+    content: 'UEI, CAGE, SAM status, NAICS, HUBZone status, acquisition context, and contact information.'
+  },
+  {
+    route: '/insights/blog.html',
+    readers: 'Technical readers and researchers',
+    content: 'Public technical articles and subject-matter context.'
+  },
+  {
+    route: '/booking.html',
+    readers: 'Potential buyers and partners',
+    content: 'RFP/RFI intake and structured first contact.'
+  },
+  {
+    route: '/record/',
+    readers: 'Capture managers, contracting officers, growth officers, and executives',
+    content: 'Static company facts, leadership, source boundaries, documents, and report appendices.'
+  }
+] as const;
+
+const metadataRoutes = new Set(['/', '/capabilities/ai.html', '/company/doing-business.html']);
+const metadataRecords = collectLiveRoutes()
+  .filter((record) => metadataRoutes.has(record.route))
+  .map(({ source, route, title, description, canonical }) => ({
+    source,
+    route,
+    title,
+    description,
+    canonical
+  }));
+---
+
+<section class="record-marketing" id="record-marketing" aria-labelledby="record-marketing-title">
+  <header class="record-marketing__intro">
+    <div>
+      <p class="record-marketing__eyebrow"><span aria-hidden="true">06</span> Record / Marketing</p>
+      <h1 id="record-marketing-title">Ravonics LLC: capability and market profile.</h1>
+      <p class="record-marketing__dek">
+        Ravonics is a West Virginia for-profit LLC with a federal go-to-market and compliance bridge model.
+        This report records the company’s public position, the intended readers for each owned route, and the
+        exact metadata currently published on three representative pages.
+      </p>
+    </div>
+    <aside class="record-marketing__signal-card" aria-labelledby="record-marketing-signal-title">
+      <p class="record-marketing__label">Company record</p>
+      <h2 id="record-marketing-signal-title">Identity and status</h2>
+      <dl>
+        <div><dt>Legal name</dt><dd>Ravonics LLC</dd></div>
+        <div><dt>Status</dt><dd>SAM.gov registered (Active)</dd></div>
+        <div><dt>UEI / CAGE</dt><dd>YCBDVKN1A9G7 / 20DS8</dd></div>
+        <div><dt>HQ</dt><dd>313 Walnut St, Ravenswood, WV 26164</dd></div>
+        <div><dt>Primary NAICS</dt><dd>541512</dd></div>
+        <div><dt>Classification</dt><dd>Small business · SBA HUBZone Certified</dd></div>
+        <div>
+          <dt>SBA profile check</dt>
+          <dd>9 September 2026; profile last updated 1 September 2026</dd>
+        </div>
+      </dl>
+    </aside>
+  </header>
+
+  <section
+    class="record-marketing__section record-marketing__position"
+    id="record-marketing-company"
+    aria-labelledby="record-marketing-company-title"
+  >
+    <div class="record-marketing__section-heading">
+      <p class="record-marketing__label">01 / Market position</p>
+      <h2 id="record-marketing-company-title">
+        Ravonics connects federal acquisition to technical delivery.
+      </h2>
+      <p>
+        Ravonics describes its role as a federal go-to-market, integration, and compliance bridge around
+        affiliated commercial technology and the INSTAR Lab research partner. Its public capability areas
+        cover secure software delivery, operations, AI-assisted and agentic delivery, capture automation,
+        inference optimization, situational awareness, intelligence, zero-trust infrastructure, and applied
+        research. Affiliated entities retain their own core intellectual property.
+      </p>
+    </div>
+
+    <div class="record-marketing__position-body">
+      <div class="record-marketing__position-copy">
+        <p>
+          The company was formed as a domestic, for-profit West Virginia LLC with a formation filing effective
+          13 January 2026. The West Virginia Secretary of State organization record identifies organization
+          613119 and the Ravenswood principal office.
+        </p>
+        <p>
+          Ravonics’ public acquisition record lists UEI <strong>YCBDVKN1A9G7</strong>, CAGE <strong
+            >20DS8</strong
+          >, Congressional District <strong>WV-01</strong>, primary NAICS <strong>541512</strong>, and
+          small-business status. The current SBA profile checked on <strong>9 September 2026</strong> shows HUBZone
+          certification; contracting officers should verify current certification in the SBA Small Business Search
+          before an award or price preference. The company-published acquisition page includes NAICS
+          <strong>541715</strong> in its nine-code list, while the current SBA profile displays eight codes and
+          omits 541715.
+        </p>
+        <p>
+          Ravonics states that it has no corporate past performance, financial statements, customer awards,
+          customer names, or company outcome metrics in this public record. Sean Hackney’s prior-role career
+          history and affiliate capability descriptions remain separate evidence categories.
+        </p>
+      </div>
+
+      <dl class="record-marketing__position-facts">
+        <div>
+          <dt>Formation record</dt>
+          <dd>
+            Effective 13 January 2026 · West Virginia Secretary of State organization 613119 · Jackson County
+          </dd>
+        </div>
+        <div>
+          <dt>Federal status</dt>
+          <dd>
+            SAM.gov registered (Active) · SBA HUBZone profile checked 9 September 2026 · small business under
+            primary NAICS 541512
+          </dd>
+        </div>
+        <div>
+          <dt>Evidence boundary</dt>
+          <dd>
+            Capability positioning and partner descriptions do not establish Ravonics corporate delivery,
+            pricing, responsibility, or past performance.
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <p class="record-marketing__source-note">
+      Sources: <a
+        href="https://apps.sos.wv.gov/business/corporations/organization.aspx?org=613119"
+        target="_blank"
+        rel="noopener"
+        >West Virginia Secretary of State organization record<span class="visually-hidden">
+          (opens in a new tab)</span
+        ></a
+      >, <a
+        href="https://search.certifications.sba.gov/profile/YCBDVKN1A9G7/20DS8"
+        target="_blank"
+        rel="noopener">SBA profile<span class="visually-hidden"> (opens in a new tab)</span></a
+      >, and Ravonics’ <a href="/company/doing-business.html">acquisition page</a>. Reviewed 9 September 2026.
+    </p>
+  </section>
+
+  <section
+    class="record-marketing__section"
+    id="record-marketing-channels"
+    aria-labelledby="record-marketing-channels-title"
+  >
+    <div class="record-marketing__section-heading">
+      <p class="record-marketing__label">02 / Public channels</p>
+      <h2 id="record-marketing-channels-title">Each owned route has a defined information job.</h2>
+      <p>
+        This inventory lists the content currently published at each route and the intended readers for whom
+        that content is useful; it records content and intended readership only.
+      </p>
+    </div>
+    <div class="record-marketing__table-wrap">
+      <table class="record-marketing__table">
+        <caption>Published route, intended readers, and information provided</caption>
+        <thead>
+          <tr
+            ><th scope="col">Route</th><th scope="col">Intended readers</th><th scope="col"
+              >Published information</th
+            ></tr
+          >
+        </thead>
+        <tbody>
+          {
+            channels.map((channel) => (
+              <tr>
+                <th scope="row">
+                  <a href={channel.route}>{channel.route}</a>
+                </th>
+                <td>{channel.readers}</td>
+                <td>{channel.content}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section
+    class="record-marketing__section record-marketing__metadata"
+    id="record-marketing-metadata"
+    aria-labelledby="record-marketing-metadata-title"
+  >
+    <div class="record-marketing__section-heading">
+      <p class="record-marketing__label">03 / Actual route metadata</p>
+      <h2 id="record-marketing-metadata-title">Current title, description, and canonical values.</h2>
+      <p>
+        These strings are copied from the current source HTML for the three routes shown below. The values
+        were measured through <code>collectLiveRoutes()</code> in <code>scripts/site-routes.mjs</code> on 9 September
+        2026; they record what the site publishes rather than suggested SEO copy.
+      </p>
+    </div>
+    <div class="record-marketing__table-wrap">
+      <table class="record-marketing__table record-marketing__metadata-table">
+        <caption>Source HTML metadata inventory</caption>
+        <thead>
+          <tr>
+            <th scope="col">Route</th><th scope="col">Source</th><th scope="col">Title</th><th scope="col"
+              >Description</th
+            ><th scope="col">Canonical</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            metadataRecords.map((record) => (
+              <tr>
+                <th scope="row">
+                  <a href={record.route}>{record.route}</a>
+                </th>
+                <td>
+                  <code>{record.source}</code>
+                </td>
+                <td>{record.title}</td>
+                <td>{record.description}</td>
+                <td>
+                  <code>{record.canonical}</code>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="record-marketing__source-note">
+      <strong>NAICS source distinction:</strong> the current SBA profile checked 9 September 2026 displays eight
+      codes and does not display <strong>541715</strong>. The company-published <code
+        >doing-business.html</code
+      >
+      description contains 541715 in its nine-code list. Those statements are retained with their source context;
+      541715 is not presented here as a current SBA-profile code.
+    </p>
+  </section>
+
+  <footer class="record-marketing__footer-note">
+    <p>
+      <strong>Public contact:</strong>
+      <a href="mailto:contact@ravonics.com">contact@ravonics.com</a> · <a href="/booking.html"
+        >RFP / RFI intake</a
+      >
+    </p>
+  </footer>
+</section>
+
+<style>
+  .record-marketing {
+    --ink: #202428;
+    --muted: #5f6970;
+    --paper: #fff;
+    --wash: #f1f3f4;
+    --line: #d6dbde;
+    --red: #9d3026;
+    --red-wash: #f7ecea;
+    color: var(--ink);
+    font:
+      14px/1.55 system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+  }
+  .record-marketing * {
+    box-sizing: border-box;
+  }
+  .record-marketing h1,
+  .record-marketing h2,
+  .record-marketing h3,
+  .record-marketing p,
+  .record-marketing dl {
+    margin-top: 0;
+  }
+  .record-marketing a {
+    color: var(--red);
+    text-underline-offset: 0.16em;
+  }
+  .record-marketing a:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+  .record-marketing code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+    font-size: 0.92em;
+  }
+  .record-marketing__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+    gap: clamp(18px, 4vw, 40px);
+    align-items: start;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .record-marketing__eyebrow,
+  .record-marketing__label {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+  .record-marketing__eyebrow span {
+    color: var(--red);
+  }
+  .record-marketing h1 {
+    max-width: 22ch;
+    margin-bottom: 12px;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .record-marketing h2 {
+    margin-bottom: 9px;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+  .record-marketing__dek,
+  .record-marketing__section-heading > p:last-child {
+    max-width: 76ch;
+    color: var(--muted);
+  }
+  .record-marketing__signal-card {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--red);
+    background: var(--wash);
+  }
+  .record-marketing__signal-card h2 {
+    font-size: 1.15rem;
+  }
+  .record-marketing__signal-card dl {
+    margin-bottom: 0;
+  }
+  .record-marketing__signal-card dl div {
+    display: grid;
+    grid-template-columns: 7.4rem 1fr;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+  }
+  .record-marketing__signal-card dt {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .record-marketing__signal-card dd {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .record-marketing__section {
+    margin-top: 42px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+  }
+  .record-marketing__section-heading {
+    margin-bottom: 18px;
+  }
+  .record-marketing__position-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .record-marketing__position-copy p:last-child {
+    margin-bottom: 0;
+  }
+  .record-marketing__position-facts {
+    margin-bottom: 0;
+    border: 1px solid var(--line);
+  }
+  .record-marketing__position-facts div {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .record-marketing__position-facts div:first-child {
+    border-top: 0;
+  }
+  .record-marketing__position-facts dt {
+    margin-bottom: 3px;
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .record-marketing__position-facts dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .record-marketing__source-note {
+    margin: 18px 0 0;
+    padding: 12px 14px;
+    border-left: 3px solid var(--red);
+    background: var(--red-wash);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .record-marketing__table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+  }
+  .record-marketing__table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .record-marketing__table caption {
+    padding: 11px 13px;
+    background: var(--wash);
+    color: var(--muted);
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .record-marketing__table th,
+  .record-marketing__table td {
+    padding: 11px 12px;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+    text-align: left;
+  }
+  .record-marketing__table thead th {
+    background: var(--wash);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .record-marketing__table tbody th {
+    width: 18%;
+    color: var(--red);
+  }
+  .record-marketing__metadata-table {
+    min-width: 1060px;
+  }
+  .record-marketing__metadata-table tbody th {
+    white-space: nowrap;
+  }
+  .record-marketing__metadata-table td:nth-child(3) {
+    min-width: 250px;
+  }
+  .record-marketing__metadata-table td:nth-child(4) {
+    min-width: 410px;
+  }
+  .record-marketing__footer-note {
+    margin-top: 42px;
+    padding: 16px;
+    border-left: 3px solid var(--red);
+    background: var(--red-wash);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .record-marketing__footer-note p {
+    margin-bottom: 0;
+  }
+  @media (max-width: 760px) {
+    .record-marketing__intro,
+    .record-marketing__position-body {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 460px) {
+    .record-marketing__signal-card dl div {
+      grid-template-columns: 6.3rem 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,362 @@
+---
+import RecordIcon from '../RecordIcon.astro';
+
+const reviewed = 'September 9, 2026';
+
+const evidenceRows = [
+  {
+    kind: 'Corporate identity',
+    status: 'Government record',
+    source: 'West Virginia Secretary of State',
+    finding:
+      'Organization 613119 is Ravonics LLC, a domestic for-profit LLC. Filing/effective date: January 13, 2026. Charter county: Jackson. Principal office: 313 Walnut St, Ravenswood, WV 26164.',
+    href: 'https://apps.sos.wv.gov/business/corporations/organization.aspx?org=613119'
+  },
+  {
+    kind: 'Federal entity identity',
+    status: 'SBA profile checked Sep 9, 2026',
+    source: 'SBA profile / SAM status field',
+    finding:
+      'Legal name Ravonics LLC; UEI YCBDVKN1A9G7; CAGE 20DS8. The SBA profile checked September 9, 2026 showed SAM registration Active; the public wording used here is “SAM.gov registered (Active).”',
+    href: 'https://search.certifications.sba.gov/profile/YCBDVKN1A9G7/20DS8?page=1'
+  },
+  {
+    kind: 'Small-business program',
+    status: 'SBA profile checked Sep 9, 2026',
+    source: 'SBA HUBZone profile',
+    finding:
+      'The profile was last updated September 1, 2026 and showed SAM registration Active plus a current HUBZone certification with entrance date June 22, 2026. Public wording: “SBA HUBZone Certified.”',
+    href: 'https://search.certifications.sba.gov/profile/YCBDVKN1A9G7/20DS8?page=1'
+  },
+  {
+    kind: 'Classification',
+    status: 'SBA profile discrepancy retained',
+    source: 'SBA profile and company materials',
+    finding:
+      'The SBA profile checked September 9, 2026 displayed eight NAICS: 541512 (primary), 518210, 541330, 541511, 541513, 541519, 541690, and 611420. Ravonics materials also list 541715, which was not displayed in that profile check. PSC: AC11, AC12, DA10, DG10, DJ10, DK10, R408, R425.',
+    href: 'https://search.certifications.sba.gov/profile/YCBDVKN1A9G7/20DS8?page=1'
+  },
+  {
+    kind: 'Corporate past performance',
+    status: 'No corporate past performance (company-confirmed)',
+    source: 'Ravonics Relevant Experience Statement',
+    finding:
+      'Ravonics confirms it has no corporate past performance. Sean Hackney’s prior-role career record and affiliated partner-product maturity are explicitly attributed to those sources, not to Ravonics contract history.',
+    href: '/Ravonics-Relevant-Experience.pdf'
+  },
+  {
+    kind: 'Financial record',
+    status: 'Not published',
+    source: 'Public company record',
+    finding:
+      'No Ravonics revenue, rates, headcount, balance-sheet values, contract ceilings, or other financial figures are published in this Record Room. No zero values are inferred.',
+    href: '/record/files/'
+  },
+  {
+    kind: 'Security and compliance',
+    status: 'Roadmap language',
+    source: 'Security & Compliance Roadmap',
+    finding:
+      'Ravonics is pursuing CMMC alignment, building toward NIST 800-171 practices, and intends to pursue Facility Clearance sponsorship. These are plans; no CMMC, NIST, FedRAMP, ITAR, or AS9100 certification is asserted.',
+    href: '/company/certifications.html'
+  },
+  {
+    kind: 'Founder credential',
+    status: 'Individual attribution',
+    source: 'About and leadership records',
+    finding:
+      'Sean Hackney is the founder and executive principal / chief AI officer. The published profile states an active U.S. Public Trust and Microsoft Azure Solutions Architect Expert and AWS Solutions Architect – Professional certifications; they are individual credentials.',
+    href: '/company/team.html'
+  }
+] as const;
+---
+
+<section class="verify-report" aria-labelledby="verify-title">
+  <header class="verify-report__hero">
+    <div>
+      <p class="verify-report__eyebrow"><RecordIcon name="verify" size={15} /> 04 · Record / Verify</p>
+      <h1 id="verify-title">A dated verification register for Ravonics</h1>
+      <p class="verify-report__dek">
+        The register states the result beside its source and attribution. It distinguishes government records,
+        canonical company statements, declared capability, roadmap intent, and information that the new
+        Ravonics does not publish.
+      </p>
+    </div>
+    <div class="verify-report__stamp">
+      <RecordIcon name="calendar" size={15} /><span
+        ><strong>Reviewed {reviewed}</strong><small>Static report release</small></span
+      >
+    </div>
+  </header>
+
+  <section class="verify-report__section" id="verify-worksheet" aria-labelledby="verify-worksheet-title">
+    <p class="verify-report__label"><RecordIcon name="calendar" size={14} /> Source dates</p>
+    <h2 id="verify-worksheet-title">Dated records in this release</h2>
+    <div class="verify-report__receipt-grid">
+      <div>
+        <strong>WV Secretary of State</strong><span
+          >Organization 613119 checked September 9, 2026; filing/effective date January 13, 2026.</span
+        >
+      </div>
+      <div>
+        <strong>SBA profile</strong><span
+          >Checked September 9, 2026; profile last updated September 1, 2026; HUBZone entrance June 22, 2026.</span
+        >
+      </div>
+      <div>
+        <strong>Ravonics public record</strong><span
+          >Company facts and status wording reviewed for the September 9, 2026 static release.</span
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="verify-report__section" aria-labelledby="matrix-title">
+    <p class="verify-report__label"><RecordIcon name="layers" size={14} /> Evidence register</p>
+    <h2 id="matrix-title">Current public findings and their exact boundaries</h2>
+    <div class="verify-report__table-wrap">
+      <table class="verify-report__table">
+        <thead
+          ><tr
+            ><th scope="col">Record area</th><th scope="col">Status class</th><th scope="col">Source</th><th
+              scope="col">Finding</th
+            ></tr
+          ></thead
+        >
+        <tbody>
+          {
+            evidenceRows.map((row) => (
+              <tr>
+                <>
+                  <th scope="row">{row.kind}</th>
+                  <td>
+                    <span class="verify-report__status">{row.status}</span>
+                  </td>
+                  <td>
+                    <a
+                      href={row.href}
+                      target={row.href.startsWith('http') ? '_blank' : undefined}
+                      rel={row.href.startsWith('http') ? 'noopener' : undefined}
+                    >
+                      {row.source} {row.href.startsWith('http') ? '↗' : ''}
+                    </a>
+                  </td>
+                  <td>{row.finding}</td>
+                </>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="verify-report__section verify-report__section--border" aria-labelledby="correction-title">
+    <p class="verify-report__label"><RecordIcon name="info" size={14} /> Discrepancy policy</p>
+    <h2 id="correction-title">Conflicting source results remain visible and attributable</h2>
+    <p>
+      The state filing establishes corporate identity and office details; it does not establish SAM
+      registration or HUBZone status. The SBA profile checked September 9, 2026 showed SAM registration Active
+      and HUBZone certification. The classification record carries one concrete discrepancy: NAICS 541715
+      appears in Ravonics materials but was absent from the SBA profile checked that day. No source is
+      silently promoted to resolve that discrepancy.
+    </p>
+    <div class="verify-report__boundary-grid">
+      <div>
+        <strong>Government record</strong><span
+          >Legal identity, filing, effective date, and principal office from West Virginia SOS organization
+          613119.</span
+        >
+      </div>
+      <div>
+        <strong>Agency program record</strong><span
+          >SAM.gov and SBA records control registration and certification status at the time of a procurement
+          decision.</span
+        >
+      </div>
+      <div>
+        <strong>Company material</strong><span
+          >Capability, roadmap, experience attribution, and document statements are declarations with the
+          limits printed here.</span
+        >
+      </div>
+    </div>
+  </section>
+</section>
+
+<style>
+  .verify-report {
+    --vr-ink: #18232f;
+    --vr-muted: #556372;
+    --vr-line: #c9d2da;
+    --vr-soft: #f4f7f9;
+    --vr-blue: #205a75;
+    color: var(--vr-ink);
+    font:
+      15px/1.58 system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    padding: clamp(12px, 2vw, 28px) 0 56px;
+  }
+  .verify-report * {
+    box-sizing: border-box;
+  }
+  .verify-report h1,
+  .verify-report h2,
+  .verify-report h3,
+  .verify-report p {
+    margin-top: 0;
+  }
+  .verify-report h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.07;
+    letter-spacing: -0.04em;
+    max-width: 16ch;
+    margin-bottom: 16px;
+  }
+  .verify-report h2 {
+    font-size: clamp(21px, 2.5vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+  .verify-report h3 {
+    font-size: 17px;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .verify-report a {
+    color: var(--vr-blue);
+    text-underline-offset: 3px;
+  }
+  .verify-report__hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(210px, 0.75fr);
+    gap: 26px;
+    align-items: end;
+    padding: 4px 0 24px;
+    border-bottom: 1px solid var(--vr-line);
+  }
+  .verify-report__eyebrow,
+  .verify-report__label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--vr-blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .verify-report__dek {
+    max-width: 70ch;
+    font-size: 17px;
+    color: var(--vr-muted);
+    margin-bottom: 0;
+  }
+  .verify-report__stamp {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 15px;
+    border: 1px solid var(--vr-line);
+    background: var(--vr-soft);
+    color: var(--vr-blue);
+  }
+  .verify-report__stamp span {
+    display: grid;
+    gap: 4px;
+  }
+  .verify-report__stamp small {
+    color: var(--vr-muted);
+    font-size: 12px;
+  }
+  .verify-report__section {
+    margin-top: 42px;
+  }
+  .verify-report__section--border {
+    padding-top: 28px;
+    border-top: 1px solid var(--vr-line);
+  }
+  .verify-report__receipt-grid,
+  .verify-report__boundary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--vr-line);
+    border: 1px solid var(--vr-line);
+  }
+  .verify-report__receipt-grid div,
+  .verify-report__boundary-grid div {
+    display: grid;
+    gap: 5px;
+    padding: 14px;
+    background: #fff;
+  }
+  .verify-report__receipt-grid strong,
+  .verify-report__boundary-grid strong {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .verify-report__receipt-grid span,
+  .verify-report__boundary-grid span {
+    color: var(--vr-muted);
+  }
+  .verify-report__table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--vr-line);
+  }
+  .verify-report__table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: collapse;
+    background: #fff;
+  }
+  .verify-report__table th,
+  .verify-report__table td {
+    padding: 12px 13px;
+    border-top: 1px solid var(--vr-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .verify-report__table thead th {
+    border-top: 0;
+    background: var(--vr-soft);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .verify-report__table tbody th {
+    width: 16%;
+    font-size: 14px;
+  }
+  .verify-report__table td:nth-child(2) {
+    width: 16%;
+  }
+  .verify-report__table td:nth-child(3) {
+    width: 19%;
+  }
+  .verify-report__status {
+    display: inline-block;
+    color: var(--vr-blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .verify-report__boundary-grid {
+    margin-top: 18px;
+  }
+  @media (max-width: 760px) {
+    .verify-report__hero {
+      grid-template-columns: 1fr;
+    }
+    .verify-report__receipt-grid,
+    .verify-report__boundary-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

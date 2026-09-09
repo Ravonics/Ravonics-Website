@@ -1,0 +1,455 @@
+---
+import snapshotData from '../../data/record-awards.json';
+import { RAVONICS_UEI, validateSavedAwardSnapshot, type AwardRecord } from '../../lib/record-awards';
+
+const snapshot = validateSavedAwardSnapshot(snapshotData);
+const snapshotDate = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC'
+}).format(new Date(snapshot.generatedAt));
+
+function amount(value: number | null) {
+  return value === null
+    ? 'Not returned'
+    : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(
+        value
+      );
+}
+
+function recordCell(value: string | number | null) {
+  return value === null || value === '' ? 'Not returned' : String(value);
+}
+---
+
+<section
+  class="record-awards"
+  id="record-award-register"
+  data-record-award-lookup
+  aria-labelledby="record-award-title"
+>
+  <header class="record-awards__header">
+    <div>
+      <p class="record-awards__eyebrow">USAspending.gov · prime awards</p>
+      <h2 id="record-award-title">Ravonics LLC award register</h2>
+      <p class="record-awards__lede">
+        Prime federal contracts reported for exact recipient UEI <strong>{RAVONICS_UEI}</strong>. A dated
+        snapshot anchors the record; Refresh obtains one current USAspending page.
+      </p>
+    </div>
+    <dl class="record-awards__scope">
+      <div><dt>Snapshot</dt><dd>{snapshotDate}</dd></div>
+      <div><dt>Scope</dt><dd>Prime award types A–D</dd></div>
+      <div><dt>Page</dt><dd>1 · up to 10 rows</dd></div>
+    </dl>
+  </header>
+
+  <p class="record-awards__code-legend">
+    <strong>Contract type codes:</strong> A — BPA Call · B — Purchase Order · C — Delivery Order · D — Definitive
+    Contract
+  </p>
+
+  <div class="record-awards__saved" data-award-saved-result>
+    <div class="record-awards__saved-heading">
+      <div>
+        <p class="record-awards__label">Saved finding</p>
+        <h3>Snapshot result for the exact recipient UEI</h3>
+      </div>
+      <span class="record-awards__badge">Dated source</span>
+    </div>
+    <p class="record-awards__finding" data-award-snapshot-finding>{snapshot.finding}</p>
+    {
+      snapshot.result.records.length > 0 ? (
+        <div class="record-awards__table-wrap">
+          <table class="record-awards__table">
+            <caption>Saved exact-UEI-matched prime award rows</caption>
+            <thead>
+              <tr>
+                <>
+                  <th scope="col">Award ID</th>
+                  <th scope="col">Agency</th>
+                  <th scope="col">Start date</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Description</th>
+                </>
+              </tr>
+            </thead>
+            <tbody>
+              {snapshot.result.records.map((record: AwardRecord) => (
+                <tr>
+                  <th scope="row">{recordCell(record.awardId)}</th>
+                  <td>{recordCell(record.awardingAgency)}</td>
+                  <td>{recordCell(record.startDate)}</td>
+                  <td>{amount(record.awardAmount)}</td>
+                  <td>{recordCell(record.description)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p class="record-awards__empty" data-award-saved-empty>
+          Saved table: no rows returned.
+        </p>
+      )
+    }
+    <p class="record-awards__source">
+      Query scope: {snapshot.query.timePeriod.startDate} through {snapshot.query.timePeriod.endDate}; award
+      types A, B, C, and D; subawards excluded; assistance and IDV award types excluded; first page limited to
+      {snapshot.query.limit} rows. <a
+        href="https://github.com/fedspendingtransparency/usaspending-api/blob/master/usaspending_api/api_contracts/contracts/v2/search/spending_by_award.md"
+        target="_blank"
+        rel="noopener"
+        >USAspending search documentation<span class="visually-hidden"> (opens in a new tab)</span></a
+      >
+    </p>
+  </div>
+
+  <div class="record-awards__live" data-award-live-panel>
+    <div class="record-awards__live-heading">
+      <div>
+        <p class="record-awards__label">Optional live connector</p>
+        <h3>Check the same bounded search now</h3>
+      </div>
+      <button type="button" class="record-awards__refresh" data-award-refresh>Refresh USAspending</button>
+    </div>
+    <p class="record-awards__status" data-award-live-status role="status" aria-live="polite">
+      No live request has been made. The saved finding above remains the report of record.
+    </p>
+    <div class="record-awards__live-results" data-award-live-results hidden></div>
+    <p class="record-awards__limit">
+      Live lookup covers one page of up to 10 rows. If USAspending reports additional pages, this report
+      labels the result incomplete.
+    </p>
+  </div>
+
+  <noscript>
+    <style>
+      [data-award-live-panel] {
+        display: none !important;
+      }
+    </style>
+    <p class="record-awards__noscript">
+      JavaScript is disabled. The dated snapshot and its scope remain available above; no live request is
+      attempted.
+    </p>
+  </noscript>
+</section>
+
+<script>
+  import { fetchAwardRecords, type AwardLookupResult } from '../../lib/record-awards';
+
+  const root = document.querySelector<HTMLElement>('[data-record-award-lookup]');
+  const refresh = root?.querySelector<HTMLButtonElement>('[data-award-refresh]');
+  const status = root?.querySelector<HTMLElement>('[data-award-live-status]');
+  const liveResults = root?.querySelector<HTMLElement>('[data-award-live-results]');
+
+  function text(value: string | number | null | undefined) {
+    return value === null || value === undefined || value === '' ? 'Not returned' : String(value);
+  }
+
+  function amount(value: number | null) {
+    return value === null
+      ? 'Not returned'
+      : new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: 'USD',
+          maximumFractionDigits: 0
+        }).format(value);
+  }
+
+  function setStatus(message: string) {
+    if (status) status.textContent = message;
+  }
+
+  function appendTextCell(
+    row: HTMLTableRowElement,
+    value: string | number | null | undefined,
+    header = false
+  ) {
+    const cell = document.createElement(header ? 'th' : 'td');
+    if (header) cell.scope = 'row';
+    cell.textContent = text(value);
+    row.append(cell);
+  }
+
+  function renderLiveRows(result: AwardLookupResult) {
+    if (!liveResults) return;
+    liveResults.replaceChildren();
+    if (result.records.length === 0) {
+      liveResults.hidden = true;
+      return;
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'record-awards__table-wrap';
+    const table = document.createElement('table');
+    table.className = 'record-awards__table';
+    const caption = document.createElement('caption');
+    caption.textContent = 'Live exact-UEI-matched prime award rows';
+    table.append(caption);
+    const head = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+    for (const label of ['Award ID', 'Agency', 'Start date', 'Amount', 'Description']) {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = label;
+      headerRow.append(cell);
+    }
+    head.append(headerRow);
+    table.append(head);
+    const body = document.createElement('tbody');
+    for (const record of result.records) {
+      const row = document.createElement('tr');
+      appendTextCell(row, record.awardId, true);
+      appendTextCell(row, record.awardingAgency);
+      appendTextCell(row, record.startDate);
+      appendTextCell(row, amount(record.awardAmount));
+      appendTextCell(row, record.description);
+      body.append(row);
+    }
+    table.append(body);
+    wrap.append(table);
+    liveResults.append(wrap);
+    liveResults.hidden = false;
+  }
+
+  function describe(result: AwardLookupResult) {
+    switch (result.status) {
+      case 'success':
+        return `Live result: ${result.records.length} exact-UEI-matched prime award row${result.records.length === 1 ? '' : 's'} returned.`;
+      case 'empty':
+        return 'Live result: no exact-UEI-matched rows returned for this page. This is not proof of zero awards.';
+      case 'incomplete':
+        return `Live result is incomplete: page ${result.page ?? 1} returned ${result.records.length} exact-UEI-matched row${result.records.length === 1 ? '' : 's'} and additional pages are available.`;
+      case 'partial': {
+        const rejected = result.droppedRows + result.mismatchedRows;
+        const extra = result.hasNext ? ' Additional pages are available, so the result is incomplete.' : '';
+        return `Partial live result: ${result.records.length} exact-UEI-matched row${result.records.length === 1 ? '' : 's'} displayed; ${rejected} returned row${rejected === 1 ? '' : 's'} not displayed after validation.${extra}`;
+      }
+      case 'mismatch':
+        return 'Live result not displayed: returned rows did not match the Ravonics UEI exactly. The saved finding is unchanged.';
+      case 'malformed':
+        return `Live result unavailable: the response failed validation. ${result.error ?? ''} The saved finding is unchanged.`.trim();
+      case 'timeout':
+        return `Live result unavailable: ${result.error ?? 'the request timed out.'} The saved finding is unchanged.`;
+      case 'error':
+        return `Live result unavailable: ${result.error ?? 'the request failed.'} The saved finding is unchanged.`;
+    }
+  }
+
+  refresh?.addEventListener('click', async () => {
+    if (!refresh) return;
+    refresh.disabled = true;
+    if (liveResults) liveResults.hidden = true;
+    setStatus('Refreshing the bounded USAspending query…');
+    const result = await fetchAwardRecords();
+    renderLiveRows(result);
+    setStatus(describe(result));
+    refresh.disabled = false;
+  });
+</script>
+
+<style>
+  .record-awards {
+    margin: 2.75rem 0 0;
+    padding: 1.5rem;
+    color: #172433;
+    background: #f7fafc;
+    border: 1px solid #d4dde5;
+  }
+  .record-awards * {
+    box-sizing: border-box;
+  }
+  .record-awards h2,
+  .record-awards h3,
+  .record-awards p {
+    margin-top: 0;
+  }
+  .record-awards h2 {
+    margin-bottom: 0.65rem;
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    line-height: 1.15;
+  }
+  .record-awards h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+  .record-awards__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.42fr);
+    gap: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #d4dde5;
+  }
+  .record-awards__eyebrow,
+  .record-awards__label {
+    margin-bottom: 0.5rem;
+    color: #27627a;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .record-awards__lede {
+    max-width: 70ch;
+    margin-bottom: 0;
+    color: #4c5b69;
+  }
+  .record-awards__code-legend {
+    margin: 0.85rem 0 0;
+    color: #4c5b69;
+    font-size: 0.8rem;
+  }
+  .record-awards__scope {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    background: #d4dde5;
+  }
+  .record-awards__scope div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.7rem;
+    background: #fff;
+    font-size: 0.78rem;
+  }
+  .record-awards__scope dt {
+    color: #5b6874;
+  }
+  .record-awards__scope dd {
+    margin: 0;
+    font-weight: 700;
+    text-align: right;
+  }
+  .record-awards__saved,
+  .record-awards__live {
+    margin-top: 1.5rem;
+    padding: 1.1rem;
+    background: #fff;
+    border: 1px solid #d4dde5;
+  }
+  .record-awards__live {
+    border-left: 4px solid #27627a;
+  }
+  .record-awards__saved-heading,
+  .record-awards__live-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 1rem;
+  }
+  .record-awards__badge {
+    flex: 0 0 auto;
+    padding: 0.25rem 0.45rem;
+    color: #27627a;
+    background: #e7f2f5;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .record-awards__finding {
+    margin-bottom: 0.9rem;
+    font-weight: 650;
+  }
+  .record-awards__empty {
+    margin: 0;
+    padding: 0.8rem;
+    color: #4c5b69;
+    background: #f7fafc;
+    border-left: 3px solid #8a9aa8;
+  }
+  .record-awards__source,
+  .record-awards__limit,
+  .record-awards__noscript {
+    margin: 0.9rem 0 0;
+    color: #5b6874;
+    font-size: 0.78rem;
+  }
+  .record-awards__table-wrap {
+    overflow-x: auto;
+    border: 1px solid #d4dde5;
+  }
+  .record-awards__table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .record-awards__table caption {
+    padding: 0.55rem 0.7rem;
+    color: #5b6874;
+    background: #f7fafc;
+    text-align: left;
+    font-size: 0.75rem;
+  }
+  .record-awards__table th,
+  .record-awards__table td {
+    padding: 0.55rem 0.65rem;
+    border-top: 1px solid #d4dde5;
+    text-align: left;
+    vertical-align: top;
+  }
+  .record-awards__table thead th {
+    border-top: 0;
+    color: #53616d;
+    background: #f7fafc;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .record-awards__table tbody th {
+    font-weight: 700;
+  }
+  .record-awards__refresh {
+    flex: 0 0 auto;
+    padding: 0.55rem 0.8rem;
+    color: #fff;
+    background: #27627a;
+    border: 1px solid #27627a;
+    border-radius: 3px;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .record-awards__refresh:hover {
+    background: #17475c;
+  }
+  .record-awards__refresh:disabled {
+    opacity: 0.55;
+    cursor: wait;
+  }
+  .record-awards__status {
+    margin: 0.85rem 0 0;
+    color: #27627a;
+    font-size: 0.85rem;
+    font-weight: 650;
+  }
+  .record-awards__live-results {
+    margin-top: 0.85rem;
+  }
+  @media print {
+    .record-awards__live {
+      display: none !important;
+    }
+  }
+  @media (max-width: 700px) {
+    .record-awards {
+      padding: 1rem;
+    }
+    .record-awards__header {
+      grid-template-columns: 1fr;
+    }
+    .record-awards__saved-heading,
+    .record-awards__live-heading {
+      flex-direction: column;
+    }
+    .record-awards__refresh {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+import { recordIcon, type RecordIconName } from '../../lib/record-icons';
+
+interface Props {
+  name: RecordIconName;
+  size?: number;
+}
+
+const { name, size = 18 } = Astro.props;
+---
+
+<Fragment set:html={recordIcon(name, { size })} />

@@ -6,6 +6,80 @@ export const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const SITE_ORIGIN = 'https://ravonics.com';
 const ROOT_PAGES = new Set(['index.html', 'contact.html', 'booking.html', 'privacy.html', 'terms.html']);
 const LIVE_DIRECTORIES = ['capabilities', 'solutions', 'industries', 'company', 'insights'];
+const RECORD_ROUTES = [
+  [
+    'facts',
+    'Ravonics LLC company profile',
+    'Ravonics LLC company profile: federal identifiers, seven capability areas, affiliated companies, contracting status, and public contact information.',
+    'src/pages/record/index.astro'
+  ],
+  [
+    'leadership',
+    'Ravonics leadership and affiliates',
+    'Sean Hackney’s public leadership profile, Ravonics affiliated companies, INSTAR Lab research partnership, and attribution of individual experience.',
+    'src/pages/record/[slug]/index.astro'
+  ],
+  [
+    'federal',
+    'Ravonics federal contracting profile',
+    'Ravonics federal identifiers, NAICS and PSC classifications, HUBZone status, contract vehicles, and corporate past-performance status.',
+    'src/pages/record/[slug]/index.astro'
+  ],
+  [
+    'verify',
+    'Ravonics source and credential register',
+    'Ravonics company facts and credential status with source attribution, publication context, and clear limits on independent verification.',
+    'src/pages/record/[slug]/index.astro'
+  ],
+  [
+    'files',
+    'Ravonics documents and summaries',
+    'Substantive summaries of Ravonics capability and relevant-experience documents, with optional downloads and publication inventory.',
+    'src/pages/record/[slug]/index.astro'
+  ],
+  [
+    'marketing',
+    'Ravonics capabilities and market profile',
+    'Ravonics federal market position, public information channels, and current page titles, descriptions, and canonical URLs.',
+    'src/pages/record/[slug]/index.astro'
+  ],
+  [
+    'journeys',
+    'Ravonics decision briefs',
+    'Ravonics company and contracting facts organized for capture managers, contracting officers, growth leaders, and executives.',
+    'src/pages/record/[slug]/index.astro'
+  ],
+  [
+    'nav',
+    'Ravonics website route inventory',
+    'Ravonics website routes, sections, and internal link relationships from the captured site inventory.',
+    'src/pages/record/[slug]/index.astro'
+  ],
+  [
+    'metrics',
+    'Ravonics website content measurements',
+    'Measured page, text, image, heading, and metadata inventory for the captured Ravonics website, with dates and measurement scope.',
+    'src/pages/record/[slug]/index.astro'
+  ],
+  [
+    'ops',
+    'Ravonics business and readiness status',
+    'Ravonics corporate past-performance, financial-disclosure, contracting, and security-roadmap status for business evaluation.',
+    'src/pages/record/[slug]/index.astro'
+  ],
+  [
+    'screens',
+    'Ravonics website screenshot archive',
+    'The visual archive of captured public pages, with direct links, dated capture context, and the preserved inspection tools.',
+    'src/pages/record/[slug]/index.astro'
+  ],
+  [
+    'style',
+    'Ravonics brand reference',
+    'Ravonics brand colors, measured contrast, typography, logo downloads, company description, and available creative assets.',
+    'src/pages/record/[slug]/index.astro'
+  ]
+];
 
 function editorialCorpus() {
   const file = path.join(ROOT, 'src/data/editorial-corpus.json');
@@ -84,31 +158,20 @@ export function collectLiveRoutes() {
     editorial: true,
     feed: page.feed
   }));
-  // Static record viewer shipped inside the published artifact (see the
-  // record copy step in build-site.mjs). Flagged editorial so the
-  // file-based quality checks are skipped, with feed:false so the viewer
-  // never enters the insights RSS feed. Kind mirrors src/pages/sitemap.astro.
-  // NOTE (2026-09-09): the split-pane viewer IS the record index
-  // (dist/record/index.html) and the sole preferred viewer URL in
-  // sitemap.xml. The retired static-grid view is gone: do not reintroduce
-  // a grid or compact.html entry — those URLs are retired.
-  // The viewer lives at /record/ (directory index). The legacy /sitemap/
-  // route is now a redirect stub to /record/ and is intentionally
-  // absent from the route ledger and /sitemap.xml: GitHub Pages serves a
-  // directory index and same-basename file routes independently.
-  const galleryRoutes = [
-    {
-      source: 'dist/record/index.html',
-      route: '/record/',
-      kind: 'insight',
-      title: 'Ravonics Record',
-      description: 'Visual gallery record of Ravonics public pages with screenshots.',
-      canonical: `${SITE_ORIGIN}/record/`,
-      html: '',
-      editorial: true,
-      feed: false
-    }
-  ];
+  // The retained split-pane viewer is bridged into each native Record Room
+  // route. Flagged editorial so file-based quality checks are skipped, with
+  // feed:false so these utility/editorial pages never enter Insights RSS.
+  const galleryRoutes = RECORD_ROUTES.map(([slug, title, description, source]) => ({
+    source,
+    route: slug === 'facts' ? '/record/' : `/record/${slug}/`,
+    kind: 'insight',
+    title: `${title} | Ravonics Record Room`,
+    description,
+    canonical: `${SITE_ORIGIN}${slug === 'facts' ? '/record/' : `/record/${slug}/`}`,
+    html: '',
+    editorial: true,
+    feed: false
+  }));
   return [...legacyRoutes, ...editorialRoutes, ...galleryRoutes].sort((left, right) =>
     left.route.localeCompare(right.route)
   );

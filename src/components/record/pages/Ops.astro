@@ -1,0 +1,388 @@
+---
+import RecordIcon from '../RecordIcon.astro';
+const reportDate = 'September 9, 2026';
+
+const readinessRows = [
+  [
+    'Corporate identity',
+    'Government record',
+    'West Virginia Secretary of State organization 613119: domestic for-profit LLC; filing/effective January 13, 2026; principal office 313 Walnut St, Ravenswood, WV 26164.'
+  ],
+  [
+    'Federal registration',
+    'Current public status',
+    'SAM.gov registered (Active); UEI YCBDVKN1A9G7; CAGE 20DS8. The SBA profile checked September 9, 2026 showed SAM registration Active.'
+  ],
+  [
+    'Small-business program',
+    'Current public status',
+    'SBA HUBZone Certified; profile checked September 9, 2026, last updated September 1, 2026; entrance date June 22, 2026.'
+  ],
+  [
+    'Classification',
+    'Profile discrepancy retained',
+    'Eight NAICS displayed in the SBA profile: 541512 primary, 518210, 541330, 541511, 541513, 541519, 541690, and 611420. NAICS 541715 is listed in Ravonics materials but was absent from that profile check. PSC set: AC11, AC12, DA10, DG10, DJ10, DK10, R408, R425.'
+  ],
+  [
+    'Contract vehicles and set-asides',
+    'No current vehicle asserted',
+    'No GSA Schedule, IDIQ, or additional set-aside certification is recorded as held. GSA MAS and related vehicle language remains roadmap context.'
+  ],
+  [
+    'SBA profile fields',
+    'Not provided',
+    'Bonding levels: Not Provided. Quality-assurance standards: Not Provided. Performance history: Not Provided. Exporter status: Not an exporter. Displayed NAICS small-business indicators are self-reported fields.'
+  ],
+  [
+    'Corporate past performance',
+    'No corporate past performance (company-confirmed)',
+    'Ravonics LLC has no corporate past performance. Founder career history and partner maturity remain separately attributed.'
+  ],
+  [
+    'Financial record',
+    'Not published',
+    'No public financials, revenue, rates, headcount, balance-sheet values, or contract ceiling figures are available in this report.'
+  ],
+  [
+    'Security posture',
+    'Roadmap and design practices',
+    'Zero-trust architecture patterns and control mapping are described. Ravonics is pursuing CMMC alignment and building toward NIST 800-171 practices; no certification is asserted.'
+  ],
+  [
+    'Facility clearance',
+    'Intent only',
+    'Ravonics intends to pursue Facility Clearance sponsorship when sponsored; no facility clearance is held.'
+  ]
+] as const;
+
+const futureFramework = [
+  [
+    'Past performance',
+    'Add contract number, customer, period, scope, Ravonics role, and independently supportable outcome when Ravonics completes work.'
+  ],
+  ['Financial capacity', 'Add only figures authorized for public release, with period, unit, and source.'],
+  [
+    'Security and compliance',
+    'Replace roadmap language with an issued certification, assessment, or authorization only when an authoritative record exists.'
+  ],
+  [
+    'Web performance',
+    'Add dated measurements with URL, device, test conditions, and tool version; no score is claimed in this static report.'
+  ]
+] as const;
+---
+
+<section class="ops-report" aria-labelledby="ops-title">
+  <header class="ops-report__hero">
+    <div>
+      <p class="ops-report__eyebrow"><RecordIcon name="ops" size={15} /> 10 · Record / Operations</p>
+      <h1 id="ops-title">Ravonics business and delivery posture</h1>
+      <p class="ops-report__dek">
+        A current, static operating record for capture, contracting, growth, and executive review. It
+        describes the company record, declared delivery capability, held status, roadmap work, and evidence
+        that does not yet exist.
+      </p>
+      <p class="ops-report__stamp">
+        <RecordIcon name="calendar" size={14} /> Record release: {reportDate}
+      </p>
+    </div>
+    <div class="ops-report__hero-grid">
+      <span><strong>2026</strong><small>WV filing year</small></span><span
+        ><strong>7</strong><small>capability areas</small></span
+      ><span><strong>2</strong><small>company PDFs</small></span><span
+        ><strong>0</strong><small>corporate past-performance records</small></span
+      >
+    </div>
+  </header>
+
+  <section class="ops-report__section" id="ops-handoff" aria-labelledby="ops-handoff-title">
+    <p class="ops-report__label"><RecordIcon name="briefcase" size={14} /> Business readiness register</p>
+    <h2 id="ops-handoff-title">Current operating facts and evidence status</h2>
+    <div class="ops-report__table-wrap">
+      <table class="ops-report__table">
+        <thead
+          ><tr
+            ><th scope="col">Area</th><th scope="col">Status class</th><th scope="col">Published finding</th
+            ></tr
+          ></thead
+        ><tbody
+          >{
+            readinessRows.map(([area, status, finding]) => (
+              <tr>
+                <>
+                  <th scope="row">{area}</th>
+                  <td>
+                    <span class="ops-report__status">{status}</span>
+                  </td>
+                  <td>{finding}</td>
+                </>
+              </tr>
+            ))
+          }</tbody
+        >
+      </table>
+    </div>
+    <h3 id="snapshot-title" class="ops-report__subheading">Record basis</h3>
+    <p class="ops-report__muted">
+      The corporate identity row is grounded in West Virginia Secretary of State organization 613119. The SBA
+      status and profile fields were checked September 9, 2026; the profile shows a September 1, 2026
+      last-updated date. The static release facts were reviewed {reportDate}; agency status remains
+      time-sensitive.
+    </p>
+  </section>
+
+  <section class="ops-report__section" aria-labelledby="actions-title">
+    <p class="ops-report__label"><RecordIcon name="database" size={14} /> Evidence framework</p>
+    <h2 id="actions-title">Future evidence fields have definitions without invented values</h2>
+    <div class="ops-report__table-wrap">
+      <table class="ops-report__table">
+        <thead
+          ><tr><th scope="col">Record category</th><th scope="col">Framework for a future entry</th></tr
+          ></thead
+        ><tbody
+          >{
+            futureFramework.map(([category, description]) => (
+              <tr>
+                <>
+                  <th scope="row">{category}</th>
+                  <td>{description}</td>
+                </>
+              </tr>
+            ))
+          }</tbody
+        >
+      </table>
+    </div>
+  </section>
+
+  <section class="ops-report__section" aria-labelledby="docs-title">
+    <p class="ops-report__label"><RecordIcon name="document" size={14} /> Source set</p>
+    <h2 id="docs-title">Public records that own the current claims</h2>
+    <div class="ops-report__docs-grid">
+      <a
+        href="https://apps.sos.wv.gov/business/corporations/organization.aspx?org=613119"
+        target="_blank"
+        rel="noopener"
+        ><strong>WV Secretary of State organization 613119</strong><span
+          >Domestic LLC identity, filing/effective date, charter county, and principal office ↗</span
+        ></a
+      >
+      <a
+        href="https://search.certifications.sba.gov/profile/YCBDVKN1A9G7/20DS8?page=1"
+        target="_blank"
+        rel="noopener"
+        ><strong>SBA profile</strong><span
+          >SAM Active field, HUBZone certification, profile date, NAICS display, and SBA-provided fields ↗</span
+        ></a
+      >
+      <a href="/record/verify/"
+        ><strong>Verification register</strong><span
+          >Source dates, attribution, and the 541715 classification discrepancy ↗</span
+        ></a
+      >
+      <a href="/record/files/"
+        ><strong>Company document register</strong><span
+          >PDF contents, availability, and artifact-specific evidence limits ↗</span
+        ></a
+      >
+    </div>
+  </section>
+
+  <footer class="ops-report__section ops-report__limits">
+    <p class="ops-report__label"><RecordIcon name="info" size={14} /> Method and limits</p>
+    <p>
+      This page uses the canonical Ravonics facts, West Virginia Secretary of State organization 613119, the
+      SBA profile checked September 9, 2026. It does not create a company award, financial value, security
+      authorization, or production metric. The evidence framework is ready for future records without
+      presenting invented numbers.
+    </p>
+  </footer>
+</section>
+
+<style>
+  .ops-report {
+    --op-ink: #18232f;
+    --op-muted: #556372;
+    --op-line: #c9d2da;
+    --op-soft: #f4f7f9;
+    --op-blue: #205a75;
+    color: var(--op-ink);
+    font:
+      15px/1.58 system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    padding: clamp(12px, 2vw, 28px) 0 56px;
+  }
+  .ops-report * {
+    box-sizing: border-box;
+  }
+  .ops-report h1,
+  .ops-report h2,
+  .ops-report h3,
+  .ops-report p {
+    margin-top: 0;
+  }
+  .ops-report h1 {
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.07;
+    letter-spacing: -0.04em;
+    max-width: 17ch;
+    margin-bottom: 16px;
+  }
+  .ops-report h2 {
+    font-size: clamp(21px, 2.5vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+  .ops-report h3 {
+    font-size: 17px;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .ops-report a {
+    color: var(--op-blue);
+    text-underline-offset: 3px;
+  }
+  .ops-report__hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+    gap: 28px;
+    align-items: end;
+    padding: 4px 0 24px;
+    border-bottom: 1px solid var(--op-line);
+  }
+  .ops-report__eyebrow,
+  .ops-report__label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--op-blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .ops-report__dek {
+    max-width: 70ch;
+    font-size: 17px;
+    color: var(--op-muted);
+    margin-bottom: 12px;
+  }
+  .ops-report__stamp {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--op-muted);
+    font-size: 12px;
+    margin-bottom: 0;
+  }
+  .ops-report__hero-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--op-line);
+    background: var(--op-line);
+  }
+  .ops-report__hero-grid span {
+    display: grid;
+    gap: 4px;
+    min-height: 88px;
+    padding: 13px;
+    background: #fff;
+  }
+  .ops-report__hero-grid strong {
+    font-size: 31px;
+    line-height: 1;
+  }
+  .ops-report__hero-grid small {
+    color: var(--op-muted);
+    font-size: 11px;
+  }
+  .ops-report__section {
+    margin-top: 42px;
+  }
+  .ops-report__table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--op-line);
+  }
+  .ops-report__table {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+    background: #fff;
+  }
+  .ops-report__table th,
+  .ops-report__table td {
+    padding: 12px 13px;
+    border-top: 1px solid var(--op-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .ops-report__table thead th {
+    border-top: 0;
+    background: var(--op-soft);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .ops-report__table tbody th {
+    width: 20%;
+    font-size: 14px;
+  }
+  .ops-report__table td:nth-child(2) {
+    width: 24%;
+  }
+  .ops-report__status {
+    color: var(--op-blue);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .ops-report__subheading {
+    margin: 24px 0 8px;
+  }
+  .ops-report__muted {
+    color: var(--op-muted);
+    font-size: 13px;
+  }
+  .ops-report__docs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ops-report__docs-grid a {
+    display: grid;
+    gap: 6px;
+    padding: 15px;
+    border: 1px solid var(--op-line);
+    text-decoration: none;
+    background: #fff;
+  }
+  .ops-report__docs-grid strong {
+    color: var(--op-ink);
+  }
+  .ops-report__docs-grid span {
+    color: var(--op-muted);
+    font-size: 13px;
+  }
+  .ops-report__limits {
+    padding: 19px 21px;
+    background: var(--op-soft);
+    border-left: 4px solid var(--op-blue);
+  }
+  .ops-report__limits p:last-child {
+    color: var(--op-muted);
+    margin-bottom: 0;
+  }
+  @media (max-width: 760px) {
+    .ops-report__hero {
+      grid-template-columns: 1fr;
+    }
+    .ops-report__docs-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

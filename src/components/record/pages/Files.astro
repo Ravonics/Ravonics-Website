@@ -1,0 +1,417 @@
+---
+import { createHash } from 'node:crypto';
+import { readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+import RecordIcon from '../RecordIcon.astro';
+
+const companyDocuments = [
+  {
+    title: 'Ravonics Capability Statement',
+    filename: 'Ravonics-Capability-Statement.pdf',
+    href: '/Ravonics-Capability-Statement.pdf',
+    contents:
+      'Federal Technology & AI Solutions statement for defense, intelligence, and civilian agencies. It prints the company snapshot, eight capability clusters, acquisition pathways, NAICS and PSC codes, security posture, delivery artifacts, ecosystem assets, and delivery footprint.',
+    establishes: 'Declared company capability and acquisition-facing classification context.',
+    limit:
+      'Its founder, partner, pathway, and capability statements are source claims; the PDF does not establish an award, customer outcome, or Ravonics corporate past performance.'
+  },
+  {
+    title: 'Ravonics Relevant Experience Statement',
+    filename: 'Ravonics-Relevant-Experience.pdf',
+    href: '/Ravonics-Relevant-Experience.pdf',
+    contents:
+      'A direct statement that Ravonics LLC has no corporate past performance, followed by Sean Hackney’s individually attributed career record, affiliated partner maturity, INSTAR Lab research context, six core technical capability categories, and a compliance-posture table.',
+    establishes:
+      'The attribution boundary between Ravonics LLC, founder history, affiliated entities, and the research partner.',
+    limit:
+      'Founder accomplishments and partner product maturity must not be described as Ravonics contract history.'
+  }
+] as const;
+
+const companyFiles = await Promise.all(
+  companyDocuments.map(async (document) => {
+    try {
+      const absolutePath = path.resolve(process.cwd(), document.filename);
+      const [file, bytes] = await Promise.all([stat(absolutePath), readFile(absolutePath)]);
+      return {
+        ...document,
+        available: file.isFile(),
+        bytes: file.isFile() ? file.size : null,
+        hash: file.isFile() ? createHash('sha256').update(bytes).digest('hex') : null,
+        pages: file.isFile() ? countPdfPages(bytes) : null
+      };
+    } catch {
+      return { ...document, available: false, bytes: null, hash: null, pages: null };
+    }
+  })
+);
+
+function formatBytes(bytes: number | null) {
+  return bytes === null ? 'Size unavailable' : `${bytes.toLocaleString('en-US')} bytes`;
+}
+
+function countPdfPages(bytes: Uint8Array) {
+  const text = Buffer.from(bytes).toString('latin1');
+  const pageTreeCounts = [...text.matchAll(/\/Type\s*\/Pages\b[\s\S]{0,200}?\/Count\s+(\d+)/g)].map((match) =>
+    Number(match[1])
+  );
+  if (pageTreeCounts.length > 0 && pageTreeCounts.every(Number.isFinite)) {
+    return Math.max(...pageTreeCounts);
+  }
+  const pageObjects = text.match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+  return pageObjects > 0 ? pageObjects : null;
+}
+---
+
+<section class="files-report" aria-labelledby="files-title">
+  <header class="files-report__hero">
+    <div>
+      <p class="files-report__eyebrow"><RecordIcon name="files" size={15} /> 05 · Record / Files</p>
+      <h1 id="files-title">Public document register</h1>
+      <p class="files-report__dek">
+        The two available company documents are summarized here so a reader can understand their contents and
+        evidence boundaries before opening a file. The register keeps company capability, experience
+        attribution, and artifact metadata together.
+      </p>
+    </div>
+    <div class="files-report__hero-stat">
+      <strong>{companyFiles.filter((file) => file.available).length}</strong><span
+        >company PDFs available in this build</span
+      >
+    </div>
+  </header>
+
+  <section class="files-report__section" aria-labelledby="files-quick-start-title">
+    <p class="files-report__label"><RecordIcon name="document" size={14} /> Company artifacts</p>
+    <h2 id="files-quick-start-title">Two company PDFs carry the available company-specific content</h2>
+    <div class="files-report__summary-grid">
+      {
+        companyFiles.map((document, index) => (
+          <article>
+            <>
+              <span class="files-report__doc-number">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{document.title}</h3>
+              <p>{document.contents}</p>
+              <p class="files-report__muted">
+                <strong>Establishes:</strong> {document.establishes}
+              </p>
+              <p class="files-report__muted">
+                <strong>Limit:</strong> {document.limit}
+              </p>
+            </>
+          </article>
+        ))
+      }
+    </div>
+    <h3 id="files-selector-title" class="files-report__subheading">Capability Statement contents</h3>
+    <ul class="files-report__detail-list">
+      <li>Identity: Ravonics LLC, UEI YCBDVKN1A9G7, CAGE 20DS8.</li><li>
+        Legal context printed by the artifact: Ravonics LLC, a West Virginia LLC, founded in 2026; the state
+        filing record and its January 13, 2026 effective date are documented separately in Federal and Verify.
+      </li><li>
+        Classification: primary NAICS 541512 plus the NAICS and PSC set printed in the artifact; the updated
+        artifact lists the eight codes displayed in the SBA profile checked September 9, 2026. Earlier company
+        materials also listed 541715, which was absent from that profile check.
+      </li><li>
+        Eight capability clusters: agentic AI and responsible decision systems; edge AI, HPC and GPU
+        orchestration; computer vision and sensor fusion; autonomous systems and robotics software;
+        multi-domain intelligence and C2; agentic security solutions and implementation; post-quantum
+        cryptography and applied R&amp;D; systems engineering and integration.
+      </li><li>
+        Acquisition pathways: prime, subcontractor, or technical-team roles; the document also describes
+        HUBZone FAR 19.13 context, OTA/IDIQ teaming, and GSA MAS as a roadmap item.
+      </li><li>
+        Security and delivery artifacts: NIST 800-207 patterns, NIST 800-53 control mapping, CMMC/NIST 800-171
+        alignment planning, post-quantum readiness, Facility Clearance sponsorship intent, architecture
+        package, SBOM, signed artifacts, AI governance records, and transition planning.
+      </li>
+    </ul>
+    <h3 id="document-matrix-title" class="files-report__subheading">
+      Relevant Experience Statement contents
+    </h3>
+    <ul class="files-report__detail-list">
+      <li>Company boundary: no Ravonics corporate past performance exists.</li><li>
+        Founder boundary: Sean Hackney’s prior-role accomplishments are individually attributed.
+      </li><li>
+        Partner boundary: Dream Limited, Droid Ops Inc, Viper Dynamics, and INSTAR Lab Inc are described as
+        affiliated ecosystem entities or research-partner context.
+      </li><li>
+        Research bench: INSTAR Lab’s applied physics and AI research relationship is described without turning
+        it into Ravonics employment or contract history.
+      </li><li>
+        Technical record: the statement lists AI/ML and agentic delivery, secure software supply chain,
+        situational awareness, zero-trust infrastructure, post-quantum readiness, and inference/edge AI.
+      </li><li>
+        Security boundary: its compliance table says SAM registration Active and HUBZone Certified, NIST
+        800-171 alignment underway, CMMC planned, FedRAMP aligned with no authorization held, and Public Trust
+        held by the founder; roadmap language is not an organizational certification.
+      </li>
+    </ul>
+    <p id="files-boundary-title" class="files-report__boundary-copy">
+      <strong>Attribution rule:</strong> Ravonics LLC has no corporate past performance. Sean Hackney’s prior career
+      record remains his individual record. Affiliated entities retain their own product or research histories.
+      Public financials are not published.
+    </p>
+  </section>
+
+  <section class="files-report__section" id="document-lineage" aria-labelledby="document-lineage-title">
+    <p class="files-report__label"><RecordIcon name="source" size={14} /> Source metadata</p>
+    <h2 id="document-lineage-title">Repository identity and public artifact metadata</h2>
+    <h3 id="company-pdfs-title" class="files-report__subheading">Download links and hashes</h3>
+    <div class="files-report__table-wrap">
+      <table class="files-report__table">
+        <thead
+          ><tr
+            ><th scope="col">Artifact</th><th scope="col">Public URL</th><th scope="col">Pages</th><th
+              scope="col">Size</th
+            ><th scope="col">SHA-256</th></tr
+          ></thead
+        ><tbody
+          >{
+            companyFiles.map((document) => (
+              <tr>
+                <>
+                  <th scope="row">
+                    {document.title}
+                    <small>
+                      <code>{document.filename}</code>
+                    </small>
+                  </th>
+                  <td>
+                    {document.available ? (
+                      <a href={document.href} download>
+                        Download PDF ↗
+                      </a>
+                    ) : (
+                      'Unavailable in this build'
+                    )}
+                  </td>
+                  <td>{document.pages ?? '—'}</td>
+                  <td>{formatBytes(document.bytes)}</td>
+                  <td>
+                    <code>{document.hash ?? 'Unavailable'}</code>
+                  </td>
+                </>
+              </tr>
+            ))
+          }</tbody
+        >
+      </table>
+    </div>
+    <p class="files-report__muted">
+      The hashes identify the repository artifacts used in this build. They do not validate the claims inside
+      a document; the contents and limits above define its permitted use.
+    </p>
+  </section>
+
+  <footer class="files-report__section files-report__limits" aria-labelledby="files-next-title">
+    <p class="files-report__label"><RecordIcon name="info" size={14} /> File availability</p>
+    <h2 id="files-next-title">Static document availability</h2>
+    <p>
+      Both company PDFs are present in this build, alongside this HTML summary. Current SAM.gov and SBA
+      statuses remain agency-controlled records; document corrections can be sent to <a
+        href="mailto:contact@ravonics.com">contact@ravonics.com</a
+      >.
+    </p>
+  </footer>
+</section>
+
+<style>
+  .files-report {
+    --fl-ink: #18232f;
+    --fl-muted: #556372;
+    --fl-line: #c9d2da;
+    --fl-soft: #f4f7f9;
+    --fl-blue: #205a75;
+    color: var(--fl-ink);
+    font:
+      15px/1.58 system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    padding: clamp(12px, 2vw, 28px) 0 56px;
+  }
+  .files-report * {
+    box-sizing: border-box;
+  }
+  .files-report h1,
+  .files-report h2,
+  .files-report h3,
+  .files-report p {
+    margin-top: 0;
+  }
+  .files-report h1 {
+    font-size: clamp(30px, 4vw, 50px);
+    line-height: 1.07;
+    letter-spacing: -0.04em;
+    max-width: 15ch;
+    margin-bottom: 16px;
+  }
+  .files-report h2 {
+    font-size: clamp(21px, 2.5vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 12px;
+  }
+  .files-report h3 {
+    font-size: 17px;
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+  .files-report a {
+    color: var(--fl-blue);
+    text-underline-offset: 3px;
+  }
+  .files-report__hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(180px, 0.7fr);
+    gap: 28px;
+    align-items: end;
+    padding: 4px 0 24px;
+    border-bottom: 1px solid var(--fl-line);
+  }
+  .files-report__eyebrow,
+  .files-report__label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--fl-blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .files-report__dek {
+    max-width: 70ch;
+    font-size: 17px;
+    color: var(--fl-muted);
+    margin-bottom: 0;
+  }
+  .files-report__hero-stat {
+    display: grid;
+    align-content: center;
+    min-height: 118px;
+    padding: 20px;
+    background: #172938;
+    color: #fff;
+  }
+  .files-report__hero-stat strong {
+    font-size: 46px;
+    line-height: 1;
+  }
+  .files-report__hero-stat span {
+    max-width: 16ch;
+    color: #d5e3e9;
+    font-size: 13px;
+  }
+  .files-report__section {
+    margin-top: 42px;
+  }
+  .files-report__summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .files-report__summary-grid article {
+    padding: 17px;
+    border: 1px solid var(--fl-line);
+    background: #fff;
+  }
+  .files-report__summary-grid p:last-child {
+    margin-bottom: 0;
+  }
+  .files-report__doc-number {
+    display: block;
+    color: var(--fl-blue);
+    font:
+      800 12px ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    letter-spacing: 0.07em;
+    margin-bottom: 14px;
+  }
+  .files-report__muted {
+    color: var(--fl-muted);
+    font-size: 13px;
+  }
+  .files-report__subheading {
+    margin: 28px 0 8px;
+  }
+  .files-report__detail-list {
+    margin: 0;
+    padding: 0 0 0 20px;
+  }
+  .files-report__detail-list li {
+    margin: 6px 0;
+  }
+  .files-report__boundary-copy {
+    margin: 20px 0 0;
+    padding: 15px 17px;
+    border-left: 4px solid var(--fl-blue);
+    background: var(--fl-soft);
+    color: var(--fl-muted);
+  }
+  .files-report__table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--fl-line);
+  }
+  .files-report__table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    background: #fff;
+  }
+  .files-report__table th,
+  .files-report__table td {
+    padding: 12px 13px;
+    border-top: 1px solid var(--fl-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .files-report__table thead th {
+    border-top: 0;
+    background: var(--fl-soft);
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .files-report__table tbody th {
+    width: 25%;
+    font-size: 14px;
+  }
+  .files-report__table tbody th small {
+    display: block;
+    margin-top: 4px;
+    color: var(--fl-muted);
+    font-weight: 400;
+  }
+  .files-report__table code {
+    font:
+      600 11px ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      monospace;
+    overflow-wrap: anywhere;
+  }
+  .files-report__limits {
+    padding: 19px 21px;
+    background: var(--fl-soft);
+    border-left: 4px solid var(--fl-blue);
+  }
+  .files-report__limits p:last-child {
+    color: var(--fl-muted);
+    margin-bottom: 0;
+  }
+  @media (max-width: 680px) {
+    .files-report__hero,
+    .files-report__summary-grid {
+      grid-template-columns: 1fr;
+    }
+    .files-report__hero-stat {
+      min-height: 0;
+    }
+  }
+</style>

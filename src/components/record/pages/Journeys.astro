@@ -1,0 +1,340 @@
+---
+import RecordIcon from '../RecordIcon.astro';
+
+interface DecisionBrief {
+  id: string;
+  title: string;
+  icon: 'briefcase' | 'target' | 'shield' | 'marketing';
+  remit: string;
+  facts: string[];
+}
+
+const briefs: DecisionBrief[] = [
+  {
+    id: 'capture-manager',
+    title: 'Capture manager',
+    icon: 'target',
+    remit: 'Capability, partner attribution, and evidence available for opportunity shaping.',
+    facts: [
+      'Company-reported: Ravonics is the federal go-to-market, integration, and compliance bridge for affiliated commercial technology and applied research.',
+      'Company-reported capability areas include secure software delivery, operations visibility, AI-assisted delivery, capture and proposal automation, inference optimization, situational awareness, and zero-trust infrastructure and research.',
+      'Company-reported partner roles: Dream Limited provides capture and proposal automation; Droid Ops Inc provides DevSecOps and compliance automation; Viper Dynamics provides situational awareness and intelligence fusion; INSTAR Lab Inc is the nonprofit R&D and SBIR/STTR research arm.',
+      'Ravonics LLC was established in West Virginia in 2026. Its public record contains no Ravonics corporate contract award, customer outcome, or past-performance entry.',
+      'Sean Hackney’s 30+ years in computing and 20+ years in AI/ML are individual career history and are not Ravonics corporate past performance.',
+      'No current GSA Schedule, IDIQ vehicle, revenue pipeline, or win history is published in the public record.'
+    ]
+  },
+  {
+    id: 'contracting-officer',
+    title: 'Contracting officer',
+    icon: 'briefcase',
+    remit: 'Identity, classification, program status, and public-record limits.',
+    facts: [
+      'SBA profile observed 9 September 2026: legal name Ravonics LLC; UEI YCBDVKN1A9G7; CAGE 20DS8; SAM.gov registration shown as Active; congressional district WV-01.',
+      'SBA profile observed 9 September 2026: HUBZone certification shown with entrance date 22 June 2026; the profile was last updated 1 September 2026.',
+      'SBA profile observed 9 September 2026: eight NAICS entries — 541512 primary, 518210, 541330, 541511, 541513, 541519, 541690, and 611420. Ravonics materials also list 541715, which was absent from that profile check.',
+      'Company-listed PSC codes are AC11, AC12, DA10, DG10, DJ10, DK10, R408, and R425. These classifications describe listed service areas; they do not establish an award.',
+      'West Virginia corporate filing: domestic for-profit LLC, organization 613119, filed and effective 13 January 2026; principal office 313 Walnut St, Ravenswood, WV 26164.',
+      'No GSA Schedule, IDIQ vehicle, or additional set-aside certification is recorded as held. The public record contains no corporate past performance, financial statements, bonding levels, or customer references.'
+    ]
+  },
+  {
+    id: 'growth-officer',
+    title: 'Growth officer',
+    icon: 'marketing',
+    remit: 'Accurate market position, offering inventory, partner IP, and measurable gaps.',
+    facts: [
+      'Company-reported market position: a federal go-to-market and compliance bridge for commercial-grade technology and applied research.',
+      'Company-reported offerings span AI/ML, edge AI, autonomy, computer vision, secure cloud, cybersecurity, systems engineering, generative AI, robotics, sensor fusion, multi-domain command and control, post-quantum cryptography, high-performance computing, and tactical-edge systems.',
+      'Partner IP is separately attributed: Dream Limited focuses on capture and proposal automation; Droid Ops Inc on secure delivery and compliance automation; Viper Dynamics on real-time situational awareness and intelligence fusion; INSTAR Lab Inc on nonprofit applied-physics research and SBIR/STTR work.',
+      'Public materials provide capability descriptions, identity records, a capability statement, a relevant-experience statement, and acquisition pages. They do not report traffic, audience size, qualified pipeline, revenue, win rate, customer count, or conversion results.',
+      'Company-reported security language is forward-looking: pursuing CMMC alignment, building toward NIST 800-171 practices, and intending to pursue Facility Clearance sponsorship. No CMMC, NIST, FedRAMP, ITAR, or AS9100 certification is asserted.',
+      'Ravonics is a new 2026 company with no published corporate awards, testimonials, customer logos, or government endorsements; founder and partner achievements remain separately attributed.'
+    ]
+  },
+  {
+    id: 'executive',
+    title: 'Executive',
+    icon: 'shield',
+    remit: 'Leadership, ownership disclosure, financial posture, and security roadmap.',
+    facts: [
+      'Ravonics LLC is a West Virginia domestic for-profit company established in 2026, with a state filing and effective date of 13 January 2026, headquartered at 313 Walnut St, Ravenswood, WV 26164.',
+      'Company-reported leadership: Sean Hackney is Founder and Executive Principal / Chief AI Officer. His profile states 30+ years in computing, 20+ years in AI/ML, an active U.S. Public Trust, and Azure Solutions Architect Expert and AWS Solutions Architect – Professional credentials; these are individually attributed claims. Public Trust is distinct from a national-security clearance.',
+      'The public company record identifies Sean Hackney as founder and executive principal but does not publish a cap table, ownership percentages, or other detailed ownership disclosures.',
+      'Company-reported operating model: Ravonics supplies federal acquisition context, secure architecture, compliance frameworks, and PII/ATO program management around affiliated commercial capabilities and INSTAR Lab research.',
+      'The company has no published revenue, rates, balance-sheet values, headcount, financing, contract ceilings, corporate awards, or customer outcomes. Ravonics also states that it has no corporate past performance.',
+      'Company-reported roadmap: pursuing CMMC alignment, building toward NIST 800-171 practices, and intending to pursue Facility Clearance sponsorship. These plans do not establish a current certification or clearance.'
+    ]
+  }
+];
+---
+
+<section class="record-journeys" id="record-journeys" aria-labelledby="journeys-title">
+  <header class="record-journeys__intro">
+    <p class="record-journeys__eyebrow"><span aria-hidden="true">07</span> Record / Journeys</p>
+    <h1 id="journeys-title">Role-specific facts for Ravonics decisions.</h1>
+    <p class="record-journeys__dek">
+      Four static briefs collect the public facts most relevant to capture, contracting, growth, and executive
+      review. Each item identifies whether it is an SBA observation, a government filing, or a
+      company-reported statement; the dated source links below are supplementary.
+    </p>
+    <nav class="record-journeys__role-links" aria-label="Decision brief links">
+      {
+        briefs.map((brief) => (
+          <a href={`#${brief.id}`}>
+            <RecordIcon name={brief.icon} size={15} />
+            <span>{brief.title}</span>
+          </a>
+        ))
+      }
+    </nav>
+  </header>
+
+  <section
+    class="record-journeys__section"
+    id="professional-paths-section"
+    aria-labelledby="professional-paths-title"
+  >
+    <div class="record-journeys__section-heading">
+      <p class="record-journeys__label">01 / Decision briefs</p>
+      <h2 id="professional-paths-title">Ravonics facts by role.</h2>
+    </div>
+
+    <div class="record-journeys__brief-grid">
+      {
+        briefs.map((brief, index) => (
+          <article class="record-journeys__brief" id={brief.id}>
+            <header>
+              <p class="record-journeys__brief-number">{String(index + 1).padStart(2, '0')}</p>
+              <RecordIcon name={brief.icon} size={20} />
+              <h3>{brief.title}</h3>
+              <p>{brief.remit}</p>
+            </header>
+            <div class="record-journeys__brief-body">
+              <section aria-labelledby={`${brief.id}-facts`}>
+                <h4 id={`${brief.id}-facts`}>Recorded facts</h4>
+                <ul>
+                  {brief.facts.map((fact) => (
+                    <li>{fact}</li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <footer class="record-journeys__footer" aria-labelledby="journeys-sources-title">
+    <h2 id="journeys-sources-title">Supplementary sources</h2>
+    <p>
+      <a
+        href="https://search.certifications.sba.gov/profile/YCBDVKN1A9G7/20DS8?page=1"
+        target="_blank"
+        rel="noopener">SBA profile</a
+      > (observed 9 September 2026; profile updated 1 September 2026) and the
+      <a
+        href="https://apps.sos.wv.gov/business/corporations/organization.aspx?org=613119"
+        target="_blank"
+        rel="noopener">West Virginia corporate filing</a
+      > support the dated identity, status, and classification statements. The
+      <a href="/record/verify/">verification register</a> carries the wider source register and attribution boundaries.
+    </p>
+  </footer>
+</section>
+
+<style>
+  .record-journeys {
+    --ink: #202428;
+    --muted: #5f6970;
+    --paper: #fff;
+    --wash: #f1f3f4;
+    --line: #d6dbde;
+    --red: #9d3026;
+    --red-wash: #f7ecea;
+    color: var(--ink);
+    font:
+      14px/1.55 system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+  }
+  .record-journeys * {
+    box-sizing: border-box;
+  }
+  .record-journeys h1,
+  .record-journeys h2,
+  .record-journeys h3,
+  .record-journeys h4,
+  .record-journeys p,
+  .record-journeys ul {
+    margin-top: 0;
+  }
+  .record-journeys a {
+    color: var(--red);
+    text-underline-offset: 0.16em;
+  }
+  .record-journeys a:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+  .record-journeys__intro {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .record-journeys__eyebrow,
+  .record-journeys__label {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+  .record-journeys__eyebrow span {
+    color: var(--red);
+  }
+  .record-journeys h1 {
+    max-width: 24ch;
+    margin-bottom: 12px;
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+  .record-journeys h2 {
+    margin-bottom: 9px;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+  .record-journeys h3 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    line-height: 1.2;
+  }
+  .record-journeys h4 {
+    margin-bottom: 9px;
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .record-journeys__dek {
+    max-width: 78ch;
+    margin-bottom: 22px;
+    color: var(--muted);
+  }
+  .record-journeys__role-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .record-journeys__role-links a {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+  }
+  .record-journeys__role-links a:hover {
+    background: var(--red-wash);
+  }
+  .record-journeys__role-links .record-icon {
+    color: var(--red);
+  }
+  .record-journeys__section {
+    margin-top: 42px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+  }
+  .record-journeys__section-heading {
+    margin-bottom: 20px;
+  }
+  .record-journeys__brief-grid {
+    display: grid;
+    gap: 18px;
+  }
+  .record-journeys__brief {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    scroll-margin-top: 20px;
+  }
+  .record-journeys__brief > header {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 8px 12px;
+    align-items: center;
+    padding: 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--wash);
+  }
+  .record-journeys__brief > header .record-icon {
+    color: var(--red);
+  }
+  .record-journeys__brief > header h3 {
+    margin-bottom: 0;
+  }
+  .record-journeys__brief > header > p:last-child {
+    grid-column: 3;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .record-journeys__brief-number {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin: 0;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .record-journeys__brief-body {
+    padding: 18px;
+  }
+  .record-journeys__brief-body section {
+    max-width: 100ch;
+  }
+  .record-journeys__brief-body ul {
+    margin-bottom: 0;
+    padding-left: 19px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .record-journeys__brief-body li + li {
+    margin-top: 8px;
+  }
+  .record-journeys__footer {
+    margin-top: 42px;
+    padding: 18px;
+    border-left: 3px solid var(--red);
+    background: var(--red-wash);
+  }
+  .record-journeys__footer p {
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  @media (max-width: 760px) {
+    .record-journeys__role-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .record-journeys__role-links {
+      grid-template-columns: 1fr;
+    }
+    .record-journeys__brief > header {
+      grid-template-columns: auto auto 1fr;
+    }
+    .record-journeys__brief > header > p:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

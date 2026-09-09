@@ -1,0 +1,2096 @@
+---
+import RecordIcon from '../RecordIcon.astro';
+import metricsData from '../../../../dist/record/page-metrics.json';
+
+type JsonRecord = Record<string, unknown>;
+
+interface MetricPage {
+  file: string;
+  number: number;
+  section: string;
+  layout: {
+    hasMainContent: boolean;
+    sectionCount: number;
+    template: string | null;
+  };
+  media: {
+    imgTotal: number;
+    imgContent: number;
+    imgHero: number;
+    imgFooter: number;
+    bgimageCount: number;
+    imgMissingAlt: number;
+    imgEmptyAlt: number;
+  };
+  seo: {
+    wordCountMain: number;
+    titleLen: number;
+    descLen: number;
+    h1Count: number;
+    h2Count: number;
+    descMissing: boolean;
+    canonicalOk: boolean;
+  };
+  rollup: string;
+  rollupReasons: string[];
+}
+
+interface SiteTerm {
+  term: string;
+  count: number;
+  pages: number;
+}
+
+interface MetricDocument {
+  generatedAt: string | null;
+  base: string | null;
+  comment: string | null;
+  pages: MetricPage[];
+  siteTerms: SiteTerm[];
+}
+
+interface SectionStats {
+  name: string;
+  capturedPages: number;
+  mainPages: number;
+  words: number;
+  averageWords: number | null;
+  contentImages: number;
+  averageContentImages: number | null;
+  sections: number;
+}
+
+interface InspectionTarget {
+  label: string;
+  page: MetricPage;
+  detail: string;
+}
+
+function asRecord(value: unknown): JsonRecord | null {
+  return value !== null && typeof value === 'object' && !Array.isArray(value) ? (value as JsonRecord) : null;
+}
+
+function asString(value: unknown): string | null {
+  return typeof value === 'string' && value.trim() ? value : null;
+}
+
+function asNumber(value: unknown): number | null {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
+}
+
+function asBoolean(value: unknown): boolean | null {
+  return typeof value === 'boolean' ? value : null;
+}
+
+function asStringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : [];
+}
+
+function requiredNumber(value: unknown): number | null {
+  const number = asNumber(value);
+  return number === null || number < 0 ? null : number;
+}
+
+function readMetricPage(value: unknown): MetricPage | null {
+  const row = asRecord(value);
+  const layout = asRecord(row?.layout);
+  const media = asRecord(row?.media);
+  const seo = asRecord(row?.seo);
+  const file = asString(row?.file);
+  const section = asString(row?.section);
+  const number = requiredNumber(row?.number);
+  const template = asString(layout?.template);
+  const hasMainContent = asBoolean(layout?.hasMainContent);
+  const sectionCount = requiredNumber(layout?.sectionCount);
+  const imgTotal = requiredNumber(media?.imgTotal);
+  const imgContent = requiredNumber(media?.imgContent);
+  const imgHero = requiredNumber(media?.imgHero);
+  const imgFooter = requiredNumber(media?.imgFooter);
+  const bgimageCount = requiredNumber(media?.bgimageCount);
+  const imgMissingAlt = requiredNumber(media?.imgMissingAlt);
+  const imgEmptyAlt = requiredNumber(media?.imgEmptyAlt);
+  const wordCountMain = requiredNumber(seo?.wordCountMain);
+  const titleLen = requiredNumber(seo?.titleLen);
+  const descLen = requiredNumber(seo?.descLen);
+  const h1Count = requiredNumber(seo?.h1Count);
+  const h2Count = requiredNumber(seo?.h2Count);
+  const descMissing = asBoolean(seo?.descMissing);
+  const canonicalOk = asBoolean(seo?.canonicalOk);
+  const rollup = asString(row?.rollup);
+  const rollupReasons = asStringArray(row?.rollupReasons);
+
+  if (
+    !file ||
+    !section ||
+    number === null ||
+    !Number.isInteger(number) ||
+    hasMainContent === null ||
+    sectionCount === null ||
+    imgTotal === null ||
+    imgContent === null ||
+    imgHero === null ||
+    imgFooter === null ||
+    bgimageCount === null ||
+    imgMissingAlt === null ||
+    imgEmptyAlt === null ||
+    wordCountMain === null ||
+    titleLen === null ||
+    descLen === null ||
+    h1Count === null ||
+    h2Count === null ||
+    descMissing === null ||
+    canonicalOk === null ||
+    !rollup
+  ) {
+    return null;
+  }
+
+  return {
+    file,
+    number,
+    section,
+    layout: { hasMainContent, sectionCount, template },
+    media: { imgTotal, imgContent, imgHero, imgFooter, bgimageCount, imgMissingAlt, imgEmptyAlt },
+    seo: { wordCountMain, titleLen, descLen, h1Count, h2Count, descMissing, canonicalOk },
+    rollup,
+    rollupReasons
+  };
+}
+
+function readSiteTerm(value: unknown): SiteTerm | null {
+  const row = asRecord(value);
+  const term = asString(row?.term);
+  const count = requiredNumber(row?.count);
+  const pages = requiredNumber(row?.pages);
+  return term && count !== null && pages !== null ? { term, count, pages } : null;
+}
+
+function readMetricDocument(value: unknown): MetricDocument {
+  const document = asRecord(value);
+  const rawPages = Array.isArray(document?.pages) ? document.pages : [];
+  const rawTerms = Array.isArray(document?.siteTerms) ? document.siteTerms : [];
+  return {
+    generatedAt: asString(document?.generatedAt),
+    base: asString(document?.base),
+    comment: asString(document?.comment),
+    pages: rawPages.map(readMetricPage).filter((page): page is MetricPage => page !== null),
+    siteTerms: rawTerms.map(readSiteTerm).filter((term): term is SiteTerm => term !== null)
+  };
+}
+
+function total<T>(items: readonly T[], value: (item: T) => number): number {
+  return items.reduce((sum, item) => sum + value(item), 0);
+}
+
+function average<T>(items: readonly T[], value: (item: T) => number): number | null {
+  return items.length ? total(items, value) / items.length : null;
+}
+
+function formatInteger(value: number | null): string {
+  return value === null ? 'Unavailable' : value.toLocaleString('en-US');
+}
+
+function formatDecimal(value: number | null): string {
+  return value === null
+    ? 'Unavailable'
+    : value.toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: value % 1 ? 1 : 0 });
+}
+
+function formatPercent(value: number | null): string {
+  return value === null ? 'Unavailable' : `${value.toLocaleString('en-US', { maximumFractionDigits: 1 })}%`;
+}
+
+function barWidth(value: number | null, maximum: number): number {
+  if (value === null || maximum <= 0) return 0;
+  return Math.min(100, Math.max(0, (value / maximum) * 100));
+}
+
+function joinNames(names: readonly string[]): string {
+  if (!names.length) return 'No section';
+  if (names.length === 1) return names[0];
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  return `${names.slice(0, -1).join(', ')}, and ${names[names.length - 1]}`;
+}
+
+function hrefForCapture(page: MetricPage): string {
+  return `/record/screens/#page-${String(page.number).padStart(2, '0')}`;
+}
+
+type ReviewLane = 'review-first' | 'review-next' | 'context' | 'no-cue';
+
+function reviewLaneFor(page: MetricPage): ReviewLane {
+  if (page.rollup === 'red') return 'review-first';
+  if (page.rollup === 'amber') return 'review-next';
+  if (page.rollup === 'excluded' || !page.layout.hasMainContent) return 'context';
+  return 'no-cue';
+}
+
+function reviewLabelFor(lane: ReviewLane): string {
+  if (lane === 'review-first') return 'Review first';
+  if (lane === 'review-next') return 'Review next';
+  if (lane === 'context') return 'Context only';
+  return 'No source cue';
+}
+
+function reviewDetailFor(page: MetricPage): string {
+  if (page.rollupReasons.length) return page.rollupReasons.join(' · ');
+  if (page.rollup === 'excluded' || !page.layout.hasMainContent) return 'No measured main zone in source row';
+  return 'Source rollup is ok; no reason recorded';
+}
+
+function metadataStatusFor(page: MetricPage): string {
+  const title = `title ${formatInteger(page.seo.titleLen)}`;
+  const description = page.seo.descMissing
+    ? 'description missing'
+    : `description ${formatInteger(page.seo.descLen)}`;
+  const canonical = page.seo.canonicalOk ? 'canonical ok' : 'canonical check';
+  return `${title} · ${description} · H1 ${formatInteger(page.seo.h1Count)} · H2 ${formatInteger(page.seo.h2Count)} · ${canonical}`;
+}
+
+const document = readMetricDocument(metricsData);
+const pages = document.pages;
+const mainPages = pages.filter((page) => page.layout.hasMainContent);
+const excludedPages = pages.filter((page) => !page.layout.hasMainContent);
+const mainWords = total(mainPages, (page) => page.seo.wordCountMain);
+const mainContentImages = total(mainPages, (page) => page.media.imgContent);
+const mainRollupCounts = mainPages.reduce<Record<string, number>>((counts, page) => {
+  counts[page.rollup] = (counts[page.rollup] ?? 0) + 1;
+  return counts;
+}, {});
+
+const sectionStats: SectionStats[] = [...new Set(pages.map((page) => page.section))].map((name) => {
+  const capturedPages = pages.filter((page) => page.section === name);
+  const sectionMainPages = capturedPages.filter((page) => page.layout.hasMainContent);
+  return {
+    name,
+    capturedPages: capturedPages.length,
+    mainPages: sectionMainPages.length,
+    words: total(sectionMainPages, (page) => page.seo.wordCountMain),
+    averageWords: average(sectionMainPages, (page) => page.seo.wordCountMain),
+    contentImages: total(sectionMainPages, (page) => page.media.imgContent),
+    averageContentImages: average(sectionMainPages, (page) => page.media.imgContent),
+    sections: total(capturedPages, (page) => page.layout.sectionCount)
+  };
+});
+
+const mainSectionStats = sectionStats.filter((section) => section.mainPages > 0);
+const maximumSectionPages = Math.max(1, ...mainSectionStats.map((section) => section.mainPages));
+const maximumAverageWords = Math.max(1, ...mainSectionStats.map((section) => section.averageWords ?? 0));
+const maximumAverageContentImages = Math.max(
+  1,
+  ...mainSectionStats.map((section) => section.averageContentImages ?? 0)
+);
+const largestSection = mainSectionStats.reduce<SectionStats | null>(
+  (largest, section) => (largest === null || section.mainPages > largest.mainPages ? section : largest),
+  null
+);
+const densestSections = mainSectionStats.length
+  ? mainSectionStats.filter((section) => section.averageContentImages === maximumAverageContentImages)
+  : [];
+const leanestSection = mainSectionStats.reduce<SectionStats | null>(
+  (leanest, section) =>
+    leanest === null ||
+    (section.averageContentImages ?? Number.POSITIVE_INFINITY) <
+      (leanest.averageContentImages ?? Number.POSITIVE_INFINITY)
+      ? section
+      : leanest,
+  null
+);
+const longestPage = mainPages.reduce<MetricPage | null>(
+  (longest, page) =>
+    longest === null || page.seo.wordCountMain > longest.seo.wordCountMain ? page : longest,
+  null
+);
+const imageHeavyPage = mainPages.reduce<MetricPage | null>((heaviest, page) => {
+  const pageRatio = page.media.imgContent / Math.max(page.seo.wordCountMain, 1);
+  const heaviestRatio = heaviest ? heaviest.media.imgContent / Math.max(heaviest.seo.wordCountMain, 1) : -1;
+  return heaviest === null || pageRatio > heaviestRatio ? page : heaviest;
+}, null);
+const firstZeroContentImagePage = mainPages.find((page) => page.media.imgContent === 0) ?? null;
+const inspectionTargets: InspectionTarget[] = [
+  longestPage
+    ? {
+        label: 'Longest main zone',
+        page: longestPage,
+        detail: `${formatInteger(longestPage.seo.wordCountMain)} main words`
+      }
+    : null,
+  imageHeavyPage
+    ? {
+        label: 'Highest image-to-word ratio',
+        page: imageHeavyPage,
+        detail: `${formatInteger(imageHeavyPage.media.imgContent)} content images · ${formatInteger(imageHeavyPage.seo.wordCountMain)} main words`
+      }
+    : null,
+  firstZeroContentImagePage
+    ? {
+        label: 'First zero-content-image row',
+        page: firstZeroContentImagePage,
+        detail: `${formatInteger(firstZeroContentImagePage.media.imgContent)} content images · ${formatInteger(firstZeroContentImagePage.seo.wordCountMain)} main words`
+      }
+    : null
+].filter((target): target is InspectionTarget => target !== null);
+const sourceTerms = document.siteTerms.slice(0, 8);
+const sourceTimestamp = document.generatedAt ?? 'Unavailable in source JSON';
+const sourceBase = document.base ?? 'Unavailable in source JSON';
+const mainShare =
+  largestSection && mainPages.length ? (largestSection.mainPages / mainPages.length) * 100 : null;
+const reviewCounts = pages.reduce<Record<ReviewLane, number>>(
+  (counts, page) => {
+    const lane = reviewLaneFor(page);
+    counts[lane] += 1;
+    return counts;
+  },
+  { 'review-first': 0, 'review-next': 0, context: 0, 'no-cue': 0 }
+);
+const inventorySections = [...new Set(pages.map((page) => page.section))];
+---
+
+<section class="record-metrics" aria-labelledby="record-metrics-title">
+  <header class="record-metrics__intro">
+    <div>
+      <p class="record-metrics__eyebrow"><span aria-hidden="true">09</span> Record / Metrics</p>
+      <h1 id="record-metrics-title">Captured page inventory: copy, media, and metadata.</h1><nav
+        class="record-start-actions"
+        aria-label="Inventory controls"
+      >
+        <a href="#record-metrics-inventory-title"
+          ><RecordIcon name="search" size={16} /> Search captured pages</a
+        ><a href="#record-metrics-inventory-title"
+          ><RecordIcon name="chart" size={16} /> Read source classifications</a
+        >
+      </nav>
+      <p class="record-metrics__dek">
+        This page reports the build-time inventory: captured rows, main-zone word counts, content images,
+        metadata lengths, headings, canonical checks, and source rollups. It is an artifact measurement, not a
+        visitor, conversion, or accessibility-conformance report.
+      </p>
+    </div>
+    <aside class="record-metrics__boundary" aria-labelledby="record-metrics-boundary-title">
+      <p class="record-metrics__label">Reading boundary</p>
+      <h2 id="record-metrics-boundary-title">Inventory, not audience.</h2>
+      <p>
+        <a href="/record/nav/">Nav</a> reports route connections. <a href="/record/marketing/">Marketing</a>
+        records published company positioning. Metrics reports what this captured edition contains and how each
+        value is calculated.
+      </p>
+      <p class="record-metrics__timestamp">Source generated at <code>{sourceTimestamp}</code></p>
+    </aside>
+  </header>
+
+  <div class="record-metrics__opening" aria-label="Metrics source and downloads">
+    <aside class="record-metrics__quick-start" aria-labelledby="record-metrics-quick-start-title">
+      <p class="record-metrics__label"><RecordIcon name="start" size={15} /> Source and downloads</p>
+      <h2 id="record-metrics-quick-start-title">Inventory tools and source file.</h2>
+      <p>
+        Search every captured row, filter by section or source classification, and open the exact capture in
+        Screens. Download the JSON when unrounded source values or field definitions are required.
+      </p>
+      <div class="record-metrics__quick-actions" aria-label="Metrics actions">
+        <a href="#record-metrics-inventory"><RecordIcon name="search" size={15} /> Search inventory</a>
+        <a href="/record/page-metrics.json" download><RecordIcon name="download" size={15} /> Download JSON</a
+        >
+        <a href="/record/screens/"><RecordIcon name="screens" size={15} /> Open Screens</a>
+      </div>
+      <dl class="record-metrics__quick-facts">
+        <div><dt>Rows in capture</dt><dd>{formatInteger(pages.length)}</dd></div>
+        <div>
+          <dt>Review first / next</dt><dd>
+            {formatInteger(reviewCounts['review-first'] + reviewCounts['review-next'])}
+          </dd>
+        </div>
+        <div><dt>Source edition</dt><dd>{sourceTimestamp.split('T')[0]}</dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <div class="record-metrics__rule" aria-hidden="true"></div>
+
+  <section
+    class="record-metrics__section record-metrics__totals"
+    aria-labelledby="record-metrics-totals-title"
+  >
+    <div class="record-metrics__section-heading">
+      <p class="record-metrics__label">The measured frame</p>
+      <h2 id="record-metrics-totals-title">Captured rows and totals.</h2>
+      <p>
+        Values below are computed from the rows that survived the source schema checks. “Main” means the
+        <code>&lt;main id="content"&gt;</code> zone used by the metrics generator; image totals separate content
+        images from the retained page chrome.
+      </p>
+    </div>
+
+    <dl class="record-metrics__stat-grid">
+      <div class="record-metrics__stat">
+        <dt>Captured records</dt>
+        <dd>{formatInteger(pages.length)}</dd>
+        <dd class="record-metrics__stat-note">Rows in the source JSON.</dd>
+      </div>
+      <div class="record-metrics__stat">
+        <dt>Main-content records</dt>
+        <dd>{formatInteger(mainPages.length)}</dd>
+        <dd class="record-metrics__stat-note">Rows with a measured main zone.</dd>
+      </div>
+      <div class="record-metrics__stat">
+        <dt>Content images</dt>
+        <dd>{formatInteger(mainContentImages)}</dd>
+        <dd class="record-metrics__stat-note">Main-zone <code>&lt;img&gt;</code> count.</dd>
+      </div>
+      <div class="record-metrics__stat">
+        <dt>Main words</dt>
+        <dd>{formatInteger(mainWords)}</dd>
+        <dd class="record-metrics__stat-note">Token count in measured main zones.</dd>
+      </div>
+    </dl>
+
+    <p class="record-metrics__scope-note">
+      The source contains {formatInteger(excludedPages.length)} row{excludedPages.length === 1 ? '' : 's'} outside
+      a main-content zone. Those rows remain visible in the section table and are not silently counted as zero words
+      or zero-content pages.
+    </p>
+  </section>
+
+  <section
+    class="record-metrics__section record-metrics__inventory"
+    id="record-metrics-inventory"
+    aria-labelledby="record-metrics-inventory-title"
+    data-metrics-inventory
+  >
+    <div class="record-metrics__section-heading record-metrics__section-heading--wide">
+      <p class="record-metrics__label"><RecordIcon name="database" size={15} /> Captured page inventory</p>
+      <h2 id="record-metrics-inventory-title">Find the row behind the comparison.</h2>
+      <p>
+        This is the searchable, filterable, sortable view of every parsed <code>pages[]</code> row. Main words,
+        content images, image placement, title and description lengths, heading counts, canonical status, and the
+        source rollup stay side by side so a contracting, program, marketing, or maintenance review can begin with
+        a concrete row.
+      </p>
+    </div>
+
+    <div class="record-metrics__priority-summary" aria-labelledby="record-metrics-priority-title">
+      <div class="record-metrics__priority-summary-heading">
+        <p class="record-metrics__label"><RecordIcon name="flag" size={15} /> Review lanes</p>
+        <h3 id="record-metrics-priority-title">Source classification counts.</h3>
+        <p>
+          Labels mirror the source rollup and are not page-quality scores, traffic signals, or visitor
+          behavior. “First” and “next” mirror the generated red and amber rollups, “context” keeps rows
+          without a measured main zone visible, and “no cue” means the source recorded <code>ok</code>.
+        </p>
+      </div>
+      <div class="record-metrics__priority-bars" data-metrics-priority-summary>
+        <div class="record-metrics__priority-bar record-metrics__priority-bar--first">
+          <div>
+            <strong>Review first</strong><span>{formatInteger(reviewCounts['review-first'])} rows</span>
+          </div>
+          <span class="record-metrics__priority-track" aria-hidden="true"
+            ><span style={`--metrics-bar-width: ${barWidth(reviewCounts['review-first'], pages.length)}%`}
+            ></span></span
+          >
+        </div>
+        <div class="record-metrics__priority-bar record-metrics__priority-bar--next">
+          <div>
+            <strong>Review next</strong><span>{formatInteger(reviewCounts['review-next'])} rows</span>
+          </div>
+          <span class="record-metrics__priority-track" aria-hidden="true"
+            ><span style={`--metrics-bar-width: ${barWidth(reviewCounts['review-next'], pages.length)}%`}
+            ></span></span
+          >
+        </div>
+        <div class="record-metrics__priority-bar record-metrics__priority-bar--context">
+          <div><strong>Context only</strong><span>{formatInteger(reviewCounts.context)} rows</span></div>
+          <span class="record-metrics__priority-track" aria-hidden="true"
+            ><span style={`--metrics-bar-width: ${barWidth(reviewCounts.context, pages.length)}%`}
+            ></span></span
+          >
+        </div>
+        <div class="record-metrics__priority-bar record-metrics__priority-bar--clear">
+          <div><strong>No source cue</strong><span>{formatInteger(reviewCounts['no-cue'])} rows</span></div>
+          <span class="record-metrics__priority-track" aria-hidden="true"
+            ><span style={`--metrics-bar-width: ${barWidth(reviewCounts['no-cue'], pages.length)}%`}
+            ></span></span
+          >
+        </div>
+      </div>
+    </div>
+
+    <form class="record-metrics__inventory-controls" data-metrics-controls>
+      <div class="record-metrics__inventory-control record-metrics__inventory-control--search">
+        <label for="metrics-inventory-search"
+          ><RecordIcon name="search" size={15} /> Find a page or section</label
+        >
+        <input
+          id="metrics-inventory-search"
+          type="search"
+          placeholder="e.g. capabilities or booking"
+          data-metrics-search
+        />
+      </div>
+      <div class="record-metrics__inventory-control">
+        <label for="metrics-inventory-section"><RecordIcon name="layers" size={15} /> Section</label>
+        <select id="metrics-inventory-section" data-metrics-section>
+          <option value="">All sections</option>
+          {inventorySections.map((section) => <option value={section}>{section}</option>)}
+        </select>
+      </div>
+      <div class="record-metrics__inventory-control">
+        <label for="metrics-inventory-lane"><RecordIcon name="flag" size={15} /> Review lane</label>
+        <select id="metrics-inventory-lane" data-metrics-lane>
+          <option value="">All lanes</option>
+          <option value="review-first">Review first</option>
+          <option value="review-next">Review next</option>
+          <option value="context">Context only</option>
+          <option value="no-cue">No source cue</option>
+        </select>
+      </div>
+      <div class="record-metrics__inventory-control">
+        <label for="metrics-inventory-sort"><RecordIcon name="chart" size={15} /> Sort rows by</label>
+        <select id="metrics-inventory-sort" data-metrics-sort>
+          <option value="source">Source order</option>
+          <option value="words-desc">Main words, high to low</option>
+          <option value="images-desc">Content images, high to low</option>
+          <option value="title-asc">Title length, low to high</option>
+          <option value="review">Review lane first</option>
+        </select>
+      </div>
+      <button class="record-metrics__inventory-reset" type="button" data-metrics-reset>
+        <RecordIcon name="arrow" size={15} /> Reset view
+      </button>
+    </form>
+
+    <p class="record-metrics__inventory-status" data-metrics-status role="status" aria-live="polite">
+      Showing {formatInteger(pages.length)} of {formatInteger(pages.length)} captured rows. Full row list is available
+      without JavaScript.
+    </p>
+
+    <div class="record-metrics__table-wrap record-metrics__table-wrap--inventory">
+      <table class="record-metrics__table record-metrics__table--inventory">
+        <caption>Searchable captured page inventory with content, media, metadata, and review lane</caption>
+        <thead>
+          <tr>
+            <th scope="col">Page / capture</th>
+            <th scope="col">Section</th>
+            <th scope="col">Main words</th>
+            <th scope="col">Media in capture</th>
+            <th scope="col">Metadata comparison</th>
+            <th scope="col">Source review lane</th>
+            <th scope="col">Inspect</th>
+          </tr>
+        </thead>
+        <tbody data-metrics-body>
+          {
+            pages.length ? (
+              pages.map((page) => {
+                const lane = reviewLaneFor(page);
+                return (
+                  <tr
+                    data-metrics-row
+                    data-file={page.file.toLowerCase()}
+                    data-section={page.section}
+                    data-rollup={page.rollup}
+                    data-review-lane={lane}
+                    data-template={page.layout.template ?? ''}
+                    data-words={page.seo.wordCountMain}
+                    data-images={page.media.imgContent}
+                    data-title-len={page.seo.titleLen}
+                    data-number={page.number}
+                    data-has-main={page.layout.hasMainContent ? 'true' : 'false'}
+                  >
+                    <th scope="row">
+                      <a href={hrefForCapture(page)}>{page.file}</a>
+                      <small>
+                        Capture #{page.number}
+                        {page.layout.template ? ` · ${page.layout.template}` : ''}
+                      </small>
+                    </th>
+                    <td>{page.section}</td>
+                    <td>{page.layout.hasMainContent ? formatInteger(page.seo.wordCountMain) : '—'}</td>
+                    <td>
+                      <strong>
+                        {page.layout.hasMainContent ? formatInteger(page.media.imgContent) : '—'} content
+                      </strong>
+                      <small>
+                        {formatInteger(page.media.imgTotal)} total · {formatInteger(page.media.imgHero)} hero
+                        · {formatInteger(page.media.imgFooter)} footer ·{' '}
+                        {formatInteger(page.media.bgimageCount)} background
+                      </small>
+                    </td>
+                    <td>
+                      <strong>{metadataStatusFor(page)}</strong>
+                      <small>
+                        {page.seo.descMissing
+                          ? 'Description requires source review.'
+                          : 'Description present in source.'}
+                      </small>
+                    </td>
+                    <td>
+                      <strong class={`record-metrics__lane record-metrics__lane--${lane}`}>
+                        {reviewLabelFor(lane)}
+                      </strong>
+                      <small>{reviewDetailFor(page)}</small>
+                    </td>
+                    <td>
+                      <a
+                        class="record-metrics__row-link"
+                        href={hrefForCapture(page)}
+                        aria-label={`Inspect ${page.file} in Screens`}
+                      >
+                        <RecordIcon name="screens" size={15} /> Screens
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })
+            ) : (
+              <tr data-metrics-empty-row>
+                <td colspan="7">No captured rows are available in this source.</td>
+              </tr>
+            )
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="record-metrics__inventory-empty" data-metrics-empty hidden>
+      No rows match the current search and filters. Reset the view or broaden the query; the source contains
+      no additional rows beyond this capture.
+    </p>
+    <noscript>
+      <p class="record-metrics__no-script">
+        <RecordIcon name="info" size={15} /> JavaScript is optional. The complete captured row list above remains
+        available in source order; use your browser’s find command to locate a page.
+      </p>
+    </noscript>
+  </section>
+
+  <section
+    class="record-metrics__section record-metrics__distribution"
+    id="record-metrics-sections"
+    aria-labelledby="record-metrics-distribution-title"
+  >
+    <div class="record-metrics__section-heading record-metrics__section-heading--wide">
+      <p class="record-metrics__label">A comparison chart</p>
+      <h2 id="record-metrics-distribution-title">Section-level averages.</h2>
+      <p>
+        The bars compare average main-zone words and content images for each captured section with a main
+        zone. The page count track keeps those averages grounded: a dense section may be broad, while a small
+        section may be shaped by one unusual page.
+      </p>
+    </div>
+
+    <figure
+      class="record-metrics__figure"
+      data-media-id="record-metrics-section-comparison"
+      data-media-role="comparison-chart"
+    >
+      <div class="record-metrics__chart-head">
+        <p>Relative bar length uses the largest average in this capture.</p>
+        <div class="record-metrics__legend" aria-label="Chart legend">
+          <span
+            ><i class="record-metrics__swatch record-metrics__swatch--words" aria-hidden="true"></i> Words / main
+            page</span
+          >
+          <span
+            ><i class="record-metrics__swatch record-metrics__swatch--images" aria-hidden="true"></i> Content images
+            / main page</span
+          >
+        </div>
+      </div>
+
+      <div
+        class="record-metrics__chart"
+        aria-label="Average words and content images by main-content section"
+      >
+        {
+          mainSectionStats.length ? (
+            mainSectionStats.map((section) => (
+              <div class="record-metrics__chart-row">
+                <div class="record-metrics__chart-label">
+                  <strong>{section.name}</strong>
+                  <span>{formatInteger(section.mainPages)} main pages</span>
+                  <span class="record-metrics__page-track" aria-hidden="true">
+                    <span
+                      class="record-metrics__page-bar"
+                      style={`--metrics-bar-width: ${barWidth(section.mainPages, maximumSectionPages)}%`}
+                    />
+                  </span>
+                </div>
+                <div class="record-metrics__bar-line">
+                  <span class="record-metrics__bar-name">Words</span>
+                  <span class="record-metrics__bar-track" aria-hidden="true">
+                    <span
+                      class="record-metrics__bar record-metrics__bar--words"
+                      style={`--metrics-bar-width: ${barWidth(section.averageWords, maximumAverageWords)}%`}
+                    />
+                  </span>
+                  <span class="record-metrics__bar-value">{formatDecimal(section.averageWords)}</span>
+                </div>
+                <div class="record-metrics__bar-line">
+                  <span class="record-metrics__bar-name">Images</span>
+                  <span class="record-metrics__bar-track" aria-hidden="true">
+                    <span
+                      class="record-metrics__bar record-metrics__bar--images"
+                      style={`--metrics-bar-width: ${barWidth(section.averageContentImages, maximumAverageContentImages)}%`}
+                    />
+                  </span>
+                  <span class="record-metrics__bar-value">{formatDecimal(section.averageContentImages)}</span>
+                </div>
+              </div>
+            ))
+          ) : (
+            <p class="record-metrics__empty">No main-content section rows are available in this source.</p>
+          )
+        }
+      </div>
+
+      <figcaption>
+        <strong>Text equivalent.</strong> Exact section counts, totals, and units are available in the table below.
+        Bars are a visual comparison aid; they do not score a page or establish reader behavior.
+      </figcaption>
+    </figure>
+
+    <div
+      class="record-metrics__table-wrap"
+      tabindex="0"
+      role="region"
+      aria-label="Captured page section metrics"
+    >
+      <table class="record-metrics__table">
+        <caption>Captured section inventory, main-zone words, and content images</caption>
+        <thead>
+          <tr>
+            <th scope="col">Section</th>
+            <th scope="col">Captured rows</th>
+            <th scope="col">Main rows</th>
+            <th scope="col">Main words<br />(count)</th>
+            <th scope="col">Words / main page<br />(average)</th>
+            <th scope="col">Content images<br />(count)</th>
+            <th scope="col">Images / main page<br />(average)</th>
+            <th scope="col">HTML sections<br />(sum)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            sectionStats.length ? (
+              sectionStats.map((section) => (
+                <tr>
+                  <th scope="row">{section.name}</th>
+                  <td>{formatInteger(section.capturedPages)}</td>
+                  <td>{formatInteger(section.mainPages)}</td>
+                  <td>{section.mainPages ? formatInteger(section.words) : '—'}</td>
+                  <td>{section.averageWords === null ? '—' : formatDecimal(section.averageWords)}</td>
+                  <td>{section.mainPages ? formatInteger(section.contentImages) : '—'}</td>
+                  <td>
+                    {section.averageContentImages === null
+                      ? '—'
+                      : formatDecimal(section.averageContentImages)}
+                  </td>
+                  <td>{formatInteger(section.sections)}</td>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colspan="8">No section rows are available in this source.</td>
+              </tr>
+            )
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section
+    class="record-metrics__section record-metrics__findings"
+    id="record-metrics-findings"
+    aria-labelledby="record-metrics-findings-title"
+  >
+    <div class="record-metrics__section-heading">
+      <p class="record-metrics__label">Quick findings</p>
+      <h2 id="record-metrics-findings-title">Computed observations from the capture.</h2>
+      <p>
+        These observations are arithmetic over the captured rows. They describe distribution and source state;
+        they do not turn a count into a quality verdict.
+      </p>
+    </div>
+
+    <div class="record-metrics__finding-grid">
+      <article class="record-metrics__finding">
+        <span class="record-metrics__finding-number" aria-hidden="true">01</span>
+        <h3>{largestSection ? largestSection.name : 'Section coverage'}</h3>
+        <p>
+          {
+            largestSection
+              ? `${largestSection.name} is the largest main-content section: ${formatInteger(largestSection.mainPages)} of ${formatInteger(mainPages.length)} main rows (${formatPercent(mainShare)}), carrying ${formatInteger(largestSection.words)} main words and ${formatInteger(largestSection.contentImages)} content images.`
+              : 'Section coverage cannot be calculated until the source provides main-content rows.'
+          }
+        </p>
+      </article>
+      <article class="record-metrics__finding">
+        <span class="record-metrics__finding-number" aria-hidden="true">02</span>
+        <h3>Copy and media do not move together.</h3>
+        <p>
+          {
+            densestSections.length && leanestSection
+              ? `${joinNames(densestSections.map((section) => section.name))} reach ${formatDecimal(densestSections[0].averageContentImages)} content images per main page on average, while ${leanestSection.name} is ${formatDecimal(leanestSection.averageContentImages)}.`
+              : 'A copy-to-media comparison needs at least one complete main-content section.'
+          }
+        </p>
+      </article>
+      <article class="record-metrics__finding">
+        <span class="record-metrics__finding-number" aria-hidden="true">03</span>
+        <h3>Rollups are source labels.</h3>
+        <p>
+          {formatInteger(mainRollupCounts.amber ?? 0)} main rows carry an <strong>amber</strong> rollup and
+          {formatInteger(mainRollupCounts.ok ?? 0)} carry <strong>ok</strong>; {
+            formatInteger(mainRollupCounts.red ?? 0)
+          }
+          carry <strong>red</strong> in this capture. The source marks these rollups as informational magnitudes,
+          so use the page-level reason and a human review before changing copy or metadata.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section
+    class="record-metrics__section record-metrics__language"
+    id="record-metrics-language"
+    aria-labelledby="record-metrics-language-title"
+  >
+    <div class="record-metrics__section-heading">
+      <p class="record-metrics__label">Site-term counts</p>
+      <h2 id="record-metrics-language-title">The vocabulary index is not demand.</h2>
+      <p>
+        The source also carries a capped site-term index. These are token counts and the number of captured
+        pages containing each term. They can reveal repeated language to edit or clarify; they cannot
+        establish search volume, sentiment, ranking, or visitor intent.
+      </p>
+    </div>
+
+    <div class="record-metrics__table-wrap record-metrics__table-wrap--terms">
+      <table class="record-metrics__table record-metrics__table--terms">
+        <caption>First eight terms in the source site-term index</caption>
+        <thead>
+          <tr
+            ><th scope="col">Term</th><th scope="col">Occurrences<br />(count)</th><th scope="col"
+              >Captured pages<br />(count)</th
+            ></tr
+          >
+        </thead>
+        <tbody>
+          {
+            sourceTerms.length ? (
+              sourceTerms.map((term) => (
+                <tr>
+                  <>
+                    <th scope="row">{term.term}</th>
+                    <td>{formatInteger(term.count)}</td>
+                    <td>{formatInteger(term.pages)}</td>
+                  </>
+                </tr>
+              ))
+            ) : (
+              <tr>
+                <td colspan="3">No site-term rows are available in this source.</td>
+              </tr>
+            )
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section
+    class="record-metrics__section record-metrics__inspection"
+    id="record-metrics-inspection"
+    aria-labelledby="record-metrics-inspection-title"
+  >
+    <div class="record-metrics__section-heading">
+      <p class="record-metrics__label">Archive links from measured rows</p>
+      <h2 id="record-metrics-inspection-title">Open representative captures.</h2>
+      <p>
+        These capture links are selected from the source rows by explicit criteria: the longest main word
+        count, the highest content-image-to-word ratio, and the first main row with zero content images. Open
+        the Screens view to inspect the actual captured page at the referenced page number.
+      </p>
+    </div>
+
+    <ol class="record-metrics__inspection-list">
+      {
+        inspectionTargets.map((target) => (
+          <li>
+            <span class="record-metrics__inspection-index" aria-hidden="true">
+              {String(target.page.number).padStart(2, '0')}
+            </span>
+            <div>
+              <p class="record-metrics__inspection-label">{target.label}</p>
+              <h3>{target.page.file}</h3>
+              <p>{target.detail}</p>
+              <a href={hrefForCapture(target.page)}>
+                Inspect capture in Screens <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <nav class="record-metrics__related" aria-label="Related record inspections">
+      <a href="/record/nav/">Trace route structure in Nav <span aria-hidden="true">↗</span></a>
+      <a href="/record/ops/">Carry a follow-up into Ops <span aria-hidden="true">↗</span></a>
+      <a href="/record/marketing/"
+        >Read public discovery signals in Marketing <span aria-hidden="true">↗</span></a
+      >
+    </nav>
+  </section>
+
+  <section
+    class="record-metrics__section record-metrics__method"
+    id="record-metrics-method"
+    aria-labelledby="record-metrics-method-title"
+  >
+    <div class="record-metrics__section-heading">
+      <p class="record-metrics__label">Method and limits</p>
+      <h2 id="record-metrics-method-title">Method and source fields.</h2>
+      <p>
+        This is a static reading of one captured edition. The source file is the durable handoff for the exact
+        rows, values, and page numbers behind this page.
+      </p>
+    </div>
+
+    <div class="record-metrics__method-grid">
+      <div>
+        <h3>Included in the calculation</h3>
+        <ul>
+          <li>Rows from <code>pages[]</code>, grouped by their recorded <code>section</code>.</li>
+          <li>Main-zone totals only where <code>layout.hasMainContent</code> is true.</li>
+          <li>
+            Words from <code>seo.wordCountMain</code>, images from <code>media.imgContent</code>, and summed
+            HTML section counts.
+          </li>
+          <li>One-decimal display rounding for averages; source integers remain the basis of every total.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Excluded from this measurement</h3>
+        <ul>
+          <li>No traffic, search demand, conversions, social sentiment, or visitor analytics.</li>
+          <li>
+            No judgment of visual quality, readability, contrast, focus order, keyboard traps, or
+            screen-reader experience.
+          </li>
+          <li>No claim that the captured rows represent every page currently reachable on the live site.</li>
+          <li>No inference that an amber rollup is a defect without reading its page-level reason.</li>
+        </ul>
+      </div>
+      <aside class="record-metrics__source-card" aria-label="Source citation">
+        <p class="record-metrics__label">Downloadable source</p>
+        <h3>Page metrics JSON</h3>
+        <p>
+          Captured base: <code>{sourceBase}</code><br />
+          Generated at: <code>{sourceTimestamp}</code>
+        </p>
+        <a href="/record/page-metrics.json" download
+          >Download page-metrics.json <span aria-hidden="true">↗</span></a
+        >
+      </aside>
+    </div>
+
+    <p class="record-metrics__source-note">
+      The metrics generator describes the artifact as report-only: static accessibility fields are signals,
+      not an accessibility conformance result. This page preserves the measured values and their source
+      boundary.
+    </p>
+  </section>
+</section>
+
+<style>
+  .record-metrics {
+    --record-metrics-ink: #202124;
+    --record-metrics-muted: #5d6268;
+    --record-metrics-soft: #eef0f1;
+    --record-metrics-paper: #ffffff;
+    --record-metrics-line: #d8dcde;
+    --record-metrics-red: #9d3e42;
+    --record-metrics-red-deep: #6f252a;
+    --record-metrics-red-wash: #f8eeee;
+    --record-metrics-charcoal: #3c4145;
+    color: var(--record-metrics-ink);
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .record-metrics,
+  .record-metrics * {
+    box-sizing: border-box;
+  }
+
+  .record-metrics h1,
+  .record-metrics h2,
+  .record-metrics h3,
+  .record-metrics p,
+  .record-metrics dl,
+  .record-metrics ol,
+  .record-metrics ul,
+  .record-metrics figure {
+    margin-block-start: 0;
+  }
+
+  .record-metrics h1,
+  .record-metrics h2,
+  .record-metrics h3 {
+    color: var(--record-metrics-ink);
+    line-height: 1.15;
+  }
+
+  .record-metrics h1 {
+    margin-block-end: 0.85rem;
+    font-size: clamp(1.85rem, 4vw, 3.35rem);
+    letter-spacing: -0.045em;
+  }
+
+  .record-metrics h2 {
+    margin-block-end: 0.65rem;
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    letter-spacing: -0.025em;
+  }
+
+  .record-metrics h3 {
+    margin-block-end: 0.4rem;
+    font-size: 1.08rem;
+  }
+
+  .record-metrics p {
+    margin-block-end: 0.7rem;
+  }
+
+  .record-metrics a {
+    color: var(--record-metrics-red-deep);
+    font-weight: 700;
+    text-underline-offset: 0.18em;
+  }
+
+  .record-metrics a:hover {
+    color: var(--record-metrics-red);
+  }
+
+  .record-metrics a:focus-visible {
+    outline: 2px solid var(--record-metrics-red);
+    outline-offset: 3px;
+  }
+
+  .record-metrics code {
+    padding: 0.08em 0.28em;
+    background: #f1f3f4;
+    color: var(--record-metrics-charcoal);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+
+  .record-metrics__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.75fr);
+    gap: clamp(1.25rem, 4vw, 4rem);
+    align-items: end;
+  }
+
+  .record-metrics__eyebrow,
+  .record-metrics__label,
+  .record-metrics__inspection-label {
+    margin-block-end: 0.45rem;
+    color: var(--record-metrics-red-deep);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .record-metrics__eyebrow span {
+    display: inline-grid;
+    width: 1.7rem;
+    height: 1.7rem;
+    margin-inline-end: 0.45rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--record-metrics-red);
+    color: #fff;
+    font-size: 0.67rem;
+    letter-spacing: 0;
+  }
+
+  .record-metrics__dek {
+    max-width: 70ch;
+    margin-block-end: 0;
+    color: var(--record-metrics-muted);
+    font-size: 1.06rem;
+  }
+
+  .record-metrics__boundary {
+    padding: 1rem 1.1rem;
+    border-left: 3px solid var(--record-metrics-red);
+    background: var(--record-metrics-red-wash);
+  }
+
+  .record-metrics__boundary h2 {
+    margin-block-end: 0.45rem;
+    font-size: 1.25rem;
+  }
+
+  .record-metrics__boundary p:last-child {
+    margin-block-end: 0;
+  }
+
+  .record-metrics__timestamp {
+    color: var(--record-metrics-muted);
+    font-size: 0.79rem;
+  }
+
+  .record-metrics__timestamp code {
+    display: inline-block;
+    margin-block-start: 0.2rem;
+    overflow-wrap: anywhere;
+  }
+
+  .record-metrics__rule {
+    height: 1px;
+    margin-block: clamp(1.25rem, 3vw, 2.4rem);
+    background: var(--record-metrics-line);
+  }
+
+  .record-metrics__section {
+    margin-block-start: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .record-metrics__section-heading {
+    margin-block-end: 1.2rem;
+  }
+
+  .record-metrics__section-heading p:last-child {
+    margin-block-end: 0;
+    color: var(--record-metrics-muted);
+  }
+
+  .record-metrics__section-heading--wide {
+    max-width: 78ch;
+  }
+
+  .record-metrics__stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-block-end: 0.8rem;
+  }
+
+  .record-metrics__stat {
+    min-height: 9.5rem;
+    padding: 1rem;
+    border: 1px solid var(--record-metrics-line);
+    background: var(--record-metrics-paper);
+  }
+
+  .record-metrics__stat dt {
+    color: var(--record-metrics-muted);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .record-metrics__stat dd {
+    margin: 0.55rem 0 0.3rem;
+    color: var(--record-metrics-red-deep);
+    font-size: clamp(1.65rem, 3vw, 2.45rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1;
+  }
+
+  .record-metrics__stat dd.record-metrics__stat-note {
+    margin: 0;
+    color: var(--record-metrics-muted);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 1.5;
+  }
+
+  .record-metrics__scope-note {
+    margin-block-end: 0;
+    padding: 0.75rem 0.9rem;
+    border-left: 2px solid var(--record-metrics-line);
+    color: var(--record-metrics-muted);
+    font-size: 0.82rem;
+  }
+
+  .record-metrics__opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    gap: clamp(1rem, 3vw, 1.8rem);
+    align-items: stretch;
+    margin-block-start: clamp(1.25rem, 3vw, 2.2rem);
+  }
+
+  .record-metrics__opening .record-scene {
+    margin: 0;
+  }
+
+  .record-metrics__quick-start {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1rem, 2.5vw, 1.45rem);
+    border: 1px solid var(--record-metrics-line);
+    border-top: 3px solid var(--record-metrics-red);
+    background: var(--record-metrics-paper);
+  }
+
+  .record-metrics__quick-start h2 {
+    margin-block-end: 0.45rem;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+  }
+
+  .record-metrics__quick-start > p:not(.record-metrics__label) {
+    color: var(--record-metrics-muted);
+    font-size: 0.86rem;
+  }
+
+  .record-metrics__label :global(.record-icon),
+  .record-metrics__inventory-controls label :global(.record-icon),
+  .record-metrics__inventory-reset :global(.record-icon),
+  .record-metrics__row-link :global(.record-icon),
+  .record-metrics__no-script :global(.record-icon) {
+    vertical-align: -0.16em;
+  }
+
+  .record-metrics__quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.85rem;
+    margin-block: 0.35rem 1rem;
+  }
+
+  .record-metrics__quick-actions a,
+  .record-metrics__row-link {
+    display: inline-flex;
+    gap: 0.3rem;
+    align-items: center;
+    font-size: 0.78rem;
+  }
+
+  .record-metrics__quick-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin: auto 0 0;
+  }
+
+  .record-metrics__quick-facts div {
+    padding-block-start: 0.55rem;
+    border-top: 1px solid var(--record-metrics-line);
+  }
+
+  .record-metrics__quick-facts dt {
+    color: var(--record-metrics-muted);
+    font-size: 0.67rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .record-metrics__quick-facts dd {
+    margin: 0.15rem 0 0;
+    color: var(--record-metrics-red-deep);
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .record-metrics__priority-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    margin-block-end: 1rem;
+    padding: clamp(1rem, 2.5vw, 1.35rem);
+    border: 1px solid var(--record-metrics-line);
+    background: #fafbfb;
+  }
+
+  .record-metrics__priority-summary h3 {
+    margin-block-end: 0.4rem;
+    font-size: 1rem;
+  }
+
+  .record-metrics__priority-summary p:last-child {
+    margin-block-end: 0;
+    color: var(--record-metrics-muted);
+    font-size: 0.82rem;
+  }
+
+  .record-metrics__priority-bars {
+    display: grid;
+    gap: 0.55rem;
+    align-content: center;
+  }
+
+  .record-metrics__priority-bar > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--record-metrics-muted);
+    font-size: 0.72rem;
+  }
+
+  .record-metrics__priority-bar strong {
+    color: var(--record-metrics-ink);
+  }
+
+  .record-metrics__priority-track {
+    display: block;
+    height: 0.42rem;
+    margin-block-start: 0.2rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e1e4e6;
+  }
+
+  .record-metrics__priority-track span {
+    display: block;
+    width: var(--metrics-bar-width);
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  .record-metrics__priority-bar--first .record-metrics__priority-track span {
+    background: var(--record-metrics-red-deep);
+  }
+
+  .record-metrics__priority-bar--next .record-metrics__priority-track span {
+    background: var(--record-metrics-red);
+  }
+
+  .record-metrics__priority-bar--context .record-metrics__priority-track span {
+    background: var(--record-metrics-charcoal);
+  }
+
+  .record-metrics__priority-bar--clear .record-metrics__priority-track span {
+    background: #7c878e;
+  }
+
+  .record-metrics__inventory-controls {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1.5fr) repeat(3, minmax(9rem, 1fr)) auto;
+    gap: 0.65rem;
+    align-items: end;
+    margin-block-end: 0.7rem;
+    padding: 0.85rem;
+    border: 1px solid var(--record-metrics-line);
+    background: var(--record-metrics-soft);
+  }
+
+  .record-metrics__inventory-control {
+    display: grid;
+    gap: 0.28rem;
+  }
+
+  .record-metrics__inventory-control label {
+    display: flex;
+    gap: 0.3rem;
+    align-items: center;
+    color: var(--record-metrics-muted);
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .record-metrics__inventory-control input,
+  .record-metrics__inventory-control select {
+    min-height: 2.35rem;
+    width: 100%;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid #b9c0c4;
+    border-radius: 0;
+    background: #fff;
+    color: var(--record-metrics-ink);
+    font: inherit;
+    font-size: 0.8rem;
+  }
+
+  .record-metrics__inventory-control input:focus-visible,
+  .record-metrics__inventory-control select:focus-visible,
+  .record-metrics__inventory-reset:focus-visible {
+    outline: 2px solid var(--record-metrics-red);
+    outline-offset: 2px;
+  }
+
+  .record-metrics__inventory-reset {
+    display: inline-flex;
+    min-height: 2.35rem;
+    gap: 0.3rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--record-metrics-charcoal);
+    background: var(--record-metrics-charcoal);
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 750;
+    white-space: nowrap;
+  }
+
+  .record-metrics__inventory-reset:hover {
+    background: var(--record-metrics-red-deep);
+  }
+
+  .record-metrics__inventory-status {
+    margin-block-end: 0.55rem;
+    color: var(--record-metrics-muted);
+    font-size: 0.78rem;
+  }
+
+  .record-metrics__table-wrap--inventory {
+    max-height: 46rem;
+  }
+
+  .record-metrics__table--inventory {
+    min-width: 1120px;
+  }
+
+  .record-metrics__table--inventory th,
+  .record-metrics__table--inventory td {
+    padding: 0.65rem 0.6rem;
+  }
+
+  .record-metrics__table--inventory thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .record-metrics__table--inventory tbody th {
+    min-width: 12rem;
+  }
+
+  .record-metrics__table--inventory tbody th a {
+    overflow-wrap: anywhere;
+  }
+
+  .record-metrics__table--inventory td:nth-child(2),
+  .record-metrics__table--inventory td:nth-child(3) {
+    white-space: nowrap;
+  }
+
+  .record-metrics__table--inventory strong,
+  .record-metrics__table--inventory small {
+    display: block;
+  }
+
+  .record-metrics__table--inventory small {
+    margin-block-start: 0.25rem;
+    color: var(--record-metrics-muted);
+    font-size: 0.7rem;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .record-metrics__lane {
+    display: inline-block !important;
+    width: max-content;
+    padding: 0.15rem 0.35rem;
+    border-radius: 999px;
+    background: #eef0f1;
+    color: var(--record-metrics-charcoal);
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+  }
+
+  .record-metrics__lane--review-first {
+    background: #f5dfe1;
+    color: var(--record-metrics-red-deep);
+  }
+
+  .record-metrics__lane--review-next {
+    background: #f8eeee;
+    color: var(--record-metrics-red);
+  }
+
+  .record-metrics__lane--context {
+    background: #e6e9eb;
+    color: var(--record-metrics-charcoal);
+  }
+
+  .record-metrics__row-link {
+    white-space: nowrap;
+  }
+
+  .record-metrics__inventory-empty,
+  .record-metrics__no-script {
+    margin-block: 0.7rem 0;
+    padding: 0.7rem 0.85rem;
+    border-left: 2px solid var(--record-metrics-red);
+    background: var(--record-metrics-red-wash);
+    color: var(--record-metrics-muted);
+    font-size: 0.8rem;
+  }
+
+  .record-metrics__no-script {
+    border-left-color: var(--record-metrics-charcoal);
+    background: var(--record-metrics-soft);
+  }
+
+  .record-metrics__figure {
+    margin: 0 0 1rem;
+    padding: clamp(0.9rem, 2vw, 1.35rem);
+    border: 1px solid var(--record-metrics-line);
+    background: #fafbfb;
+  }
+
+  .record-metrics__chart-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: start;
+    padding-block-end: 0.8rem;
+    border-bottom: 1px solid var(--record-metrics-line);
+    color: var(--record-metrics-muted);
+    font-size: 0.78rem;
+  }
+
+  .record-metrics__chart-head p {
+    margin-block-end: 0;
+  }
+
+  .record-metrics__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.8rem;
+    justify-content: end;
+    text-align: right;
+  }
+
+  .record-metrics__legend span {
+    white-space: nowrap;
+  }
+
+  .record-metrics__swatch {
+    display: inline-block;
+    width: 0.62rem;
+    height: 0.62rem;
+    margin-inline-end: 0.25rem;
+    border-radius: 50%;
+    vertical-align: -0.02rem;
+  }
+
+  .record-metrics__swatch--words {
+    background: var(--record-metrics-red);
+  }
+
+  .record-metrics__swatch--images {
+    background: var(--record-metrics-charcoal);
+  }
+
+  .record-metrics__chart {
+    display: grid;
+    gap: 0.9rem;
+    padding-block: 1rem;
+  }
+
+  .record-metrics__chart-row {
+    display: grid;
+    grid-template-columns: minmax(6.8rem, 0.72fr) minmax(0, 1.5fr) minmax(0, 1.5fr);
+    gap: 0.85rem;
+    align-items: center;
+  }
+
+  .record-metrics__chart-label {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .record-metrics__chart-label strong {
+    font-size: 0.86rem;
+  }
+
+  .record-metrics__chart-label span {
+    color: var(--record-metrics-muted);
+    font-size: 0.7rem;
+  }
+
+  .record-metrics__chart-label .record-metrics__page-track {
+    display: block;
+    width: 100%;
+    height: 0.26rem;
+    margin-block-start: 0.15rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e1e4e6;
+  }
+
+  .record-metrics__page-bar {
+    display: block;
+    width: var(--metrics-bar-width);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--record-metrics-red);
+    opacity: 0.52;
+  }
+
+  .record-metrics__bar-line {
+    display: grid;
+    grid-template-columns: 3.3rem minmax(0, 1fr) 3.1rem;
+    gap: 0.35rem;
+    align-items: center;
+    font-size: 0.72rem;
+  }
+
+  .record-metrics__bar-name {
+    color: var(--record-metrics-muted);
+  }
+
+  .record-metrics__bar-track {
+    display: block;
+    height: 0.65rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e1e4e6;
+  }
+
+  .record-metrics__bar {
+    display: block;
+    width: var(--metrics-bar-width);
+    height: 100%;
+    border-radius: inherit;
+  }
+
+  .record-metrics__bar--words {
+    background: var(--record-metrics-red);
+  }
+
+  .record-metrics__bar--images {
+    background: var(--record-metrics-charcoal);
+  }
+
+  .record-metrics__bar-value {
+    text-align: right;
+    color: var(--record-metrics-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .record-metrics__figure figcaption {
+    padding-block-start: 0.85rem;
+    border-top: 1px solid var(--record-metrics-line);
+    color: var(--record-metrics-muted);
+    font-size: 0.8rem;
+  }
+
+  .record-metrics__table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--record-metrics-line);
+  }
+
+  .record-metrics__table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    background: var(--record-metrics-paper);
+    font-size: 0.79rem;
+  }
+
+  .record-metrics__table caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .record-metrics__table th,
+  .record-metrics__table td {
+    padding: 0.7rem 0.65rem;
+    border-bottom: 1px solid var(--record-metrics-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .record-metrics__table thead th {
+    color: #fff;
+    background: var(--record-metrics-charcoal);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  .record-metrics__table tbody th {
+    color: var(--record-metrics-red-deep);
+    font-weight: 750;
+  }
+
+  .record-metrics__table tbody td:not(:first-child) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .record-metrics__table tbody tr:last-child th,
+  .record-metrics__table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .record-metrics__finding-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .record-metrics__finding {
+    min-height: 13rem;
+    padding: 1rem;
+    border: 1px solid var(--record-metrics-line);
+    background: var(--record-metrics-paper);
+  }
+
+  .record-metrics__finding-number,
+  .record-metrics__inspection-index {
+    display: inline-grid;
+    width: 1.8rem;
+    height: 1.8rem;
+    margin-block-end: 0.8rem;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--record-metrics-red-wash);
+    color: var(--record-metrics-red-deep);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .record-metrics__finding p {
+    margin-block-end: 0;
+    color: var(--record-metrics-muted);
+    font-size: 0.86rem;
+  }
+
+  .record-metrics__table-wrap--terms {
+    width: min(100%, 42rem);
+  }
+
+  .record-metrics__table--terms {
+    min-width: 24rem;
+  }
+
+  .record-metrics__inspection-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .record-metrics__inspection-list li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem;
+    align-content: start;
+    padding: 1rem;
+    border: 1px solid var(--record-metrics-line);
+    background: #fafbfb;
+  }
+
+  .record-metrics__inspection-index {
+    flex: 0 0 auto;
+    margin-block-end: 0;
+    background: var(--record-metrics-charcoal);
+    color: #fff;
+  }
+
+  .record-metrics__inspection-list h3 {
+    overflow-wrap: anywhere;
+    font-size: 0.98rem;
+  }
+
+  .record-metrics__inspection-list p {
+    color: var(--record-metrics-muted);
+    font-size: 0.78rem;
+  }
+
+  .record-metrics__inspection-list a {
+    display: inline-block;
+    font-size: 0.8rem;
+  }
+
+  .record-metrics__related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    padding: 0.85rem 0;
+    border-block: 1px solid var(--record-metrics-line);
+  }
+
+  .record-metrics__related a {
+    font-size: 0.82rem;
+  }
+
+  .record-metrics__method {
+    padding: clamp(1rem, 3vw, 1.6rem);
+    border: 1px solid var(--record-metrics-line);
+    background: var(--record-metrics-soft);
+  }
+
+  .record-metrics__method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(210px, 0.75fr);
+    gap: 1.1rem;
+  }
+
+  .record-metrics__method-grid h3 {
+    font-size: 0.96rem;
+  }
+
+  .record-metrics__method-grid ul {
+    margin: 0;
+    padding-inline-start: 1.15rem;
+  }
+
+  .record-metrics__method-grid li {
+    margin-block-end: 0.55rem;
+    color: var(--record-metrics-muted);
+    font-size: 0.82rem;
+  }
+
+  .record-metrics__method-grid li:last-child {
+    margin-block-end: 0;
+  }
+
+  .record-metrics__source-card {
+    padding: 1rem;
+    border-left: 3px solid var(--record-metrics-red);
+    background: var(--record-metrics-paper);
+  }
+
+  .record-metrics__source-card h3 {
+    margin-block-end: 0.45rem;
+  }
+
+  .record-metrics__source-card p {
+    color: var(--record-metrics-muted);
+    font-size: 0.8rem;
+  }
+
+  .record-metrics__source-card code {
+    overflow-wrap: anywhere;
+  }
+
+  .record-metrics__source-card a {
+    display: inline-block;
+    font-size: 0.8rem;
+  }
+
+  .record-metrics__source-note {
+    margin: 1rem 0 0;
+    padding-block-start: 0.85rem;
+    border-top: 1px solid var(--record-metrics-line);
+    color: var(--record-metrics-muted);
+    font-size: 0.8rem;
+  }
+
+  .record-metrics__empty {
+    margin: 0;
+    color: var(--record-metrics-muted);
+  }
+
+  @media (max-width: 900px) {
+    .record-metrics__intro,
+    .record-metrics__opening,
+    .record-metrics__priority-summary,
+    .record-metrics__method-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .record-metrics__inventory-controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .record-metrics__inventory-control--search {
+      grid-column: 1 / -1;
+    }
+
+    .record-metrics__method-grid {
+      gap: 1rem;
+    }
+
+    .record-metrics__finding-grid,
+    .record-metrics__inspection-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .record-metrics {
+      font-size: 0.9rem;
+    }
+
+    .record-metrics h1 {
+      font-size: clamp(1.65rem, 8vw, 2.25rem);
+    }
+
+    .record-metrics__stat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .record-metrics__stat {
+      min-height: 8.8rem;
+      padding: 0.75rem;
+    }
+
+    .record-metrics__stat dd {
+      font-size: 1.8rem;
+    }
+
+    .record-metrics__quick-facts {
+      grid-template-columns: 1fr;
+    }
+
+    .record-metrics__inventory-controls {
+      grid-template-columns: 1fr;
+    }
+
+    .record-metrics__inventory-control--search {
+      grid-column: auto;
+    }
+
+    .record-metrics__inventory-reset {
+      width: 100%;
+    }
+
+    .record-metrics__chart-head {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .record-metrics__legend {
+      justify-content: start;
+      text-align: left;
+    }
+
+    .record-metrics__chart-row {
+      grid-template-columns: minmax(5.5rem, 0.7fr) minmax(0, 1.3fr);
+      gap: 0.55rem 0.7rem;
+    }
+
+    .record-metrics__chart-label {
+      grid-row: span 2;
+      align-self: start;
+    }
+
+    .record-metrics__bar-line {
+      grid-template-columns: 2.9rem minmax(0, 1fr) 2.7rem;
+    }
+
+    .record-metrics__finding-grid,
+    .record-metrics__inspection-list {
+      grid-template-columns: 1fr;
+    }
+
+    .record-metrics__finding {
+      min-height: 0;
+    }
+
+    .record-metrics__related {
+      display: grid;
+      gap: 0.55rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .record-metrics a {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const inventory = document.querySelector('[data-metrics-inventory]');
+    if (!inventory) return;
+
+    const body = inventory.querySelector('[data-metrics-body]');
+    const rows = Array.from(inventory.querySelectorAll('[data-metrics-row]'));
+    const search = inventory.querySelector('[data-metrics-search]');
+    const section = inventory.querySelector('[data-metrics-section]');
+    const lane = inventory.querySelector('[data-metrics-lane]');
+    const sort = inventory.querySelector('[data-metrics-sort]');
+    const reset = inventory.querySelector('[data-metrics-reset]');
+    const status = inventory.querySelector('[data-metrics-status]');
+    const empty = inventory.querySelector('[data-metrics-empty]');
+    const sourceOrder = [...rows];
+    const laneRank = { 'review-first': 0, 'review-next': 1, context: 2, 'no-cue': 3 };
+
+    if (!body || !search || !section || !lane || !sort || !reset || !status || !empty) return;
+
+    const numberValue = (row, key) => Number(row.dataset[key] || 0);
+    const compareRows = (a, b, mode) => {
+      if (mode === 'words-desc')
+        return (
+          numberValue(b, 'words') - numberValue(a, 'words') ||
+          numberValue(a, 'number') - numberValue(b, 'number')
+        );
+      if (mode === 'images-desc')
+        return (
+          numberValue(b, 'images') - numberValue(a, 'images') ||
+          numberValue(a, 'number') - numberValue(b, 'number')
+        );
+      if (mode === 'title-asc')
+        return (
+          numberValue(a, 'titleLen') - numberValue(b, 'titleLen') ||
+          numberValue(a, 'number') - numberValue(b, 'number')
+        );
+      if (mode === 'review')
+        return (
+          (laneRank[a.dataset.reviewLane] ?? 9) - (laneRank[b.dataset.reviewLane] ?? 9) ||
+          numberValue(a, 'number') - numberValue(b, 'number')
+        );
+      return numberValue(a, 'number') - numberValue(b, 'number');
+    };
+
+    const render = () => {
+      const query = search.value.trim().toLowerCase();
+      const selectedSection = section.value;
+      const selectedLane = lane.value;
+      const visible = rows.filter((row) => {
+        const matchesQuery = !query || row.textContent.toLowerCase().includes(query);
+        const matchesSection = !selectedSection || row.dataset.section === selectedSection;
+        const matchesLane = !selectedLane || row.dataset.reviewLane === selectedLane;
+        return matchesQuery && matchesSection && matchesLane;
+      });
+      const ordered = [...rows].sort((a, b) => compareRows(a, b, sort.value));
+      ordered.forEach((row) => {
+        row.hidden = !visible.includes(row);
+        body.append(row);
+      });
+      empty.hidden = visible.length !== 0;
+      status.textContent = `Showing ${visible.length.toLocaleString()} of ${rows.length.toLocaleString()} captured rows.`;
+    };
+
+    [search, section, lane, sort].forEach((control) => control.addEventListener('input', render));
+    [section, lane, sort].forEach((control) => control.addEventListener('change', render));
+    reset.addEventListener('click', () => {
+      search.value = '';
+      section.value = '';
+      lane.value = '';
+      sort.value = 'source';
+      sourceOrder.forEach((row) => body.append(row));
+      render();
+      search.focus();
+    });
+    inventory
+      .querySelector('[data-metrics-controls]')
+      .addEventListener('submit', (event) => event.preventDefault());
+    render();
+  })();
+</script>

@@ -56,7 +56,7 @@ test.describe('published route contract', () => {
       expect(response.status(), resource).toBe(200);
     }
 
-    await page.goto('/record/', { waitUntil: 'load' });
+    await page.goto('/record/screens/', { waitUntil: 'load' });
     // Sidebar defaults collapsed (open only when localStorage says "open"),
     // which hides #gallery-search — expand via the always-visible toggle first.
     await page.locator('#sidebar-toggle').click();

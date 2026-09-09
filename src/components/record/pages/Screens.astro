@@ -1,0 +1,1518 @@
+---
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import sharp from 'sharp';
+import RecordIcon from '../RecordIcon.astro';
+
+interface ManifestEntry {
+  file: string;
+  number: number;
+  title: string;
+  image: string;
+  thumb: string;
+  w: number;
+  h: number;
+  ok: boolean;
+  redirect?: string | null;
+  url?: string;
+  capturedAt?: string;
+}
+
+interface RecordMeta {
+  generatedAt?: string;
+  pageCount?: number;
+  successfulCaptures?: number;
+}
+
+type CaptureStatus = 'captured' | 'redirect' | 'failed';
+
+const recordRoot = path.resolve(process.cwd(), 'dist/record');
+const rawManifest = JSON.parse(await fs.readFile(path.join(recordRoot, 'manifest.json'), 'utf8')) as unknown;
+const meta = JSON.parse(await fs.readFile(path.join(recordRoot, 'meta.json'), 'utf8')) as RecordMeta;
+const entries = (Array.isArray(rawManifest) ? rawManifest : []) as ManifestEntry[];
+
+const statusOrder: CaptureStatus[] = ['captured', 'redirect', 'failed'];
+const statusLabels: Record<CaptureStatus, string> = {
+  captured: 'Captured',
+  redirect: 'Redirect',
+  failed: 'Failed'
+};
+const statusClass: Record<CaptureStatus, string> = {
+  captured: 'record-screens__status--captured',
+  redirect: 'record-screens__status--redirect',
+  failed: 'record-screens__status--failed'
+};
+
+function statusFor(entry: ManifestEntry): CaptureStatus {
+  if (entry.ok) return 'captured';
+  if (entry.redirect) return 'redirect';
+  return 'failed';
+}
+
+function sectionFor(file: string): string {
+  const slash = file.indexOf('/');
+  return slash === -1 ? 'top-level' : file.slice(0, slash);
+}
+
+const sectionLabels: Record<string, string> = {
+  'top-level': 'Top level',
+  src: 'Build documents'
+};
+
+interface SectionSummary {
+  key: string;
+  label: string;
+  total: number;
+  statuses: Record<CaptureStatus, number>;
+}
+
+const sectionMap = new Map<string, SectionSummary>();
+for (const entry of entries) {
+  const key = sectionFor(entry.file);
+  const existing = sectionMap.get(key) ?? {
+    key,
+    label: sectionLabels[key] ?? key.charAt(0).toUpperCase() + key.slice(1),
+    total: 0,
+    statuses: { captured: 0, redirect: 0, failed: 0 }
+  };
+  existing.total += 1;
+  existing.statuses[statusFor(entry)] += 1;
+  sectionMap.set(key, existing);
+}
+const sections = [...sectionMap.values()];
+
+const statusTotals: Record<CaptureStatus, number> = { captured: 0, redirect: 0, failed: 0 };
+for (const entry of entries) statusTotals[statusFor(entry)] += 1;
+
+const captureTimes = [
+  ...new Set(
+    entries
+      .map((entry) => entry.capturedAt)
+      .filter((value): value is string => Boolean(value && Number.isFinite(Date.parse(value))))
+  )
+].sort();
+
+function formatDateTime(value: string | undefined): string {
+  if (!value || !Number.isFinite(Date.parse(value))) return 'Date unavailable';
+  return `${new Intl.DateTimeFormat('en-US', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+    timeZone: 'UTC'
+  }).format(new Date(value))} UTC`;
+}
+
+const captureDateLabel = captureTimes.length
+  ? captureTimes.length === 1
+    ? formatDateTime(captureTimes[0])
+    : `${formatDateTime(captureTimes[0])} — ${formatDateTime(captureTimes[captureTimes.length - 1])}`
+  : 'Date unavailable';
+const manifestDateLabel = formatDateTime(meta.generatedAt);
+const capturedCount = statusTotals.captured;
+const buildDocumentCount = entries.filter((entry) => sectionFor(entry.file) === 'src').length;
+const numberWidth = String(entries.length || 1).length;
+
+function percentage(value: number, total: number): string {
+  return total > 0 ? `${Math.round((value / total) * 1000) / 10}%` : '0%';
+}
+
+function assetUrl(value: string): string {
+  return value.startsWith('/') ? value : `/record/${value.replace(/^\.\//, '')}`;
+}
+
+function liveRoute(entry: ManifestEntry): string {
+  if (!entry.url) return '#screens-gallery';
+  try {
+    return new URL(entry.url).pathname;
+  } catch {
+    return entry.url.startsWith('/') ? entry.url : '#screens-gallery';
+  }
+}
+
+const representativeFiles = ['index.html', 'capabilities/ai.html', 'company/about.html'];
+const representativeLabels: Record<string, string> = {
+  'index.html': 'Public home',
+  'capabilities/ai.html': 'AI capability page',
+  'company/about.html': 'Company overview'
+};
+
+const representativeEntries = await Promise.all(
+  representativeFiles.flatMap((file) => {
+    const entry = entries.find((candidate) => candidate.file === file);
+    if (!entry) return [];
+    return [
+      (async () => {
+        let thumbWidth = entry.w;
+        let thumbHeight = entry.h;
+        try {
+          const imageMetadata = await sharp(path.join(recordRoot, entry.thumb)).metadata();
+          thumbWidth = imageMetadata.width ?? thumbWidth;
+          thumbHeight = imageMetadata.height ?? thumbHeight;
+        } catch {
+          // The manifest dimensions remain a safe intrinsic fallback if a derivative is unavailable.
+        }
+        return { entry, thumbWidth, thumbHeight };
+      })()
+    ];
+  })
+);
+
+const comparisonEntries = entries.filter((entry) => Boolean(entry.image && entry.thumb));
+const comparisonDefaultLeft =
+  comparisonEntries.find((entry) => entry.file === 'index.html') ?? comparisonEntries[0];
+const comparisonDefaultRight =
+  comparisonEntries.find((entry) => entry.file === 'capabilities/ai.html') ??
+  comparisonEntries.find((entry) => entry.file !== comparisonDefaultLeft?.file) ??
+  comparisonDefaultLeft;
+
+function comparisonOptionLabel(entry: ManifestEntry): string {
+  const pageNumber = String(entry.number).padStart(numberWidth, '0');
+  return `${pageNumber} · ${entry.file}`;
+}
+
+function comparisonStatusLabel(entry: ManifestEntry): string {
+  return statusLabels[statusFor(entry)];
+}
+
+function comparisonData(entry: ManifestEntry | undefined): Record<string, string> {
+  if (!entry) return {};
+  return {
+    file: entry.file,
+    title: entry.title,
+    number: String(entry.number).padStart(numberWidth, '0'),
+    image: assetUrl(entry.image),
+    thumb: assetUrl(entry.thumb),
+    route: entry.url ? liveRoute(entry) : '',
+    capturedAt: formatDateTime(entry.capturedAt),
+    width: String(entry.w),
+    height: String(entry.h),
+    status: comparisonStatusLabel(entry)
+  };
+}
+
+const comparisonSnapshot = `Capture snapshot: ${captureDateLabel} · ${entries.length} manifest entries · ${capturedCount} successful captures.`;
+---
+
+<section class="record-screens" aria-labelledby="record-screens-title">
+  <header class="record-screens__intro">
+    <div>
+      <p class="record-screens__eyebrow"><span aria-hidden="true">11</span> Record / Screens</p>
+      <h1 id="record-screens-title">See the captured site in context.</h1>
+      <p class="record-screens__dek">
+        This is a dated visual archive of the public pages. It preserves the capture manifest, source
+        dimensions, capture status, representative screenshots, and the full inspection viewer in one static
+        report.
+      </p>
+    </div>
+    <aside class="record-screens__note" aria-label="Archive scope">
+      <p class="record-screens__label">Archive scope</p>
+      <p>
+        Capture <strong>{captureDateLabel}</strong>. Opening a route link visits today’s public website, which
+        may have changed since this edition.
+      </p>
+      <a class="record-screens__button" href="#grid"
+        >Open the capture gallery <span aria-hidden="true">↓</span></a
+      >
+    </aside>
+  </header>
+
+  <nav class="record-screens__quick-actions" aria-label="Screens quick actions">
+    <span><RecordIcon name="screens" size={16} /> Archived visual evidence</span>
+    <a href="#screens-compare">Compare two captured pages <RecordIcon name="arrow" size={14} /></a>
+    <a href="#screens-gallery">Open the retained viewer <RecordIcon name="explore" size={14} /></a>
+  </nav>
+
+  <section
+    class="record-screens__compare record-screens__section"
+    id="screens-compare"
+    aria-labelledby="screens-compare-title"
+  >
+    <div class="record-screens__section-heading record-screens__section-heading--split">
+      <div>
+        <p class="record-screens__label"><RecordIcon name="layers" size={15} /> 01 / Compare</p>
+        <h2 id="screens-compare-title">Put two captured pages on the same workbench.</h2>
+      </div>
+      <p>
+        Select any two manifest entries to compare hierarchy, route intent, and visual density. These are
+        archived captures; current-route links below can have changed since the snapshot.
+      </p>
+    </div>
+
+    <div
+      class="record-screens__compare-panel"
+      data-record-screens-compare
+      data-default-left={comparisonDefaultLeft?.file}
+      data-default-right={comparisonDefaultRight?.file}
+    >
+      <div class="record-screens__compare-controls" aria-label="Choose captured pages">
+        <div class="record-screens__compare-control">
+          <label for="record-screens-compare-left"
+            ><RecordIcon name="source" size={14} /> Captured page A</label
+          >
+          <select id="record-screens-compare-left" data-compare-side="left">
+            {
+              comparisonEntries.map((entry) => (
+                <option
+                  value={entry.file}
+                  selected={entry.file === comparisonDefaultLeft?.file}
+                  data-file={entry.file}
+                  data-title={entry.title}
+                  data-number={String(entry.number).padStart(numberWidth, '0')}
+                  data-image={assetUrl(entry.image)}
+                  data-thumb={assetUrl(entry.thumb)}
+                  data-route={entry.url ? liveRoute(entry) : ''}
+                  data-captured-at={formatDateTime(entry.capturedAt)}
+                  data-width={entry.w}
+                  data-height={entry.h}
+                  data-status={comparisonStatusLabel(entry)}
+                >
+                  {comparisonOptionLabel(entry)}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+        <div class="record-screens__compare-control">
+          <label for="record-screens-compare-right"
+            ><RecordIcon name="source" size={14} /> Captured page B</label
+          >
+          <select id="record-screens-compare-right" data-compare-side="right">
+            {
+              comparisonEntries.map((entry) => (
+                <option
+                  value={entry.file}
+                  selected={entry.file === comparisonDefaultRight?.file}
+                  data-file={entry.file}
+                  data-title={entry.title}
+                  data-number={String(entry.number).padStart(numberWidth, '0')}
+                  data-image={assetUrl(entry.image)}
+                  data-thumb={assetUrl(entry.thumb)}
+                  data-route={entry.url ? liveRoute(entry) : ''}
+                  data-captured-at={formatDateTime(entry.capturedAt)}
+                  data-width={entry.w}
+                  data-height={entry.h}
+                  data-status={comparisonStatusLabel(entry)}
+                >
+                  {comparisonOptionLabel(entry)}
+                </option>
+              ))
+            }
+          </select>
+        </div>
+        <button class="record-screens__compare-reset" type="button" data-compare-reset>
+          <RecordIcon name="operate" size={14} /> Reset pair
+        </button>
+      </div>
+
+      <p class="record-screens__compare-snapshot" data-compare-status aria-live="polite">
+        {comparisonSnapshot}
+      </p>
+      <p class="record-screens__compare-empty" data-compare-empty hidden={comparisonEntries.length > 0}>
+        <RecordIcon name="info" size={14} /> No manifest images are available for comparison in this capture.
+      </p>
+
+      <div class="record-screens__compare-grid">
+        {
+          [
+            { side: 'left', entry: comparisonDefaultLeft },
+            { side: 'right', entry: comparisonDefaultRight }
+          ].map(({ side, entry }) => {
+            const data = comparisonData(entry);
+            return (
+              <article class="record-screens__compare-card" data-compare-card={side} hidden={!entry}>
+                <header>
+                  <p class="record-screens__compare-card-label">
+                    <RecordIcon name="screens" size={15} /> Captured image / Page{' '}
+                    <span data-compare-number>{data.number}</span>
+                  </p>
+                  <h3 data-compare-file>{data.file}</h3>
+                  <p data-compare-title>{data.title}</p>
+                </header>
+                <a
+                  class="record-screens__compare-image-link"
+                  data-compare-direct
+                  href={data.image || '#screens-compare'}
+                  aria-label={`Open full captured image for ${data.file ?? 'selected page'}`}
+                >
+                  <img
+                    data-compare-image
+                    src={data.thumb || data.image}
+                    alt={`Captured page image of ${data.file ?? 'selected page'}`}
+                    width={entry?.w ?? 1280}
+                    height={entry?.h ?? 1}
+                    loading={side === 'left' ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                  <span class="record-screens__compare-image-hint">
+                    <RecordIcon name="external" size={13} /> Open full image
+                  </span>
+                </a>
+                <dl class="record-screens__compare-meta">
+                  <div>
+                    <>
+                      <dt>Captured</dt>
+                      <dd data-compare-captured-at>{data.capturedAt}</dd>
+                    </>
+                  </div>
+                  <div>
+                    <>
+                      <dt>Source image</dt>
+                      <dd data-compare-dimensions>
+                        {data.width} × {data.height}px
+                      </dd>
+                    </>
+                  </div>
+                  <div>
+                    <>
+                      <dt>Status</dt>
+                      <dd data-compare-status-value>{data.status}</dd>
+                    </>
+                  </div>
+                </dl>
+                <div class="record-screens__compare-links">
+                  <a data-compare-route href={data.route || '#screens-compare'} hidden={!data.route}>
+                    Open current route <RecordIcon name="arrow" size={13} />
+                  </a>
+                  <span data-compare-route-empty hidden={Boolean(data.route)}>
+                    No current route in manifest
+                  </span>
+                  <a data-compare-archive href={`/record/#page-${data.number}`}>
+                    Inspect in retained viewer <RecordIcon name="explore" size={13} />
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+      <p class="record-screens__compare-note">
+        <RecordIcon name="info" size={14} />
+        {comparisonSnapshot} The full-image links open the archived asset directly; route links open the public
+        path supplied by the manifest.
+      </p>
+    </div>
+  </section>
+
+  <div class="record-screens__summary" aria-label="Archive summary">
+    <div>
+      <strong>{entries.length}</strong>
+      <span>manifest entries</span>
+    </div>
+    <div>
+      <strong>{capturedCount}</strong>
+      <span>successful captures</span>
+    </div>
+    <div>
+      <strong>{sections.length}</strong>
+      <span>route sections</span>
+    </div>
+    <div>
+      <strong>{buildDocumentCount}</strong>
+      <span>build documents included</span>
+    </div>
+  </div>
+
+  <section class="record-screens__section" id="screens-coverage" aria-labelledby="screens-coverage-title">
+    <div class="record-screens__section-heading">
+      <p class="record-screens__label"><RecordIcon name="chart" size={15} /> 02 / Coverage</p>
+      <h2 id="screens-coverage-title">Explore the dated 58-page archive by section.</h2>
+      <p>
+        These 58 captures document the legacy public pages in this saved edition. The current /record/ pages
+        are outside this capture set. Each row groups manifest entries by its first path segment. The bar is a
+        visual index; the table below keeps every status and total available in text.
+      </p>
+    </div>
+
+    <figure class="record-screens__coverage" data-media-id="record-screens-coverage">
+      <figcaption>
+        <strong>Capture coverage by route section and status</strong>
+        <span>Widths are calculated from the manifest totals.</span>
+      </figcaption>
+
+      <div class="record-screens__bars" aria-hidden="true">
+        {
+          sections.map((section) => (
+            <div class="record-screens__bar-row">
+              <div class="record-screens__bar-label">
+                <span>{section.label}</span>
+                <strong>{section.total}</strong>
+              </div>
+              <div class="record-screens__bar-track">
+                {statusOrder.map((status) =>
+                  section.statuses[status] > 0 ? (
+                    <span
+                      class={`record-screens__bar ${statusClass[status]}`}
+                      style={`width: ${percentage(section.statuses[status], section.total)}`}
+                    />
+                  ) : null
+                )}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="record-screens__legend" aria-label="Capture status legend">
+        {
+          statusOrder.map((status) => (
+            <span>
+              <i class={`record-screens__status-dot ${statusClass[status]}`} aria-hidden="true" />
+              {statusLabels[status]}
+            </span>
+          ))
+        }
+      </div>
+
+      <div class="record-screens__table-wrap" tabindex="0">
+        <table class="record-screens__table">
+          <caption>Manifest entries by section and capture status</caption>
+          <thead>
+            <tr>
+              <th scope="col">Section</th>
+              <th scope="col">Total</th>
+              {statusOrder.map((status) => <th scope="col">{statusLabels[status]}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              sections.map((section) => (
+                <tr>
+                  <th scope="row">{section.label}</th>
+                  <td>{section.total}</td>
+                  {statusOrder.map((status) => (
+                    <td>{section.statuses[status]}</td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">All sections</th>
+              <td>{entries.length}</td>
+              {statusOrder.map((status) => <td>{statusTotals[status]}</td>)}
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="record-screens__table-note">
+        On a narrow screen, swipe the table to review all status columns.
+      </p>
+    </figure>
+  </section>
+
+  <section
+    class="record-screens__section record-screens__representatives"
+    aria-labelledby="screens-representatives-title"
+  >
+    <div class="record-screens__section-heading record-screens__section-heading--split">
+      <div>
+        <p class="record-screens__label"><RecordIcon name="explore" size={15} /> 03 / Orientation examples</p>
+        <h2 id="screens-representatives-title">Representative captures from the archive.</h2>
+      </div>
+      <p>
+        These thumbnails are derivatives from the archive. The full grid remains the complete visual
+        inspection surface.
+      </p>
+    </div>
+
+    <div class="record-screens__representative-grid">
+      {
+        representativeEntries.map(({ entry, thumbWidth, thumbHeight }) => {
+          const pageNumber = String(entry.number).padStart(numberWidth, '0');
+          return (
+            <figure class="record-screens__representative" data-media-id={`record-screens-${entry.number}`}>
+              <a
+                class="record-screens__thumb"
+                href={`/record/#page-${pageNumber}`}
+                aria-label={`Inspect archived capture ${pageNumber} for ${entry.file}`}
+              >
+                <img
+                  src={assetUrl(entry.thumb)}
+                  alt={`Archived screenshot thumbnail of ${entry.file}`}
+                  width={thumbWidth}
+                  height={thumbHeight}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <figcaption>
+                <div class="record-screens__representative-title">
+                  <strong>{representativeLabels[entry.file] ?? entry.file}</strong>
+                  <span>Page {pageNumber}</span>
+                </div>
+                <p>{entry.title}</p>
+                <p class="record-screens__dimensions">
+                  Thumbnail {thumbWidth} × {thumbHeight}px · capture {entry.w} × {entry.h}px
+                </p>
+                <div class="record-screens__links">
+                  <a href={liveRoute(entry)}>
+                    Open current route <span aria-hidden="true">↗</span>
+                  </a>
+                  <a href={`/record/#page-${pageNumber}`}>
+                    Inspect this capture <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </figcaption>
+            </figure>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section
+    class="record-screens__section record-screens__gallery-guide"
+    id="screens-gallery"
+    aria-labelledby="screens-gallery-title"
+  >
+    <div>
+      <p class="record-screens__label"><RecordIcon name="search" size={15} /> 04 / Inspection</p>
+      <h2 id="screens-gallery-title">Full archive viewer and inspection tools.</h2>
+      <p>
+        The gallery below keeps the split-pane preview, search, thumbnail-size slider, keyboard navigation,
+        fullscreen preview, and lightbox. The retained viewer exposes the complete capture set and page-level
+        deep links.
+      </p>
+    </div>
+    <a class="record-screens__button record-screens__button--dark" href="#grid"
+      >Jump to screenshot grid <span aria-hidden="true">↓</span></a
+    >
+  </section>
+
+  <details class="record-screens__method">
+    <summary><RecordIcon name="document" size={15} /> Archive fields and provenance</summary>
+    <div>
+      <p>
+        <code>dist/record/manifest.json</code> supplies the file, title, route URL, status, capture timestamp, and
+        source screenshot dimensions for each entry. <code>dist/record/meta.json</code> records the archive generation
+        date and its reported page totals ({meta.pageCount ?? 'unavailable'} pages; {
+          meta.successfulCaptures ?? 'unavailable'
+        } successful captures).
+      </p>
+      <ul>
+        <li>
+          The {buildDocumentCount}
+          <code>src/</code> entries are build-document captures and are labeled separately from public route sections.
+        </li>
+        <li>
+          Capture status is read from <code>ok</code> and <code>redirect</code>; unavailable results remain
+          visible as status values rather than being counted as successful.
+        </li>
+        <li>
+          Archive images are historical evidence. A current route link and an archive deep link are
+          intentionally separate; links such as <a href="/record/#page-02">#page-02</a> remain valid for the viewer.
+        </li>
+      </ul>
+      <p class="record-screens__method-meta">
+        Manifest generated {manifestDateLabel}. Counts and thumbnails above are derived at build time from
+        these local artifacts.
+      </p>
+    </div>
+  </details>
+</section>
+
+<script is:inline>
+  (() => {
+    const panel = document.querySelector('[data-record-screens-compare]');
+    if (!panel) return;
+
+    const selectors = Array.from(panel.querySelectorAll('select[data-compare-side]'));
+    const snapshot = panel.querySelector('[data-compare-status]');
+    const empty = panel.querySelector('[data-compare-empty]');
+    const initialText = snapshot?.textContent || '';
+
+    const text = (card, selector, value) => {
+      const node = card.querySelector(selector);
+      if (node) node.textContent = value || 'Unavailable';
+    };
+
+    const updateCard = (side, select) => {
+      const card = panel.querySelector(`[data-compare-card="${side}"]`);
+      const option = select?.selectedOptions?.[0];
+      if (!card || !option) {
+        if (card) card.hidden = true;
+        return;
+      }
+
+      const data = option.dataset;
+      const image = card.querySelector('[data-compare-image]');
+      const imageLink = card.querySelector('[data-compare-direct]');
+      const routeLink = card.querySelector('[data-compare-route]');
+      const routeEmpty = card.querySelector('[data-compare-route-empty]');
+      const archiveLink = card.querySelector('[data-compare-archive]');
+
+      card.hidden = !data.image;
+      if (!data.image) return;
+
+      text(card, '[data-compare-number]', data.number);
+      text(card, '[data-compare-file]', data.file);
+      text(card, '[data-compare-title]', data.title);
+      text(card, '[data-compare-captured-at]', data.capturedAt);
+      text(card, '[data-compare-dimensions]', `${data.width} × ${data.height}px`);
+      text(card, '[data-compare-status-value]', data.status);
+
+      if (image) {
+        image.src = data.thumb || data.image;
+        image.alt = `Captured page image of ${data.file}`;
+        image.width = Number(data.width) || 1280;
+        image.height = Number(data.height) || 1;
+      }
+      if (imageLink) {
+        imageLink.href = data.image;
+        imageLink.setAttribute('aria-label', `Open full captured image for ${data.file}`);
+      }
+      if (routeLink) {
+        routeLink.hidden = !data.route;
+        routeLink.href = data.route || '#screens-compare';
+      }
+      if (routeEmpty) routeEmpty.hidden = Boolean(data.route);
+      if (archiveLink) archiveLink.href = `/record/#page-${data.number}`;
+    };
+
+    const updateSnapshot = () => {
+      if (!snapshot) return;
+      const selected = selectors
+        .map((select) => select.selectedOptions?.[0]?.dataset)
+        .filter(Boolean)
+        .map((data) => `${data.file} · ${data.capturedAt}`)
+        .join(' + ');
+      snapshot.textContent = selected ? `${initialText} Selected: ${selected}.` : initialText;
+    };
+
+    const update = () => {
+      selectors.forEach((select) => updateCard(select.dataset.compareSide, select));
+      if (empty) {
+        const hasSelectedImage = selectors.some((select) =>
+          Boolean(select.selectedOptions?.[0]?.dataset.image)
+        );
+        empty.hidden = hasSelectedImage;
+      }
+      updateSnapshot();
+    };
+
+    selectors.forEach((select) => select.addEventListener('change', update));
+    panel.querySelector('[data-compare-reset]')?.addEventListener('click', () => {
+      selectors.forEach((select) => {
+        const defaultValue =
+          panel.dataset[`default${select.dataset.compareSide === 'left' ? 'Left' : 'Right'}`];
+        if (defaultValue) select.value = defaultValue;
+      });
+      update();
+      selectors[0]?.focus();
+    });
+    update();
+  })();
+</script>
+
+<style>
+  .record-screens {
+    --record-screens-ink: #202428;
+    --record-screens-muted: #5f6970;
+    --record-screens-paper: #ffffff;
+    --record-screens-wash: #f1f3f4;
+    --record-screens-line: #d6dbde;
+    --record-screens-red: #9d3026;
+    --record-screens-red-wash: #f7ecea;
+    --record-screens-dark: #30363a;
+    box-sizing: border-box;
+    color: var(--record-screens-ink);
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+  }
+
+  .record-screens *,
+  .record-screens *::before,
+  .record-screens *::after {
+    box-sizing: border-box;
+  }
+
+  .record-screens :where(h1, h2, h3, p, figure, ul) {
+    margin-top: 0;
+  }
+
+  .record-screens a {
+    color: var(--record-screens-red);
+    text-underline-offset: 0.16em;
+  }
+
+  .record-screens a:hover {
+    color: #722119;
+  }
+
+  .record-screens :where(a, summary, [tabindex='0']):focus-visible {
+    outline: 2px solid var(--record-screens-red);
+    outline-offset: 3px;
+  }
+
+  .record-screens__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.6fr);
+    gap: clamp(16px, 4vw, 36px);
+    align-items: end;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--record-screens-line);
+  }
+
+  .record-screens__eyebrow,
+  .record-screens__label {
+    margin-bottom: 8px;
+    color: var(--record-screens-muted);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  .record-screens__eyebrow span {
+    color: var(--record-screens-red);
+  }
+
+  .record-screens h1 {
+    max-width: 24ch;
+    margin-bottom: 10px;
+    font-size: clamp(1.75rem, 3vw, 2rem);
+    font-weight: 760;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  .record-screens h2 {
+    max-width: 32ch;
+    margin-bottom: 9px;
+    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+    font-weight: 740;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  .record-screens__dek,
+  .record-screens__section-heading > p:last-child,
+  .record-screens__gallery-guide p,
+  .record-screens__method p,
+  .record-screens__method li {
+    max-width: 72ch;
+    color: var(--record-screens-muted);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .record-screens__dek {
+    margin-bottom: 0;
+  }
+
+  .record-screens__note {
+    padding: 12px 13px;
+    border-left: 3px solid var(--record-screens-red);
+    background: var(--record-screens-red-wash);
+  }
+
+  .record-screens__note p:not(.record-screens__label) {
+    margin-bottom: 14px;
+    color: var(--record-screens-ink);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .record-screens__button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 8px 11px;
+    border: 1px solid var(--record-screens-red);
+    background: var(--record-screens-paper);
+    color: var(--record-screens-red);
+    font-size: 12px;
+    font-weight: 760;
+    text-decoration: none;
+  }
+
+  .record-screens__button:hover {
+    background: var(--record-screens-red);
+    color: var(--record-screens-paper);
+  }
+
+  .record-screens__quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: center;
+    margin-top: 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--record-screens-line);
+    background: var(--record-screens-wash);
+    font-size: 11px;
+  }
+
+  .record-screens__quick-actions > span {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    color: var(--record-screens-ink);
+    font-weight: 760;
+  }
+
+  .record-screens__quick-actions a {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    font-weight: 760;
+  }
+
+  .record-screens__compare {
+    margin-top: 18px;
+  }
+
+  .record-screens__compare-panel {
+    padding: clamp(14px, 2.6vw, 22px);
+    border: 1px solid var(--record-screens-line);
+    background: var(--record-screens-paper);
+  }
+
+  .record-screens__compare-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: end;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--record-screens-line);
+  }
+
+  .record-screens__compare-control {
+    display: grid;
+    gap: 6px;
+  }
+
+  .record-screens__compare-control label {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    color: var(--record-screens-muted);
+    font-size: 11px;
+    font-weight: 760;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .record-screens__compare-control select {
+    width: 100%;
+    min-height: 38px;
+    padding: 7px 9px;
+    border: 1px solid var(--record-screens-line);
+    border-radius: 0;
+    background: var(--record-screens-paper);
+    color: var(--record-screens-ink);
+    font: inherit;
+    font-size: 12px;
+  }
+
+  .record-screens__compare-control select:focus-visible,
+  .record-screens__compare-reset:focus-visible {
+    outline: 2px solid var(--record-screens-red);
+    outline-offset: 2px;
+  }
+
+  .record-screens__compare-reset {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid var(--record-screens-dark);
+    background: var(--record-screens-dark);
+    color: var(--record-screens-paper);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 760;
+    white-space: nowrap;
+  }
+
+  .record-screens__compare-reset:hover {
+    border-color: var(--record-screens-red);
+    background: var(--record-screens-red);
+  }
+
+  .record-screens__compare-snapshot,
+  .record-screens__compare-note {
+    color: var(--record-screens-muted);
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .record-screens__compare-snapshot {
+    margin: 12px 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .record-screens__compare-empty {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    margin: 12px 0;
+    padding: 10px 11px;
+    border-left: 3px solid var(--record-screens-dark);
+    background: var(--record-screens-wash);
+    color: var(--record-screens-muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .record-screens__compare-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .record-screens__compare-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--record-screens-line);
+    background: var(--record-screens-paper);
+  }
+
+  .record-screens__compare-card[hidden] {
+    display: none;
+  }
+
+  .record-screens__compare-card > header {
+    padding: 12px 12px 10px;
+    border-bottom: 1px solid var(--record-screens-line);
+    background: var(--record-screens-wash);
+  }
+
+  .record-screens__compare-card-label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 7px;
+    color: var(--record-screens-red);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .record-screens__compare-card h3 {
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .record-screens__compare-card header > p:last-child {
+    margin-bottom: 0;
+    color: var(--record-screens-muted);
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .record-screens__compare-image-link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-bottom: 1px solid var(--record-screens-line);
+    background: #20282c;
+    color: var(--record-screens-paper);
+  }
+
+  .record-screens__compare-image-link img {
+    display: block;
+    width: 100%;
+    height: min(34vh, 390px);
+    object-fit: cover;
+    object-position: top center;
+    opacity: 0.92;
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease;
+  }
+
+  .record-screens__compare-image-link:hover img,
+  .record-screens__compare-image-link:focus-visible img {
+    opacity: 1;
+    transform: scale(1.012);
+  }
+
+  .record-screens__compare-image-hint {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    padding: 5px 7px;
+    background: rgb(17 22 25 / 86%);
+    color: var(--record-screens-paper);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .record-screens__compare-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+    margin: 0;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--record-screens-line);
+  }
+
+  .record-screens__compare-meta div {
+    min-width: 0;
+  }
+
+  .record-screens__compare-meta dt {
+    margin-bottom: 3px;
+    color: var(--record-screens-muted);
+    font-size: 9px;
+    font-weight: 760;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .record-screens__compare-meta dd {
+    margin: 0;
+    color: var(--record-screens-ink);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .record-screens__compare-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 10px 12px 12px;
+    font-size: 11px;
+    font-weight: 760;
+  }
+
+  .record-screens__compare-links a {
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .record-screens__compare-links span {
+    color: var(--record-screens-muted);
+    font-weight: 600;
+  }
+
+  .record-screens__compare-note {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    margin: 12px 0 0;
+  }
+
+  .record-screens__summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin: 18px 0 26px;
+    border: 1px solid var(--record-screens-line);
+    background: var(--record-screens-line);
+  }
+
+  .record-screens__summary div {
+    display: grid;
+    gap: 2px;
+    min-height: 54px;
+    align-content: center;
+    padding: 10px 13px;
+    background: var(--record-screens-paper);
+  }
+
+  .record-screens__summary strong {
+    color: var(--record-screens-red);
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  .record-screens__summary span {
+    color: var(--record-screens-muted);
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .record-screens__section {
+    margin-top: 28px;
+  }
+
+  .record-screens__section-heading {
+    margin-bottom: 15px;
+  }
+
+  .record-screens__section-heading > p:last-child {
+    margin-bottom: 0;
+  }
+
+  .record-screens__coverage {
+    margin-bottom: 0;
+    padding: clamp(16px, 3vw, 24px);
+    border: 1px solid var(--record-screens-line);
+    background: var(--record-screens-paper);
+  }
+
+  .record-screens__coverage figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 16px;
+    align-items: baseline;
+    margin-bottom: 17px;
+    font-size: 13px;
+  }
+
+  .record-screens__coverage figcaption span {
+    color: var(--record-screens-muted);
+    font-size: 11px;
+  }
+
+  .record-screens__bars {
+    display: grid;
+    gap: 9px;
+  }
+
+  .record-screens__bar-row {
+    display: grid;
+    grid-template-columns: minmax(108px, 0.3fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+  }
+
+  .record-screens__bar-label {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    color: var(--record-screens-ink);
+    font-size: 12px;
+  }
+
+  .record-screens__bar-label strong {
+    color: var(--record-screens-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .record-screens__bar-track {
+    display: flex;
+    min-height: 16px;
+    overflow: hidden;
+    background: var(--record-screens-wash);
+  }
+
+  .record-screens__bar {
+    display: block;
+    min-width: 1px;
+    min-height: 16px;
+  }
+
+  .record-screens__status--captured {
+    background: var(--record-screens-red);
+  }
+
+  .record-screens__status--redirect {
+    background: #7b858b;
+  }
+
+  .record-screens__status--failed {
+    background: var(--record-screens-dark);
+  }
+
+  .record-screens__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin: 15px 0 14px;
+    color: var(--record-screens-muted);
+    font-size: 11px;
+  }
+
+  .record-screens__legend span {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .record-screens__status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .record-screens__table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--record-screens-line);
+  }
+
+  .record-screens__table {
+    min-width: 500px;
+    margin: 0;
+    background: var(--record-screens-paper);
+    font-size: 12px;
+  }
+
+  .record-screens__table caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .record-screens__table :where(th, td) {
+    padding: 8px 10px;
+    border-color: var(--record-screens-line);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .record-screens__table thead th {
+    background: var(--record-screens-dark);
+    color: var(--record-screens-paper);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .record-screens__table tbody th,
+  .record-screens__table tfoot th {
+    background: var(--record-screens-wash);
+  }
+
+  .record-screens__table tfoot :where(th, td) {
+    border-top: 2px solid var(--record-screens-red);
+    font-weight: 760;
+  }
+
+  .record-screens__table-note {
+    margin: 7px 0 0;
+    color: var(--record-screens-muted);
+    font-size: 11px;
+  }
+
+  .record-screens__section-heading--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.6fr);
+    gap: 18px 36px;
+    align-items: end;
+  }
+
+  .record-screens__section-heading--split > p {
+    margin-bottom: 0;
+  }
+
+  .record-screens__representative-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .record-screens__representative {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--record-screens-line);
+    background: var(--record-screens-paper);
+  }
+
+  .record-screens__thumb {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-bottom: 1px solid var(--record-screens-line);
+    background: var(--record-screens-wash);
+  }
+
+  .record-screens__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .record-screens__representative figcaption {
+    padding: 12px;
+  }
+
+  .record-screens__representative-title {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+  }
+
+  .record-screens__representative-title span {
+    flex: 0 0 auto;
+    color: var(--record-screens-muted);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .record-screens__representative figcaption > p {
+    margin: 5px 0 0;
+    color: var(--record-screens-muted);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .record-screens__representative .record-screens__dimensions {
+    color: var(--record-screens-ink);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .record-screens__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: 10px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .record-screens__gallery-guide {
+    display: flex;
+    gap: 20px 40px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 14px;
+    border-left: 3px solid var(--record-screens-dark);
+    background: var(--record-screens-wash);
+  }
+
+  .record-screens__gallery-guide h2 {
+    margin-bottom: 7px;
+  }
+
+  .record-screens__gallery-guide p {
+    margin-bottom: 0;
+  }
+
+  .record-screens .record-screens__button--dark {
+    flex: 0 0 auto;
+    border-color: var(--record-screens-dark);
+    background: var(--record-screens-dark);
+    color: var(--record-screens-paper);
+  }
+
+  .record-screens__button--dark:hover {
+    border-color: var(--record-screens-red);
+    background: var(--record-screens-red);
+  }
+
+  .record-screens__method {
+    margin-top: 16px;
+    border-top: 1px solid var(--record-screens-line);
+    border-bottom: 1px solid var(--record-screens-line);
+  }
+
+  .record-screens__method summary {
+    padding: 12px 0;
+    cursor: pointer;
+    color: var(--record-screens-ink);
+    font-size: 12px;
+    font-weight: 760;
+  }
+
+  .record-screens__method > div {
+    padding: 0 0 14px;
+  }
+
+  .record-screens__method p,
+  .record-screens__method ul {
+    margin-bottom: 9px;
+  }
+
+  .record-screens__method ul {
+    padding-left: 20px;
+  }
+
+  .record-screens__method li + li {
+    margin-top: 4px;
+  }
+
+  .record-screens__method code {
+    padding: 1px 3px;
+    background: var(--record-screens-wash);
+    color: var(--record-screens-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+  }
+
+  .record-screens__method-meta {
+    font-size: 11px !important;
+  }
+
+  @media (max-width: 760px) {
+    .record-screens__intro,
+    .record-screens__section-heading--split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 15px;
+    }
+
+    .record-screens__compare-controls {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .record-screens__compare-reset {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .record-screens__summary {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .record-screens__representative-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .record-screens__gallery-guide {
+      display: grid;
+      align-items: start;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .record-screens__summary div {
+      min-height: 50px;
+      padding-inline: 10px;
+    }
+
+    .record-screens__bar-row {
+      grid-template-columns: minmax(88px, 0.45fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .record-screens__bar-label {
+      display: grid;
+      gap: 2px;
+    }
+
+    .record-screens__coverage {
+      padding-inline: 12px;
+    }
+
+    .record-screens__compare-controls,
+    .record-screens__compare-meta {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .record-screens__compare-reset {
+      grid-column: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .record-screens a {
+      scroll-behavior: auto;
+    }
+  }
+</style>

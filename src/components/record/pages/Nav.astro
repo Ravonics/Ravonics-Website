@@ -1,0 +1,1371 @@
+---
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import RecordIcon from '../RecordIcon.astro';
+
+interface GraphNode {
+  file: string;
+  title?: string;
+  section?: string;
+  captured?: boolean;
+}
+
+interface GraphSnapshot {
+  generatedAt?: string;
+  nodes?: GraphNode[];
+  zones?: {
+    content?: string[][];
+    chrome?: string[][];
+  };
+}
+
+interface ManifestEntry {
+  ok?: boolean;
+}
+
+const graphPath = path.resolve(process.cwd(), 'dist/record/graph.json');
+const manifestPath = path.resolve(process.cwd(), 'dist/record/manifest.json');
+let graphSnapshot: GraphSnapshot = {};
+let manifestEntries: ManifestEntry[] = [];
+
+try {
+  const [graphFile, manifestFile] = await Promise.all([
+    readFile(graphPath, 'utf8'),
+    readFile(manifestPath, 'utf8')
+  ]);
+  graphSnapshot = JSON.parse(graphFile) as GraphSnapshot;
+  manifestEntries = JSON.parse(manifestFile) as ManifestEntry[];
+} catch {
+  // The route registry and static explanation remain useful if the graph artifact
+  // is unavailable during a local component preview.
+  graphSnapshot = {};
+  manifestEntries = [];
+}
+
+const graphNodes = new Map((graphSnapshot.nodes || []).map((node) => [node.file, node]));
+const contentEdges = graphSnapshot.zones?.content || [];
+const chromeEdges = graphSnapshot.zones?.chrome || [];
+
+const fallbackLabels: Record<string, string> = {
+  'index.html': 'Home',
+  'booking.html': 'RFP / RFI intake',
+  'company/doing-business.html': 'Doing business',
+  'capabilities/ai.html': 'Advanced AI',
+  'industries/federal.html': 'Federal',
+  'insights/blog.html': 'Technical publications',
+  'solutions/jadc2.html': 'JADC2 solution',
+  'topics/systems.html': 'Systems',
+  'briefs/access.html': 'Brief access'
+};
+
+function routeFor(file: string): string {
+  return file === 'index.html' ? '/' : `/${file}`;
+}
+
+function sectionFor(file: string): string {
+  return graphNodes.get(file)?.section || (file.includes('/') ? file.split('/')[0] : 'Top level');
+}
+
+function sectionLabel(section: string): string {
+  if (section === 'Top level') return section;
+  return section.charAt(0).toUpperCase() + section.slice(1);
+}
+
+function humanizeFile(file: string): string {
+  const stem =
+    file
+      .replace(/\.html$/, '')
+      .split('/')
+      .pop() || file;
+  return stem.replace(/[-_]+/g, ' ').replace(/\b\w/g, (character) => character.toUpperCase());
+}
+
+function pageLabel(file: string): string {
+  const title = graphNodes.get(file)?.title?.split('|')[0]?.trim();
+  return fallbackLabels[file] || (title && title !== file ? title : humanizeFile(file));
+}
+
+const explorerEdges = contentEdges
+  .filter(([source, destination]) => source && destination)
+  .map(([source, destination], index) => ({
+    id: `edge-${index + 1}`,
+    source,
+    destination,
+    sourceLabel: pageLabel(source),
+    destinationLabel: pageLabel(destination),
+    sourceSection: sectionFor(source),
+    destinationSection: sectionFor(destination)
+  }));
+
+const explorerSections = [
+  ...new Set(explorerEdges.flatMap((edge) => [edge.sourceSection, edge.destinationSection]))
+].sort();
+const generatedAt = graphSnapshot.generatedAt || '';
+const generatedDate = generatedAt
+  ? new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(generatedAt))
+  : 'unavailable';
+const nodeCount = graphSnapshot.nodes?.length || 0;
+const sourceNodeCount = (graphSnapshot.nodes || []).filter((node) => node.section === 'src').length;
+const publicNodeCount = Math.max(0, nodeCount - sourceNodeCount);
+const manifestCaptureCount = manifestEntries.filter((entry) => entry.ok !== false).length;
+const contentEdgeCount = contentEdges.length;
+const chromeEdgeCount = chromeEdges.length;
+---
+
+<section class="record-nav" aria-labelledby="record-nav-title">
+  <header class="record-nav__hero">
+    <div class="record-nav__hero-copy">
+      <p class="record-nav__kicker">
+        <span aria-hidden="true"><RecordIcon name="nav" size={14} /> 08</span> Record / Nav
+      </p>
+      <h1 id="record-nav-title">Ravonics public site link inventory.</h1><nav
+        class="record-start-actions"
+        aria-label="Page controls"
+      >
+        <a href="#record-nav-explorer-title"
+          ><RecordIcon name="search" size={16} /> Inspect site connections</a
+        ><a href="#record-nav-map-title"><RecordIcon name="route" size={16} /> Read section totals</a>
+      </nav>
+      <p class="record-nav__dek">
+        This is a build-time map of declared links between public pages. It records which source routes link
+        to which destination routes and separates body-copy links from repeated header and footer navigation.
+        Link counts describe site structure; they do not measure traffic, popularity, or engagement.
+      </p>
+    </div>
+    <aside class="record-nav__snapshot" aria-label="Graph snapshot">
+      <p class="record-nav__label"><RecordIcon name="database" size={14} /> Frozen graph snapshot</p>
+      <dl class="record-nav__stats">
+        <div>
+          <dt>Node records</dt>
+          <dd>{nodeCount}</dd>
+        </div>
+        <div>
+          <dt>Body-copy edges</dt>
+          <dd>{contentEdgeCount}</dd>
+        </div>
+        <div>
+          <dt>Chrome edges</dt>
+          <dd>{chromeEdgeCount.toLocaleString('en-US')}</dd>
+        </div>
+      </dl>
+      <p class="record-nav__snapshot-note">
+        <strong>{generatedAt || 'Graph timestamp unavailable'}</strong><br />
+        {manifestCaptureCount.toLocaleString('en-US')} successful manifest captures; {sourceNodeCount} source-build
+        nodes are excluded from the public section map.
+      </p>
+      <p class="record-nav__node-boundary">
+        <span>Node boundary</span>
+        {publicNodeCount} public route nodes · {sourceNodeCount} excluded inputs:
+        <code>src/capability-statement.html</code> and <code>src/relevant-experience.html</code>.
+      </p>
+    </aside>
+  </header>
+
+  <nav class="record-nav__choices" aria-label="Record route index">
+    <a class="record-nav__choice record-nav__choice--primary" href="/record/journeys/">
+      <span class="record-nav__choice-label"><RecordIcon name="route" size={14} /> Read decision briefs</span>
+      <strong>Open Decision briefs <RecordIcon name="arrow" size={15} /></strong>
+    </a>
+    <a class="record-nav__choice" href="/record/screens/">
+      <span class="record-nav__choice-label"
+        ><RecordIcon name="screens" size={14} /> Inspect the captured edition</span
+      >
+      <strong>Open Screens <RecordIcon name="arrow" size={15} /></strong>
+    </a>
+    <a class="record-nav__choice" href="/record/metrics/">
+      <span class="record-nav__choice-label"
+        ><RecordIcon name="chart" size={14} /> Read the measurement rules</span
+      >
+      <strong>Open Metrics <RecordIcon name="arrow" size={15} /></strong>
+    </a>
+  </nav>
+
+  <section
+    class="record-nav__section record-nav__explorer"
+    id="record-nav-explorer"
+    aria-labelledby="record-nav-explorer-title"
+    data-destination-explorer
+  >
+    <div class="record-nav__section-heading record-nav__section-heading--split">
+      <div>
+        <p class="record-nav__label"><RecordIcon name="search" size={15} /> Destination explorer</p>
+        <h2 id="record-nav-explorer-title">Search the source-to-destination inventory.</h2>
+      </div>
+      <p>
+        Search the build-time body-copy graph by source, destination, or section. Every result is a direct
+        public route; the list remains complete and readable when JavaScript is unavailable.
+      </p>
+    </div>
+
+    <form
+      class="record-nav__explorer-controls"
+      data-explorer-controls
+      aria-label="Filter public route handoffs"
+    >
+      <label class="record-nav__explorer-search">
+        <span><RecordIcon name="search" size={15} /> Search source or destination</span>
+        <input
+          type="search"
+          name="route-search"
+          placeholder="Search federal, AI, or insights"
+          autocomplete="off"
+          data-explorer-search
+        />
+      </label>
+      <label>
+        <span><RecordIcon name="layers" size={15} /> Section</span>
+        <select name="route-section" data-explorer-section>
+          <option value="all">All sections</option>
+          {explorerSections.map((section) => <option value={section}>{sectionLabel(section)}</option>)}
+        </select>
+      </label>
+      <button type="reset" class="record-nav__explorer-reset" data-explorer-reset>
+        <RecordIcon name="operate" size={15} /> Reset
+      </button>
+    </form>
+    <p class="record-nav__explorer-status" data-explorer-status aria-live="polite">
+      Showing {contentEdgeCount.toLocaleString('en-US')} body-copy handoffs from the {generatedDate} graph.
+    </p>
+
+    <div class="record-nav__edge-list-wrap">
+      <ol class="record-nav__edge-list" data-explorer-list>
+        {
+          explorerEdges.map((edge) => (
+            <li
+              class="record-nav__edge-row"
+              data-explorer-row
+              data-search={`${edge.sourceLabel} ${edge.destinationLabel} ${edge.source} ${edge.destination}`.toLowerCase()}
+              data-section={`${edge.sourceSection}|${edge.destinationSection}`}
+            >
+              <span class="record-nav__edge-number" aria-hidden="true">
+                {edge.id.replace('edge-', '')}
+              </span>
+              <span class="record-nav__edge-source">
+                <span class="record-nav__edge-meta">
+                  <RecordIcon name="source" size={14} /> Source · {sectionLabel(edge.sourceSection)}
+                </span>
+                <a href={routeFor(edge.source)}>
+                  {edge.sourceLabel}
+                  <span class="record-nav__route-file">{routeFor(edge.source)}</span>
+                </a>
+              </span>
+              <span class="record-nav__edge-arrow" aria-hidden="true">
+                <RecordIcon name="arrow" size={17} />
+              </span>
+              <span class="record-nav__edge-destination">
+                <span class="record-nav__edge-meta">
+                  <RecordIcon name="map" size={14} /> Destination · {sectionLabel(edge.destinationSection)}
+                </span>
+                <a href={routeFor(edge.destination)}>
+                  {edge.destinationLabel}
+                  <span class="record-nav__route-file">{routeFor(edge.destination)}</span>
+                </a>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="record-nav__explorer-empty" data-explorer-empty hidden>
+        <RecordIcon name="info" size={18} /> No handoffs match the current filters. Reset the section or broaden
+        the search.
+      </p>
+    </div>
+    <noscript>
+      <p class="record-nav__no-script-note">
+        <RecordIcon name="document" size={15} /> JavaScript is off: the complete {
+          contentEdgeCount.toLocaleString('en-US')
+        }-handoff list is shown above.
+      </p>
+    </noscript>
+  </section>
+
+  <section class="record-nav__section" aria-labelledby="record-nav-reading-title">
+    <div class="record-nav__section-heading">
+      <p class="record-nav__label"><RecordIcon name="info" size={15} /> Graph definitions</p>
+      <h2 id="record-nav-reading-title">Every connection has a zone and a direction.</h2>
+      <p>
+        The graph generator separates the main document from repeated shell links. A row in the matrix is the
+        page that contains a link; a column is the page that link reaches.
+      </p>
+    </div>
+    <div class="record-nav__reading-grid">
+      <article class="record-nav__reading-card">
+        <span class="record-nav__reading-index" aria-hidden="true"
+          ><RecordIcon name="document" size={16} /> 01</span
+        >
+        <h3>Content edges</h3>
+        <p>
+          Links inside <code>&lt;main&gt;</code> are the body-copy topology: a recommendation, related route, or
+          destination authored in the page.
+        </p>
+      </article>
+      <article class="record-nav__reading-card">
+        <span class="record-nav__reading-index" aria-hidden="true"
+          ><RecordIcon name="layers" size={16} /> 02</span
+        >
+        <h3>Chrome edges</h3>
+        <p>
+          Header and footer links repeat the site's wayfinding and contact affordances. They are useful for
+          reachability, but can dominate counts.
+        </p>
+      </article>
+      <article class="record-nav__reading-card">
+        <span class="record-nav__reading-index" aria-hidden="true"
+          ><RecordIcon name="database" size={16} /> 03</span
+        >
+        <h3>Route records</h3>
+        <p>
+          Nodes describe files and linked route leaves in the frozen build. They are not sessions, referrers,
+          search impressions, or audience measures.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="record-nav__section record-nav__map-section" aria-labelledby="record-nav-map-title">
+    <div class="record-nav__section-heading record-nav__section-heading--split">
+      <div>
+        <p class="record-nav__label"><RecordIcon name="network" size={15} /> Section connection map</p>
+        <h2 id="record-nav-map-title">Section link volumes in the frozen graph.</h2>
+      </div>
+      <p>
+        The diagram surfaces selected cross-section handoffs in the content zone. Arrowheads show source →
+        target; a number is the count of distinct directed edges behind that connection.
+      </p>
+    </div>
+
+    <figure
+      class="record-nav__figure"
+      tabindex="0"
+      aria-label="Section connections; scroll horizontally to inspect"
+      data-media-id="record-nav-section-connection-map"
+      data-media-role="section-map"
+    >
+      <svg
+        class="record-nav__map"
+        viewBox="0 0 1040 430"
+        role="img"
+        aria-labelledby="record-nav-map-visual-title record-nav-map-visual-description"
+      >
+        <title id="record-nav-map-visual-title">
+          Directed content connections between public site sections
+        </title>
+        <desc id="record-nav-map-visual-description">
+          A section-level map of the frozen body-copy graph. Insights connects to capabilities with 95 edges,
+          to solutions with 38, and to industries with 19. Insights connects to the top level with 47.
+          Industries connects to capabilities with 19 and to the top level with 8. Solutions connects to the
+          top level with 14. Company connects to the top level with 11. Capabilities connects to the top level
+          with 10. Top level connects to capabilities with 7. Other section relationships are available in the
+          complete adjacency matrix below.
+        </desc>
+        <defs>
+          <marker
+            id="record-nav-arrow"
+            markerWidth="9"
+            markerHeight="9"
+            refX="7"
+            refY="4.5"
+            orient="auto"
+            markerUnits="strokeWidth"
+          >
+            <path d="M0,0 L9,4.5 L0,9 z" fill="currentColor"></path>
+          </marker>
+        </defs>
+
+        <g class="record-nav__map-connections" aria-hidden="true">
+          <path d="M500 68 C495 98 472 122 455 145" marker-end="url(#record-nav-arrow)"></path>
+          <path d="M370 145 C385 112 420 90 440 68" marker-end="url(#record-nav-arrow)"></path>
+          <path d="M180 145 C250 96 355 83 420 52" marker-end="url(#record-nav-arrow)"></path>
+          <path d="M690 145 C700 108 700 90 660 68" marker-end="url(#record-nav-arrow)"></path>
+          <path d="M100 310 C130 225 275 100 420 52" marker-end="url(#record-nav-arrow)"></path>
+          <path d="M220 326 C260 285 300 235 360 199" marker-end="url(#record-nav-arrow)"></path>
+          <path d="M220 340 C370 260 520 215 600 165" marker-end="url(#record-nav-arrow)"></path>
+          <path d="M220 337 C265 330 284 330 320 337" marker-end="url(#record-nav-arrow)"></path>
+          <path d="M600 170 C560 208 530 252 480 310" marker-end="url(#record-nav-arrow)"></path>
+          <path d="M480 310 C560 225 610 150 620 68" marker-end="url(#record-nav-arrow)"></path>
+        </g>
+
+        <g class="record-nav__map-labels" aria-hidden="true">
+          <text x="322" y="101">7</text>
+          <text x="394" y="108">10</text>
+          <text x="286" y="105">11</text>
+          <text x="714" y="105">8</text>
+          <text x="258" y="181">47</text>
+          <text x="284" y="262">95</text>
+          <text x="416" y="255">19</text>
+          <text x="268" y="318">38</text>
+          <text x="558" y="241">19</text>
+          <text x="570" y="183">14</text>
+        </g>
+
+        <g class="record-nav__map-nodes">
+          <g transform="translate(420 16)">
+            <rect width="260" height="52" rx="8"></rect>
+            <text class="record-nav__map-node-name" x="16" y="23">Top level</text>
+            <text class="record-nav__map-node-count" x="16" y="42">10 node records</text>
+          </g>
+          <g transform="translate(40 145)">
+            <rect width="180" height="54" rx="8"></rect>
+            <text class="record-nav__map-node-name" x="16" y="24">Company</text>
+            <text class="record-nav__map-node-count" x="16" y="43">6 node records</text>
+          </g>
+          <g transform="translate(320 145)">
+            <rect width="180" height="54" rx="8"></rect>
+            <text class="record-nav__map-node-name" x="16" y="24">Capabilities</text>
+            <text class="record-nav__map-node-count" x="16" y="43">10 node records</text>
+          </g>
+          <g transform="translate(600 145)">
+            <rect width="180" height="54" rx="8"></rect>
+            <text class="record-nav__map-node-name" x="16" y="24">Industries</text>
+            <text class="record-nav__map-node-count" x="16" y="43">4 node records</text>
+          </g>
+          <g transform="translate(40 310)">
+            <rect width="180" height="54" rx="8"></rect>
+            <text class="record-nav__map-node-name" x="16" y="24">Insights</text>
+            <text class="record-nav__map-node-count" x="16" y="43">28 node records</text>
+          </g>
+          <g transform="translate(320 310)">
+            <rect width="180" height="54" rx="8"></rect>
+            <text class="record-nav__map-node-name" x="16" y="24">Solutions</text>
+            <text class="record-nav__map-node-count" x="16" y="43">7 node records</text>
+          </g>
+          <g transform="translate(600 310)">
+            <rect width="180" height="54" rx="8"></rect>
+            <text class="record-nav__map-node-name" x="16" y="24">Briefs</text>
+            <text class="record-nav__map-node-count" x="16" y="43">1 node record</text>
+          </g>
+          <g transform="translate(820 310)">
+            <rect width="180" height="54" rx="8"></rect>
+            <text class="record-nav__map-node-name" x="16" y="24">Topics</text>
+            <text class="record-nav__map-node-count" x="16" y="43">5 node records</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>
+        <span class="record-nav__label">Figure 01</span>
+        <strong>Selected body-copy links, grouped by section.</strong>
+        The map is a reading aid; the matrix below is the complete section-level count.
+        <span class="record-nav__scroll-hint">Narrow view: scroll the figure horizontally.</span>
+      </figcaption>
+      <div class="record-nav__equivalent">
+        <p>
+          <strong>Text equivalent:</strong> In the content zone, Insights → Capabilities has 95 edges, Insights
+          → Solutions 38, Insights → Industries 19, and Industries → Capabilities 19. Solutions → Top level has
+          14, Company → Top level 11, Capabilities → Top level 10, and Top level → Capabilities 7. The numbered
+          arrows describe directed page links, not the order a visitor took or a recommendation ranking.
+        </p>
+      </div>
+    </figure>
+  </section>
+
+  <section class="record-nav__section" aria-labelledby="record-nav-matrix-title">
+    <div class="record-nav__section-heading record-nav__section-heading--split">
+      <div>
+        <p class="record-nav__label"><RecordIcon name="chart" size={15} /> Complete adjacency matrix</p>
+        <h2 id="record-nav-matrix-title">Complete directed edge totals.</h2>
+      </div>
+      <p id="record-nav-matrix-note">
+        Each cell counts unique source-page → target-page edges in the body-copy zone. A zero means no such
+        edge was present in this frozen graph; it does not mean the route is unavailable.
+      </p>
+    </div>
+    <p class="record-nav__scroll-hint record-nav__scroll-hint--table">
+      Narrow view: scroll the matrix horizontally to compare every section.
+    </p>
+    <div class="record-nav__table-wrap" tabindex="0" aria-label="Scrollable section adjacency matrix">
+      <table class="record-nav__matrix">
+        <caption>Body-copy edges by source section (rows) and target section (columns)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Source ↓ / target →</th>
+            <th scope="col"><abbr title="Top level">Top</abbr></th>
+            <th scope="col">Capabilities</th>
+            <th scope="col">Company</th>
+            <th scope="col">Industries</th>
+            <th scope="col">Insights</th>
+            <th scope="col">Solutions</th>
+            <th scope="col">Briefs</th>
+            <th scope="col">Topics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            ><th scope="row">Top level</th><td>10</td><td>7</td><td>1</td><td>0</td><td>4</td><td>0</td><td
+              >0</td
+            ><td>0</td></tr
+          >
+          <tr
+            ><th scope="row">Capabilities</th><td>10</td><td>90</td><td>0</td><td>0</td><td>0</td><td>0</td
+            ><td>0</td><td>0</td></tr
+          >
+          <tr
+            ><th scope="row">Company</th><td>11</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td
+              >0</td
+            ><td>0</td></tr
+          >
+          <tr
+            ><th scope="row">Industries</th><td>8</td><td>19</td><td>1</td><td>0</td><td>1</td><td>10</td><td
+              >0</td
+            ><td>0</td></tr
+          >
+          <tr
+            ><th scope="row">Insights</th><td>47</td><td>95</td><td>0</td><td>19</td><td>165</td><td>38</td
+            ><td>0</td><td>0</td></tr
+          >
+          <tr
+            ><th scope="row">Solutions</th><td>14</td><td>7</td><td>0</td><td>0</td><td>0</td><td>0</td><td
+              >0</td
+            ><td>0</td></tr
+          >
+          <tr
+            ><th scope="row">Briefs</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td
+            ><td>0</td></tr
+          >
+          <tr
+            ><th scope="row">Topics</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td
+            ><td>0</td></tr
+          >
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="record-nav__section record-nav__routes" aria-labelledby="record-nav-routes-title">
+    <div class="record-nav__section-heading">
+      <p class="record-nav__label"><RecordIcon name="compass" size={15} /> Public route index</p>
+      <h2 id="record-nav-routes-title">Public route index.</h2>
+      <p>
+        These links are public entries represented in the graph. Each destination identifies the material held
+        in that section; return to the Record Room for the measured inventory and evidence boundaries.
+      </p>
+    </div>
+    <div class="record-nav__route-grid">
+      <a href="/capabilities/ai.html"
+        ><span><RecordIcon name="spark" size={14} /> Capabilities</span><strong
+          >Read AI capability pages <RecordIcon name="arrow" size={15} /></strong
+        ></a
+      >
+      <a href="/company/doing-business.html"
+        ><span><RecordIcon name="briefcase" size={14} /> Company</span><strong
+          >Read acquisition context <RecordIcon name="arrow" size={15} /></strong
+        ></a
+      >
+      <a href="/industries/federal.html"
+        ><span><RecordIcon name="federal" size={14} /> Industries</span><strong
+          >Read federal mission context <RecordIcon name="arrow" size={15} /></strong
+        ></a
+      >
+      <a href="/insights/blog.html"
+        ><span><RecordIcon name="document" size={14} /> Insights</span><strong
+          >Browse technical publications <RecordIcon name="arrow" size={15} /></strong
+        ></a
+      >
+      <a href="/solutions/jadc2.html"
+        ><span><RecordIcon name="route" size={14} /> Solutions</span><strong
+          >Read JADC2 capability context <RecordIcon name="arrow" size={15} /></strong
+        ></a
+      >
+      <a href="/topics/systems.html"
+        ><span><RecordIcon name="layers" size={14} /> Topics</span><strong
+          >Read systems research <RecordIcon name="arrow" size={15} /></strong
+        ></a
+      >
+      <a href="/briefs/access.html"
+        ><span><RecordIcon name="files" size={14} /> Briefs</span><strong
+          >Read available briefs <RecordIcon name="arrow" size={15} /></strong
+        ></a
+      >
+    </div>
+  </section>
+
+  <details class="record-nav__limits">
+    <summary><RecordIcon name="info" size={15} /> Source, method, and coverage limits</summary>
+    <div>
+      <p>
+        <strong>Source:</strong>
+        <code>dist/record/graph.json</code>, generated at
+        <time datetime="2026-09-08T22:20:30.126Z">2026-09-08 22:20:30 UTC</time>. Its <code
+          >zones.content</code
+        >
+        array contains 558 unique directed pairs; its <code>zones.chrome</code> array contains 2,036 unique header/footer
+        pairs. Node grouping is by the generator's first path segment.
+      </p>
+      <p>
+        <strong>Calculation:</strong> the section matrix groups each content pair by the source and target node's
+        section, then sums pairs. The map labels selected nonzero cross-section sums; self-links and the remaining
+        nonzero combinations stay visible in the matrix. The 58-capture figure comes from
+        <code>dist/record/manifest.json</code>, where all 58 entries are successful. The 2 <code>src/</code> records
+        are build inputs with public URL aliases; they are labeled as source nodes rather than treated as additional
+        public routes.
+      </p>
+      <p>
+        <strong>Coverage:</strong> this is a frozen, source-HTML link inventory. It omits external links and asset
+        links, does not observe client-side interaction or traffic, and cannot prove that every linked Astro leaf
+        was captured in the manifest. Briefs and Topics have node records but no outbound body-copy edges in this
+        snapshot; their presence here is a reachability clue, not a completeness finding.
+      </p>
+    </div>
+  </details>
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-destination-explorer]');
+    if (!(root instanceof HTMLElement) || root.dataset.explorerReady === 'true') return;
+    root.dataset.explorerReady = 'true';
+
+    const search = root.querySelector('[data-explorer-search]');
+    const section = root.querySelector('[data-explorer-section]');
+    const form = root.querySelector('[data-explorer-controls]');
+    const status = root.querySelector('[data-explorer-status]');
+    const empty = root.querySelector('[data-explorer-empty]');
+    const rows = Array.from(root.querySelectorAll('[data-explorer-row]'));
+    if (
+      !(search instanceof HTMLInputElement) ||
+      !(section instanceof HTMLSelectElement) ||
+      !(form instanceof HTMLFormElement) ||
+      !(status instanceof HTMLElement) ||
+      !(empty instanceof HTMLElement)
+    )
+      return;
+
+    const render = () => {
+      const query = search.value.trim().toLowerCase();
+      const selectedSection = section.value;
+      let visible = 0;
+
+      rows.forEach((row) => {
+        const text = row.getAttribute('data-search') || '';
+        const sections = (row.getAttribute('data-section') || '').split('|');
+        const matches =
+          (!query || text.includes(query)) &&
+          (selectedSection === 'all' || sections.includes(selectedSection));
+        row.toggleAttribute('hidden', !matches);
+        if (matches) visible += 1;
+      });
+
+      empty.toggleAttribute('hidden', visible > 0);
+      status.textContent =
+        query || selectedSection !== 'all'
+          ? `Showing ${visible.toLocaleString('en-US')} of ${rows.length.toLocaleString('en-US')} body-copy handoffs.`
+          : `Showing ${rows.length.toLocaleString('en-US')} body-copy handoffs from the build-time graph.`;
+    };
+
+    search.addEventListener('input', render);
+    section.addEventListener('change', render);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('reset', () => window.setTimeout(render, 0));
+    render();
+  })();
+</script>
+
+<style>
+  .record-nav {
+    --record-nav-ink: var(--ink, #20252b);
+    --record-nav-muted: #5c6670;
+    --record-nav-paper: var(--paper, #fff);
+    --record-nav-line: var(--line, #d7dce0);
+    --record-nav-accent: var(--accent, #a73030);
+    color: var(--record-nav-ink);
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+  }
+
+  .record-nav :where(p, h1, h2, h3, dl, figure, table) {
+    margin-top: 0;
+  }
+  .record-nav :where(.record-icon) {
+    display: inline-block;
+    flex: 0 0 auto;
+    vertical-align: -0.2em;
+  }
+  .record-nav
+    :where(
+      .record-nav__kicker,
+      .record-nav__label,
+      .record-nav__choice-label,
+      .record-nav__edge-meta,
+      .record-nav__route-grid span,
+      .record-nav__limits summary
+    ) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .record-nav__hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+    gap: clamp(20px, 4vw, 36px);
+    align-items: end;
+    padding-bottom: clamp(24px, 4vw, 42px);
+    border-bottom: 1px solid var(--record-nav-line);
+  }
+
+  .record-nav__hero-copy {
+    max-width: 70ch;
+  }
+  .record-nav__kicker,
+  .record-nav__label,
+  .record-nav__choice-label {
+    color: var(--record-nav-accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+  .record-nav__kicker {
+    margin-bottom: 12px;
+  }
+  .record-nav__kicker span {
+    margin-right: 10px;
+  }
+
+  .record-nav h1 {
+    max-width: 15ch;
+    margin-bottom: 16px;
+    font-size: clamp(2rem, 4.2vw, 4rem);
+    letter-spacing: -0.045em;
+    line-height: 0.99;
+  }
+
+  .record-nav__dek {
+    max-width: 66ch;
+    margin-bottom: 0;
+    color: var(--record-nav-muted);
+    font-size: clamp(1rem, 1.4vw, 1.16rem);
+    line-height: 1.65;
+  }
+
+  .record-nav__snapshot {
+    padding: 13px;
+    border: 1px solid var(--record-nav-line);
+    border-top: 3px solid var(--record-nav-accent);
+    background: #f4f5f6;
+  }
+  .record-nav__snapshot .record-nav__label {
+    margin-bottom: 14px;
+  }
+  .record-nav__stats {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .record-nav__stats div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #dfe2e5;
+  }
+  .record-nav__stats dt {
+    color: var(--record-nav-muted);
+    font-size: 12px;
+  }
+  .record-nav__stats dd {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+  }
+  .record-nav__snapshot-note {
+    margin-bottom: 0;
+    color: var(--record-nav-muted);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+  .record-nav__snapshot-note strong {
+    color: var(--record-nav-ink);
+    font-weight: 700;
+  }
+  .record-nav__node-boundary {
+    margin-bottom: 0;
+    color: var(--record-nav-muted);
+    font-size: 10px;
+    line-height: 1.55;
+  }
+  .record-nav__node-boundary span {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--record-nav-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .record-nav__choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 18px 0 clamp(34px, 5vw, 66px);
+  }
+  .record-nav__choice {
+    display: grid;
+    gap: 8px;
+    min-height: 88px;
+    padding: 16px;
+    border: 1px solid var(--record-nav-line);
+    background: var(--record-nav-paper);
+    color: var(--record-nav-ink);
+    text-decoration: none;
+  }
+  .record-nav__choice:hover,
+  .record-nav__choice:focus-visible {
+    border-color: var(--record-nav-accent);
+  }
+  .record-nav__choice--primary {
+    border-color: var(--record-nav-accent);
+    background: #fff8f7;
+  }
+  .record-nav__choice strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .record-nav__choice strong .record-icon,
+  .record-nav__route-grid strong .record-icon {
+    color: var(--record-nav-accent);
+  }
+
+  .record-nav__section {
+    padding: clamp(20px, 4vw, 36px) 0;
+    border-top: 1px solid var(--record-nav-line);
+  }
+  .record-nav__section-heading {
+    max-width: 73ch;
+    margin-bottom: 24px;
+  }
+  .record-nav__section-heading--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+    gap: 30px;
+    max-width: none;
+    align-items: end;
+  }
+  .record-nav__section-heading--split > p {
+    margin-bottom: 0;
+    color: var(--record-nav-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .record-nav__section-heading .record-nav__label {
+    margin-bottom: 10px;
+  }
+  .record-nav h2 {
+    max-width: 23ch;
+    margin-bottom: 12px;
+    font-size: clamp(1.45rem, 2.4vw, 2.4rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+  .record-nav__section-heading > p:last-child {
+    color: var(--record-nav-muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .record-nav__explorer {
+    padding-bottom: clamp(28px, 4vw, 52px);
+  }
+  .record-nav__explorer-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 240px) auto;
+    gap: 10px;
+    align-items: end;
+    margin: 0 0 10px;
+    padding: 13px;
+    border: 1px solid var(--record-nav-line);
+    background: #f4f5f6;
+  }
+  .record-nav__explorer-controls label {
+    display: grid;
+    gap: 6px;
+    color: var(--record-nav-muted);
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .record-nav__explorer-controls label > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .record-nav__explorer-controls input,
+  .record-nav__explorer-controls select,
+  .record-nav__explorer-reset {
+    min-height: 42px;
+    border: 1px solid #c5cbd0;
+    border-radius: 0;
+    background: #fff;
+    color: var(--record-nav-ink);
+    font: inherit;
+  }
+  .record-nav__explorer-controls input,
+  .record-nav__explorer-controls select {
+    width: 100%;
+    padding: 9px 11px;
+    font-size: 13px;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  .record-nav__explorer-controls input:focus,
+  .record-nav__explorer-controls select:focus {
+    border-color: var(--record-nav-accent);
+    outline: 2px solid color-mix(in srgb, var(--record-nav-accent) 20%, transparent);
+    outline-offset: 1px;
+  }
+  .record-nav__explorer-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 750;
+  }
+  .record-nav__explorer-reset:hover,
+  .record-nav__explorer-reset:focus-visible {
+    border-color: var(--record-nav-accent);
+    color: var(--record-nav-accent);
+  }
+  .record-nav__explorer-status {
+    min-height: 18px;
+    margin: 0 0 12px;
+    color: var(--record-nav-muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .record-nav__edge-list-wrap {
+    border: 1px solid var(--record-nav-line);
+    background: #fff;
+  }
+  .record-nav__edge-list {
+    display: grid;
+    gap: 0;
+    max-height: 630px;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+  }
+  .record-nav__edge-row {
+    display: grid;
+    grid-template-columns: 35px minmax(190px, 1fr) 28px minmax(190px, 1fr);
+    gap: 11px;
+    align-items: center;
+    min-width: 620px;
+    padding: 11px 13px;
+    border-bottom: 1px solid #e3e6e8;
+  }
+  .record-nav__edge-row:last-child {
+    border-bottom: 0;
+  }
+  .record-nav__edge-row:nth-child(odd) {
+    background: #fcfcfc;
+  }
+  .record-nav__edge-number {
+    color: #52606d;
+    font:
+      700 11px/1 ui-monospace,
+      SFMono-Regular,
+      Consolas,
+      monospace;
+    text-align: right;
+  }
+  .record-nav__edge-source,
+  .record-nav__edge-destination {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+  }
+  .record-nav__edge-meta {
+    color: var(--record-nav-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .record-nav__edge-source a,
+  .record-nav__edge-destination a {
+    display: grid;
+    gap: 2px;
+    color: var(--record-nav-ink);
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+  .record-nav__edge-source a:hover,
+  .record-nav__edge-source a:focus-visible,
+  .record-nav__edge-destination a:hover,
+  .record-nav__edge-destination a:focus-visible {
+    color: var(--record-nav-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .record-nav__route-file {
+    color: var(--record-nav-muted);
+    font:
+      10px/1.3 ui-monospace,
+      SFMono-Regular,
+      Consolas,
+      monospace;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .record-nav__edge-arrow {
+    color: var(--record-nav-accent);
+    text-align: center;
+  }
+  .record-nav__explorer-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 120px;
+    margin: 0;
+    color: var(--record-nav-muted);
+    font-size: 13px;
+  }
+  .record-nav__no-script-note {
+    margin: 0;
+    padding: 11px 13px;
+    border-top: 1px solid var(--record-nav-line);
+    color: var(--record-nav-muted);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .record-nav__reading-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .record-nav__reading-card {
+    min-height: 120px;
+    padding: 13px;
+    border: 1px solid var(--record-nav-line);
+    background: #fafafa;
+  }
+  .record-nav__reading-index {
+    display: block;
+    margin-bottom: 24px;
+    color: var(--record-nav-accent);
+    font:
+      700 12px/1 ui-monospace,
+      SFMono-Regular,
+      Consolas,
+      monospace;
+  }
+  .record-nav__reading-card h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+  .record-nav__reading-card p {
+    margin-bottom: 0;
+    color: var(--record-nav-muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .record-nav code {
+    padding: 1px 4px;
+    background: #eef0f2;
+    color: var(--record-nav-ink);
+    font:
+      0.9em ui-monospace,
+      SFMono-Regular,
+      Consolas,
+      monospace;
+  }
+
+  .record-nav__map-section {
+    padding-bottom: clamp(28px, 4vw, 54px);
+  }
+  .record-nav__figure {
+    margin: 0;
+    border: 1px solid var(--record-nav-line);
+    background: #f4f5f6;
+    overflow: hidden;
+  }
+  .record-nav__map {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 300px;
+    color: var(--record-nav-accent);
+  }
+  .record-nav__map-connections path {
+    fill: none;
+    stroke: #a73030;
+    stroke-width: 2;
+    opacity: 0.82;
+  }
+  .record-nav__map-labels text {
+    fill: #7b2424;
+    font:
+      750 13px/1 ui-monospace,
+      SFMono-Regular,
+      Consolas,
+      monospace;
+  }
+  .record-nav__map-nodes rect {
+    fill: #fff;
+    stroke: #bfc5ca;
+    stroke-width: 1.5;
+  }
+  .record-nav__map-nodes g:first-child rect {
+    fill: #20252b;
+    stroke: #20252b;
+  }
+  .record-nav__map-nodes g:first-child text {
+    fill: #fff;
+  }
+  .record-nav__map-node-name {
+    fill: #20252b;
+    font:
+      700 16px/1 system-ui,
+      sans-serif;
+  }
+  .record-nav__map-node-count {
+    fill: #69737c;
+    font:
+      12px/1 system-ui,
+      sans-serif;
+  }
+  .record-nav__map-nodes g:first-child .record-nav__map-node-count {
+    fill: #e2e7ea;
+  }
+  .record-nav__figure figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: baseline;
+    padding: 15px 18px;
+    border-top: 1px solid var(--record-nav-line);
+    background: #fff;
+    color: var(--record-nav-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .record-nav__figure figcaption .record-nav__label {
+    margin: 0;
+    font-size: 10px;
+  }
+  .record-nav__figure figcaption strong {
+    color: var(--record-nav-ink);
+  }
+  .record-nav__equivalent {
+    padding: 0 18px 16px;
+    background: #fff;
+  }
+  .record-nav__equivalent p {
+    max-width: 92ch;
+    margin-bottom: 0;
+    color: var(--record-nav-muted);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .record-nav__equivalent strong {
+    color: var(--record-nav-ink);
+  }
+  .record-nav__scroll-hint {
+    color: var(--record-nav-accent);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .record-nav__scroll-hint--table {
+    margin: -10px 0 12px;
+    font-size: 11px;
+  }
+
+  .record-nav__table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--record-nav-line);
+    background: var(--record-nav-paper);
+  }
+  .record-nav__matrix {
+    min-width: 780px;
+    margin: 0;
+    font-size: 12px;
+  }
+  .record-nav__matrix caption {
+    padding: 12px 14px;
+    color: var(--record-nav-muted);
+    text-align: left;
+    font-size: 12px;
+  }
+  .record-nav__matrix th,
+  .record-nav__matrix td {
+    padding: 10px 11px;
+    border: 1px solid var(--record-nav-line);
+    text-align: center;
+    vertical-align: middle;
+  }
+  .record-nav__matrix thead th {
+    background: #20252b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .record-nav__matrix tbody th {
+    min-width: 112px;
+    background: #f0f2f3;
+    text-align: left;
+  }
+  .record-nav__matrix tbody td {
+    color: var(--record-nav-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .record-nav__matrix tbody tr:nth-child(5) td {
+    background: #fff2f0;
+    font-weight: 700;
+  }
+
+  .record-nav__routes {
+    padding-bottom: 10px;
+  }
+  .record-nav__route-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .record-nav__route-grid a {
+    display: grid;
+    gap: 12px;
+    min-height: 88px;
+    padding: 14px;
+    border: 1px solid var(--record-nav-line);
+    background: #fff;
+    color: var(--record-nav-ink);
+    text-decoration: none;
+  }
+  .record-nav__route-grid a:hover,
+  .record-nav__route-grid a:focus-visible {
+    border-color: var(--record-nav-accent);
+  }
+  .record-nav__route-grid span {
+    color: var(--record-nav-accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .record-nav__route-grid strong {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .record-nav__limits {
+    margin-top: 30px;
+    border-top: 1px solid var(--record-nav-line);
+    border-bottom: 1px solid var(--record-nav-line);
+  }
+  .record-nav__limits summary {
+    padding: 16px 0;
+    color: var(--record-nav-ink);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 750;
+  }
+  .record-nav__limits > div {
+    max-width: 88ch;
+    padding: 0 0 18px;
+    color: var(--record-nav-muted);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .record-nav__limits p {
+    margin-bottom: 12px;
+  }
+  .record-nav__limits p:last-child {
+    margin-bottom: 0;
+  }
+  .record-nav__limits strong {
+    color: var(--record-nav-ink);
+  }
+
+  .record-nav :where(a, summary, [tabindex='0']):focus-visible {
+    outline: 2px solid var(--record-nav-accent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 800px) {
+    .record-nav__hero,
+    .record-nav__section-heading--split {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    .record-nav__hero {
+      align-items: start;
+    }
+    .record-nav__choices,
+    .record-nav__reading-grid {
+      grid-template-columns: 1fr;
+    }
+    .record-nav__explorer-controls {
+      grid-template-columns: 1fr 1fr;
+    }
+    .record-nav__explorer-search {
+      grid-column: 1 / -1;
+    }
+    .record-nav__explorer-reset {
+      justify-self: start;
+    }
+    .record-nav__reading-card {
+      min-height: 0;
+    }
+    .record-nav__route-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .record-nav__map {
+      min-width: 700px;
+    }
+    .record-nav__figure {
+      overflow-x: auto;
+    }
+    .record-nav__figure figcaption,
+    .record-nav__equivalent {
+      min-width: 700px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .record-nav h1 {
+      max-width: 12ch;
+      font-size: clamp(2rem, 11vw, 3rem);
+    }
+    .record-nav__route-grid {
+      grid-template-columns: 1fr;
+    }
+    .record-nav__snapshot {
+      padding: 15px;
+    }
+    .record-nav__explorer-controls {
+      grid-template-columns: 1fr;
+    }
+    .record-nav__explorer-search {
+      grid-column: auto;
+    }
+    .record-nav__explorer-reset {
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .record-nav :where(a, summary) {
+      scroll-behavior: auto;
+    }
+  }
+</style>
