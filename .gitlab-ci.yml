@@ -5,3 +5,11 @@ include:
 variables:
   GITHUB_REPO: "Ravonics/Ravonics-Website"
   SITE_DIR: "."
+  PREFLIGHT_IMAGE: "${IMAGE_REGISTRY}/dockerhub-proxy/library/node:24.20.0-bookworm"
+  PREFLIGHT_REQUIRED_TOOLS: "node npm"
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  PREFLIGHT_COMMANDS: >-
+    npm ci && npm ci --prefix proxy &&
+    npm run check && npm run lint && npm run format:check &&
+    npm run routes:check && npm run journeys:check && npm run media:check &&
+    npm test && npm run site:check && npm audit --audit-level=high
