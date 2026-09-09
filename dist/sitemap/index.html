@@ -44,7 +44,7 @@
     h1 { margin:0 0 5px; font:500 clamp(27px,3.2vw,40px)/1.1 Georgia,serif; }
     .meta { margin:0; color:var(--muted); }
     .summary { display:flex; flex-wrap:wrap; gap:7px 20px; margin-top:12px; font-weight:650; }
-    header h1 { order:1; flex:1 1 auto; margin:0; font-size:22px; line-height:1.2; }
+    header h1 { order:1; flex:1 1 auto; margin:0; font-size:15px; line-height:1.2; }
     header h1 img { height:18px; width:auto; margin-right:8px; vertical-align:-4px; }
     header nav { order:2; margin-left:auto; }
     header .crumbs { margin:0; }
@@ -129,7 +129,6 @@
     .crumbs [aria-current="page"] { color:var(--muted); font-weight:400; }
     .toolbar { position:sticky; top:0; z-index:5; backdrop-filter:blur(8px); background:rgba(248,249,250,.92); }
     .content > .toolbar { position:sticky; top:0; z-index:5; margin:0; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:6px clamp(20px,4vw,54px); background:rgba(248,249,250,.96); }
-    .content > .toolbar > img { height:16px; width:auto; flex:0 0 auto; align-self:center; margin:0 4px 0 0; }
     @media(max-width:1600px){ .content > .toolbar .view-seg-label { display:none; } }
     .content .card { scroll-margin-top:70px; }
     .card { transition:border-color .16s ease, box-shadow .16s ease, transform .16s ease, opacity .18s ease; }
@@ -269,6 +268,16 @@
     .mkt-ext-card { padding:8px 10px; border:1px solid var(--line); border-radius:6px; font-size:12px; }
     .mkt-ext-card a { font-weight:800; }
     .mkt-ext-card p { margin:4px 0 0; color:var(--muted); font-size:11px; }
+    #mkt-viz-bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 4px; padding:8px 10px; background:#f8f9fa; border:1px solid var(--line); border-radius:8px; }
+    #mkt-viz-bar button { min-height:32px; padding:5px 12px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+    #mkt-viz-bar button:hover { border-color:var(--accent); color:var(--accent); }
+    #mkt-viz-bar button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    #mkt-viz-pos { font-size:12px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; }
+    #mkt-viz-note { margin:0 0 12px; color:var(--muted); font-size:12px; }
+    #mkt-findings-more { list-style:none; }
+    #mkt-findings-more-label { display:block; margin:0 0 6px; color:var(--muted); font-size:11px; font-weight:700; }
+    #mkt-findings-rest { max-height:240px; overflow-y:auto; margin:0; padding:8px; border:1px solid var(--line); border-radius:6px; list-style:none; display:flex; flex-direction:column; gap:8px; background:#f8f9fa; }
+    #mkt-findings-rest:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
     #network-pane { padding:6px 0 18px; }
     #network-pane[hidden], #grid[hidden] { display:none; }
     .network-note { margin:0 0 10px; color:var(--muted); font-size:12px; }
@@ -494,6 +503,18 @@
     .ops-sub { display:block; margin-top:3px; color:#9a6200; font-size:11px; font-weight:700; }
     .ops-ev a { color:inherit; }
     .ops-ev a:hover { color:var(--accent); }
+    /* __GOV_CSS__ owner-ordered federal-records pane (additive; existing rules untouched) */
+    #gov-pane { padding:6px 0 18px; }
+    #gov-pane[hidden] { display:none; }
+    .gov-cards { list-style:none; margin:12px 0 0; padding:0; display:grid; gap:10px; }
+    .gov-card { background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:12px; }
+    .gov-card h3 { margin:0 0 4px; font-size:12px; }
+    .gov-card p { margin:4px 0; }
+    .gov-src { display:inline-block; margin-left:6px; padding:1px 7px; border:1px solid var(--line); border-radius:999px; color:var(--muted); font-size:10px; font-weight:800; }
+    .gov-status { font-weight:800; }
+    .gov-status.is-live { color:#1c7a3d; }
+    .gov-status.is-unreachable { color:#9b1c1c; }
+    .gov-awards { margin:6px 0 0; padding-left:20px; }
     @media(max-width:1400px){.grid{grid-template-columns:repeat(var(--cols,8),minmax(0,1fr))}}
     @media(max-width:900px){body{overflow:auto}.app-shell{display:block;height:auto;overflow:visible}.sidebar{height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--line)}.sidebar-search{position:static}.sidebar .directory-wrap{max-height:38vh;overflow-y:auto}.content{height:auto;overflow:visible}main{padding-right:20px}.grid{grid-template-columns:repeat(var(--cols,6),minmax(0,1fr))}.splitter{display:none}.preview-shell{height:70vh;padding:0 20px 24px;border-left:0}body.sidebar-collapsed .sidebar{display:none}.sidebar-edge{left:0}body:not(.sidebar-collapsed) .sidebar-edge{display:none}}
   </style>
@@ -588,7 +609,6 @@
         <div class="summary" id="summary"></div>
       </header>
       <div class="toolbar">
-        <img src="/images/logo/logo.svg" alt="Ravonics" width="1829" height="296">
         <div class="field">
           <label class="sr-only" for="gallery-sort">Sort pages</label>
           <select id="gallery-sort" aria-label="Sort pages" title="Sort pages">
@@ -629,6 +649,7 @@
             <button class="help-button icon-button view-seg" id="metrics-toggle" type="button" role="tab" aria-selected="false" aria-controls="metrics-pane" aria-label="Metrics view" title="Metrics view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M2 10h12M7.5 6.5v7" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><span class="view-seg-label">Metrics</span></button>
             <button class="help-button icon-button view-seg" id="journeys-toggle" type="button" role="tab" aria-selected="false" aria-controls="journeys-pane" aria-label="Journeys view" title="Journeys view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="3" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 13h5a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg><span class="view-seg-label">Journeys</span></button>
             <button class="help-button icon-button view-seg" id="ops-toggle" type="button" role="tab" aria-selected="false" aria-controls="ops-pane" aria-label="Ops view" title="Ops view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8l2 2 4-4.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="view-seg-label">Ops</span></button>
+            <button class="help-button icon-button view-seg" id="gov-toggle" type="button" role="tab" aria-selected="false" aria-controls="gov-pane" aria-label="Federal records view" title="Federal records view"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8L1.8 5.2h12.4L8 1.8zM3.4 6.2v4.6M6.1 6.2v4.6M9.9 6.2v4.6M12.6 6.2v4.6M2.4 11.8h11.2M1.5 14h13" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="view-seg-label">Federal</span></button>
           </div>
         </div>
         <div class="field">
@@ -679,11 +700,6 @@
           <ol class="mkt-kpis" id="mkt-kpis" aria-label="Marketing KPIs"><li class="mkt-kpi"><span class="mkt-kpi-num">…</span><span class="mkt-kpi-label">Loading</span></li></ol>
           <div class="mkt-cols">
             <div class="mkt-panel">
-              <h3 class="network-cta-head">Findings</h3>
-              <ol class="mkt-findings" id="mkt-findings"></ol>
-              <label class="mkt-src-toggle"><input type="checkbox" id="mkt-src-toggle"> Include 2 src build sources in orphan counts</label>
-            </div>
-            <div class="mkt-panel">
               <h3 class="network-cta-head">Funnel</h3>
               <p class="network-note" id="mkt-depth-note">Clicks from index.html over content edges.</p>
               <ol class="mkt-bars" id="mkt-depth-bars"></ol>
@@ -692,6 +708,11 @@
                 <ul class="mkt-legend" id="mkt-reach-legend"></ul>
               </div>
               <p class="network-note" id="mkt-reach-note">Steps to booking.html over content edges.</p>
+            </div>
+            <div class="mkt-panel">
+              <h3 class="network-cta-head">Findings severity board</h3>
+              <ol class="mkt-kpis" id="mkt-sev-board"><li class="mkt-kpi"><span class="mkt-kpi-label">Severity board renders when the link graph loads.</span></li></ol>
+              <p class="network-note" id="mkt-sev-note">Severity counts mirror the findings below; activating a tile pins that severity's pages in the topology. Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.</p>
             </div>
           </div>
           <div class="mkt-stack">
@@ -711,9 +732,9 @@
               <p class="network-note" id="mkt-flow-note">Each flow links orphans to the suggested same-section hub, index.html where no hub exists. Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.</p>
             </div>
             <div class="mkt-panel">
-              <h3 class="network-cta-head">Findings severity board</h3>
-              <ol class="mkt-kpis" id="mkt-sev-board"><li class="mkt-kpi"><span class="mkt-kpi-label">Severity board renders when the link graph loads.</span></li></ol>
-              <p class="network-note" id="mkt-sev-note">Severity counts mirror the findings above; activating a tile pins that severity's pages in the topology. Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.</p>
+              <h3 class="network-cta-head">Findings</h3>
+              <ol class="mkt-findings" id="mkt-findings"></ol>
+              <label class="mkt-src-toggle"><input type="checkbox" id="mkt-src-toggle"> Include 2 src build sources in orphan counts</label>
             </div>
             <div class="mkt-panel">
               <h3 class="network-cta-head">Top site terms</h3>
@@ -725,8 +746,8 @@
               <p class="network-note">Live third-party data, not our measurement. Nothing below is a Ravonics traffic claim.</p>
               <figure class="mkt-ext-fig">
                 <figcaption><span class="mkt-src-label">Source: Google Trends (live embed)</span></figcaption>
-                <iframe class="mkt-ext-frame" id="mkt-trends" title="Google Trends interest for CMMC, HUBZone and SBIR in the US, past 12 months" src="https://trends.google.com/trends/embed/explore/TIMESERIES?req=%7B%22comparisonItem%22%3A%5B%7B%22keyword%22%3A%22CMMC%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22HUBZone%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22SBIR%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%5D%2C%22category%22%3A0%2C%22property%22%3A%22%22%7D&amp;tz=-240" loading="lazy" referrerpolicy="no-referrer"></iframe>
-                <p class="network-note">Live third-party data, not our measurement. If the chart is blank, trends.google.com is unreachable or blocked. <a href="https://trends.google.com/trends/explore?geo=US&amp;q=CMMC,HUBZone,SBIR" target="_blank" rel="noopener">Open the live Trends chart</a>.</p>
+                <iframe class="mkt-ext-frame" id="mkt-trends" title="Google Trends interest for Ravonics, Sean Hackney, INSTAR Lab, Dream Pilot and Viper Dynamics in the US, past 12 months" src="https://trends.google.com/trends/embed/explore/TIMESERIES?req=%7B%22comparisonItem%22%3A%5B%7B%22keyword%22%3A%22Ravonics%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22Sean%20Hackney%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22INSTAR%20Lab%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22Dream%20Pilot%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22Viper%20Dynamics%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%5D%2C%22category%22%3A0%2C%22property%22%3A%22%22%7D&amp;tz=-240" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                <p class="network-note">Company-specific terms only (Ravonics, Sean Hackney, INSTAR Lab, Dream Pilot, Viper Dynamics). Flat or low-volume lines mean insufficient search volume - typical for a 2026-founded company - and are shown as data, never hidden or swapped for generic terms. Live third-party data, not our measurement. If the chart is blank, trends.google.com is unreachable or blocked. <a href="https://trends.google.com/trends/explore?geo=US&amp;q=Ravonics,Sean%20Hackney,INSTAR%20Lab,Dream%20Pilot,Viper%20Dynamics" target="_blank" rel="noopener">Open the live Trends chart</a>.</p>
               </figure>
               <ul class="mkt-ext-cards">
                 <li class="mkt-ext-card"><a href="https://pagespeed.web.dev/analysis?url=https://ravonics.com/" target="_blank" rel="noopener">PageSpeed Insights: ravonics.com</a> <span class="mkt-src-label">Source: Google (live link)</span><p>Live lab plus CrUX field data on Google's side. Link only: no keyless embed exists, and scores are never hardcoded here.</p></li>
@@ -783,6 +804,11 @@
           <h2 class="network-cta-head">Operations readiness</h2>
           <p class="network-note">Attested statuses hardcoded from verified research against the live repo. No fetches and no live probing here: ROADMAP is honestly future, never held. Type in Search pages above to filter rows.</p>
           <div id="ops-body"><p class="loading">Ops readiness loads when this view opens.</p></div>
+        </section>
+        <section id="gov-pane" hidden aria-label="Federal records">
+          <h2 class="network-cta-head">Federal records</h2>
+          <p class="network-note">Public federal records about Ravonics LLC, fetched live in this browser. Every block below names its source and fetch date: live third-party data, not our measurement.</p>
+          <div id="gov-body"><p class="loading">Federal records load when this view opens.</p></div>
         </section>
         <p class="no-results" id="no-results" hidden>No pages match this filter. Clear the search to see every page.</p>
       </main>
@@ -3080,7 +3106,7 @@
       if (rest > 0) {
         const note = document.createElement("p");
         note.className = "network-note";
-        note.textContent = `${rest} more hub${rest === 1 ? "" : "s"} listed in the orphan finding above.`;
+        note.textContent = `${rest} more hub${rest === 1 ? "" : "s"} listed in the orphan finding below.`;
         host.append(note);
       }
     }
@@ -3216,6 +3242,112 @@
         });
     }
 
+    // Findings window: all 7 findings keep their order, severity badges,
+    // popovers, copy-fix buttons, and export rows; rows past the top 5 move
+    // into a fixed-height internal scroll window so the section stays
+    // compact. Nodes move, never rebuild, so enrichment travels with them.
+    function mktCollapseFindings(findings) {
+      const items = [...findings.children];
+      if (items.length <= 5 || document.querySelector("#mkt-findings-rest")) return;
+      const total = items.length;
+      const rest = items.slice(5);
+      const first = rest[0].querySelector(".mkt-sev-badge");
+      const last = rest[rest.length - 1].querySelector(".mkt-sev-badge");
+      const range = first && last ? `${first.textContent} to ${last.textContent}` : `${rest.length} more`;
+      const wrap = document.createElement("li");
+      wrap.id = "mkt-findings-more";
+      const label = document.createElement("span");
+      label.id = "mkt-findings-more-label";
+      label.textContent = `Showing the top 5 of ${total} findings. Scroll for ${range}.`;
+      const box = document.createElement("ol");
+      box.id = "mkt-findings-rest";
+      box.tabIndex = 0;
+      box.setAttribute("role", "region");
+      box.setAttribute("aria-label", `Additional findings: ${range}.`);
+      for (const item of rest) box.append(item);
+      wrap.append(label, box);
+      findings.append(wrap);
+    }
+
+    // Key-charts carousel: the five chart panels (funnel, CTA coverage,
+    // authority spread, orphan flow, severity board) step through three
+    // keyboard-operable groups so KPI tiles plus key charts lead above the
+    // fold. Panels, pin wiring, and verbatim wiring notes are untouched;
+    // only hidden toggles, so swaps are instant in both motion modes.
+    let mktVizIdx = 0;
+    function mktVizGroups() {
+      const panel = (id) => {
+        const node = document.querySelector(id);
+        return node ? node.closest(".mkt-panel") : null;
+      };
+      const groups = [
+        { label: "Reach and severity", panels: [panel("#mkt-depth-bars"), panel("#mkt-sev-board")] },
+        { label: "Coverage and authority", panels: [panel("#mkt-cta-bars"), panel("#mkt-auth-bars")] },
+        { label: "Orphan flow", panels: [panel("#mkt-flow")] }
+      ];
+      return groups
+        .map((group) => ({ label: group.label, panels: group.panels.filter(Boolean) }))
+        .filter((group) => group.panels.length);
+    }
+
+    function mktShowVizSlide(index) {
+      const groups = mktVizGroups();
+      if (!groups.length) return;
+      mktVizIdx = ((index % groups.length) + groups.length) % groups.length;
+      groups.forEach((group, i) => {
+        const show = i === mktVizIdx;
+        group.panels.forEach((pane) => { pane.hidden = !show; });
+      });
+      const pos = document.querySelector("#mkt-viz-pos");
+      if (pos) pos.textContent = `${mktVizIdx + 1} of ${groups.length}: ${groups[mktVizIdx].label}`;
+    }
+
+    function mktBuildVizNav() {
+      if (document.querySelector("#mkt-viz-bar")) { mktShowVizSlide(mktVizIdx); return; }
+      const groups = mktVizGroups();
+      if (!groups.length || !groups[0].panels.length) return;
+      const first = groups[0].panels[0];
+      const cols = first.closest(".mkt-cols") || first.parentElement;
+      if (!cols) return;
+      const bar = document.createElement("p");
+      bar.id = "mkt-viz-bar";
+      bar.setAttribute("role", "group");
+      bar.setAttribute("aria-label", "Key charts: previous and next chart group");
+      const prev = document.createElement("button");
+      prev.type = "button";
+      prev.id = "mkt-viz-prev";
+      prev.textContent = "Previous charts";
+      prev.setAttribute("aria-label", "Previous chart group");
+      const pos = document.createElement("span");
+      pos.id = "mkt-viz-pos";
+      pos.setAttribute("role", "status");
+      const next = document.createElement("button");
+      next.type = "button";
+      next.id = "mkt-viz-next";
+      next.textContent = "Next charts";
+      next.setAttribute("aria-label", "Next chart group");
+      prev.addEventListener("click", () => mktShowVizSlide(mktVizIdx - 1));
+      next.addEventListener("click", () => mktShowVizSlide(mktVizIdx + 1));
+      bar.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+          event.preventDefault();
+          mktShowVizSlide(mktVizIdx - 1);
+          prev.focus({ preventScroll: true });
+        } else if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+          event.preventDefault();
+          mktShowVizSlide(mktVizIdx + 1);
+          next.focus({ preventScroll: true });
+        }
+      });
+      bar.append(prev, pos, next);
+      cols.before(bar);
+      const note = document.createElement("p");
+      note.id = "mkt-viz-note";
+      note.textContent = `Key charts step through reach, coverage, and flow groups. ${MKT_HONESTY}`;
+      bar.after(note);
+      mktShowVizSlide(mktVizIdx);
+    }
+
     function renderMarketing() {
       const kpis = document.querySelector("#mkt-kpis");
       const findings = document.querySelector("#mkt-findings");
@@ -3344,6 +3476,7 @@
         )
       );
       mktEnrichFindings(findings, indeg);
+      mktCollapseFindings(findings);
 
       const depthGroups = [
         ["0 (index)", live.filter((node) => distFromIndex.get(node.file) === 0)],
@@ -3450,8 +3583,9 @@
       mktRenderFlow(orphanFiles, indeg);
       mktRenderSeverity();
       mktRenderTerms();
+      mktBuildVizNav();
 
-      if (findings.parentElement) mktRenderExport(findings.parentElement);
+      if (findings.closest(".mkt-panel")) mktRenderExport(findings.closest(".mkt-panel"));
       mktApplyDeltas(kpis, {
         generatedAt: networkGraph.generatedAt || "",
         orphans: orphanFiles.length,
@@ -3461,7 +3595,7 @@
         includeSrc: mktIncludeSrc
       });
 
-      srStatus.textContent = `Marketing view: ${live.length} pages, ${edges.length} content edges, ${orphansMkt.length} marketing orphans, ${findings.children.length} findings.`;
+      srStatus.textContent = `Marketing view: ${live.length} pages, ${edges.length} content edges, ${orphansMkt.length} marketing orphans, ${mktLastReport.length} findings.`;
     }
 
     const mktSrcToggle = document.querySelector("#mkt-src-toggle");
@@ -6235,8 +6369,225 @@
     }
 // __OPS_END__
 
-    // Segmented view switch: Grid, Network, Marketing, Metrics, Journeys, and Ops
-    // share one tablist. Selecting Grid is the toggle-back path. Network,
+// __GOV_START__
+// Owner-ordered federal-records pane. Additive only: reuses the Wave 1
+// viewSwap()/setView()/applyView() switcher, syncViewTabs(), srStatus, and
+// the REDUCED_MOTION gate. No new animation, no persistence, no social
+// widgets. Lookup keys (UEI + CAGE) are public canonical facts; the EIN is
+// internal and must never appear here.
+// LEGAL BOUNDARY (not a technical gap): CPARS/PPIRS past-performance
+// ratings are restricted to contracting officers, so this pane never
+// attempts to fetch or display them. Past performance is available to COs
+// via CPARS/PPIRS on request.
+const govToggle = document.querySelector("#gov-toggle");
+const govPane = document.querySelector("#gov-pane");
+const GOV_UEI = "YCBDVKN1A9G7";
+const GOV_CAGE = "20DS8";
+const GOV_USA_URL = "https://api.usaspending.gov/api/v2/search/spending_by_award/";
+let govBuilt = false;
+let govUsaCache = null; // In-memory only: refetched per page load, never committed.
+function govFetchDate() {
+  try { return new Date().toISOString().slice(0, 10); }
+  catch { return "unknown date"; }
+}
+function govEl(tag, cls, text) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+function govSourceLabel(source, fetchDate) {
+  const span = govEl("span", "gov-src", `Source: ${source} (fetched ${fetchDate}; live third-party data, not our measurement)`);
+  return span;
+}
+function govLinkCard(title, href, source, reason) {
+  const li = govEl("li", "gov-card");
+  const h = govEl("h3", null, title);
+  li.append(h);
+  const p = govEl("p", null, `${reason} `);
+  const a = document.createElement("a");
+  a.href = href; a.target = "_blank"; a.rel = "noopener";
+  a.textContent = "Open the live record";
+  p.append(a);
+  li.append(p);
+  const meta = govEl("p", null);
+  meta.append(govSourceLabel(source, govFetchDate()));
+  li.append(meta);
+  return li;
+}
+function govUsaCard() {
+  const li = govEl("li", "gov-card");
+  li.append(govEl("h3", null, `Federal awards for UEI ${GOV_UEI} (USAspending.gov, live)`));
+  const status = govEl("p", null);
+  const badge = govEl("span", "gov-status", "Checking USAspending.gov…");
+  status.append(badge);
+  li.append(status);
+  const detail = govEl("div", null);
+  li.append(detail);
+  const meta = govEl("p", null);
+  const metaSpan = govSourceLabel("USAspending.gov", govFetchDate());
+  meta.append(metaSpan);
+  li.append(meta);
+  const render = (state) => {
+    detail.replaceChildren();
+    badge.className = "gov-status";
+    if (state.kind === "live-empty") {
+      badge.classList.add("is-live");
+      badge.textContent = "Live record retrieved.";
+      detail.append(govEl("p", null, `No federal awards found for this UEI as of ${state.date} - consistent with a 2026-founded company`));
+      if (state.partial) detail.append(govEl("p", null, "One award-type group did not answer, so this clean record covers the groups that responded; re-open the view to retry the rest."));
+      const out = govEl("p", null, "Verify directly: ");
+      const a = document.createElement("a");
+      a.href = "https://www.usaspending.gov/search";
+      a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "Repeat this lookup on USAspending.gov";
+      out.append(a);
+      detail.append(out);
+    } else if (state.kind === "live-awards") {
+      badge.classList.add("is-live");
+      badge.textContent = "Live record retrieved.";
+      detail.append(govEl("p", null, `${state.total} federal award${state.total === 1 ? "" : "s"} on record as of ${state.date} (showing up to 10 by amount):`));
+      if (state.partial) detail.append(govEl("p", null, "One award-type group did not answer, so figures may be partial as of the date above; re-open the view to retry."));
+      const ol = govEl("ol", "gov-awards");
+      for (const award of state.awards) {
+        const item = govEl("li", null, `${award.id} · ${award.recipient} · $${award.amount} (start ${award.start})`);
+        ol.append(item);
+      }
+      detail.append(ol);
+    } else {
+      badge.classList.add("is-unreachable");
+      badge.textContent = "USAspending.gov unreachable from this browser.";
+      detail.append(govEl("p", null, "No award figures are shown: unreachable means unknown, never zero. The lookup was attempted live with the UEI above and the network or API did not answer."));
+      const out = govEl("p", null, "Check directly: ");
+      const a = document.createElement("a");
+      a.href = "https://www.usaspending.gov/search";
+      a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "Open USAspending.gov award search";
+      out.append(a);
+      detail.append(out);
+    }
+  };
+  if (govUsaCache) {
+    render(govUsaCache);
+    return li;
+  }
+  // USAspending requires award_type_codes from a single group per request,
+  // so the lookup fans out to one keyless POST per group (contracts, IDVs,
+  // assistance) and merges. Build-time verified 2026-09-09: keyless, open
+  // CORS (Access-Control-Allow-Origin: *), HTTP 200, results [] for this UEI.
+  const GOV_USA_GROUPS = [
+    { codes: ["A", "B", "C", "D"], fields: ["Award ID", "Recipient Name", "Award Amount", "Start Date"], sort: "Award Amount" },
+    { codes: ["IDV_A", "IDV_B", "IDV_B_A", "IDV_B_B", "IDV_B_C", "IDV_C", "IDV_D", "IDV_E"], fields: ["Award ID", "Recipient Name", "Award Amount", "Start Date"], sort: "Award Amount" },
+    { codes: ["02", "03", "04", "05"], fields: ["Award ID", "Recipient Name", "Award Amount", "Start Date"], sort: "Award Amount" },
+    { codes: ["06", "10"], fields: ["Award ID", "Recipient Name", "Award Amount", "Start Date"], sort: "Award Amount" },
+    { codes: ["09", "11"], fields: ["Award ID", "Recipient Name", "Award Amount", "Start Date"], sort: "Award Amount" },
+    // Loans expose no Award Amount mapping, so this group sorts by Award ID;
+    // the award renderer marks missing amounts as not listed, never zero.
+    { codes: ["07", "08"], fields: ["Award ID", "Recipient Name"], sort: "Award ID" }
+  ];
+  function govUsaFetchGroup(group) {
+    return fetch(GOV_USA_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        filters: { recipient_search_text: [GOV_UEI], award_type_codes: group.codes },
+        fields: group.fields,
+        page: 1, limit: 10, sort: group.sort, order: "desc"
+      })
+    }).then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    }).then((data) => (Array.isArray(data && data.results) ? data.results : []));
+  }
+  Promise.allSettled(GOV_USA_GROUPS.map(govUsaFetchGroup))
+    .then((settled) => {
+      const date = govFetchDate();
+      const failed = settled.filter((s) => s.status !== "fulfilled").length;
+      const merged = [];
+      for (const s of settled) {
+        if (s.status === "fulfilled") merged.push(...s.value);
+      }
+      if (failed === settled.length) {
+        govUsaCache = null;
+        render({ kind: "unreachable" });
+        return;
+      }
+      merged.sort((a, b) => (Number(b["Award Amount"]) || 0) - (Number(a["Award Amount"]) || 0));
+      if (!merged.length) govUsaCache = { kind: "live-empty", date, partial: failed > 0 };
+      else govUsaCache = {
+        kind: "live-awards",
+        date,
+        partial: failed > 0,
+        total: merged.length,
+        awards: merged.slice(0, 10).map((r) => ({
+          id: r["Award ID"] || "award id not listed",
+          recipient: r["Recipient Name"] || "recipient not listed",
+          amount: r["Award Amount"] !== undefined && r["Award Amount"] !== null ? Number(r["Award Amount"]).toLocaleString("en-US") : "amount not listed",
+          start: r["Start Date"] || "date not listed"
+        }))
+      };
+      render(govUsaCache);
+    })
+    .catch(() => { govUsaCache = null; render({ kind: "unreachable" }); });
+  return li;
+}
+function buildGov() {
+  govBuilt = true;
+  const body = document.querySelector("#gov-body");
+  if (!body) return;
+  body.replaceChildren();
+  const list = govEl("ul", "gov-cards");
+  list.append(govUsaCard());
+  list.append(govLinkCard(
+    `SAM.gov entity record (UEI ${GOV_UEI} / CAGE ${GOV_CAGE})`,
+    `https://sam.gov/search/?q=${GOV_UEI}`,
+    "SAM.gov",
+    "SAM.gov offers no keyless company API, so this is a link-out card: the live entity record opens on SAM.gov itself."
+  ));
+  list.append(govLinkCard(
+    "FPDS contract reports",
+    "https://www.fpds.gov/",
+    "FPDS",
+    "FPDS publishes no keyless CORS company lookup, so this is a link-out card: run the award reports on fpds.gov with the UEI above."
+  ));
+  list.append(govLinkCard(
+    "Acquisition.gov policy library",
+    "https://www.acquisition.gov/",
+    "Acquisition.gov",
+    "Acquisition.gov is the FAR policy library with no company lookup, so this is a link-out card to the live regulation source."
+  ));
+  list.append(govLinkCard(
+    "Data.gov catalog",
+    "https://catalog.data.gov/",
+    "Data.gov",
+    "Data.gov exposes no keyless UEI endpoint, so this is a link-out card; the live award figures above already come from the federal spending dataset."
+  ));
+  const cpars = govEl("li", "gov-card");
+  cpars.append(govEl("h3", null, "Past performance (CPARS/PPIRS)"));
+  cpars.append(govEl("p", null, "Past performance available to contracting officers via CPARS/PPIRS on request. Ratings access is restricted to COs, so none are fetched or shown here."));
+  const cparsMeta = govEl("p", null);
+  cparsMeta.append(govSourceLabel("CPARS/PPIRS (restricted)", govFetchDate()));
+  cpars.append(cparsMeta);
+  list.append(cpars);
+  body.append(list);
+  srStatus.textContent = "Federal records view: public third-party records by UEI.";
+}
+function renderGov() {
+  srStatus.textContent = "Federal records view: public third-party records by UEI.";
+}
+function govApplyHash() {
+  if ((location.hash || "") !== "#view-gov") return false;
+  if (typeof setView === "function" && currentView !== "gov") setView("gov");
+  else if (!govBuilt) buildGov();
+  return true;
+}
+window.addEventListener("hashchange", () => { govApplyHash(); });
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => { govApplyHash(); });
+else govApplyHash();
+// __GOV_END__
+
+    // Segmented view switch: Grid, Network, Marketing, Metrics, Journeys, Ops,
+    // and Gov share one tablist. Selecting Grid is the toggle-back path. Network,
     // Marketing share one lazy graph promise, so graph.json fetches at most
     // once, on the first visit to either. Metrics lazy-fetches
     // page-metrics.json on its own first visit. Ops builds from hardcoded
@@ -6251,6 +6602,7 @@
       if (metricsToggle) metricsToggle.setAttribute("aria-selected", String(currentView === "metrics"));
       if (journeysToggle) journeysToggle.setAttribute("aria-selected", String(currentView === "journeys"));
       if (opsToggle) opsToggle.setAttribute("aria-selected", String(currentView === "ops"));
+      if (govToggle) govToggle.setAttribute("aria-selected", String(currentView === "gov"));
     }
 
     // Shared lazy load: Network, Marketing, and Journeys all resolve the link
@@ -6292,14 +6644,16 @@
       const met = view === "metrics";
       const jny = view === "journeys";
       const ops = view === "ops";
+      const gov = view === "gov";
       networkShown = net;
       syncViewTabs();
-      grid.hidden = net || mkt || met || jny || ops;
+      grid.hidden = net || mkt || met || jny || ops || gov;
       networkPane.hidden = !net;
       if (marketingPane) marketingPane.hidden = !mkt;
       if (metricsPane) metricsPane.hidden = !met;
       if (journeysPane) journeysPane.hidden = !jny;
       if (opsPane) opsPane.hidden = !ops;
+      if (govPane) govPane.hidden = !gov;
       if (net) {
         noResults.hidden = true;
         if (networkGraph) renderNetwork();
@@ -6333,6 +6687,11 @@
         if (!opsBuilt) buildOps();
         else renderOpsRows();
         srStatus.textContent = `Ops view: ${OPS_ROWS.length} readiness rows in ${OPS_FAMILIES.length} families.`;
+      } else if (gov) {
+        noResults.hidden = true;
+        if (!govBuilt) buildGov();
+        else renderGov();
+        srStatus.textContent = "Federal records view: public third-party records by UEI.";
       } else {
         applyFilter();
       }
@@ -6445,9 +6804,10 @@
     if (metricsToggle) metricsToggle.addEventListener("click", () => setView(currentView === "metrics" ? "grid" : "metrics"));
     if (journeysToggle) journeysToggle.addEventListener("click", () => setView(currentView === "journeys" ? "grid" : "journeys"));
     if (opsToggle) opsToggle.addEventListener("click", () => setView(currentView === "ops" ? "grid" : "ops"));
+    if (govToggle) govToggle.addEventListener("click", () => setView(currentView === "gov" ? "grid" : "gov"));
     syncViewTabs();
     if (viewSwitch) viewSwitch.addEventListener("keydown", (event) => {
-      const tabs = [gridToggle, networkToggle, marketingToggle, metricsToggle, journeysToggle, opsToggle].filter(Boolean);
+      const tabs = [gridToggle, networkToggle, marketingToggle, metricsToggle, journeysToggle, opsToggle, govToggle].filter(Boolean);
       const at = tabs.indexOf(document.activeElement);
       if (at === -1) return;
       let next = null;
@@ -7238,7 +7598,7 @@
       const redirects = entries.filter((entry) => entry.redirect).length;
       const stale = entries.filter((entry) => statusOf(entry) === "stale").length;
       const failed = entries.filter((entry) => !entry.ok).length;
-      metaLine.textContent = `Generated ${new Date(metadata.generatedAt).toLocaleString()} from ${metadata.base}`;
+      metaLine.textContent = `Generated ${new Date(metadata.generatedAt).toLocaleString()}`;
       const summaryTexts = [];
       searchInput.placeholder = `Search ${entries.length} pages`;
       if (redirects) summaryTexts.push(`${redirects} legacy redirects`);
