@@ -135,10 +135,15 @@ try {
   ]) {
     await fs.copyFile(path.join(ROOT, file), path.join(staging, file));
   }
-  // Durability: ship the committed screenshot gallery inside the published
-  // artifact so future publishes cannot silently drop /sitemap/.
-  // Narrow copy of this one directory only; the forbidden-entry check below
+  // Durability: ship the committed record viewer inside the published
+  // artifact so future publishes cannot silently drop /record/.
+  // Narrow copy of these two directories only; the forbidden-entry check below
   // (CLAUDE.md, scripts, src, template, styles, dist, ...) stays intact.
+  await fs.cp(path.join(ROOT, 'dist', 'record'), path.join(staging, 'record'), {
+    recursive: true
+  });
+  // Keep publishing the thin /sitemap/ stub so legacy footer/header links
+  // keep resolving (canonical + instant refresh to /record/).
   await fs.cp(path.join(ROOT, 'dist', 'sitemap'), path.join(staging, 'sitemap'), {
     recursive: true
   });

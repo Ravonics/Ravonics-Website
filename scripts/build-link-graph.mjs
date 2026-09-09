@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // build-link-graph.mjs — extract the content+chrome link graph for the visual sitemap.
 //
-// WHAT: for each of the 58 manifest pages (dist/sitemap/manifest.json), parse the
+// WHAT: for each of the 58 manifest pages (dist/record/manifest.json), parse the
 // SOURCE-repo HTML file and extract <a href> targets in THREE zones — header
 // (markup before <main id="content">), main (inside it), footer (after </main>) —
-// then emit dist/sitemap/graph.json:
+// then emit dist/record/graph.json:
 //   { generatedAt, base, nodes: [{file,url,title,section,number[,redirect][,captured]}],
 //     edges: [[fromFile,toFile]],
 //     zones: { content: [[fromFile,toFile]], chrome: [[fromFile,toFile]] },
@@ -30,7 +30,7 @@
 // (`npm run sitemap:graph`, then `npm run routes:check` must stay green).
 //
 // REGEN-OWNERSHIP WARNING: NEVER re-run the global sitemap skill generator
-// against this repo's dist/sitemap — it would wipe the hand-evolved viewer
+// against this repo's dist/record — it would wipe the hand-evolved viewer
 // (index.html, LIVE_URL table, section grouping). Capture new pages
 // via the qa-screenshots flow and hand-maintain the viewer.
 //
@@ -64,8 +64,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MANIFEST = path.join(ROOT, 'dist', 'sitemap', 'manifest.json');
-const OUT = path.join(ROOT, 'dist', 'sitemap', 'graph.json');
+const MANIFEST = path.join(ROOT, 'dist', 'record', 'manifest.json');
+const OUT = path.join(ROOT, 'dist', 'record', 'graph.json');
 
 const MAIN_OPEN_PATTERN = /<main\b[^>]*\bid\s*=\s*["']?content["']?[^>]*>/i;
 const MAIN_CLOSE_PATTERN = /<\/main\s*>/i;
@@ -79,7 +79,7 @@ const CTA_FAMILY_PATTERN =
   /^(?:briefs\/|reports(?:\.html|\/)|insights(?:\.html|\/|$)|topics(?:\.html|\/)|authors\.html|methodology\.html)/;
 const LEAF_CAP = 20;
 
-// Section grouping mirrors sectionOf() in dist/sitemap/index.html: top-level
+// Section grouping mirrors sectionOf() in dist/record/index.html: top-level
 // files group as "Top level", everything else groups by first directory.
 function sectionOf(file) {
   const slash = file.indexOf('/');

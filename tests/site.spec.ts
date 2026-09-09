@@ -50,13 +50,13 @@ test.describe('published route contract', () => {
     }
   });
 
-  test('screenshot sitemap gallery is published at /sitemap/', async ({ page, request }) => {
-    for (const resource of ['/sitemap/']) {
+  test('record viewer is published at /record/', async ({ page, request }) => {
+    for (const resource of ['/record/']) {
       const response = await request.get(resource);
       expect(response.status(), resource).toBe(200);
     }
 
-    await page.goto('/sitemap/', { waitUntil: 'load' });
+    await page.goto('/record/', { waitUntil: 'load' });
     // Sidebar defaults collapsed (open only when localStorage says "open"),
     // which hides #gallery-search — expand via the always-visible toggle first.
     await page.locator('#sidebar-toggle').click();
@@ -92,7 +92,7 @@ test.describe('published route contract', () => {
     await page.locator('#gallery-sort').selectOption('number');
 
     // URL-hash deep-linking selects the addressed card.
-    await page.goto('/sitemap/#page-02', { waitUntil: 'load' });
+    await page.goto('/record/#page-02', { waitUntil: 'load' });
     await expect(page.locator('.card.is-selected').first()).toHaveId('page-02');
 
     // Fullscreen lightbox preview opens, steps, and dismisses.
@@ -106,6 +106,17 @@ test.describe('published route contract', () => {
     await expect(page.locator('#lightbox-caption')).toContainText('Page 02');
     await page.keyboard.press('Escape');
     await expect(page.locator('#lightbox')).toBeHidden();
+  });
+
+  test('legacy /sitemap/ stub redirects to /record/', async ({ request }) => {
+    const response = await request.get('/sitemap/');
+    expect(response.status(), '/sitemap/ stub').toBe(200);
+    const body = await response.text();
+    expect(body).toContain('rel="canonical" href="https://ravonics.com/record/"');
+    // Instant redirect for browsers (meta refresh) and no-JS fallthrough
+    // (human link), without leaving the test server.
+    expect(body).toContain('url=https://ravonics.com/record/');
+    expect(body).toContain('href="https://ravonics.com/record/"');
   });
 
   test('publication mega menu is keyboard accessible', async ({ page }) => {

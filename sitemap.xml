@@ -607,6 +607,9 @@
     <loc>https://ravonics.com/privacy.html</loc>
   </url>
   <url>
+    <loc>https://ravonics.com/record/</loc>
+  </url>
+  <url>
     <loc>https://ravonics.com/reports.html</loc>
   </url>
   <url>
@@ -632,9 +635,6 @@
   </url>
   <url>
     <loc>https://ravonics.com/reports/zero-trust-and-cui-boundaries.html</loc>
-  </url>
-  <url>
-    <loc>https://ravonics.com/sitemap/</loc>
   </url>
   <url>
     <loc>https://ravonics.com/solutions/ai-platforms.html</loc>

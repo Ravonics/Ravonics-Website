@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // build-page-metrics.mjs — per-page creator/SEO metrics extractor for the visual sitemap.
 //
-// WHAT: for each of the 58 manifest pages (dist/sitemap/manifest.json), parse the
-// SOURCE-repo HTML file and emit dist/sitemap/page-metrics.json:
+// WHAT: for each of the 58 manifest pages (dist/record/manifest.json), parse the
+// SOURCE-repo HTML file and emit dist/record/page-metrics.json:
 //   { generatedAt, base, comment, pages: [{file,number,section,url,
 //     layout, media, seo, keywords, a11y, rollup, rollupReasons}],
 //     rollups: {red:[], amber:[]}, siteTerms: [], banners: [] }
@@ -43,8 +43,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MANIFEST = path.join(ROOT, 'dist', 'sitemap', 'manifest.json');
-const OUT = path.join(ROOT, 'dist', 'sitemap', 'page-metrics.json');
+const MANIFEST = path.join(ROOT, 'dist', 'record', 'manifest.json');
+const OUT = path.join(ROOT, 'dist', 'record', 'page-metrics.json');
 
 // Same anchor build-link-graph.mjs zones on (attribute-order tolerant by design).
 const MAIN_OPEN_PATTERN = /<main\b[^>]*\bid\s*=\s*["']?content["']?[^>]*>/i;
@@ -122,7 +122,7 @@ const MAIN_TOP_CAP = 10;
 const H1H2_TOP_CAP = 10;
 
 // Section grouping mirrors sectionOf() in build-link-graph.mjs and
-// dist/sitemap/index.html: top-level files group as "Top level".
+// dist/record/index.html: top-level files group as "Top level".
 function sectionOf(file) {
   const slash = file.indexOf('/');
   return slash === -1 ? 'Top level' : file.slice(0, slash);

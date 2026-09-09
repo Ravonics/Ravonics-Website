@@ -84,26 +84,26 @@ export function collectLiveRoutes() {
     editorial: true,
     feed: page.feed
   }));
-  // Static screenshot gallery shipped inside the published artifact (see the
-  // sitemap copy step in build-site.mjs). Flagged editorial so the
-  // file-based quality checks are skipped, with feed:false so the gallery
+  // Static record viewer shipped inside the published artifact (see the
+  // record copy step in build-site.mjs). Flagged editorial so the
+  // file-based quality checks are skipped, with feed:false so the viewer
   // never enters the insights RSS feed. Kind mirrors src/pages/sitemap.astro.
-  // NOTE (2026-09-08): the split-pane viewer IS the gallery index
-  // (dist/sitemap/index.html) and the sole preferred gallery URL in
+  // NOTE (2026-09-09): the split-pane viewer IS the record index
+  // (dist/record/index.html) and the sole preferred viewer URL in
   // sitemap.xml. The retired static-grid view is gone: do not reintroduce
   // a grid or compact.html entry — those URLs are retired.
-  // Gallery lives at /sitemap/ (directory index). The legacy /sitemap.html
-  // route-graph page is now a redirect stub to /sitemap/ and is intentionally
+  // The viewer lives at /record/ (directory index). The legacy /sitemap/
+  // route is now a redirect stub to /record/ and is intentionally
   // absent from the route ledger and /sitemap.xml: GitHub Pages serves a
   // directory index and same-basename file routes independently.
   const galleryRoutes = [
     {
-      source: 'dist/sitemap/index.html',
-      route: '/sitemap/',
+      source: 'dist/record/index.html',
+      route: '/record/',
       kind: 'insight',
-      title: 'Ravonics Visual Sitemap',
-      description: 'Visual gallery sitemap of Ravonics public pages with screenshots.',
-      canonical: `${SITE_ORIGIN}/sitemap/`,
+      title: 'Ravonics Record',
+      description: 'Visual gallery record of Ravonics public pages with screenshots.',
+      canonical: `${SITE_ORIGIN}/record/`,
       html: '',
       editorial: true,
       feed: false

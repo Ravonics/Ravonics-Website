@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// check-journeys.mjs — build-time twin of the sitemap viewer's runtime
-// validateJourneys() (dist/sitemap/index.html, __JOURNEYS_START__ block).
+// check-journeys.mjs — build-time twin of the record viewer's runtime
+// validateJourneys() (dist/record/index.html, __JOURNEYS_START__ block).
 //
-// WHAT: validates dist/sitemap/journeys.json against dist/sitemap/graph.json:
+// WHAT: validates dist/record/journeys.json against dist/record/graph.json:
 //   every journey step must resolve to a graph node file, rationale lines must
 //   match steps one-to-one, and the terminal flag/note shape must hold.
 //   Unknown steps and src/ build-source steps FAIL the check (exit 1) so CI
@@ -26,8 +26,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const GRAPH = path.join(ROOT, 'dist', 'sitemap', 'graph.json');
-const JOURNEYS = path.join(ROOT, 'dist', 'sitemap', 'journeys.json');
+const GRAPH = path.join(ROOT, 'dist', 'record', 'graph.json');
+const JOURNEYS = path.join(ROOT, 'dist', 'record', 'journeys.json');
 
 function readJson(file) {
   try {
