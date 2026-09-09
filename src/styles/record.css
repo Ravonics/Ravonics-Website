@@ -529,7 +529,9 @@ body[data-record-view='network'] .record-editorial [id] {
 .record-sticky-stack > header {
   min-width: 0;
 }
-body[data-record-view='editorial'] .toolbar {
+body[data-record-view='editorial'] .toolbar,
+body[data-record-view='editorial'] .sidebar-edge,
+body[data-record-view='editorial'] .preview-edge {
   display: none;
 }
 /* Data views only need their own filters; the screenshot controls stay out of

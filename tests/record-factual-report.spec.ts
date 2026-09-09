@@ -50,6 +50,10 @@ test.describe('Record Room factual report contract', () => {
       );
       await expect(article, `${recordPage.route} article`).toBeVisible();
       await expect(article.locator('h1'), `${recordPage.route} h1`).toHaveCount(1);
+      if (recordPage.initialView === 'editorial') {
+        await expect(page.locator('.sidebar-edge')).toBeHidden();
+        await expect(page.locator('.preview-edge')).toBeHidden();
+      }
 
       const text = (await article.innerText()).replace(/\s+/g, ' ').trim();
       expect(text.length, `${recordPage.route} substantive copy`).toBeGreaterThan(500);
