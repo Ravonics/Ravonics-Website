@@ -249,6 +249,26 @@
     .mkt-delta { display:inline-block; margin-top:4px; padding:1px 7px; border:1px solid var(--line); border-radius:999px; font-size:10px; color:var(--muted); }
     .mkt-export-row { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 0; }
     .mkt-export-note { margin:6px 0 0; }
+    .mkt-stack { display:flex; flex-direction:column; gap:12px; margin-top:12px; }
+    .mkt-flow-svg { display:block; width:100%; height:auto; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+    .mkt-flow-line { stroke:var(--accent); opacity:.7; stroke-linecap:round; }
+    .mkt-flow-box { fill:#f8f9fa; stroke:var(--line); }
+    .mkt-flow-hub { cursor:pointer; }
+    .mkt-flow-hub:hover .mkt-flow-box { stroke:var(--accent); }
+    .mkt-flow-hub:focus { outline:none; }
+    .mkt-flow-hub:focus-visible .mkt-flow-box { stroke:var(--accent); stroke-width:2; }
+    .mkt-flow-text { font-size:10px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; fill:var(--ink); }
+    .mkt-flow-count { font-size:10px; fill:var(--muted); font-variant-numeric:tabular-nums; }
+    .mkt-sev-pin { display:block; width:100%; padding:0; border:0; border-radius:6px; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+    .mkt-sev-pin:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+    .mkt-ext-fig { margin:8px 0 0; }
+    .mkt-ext-fig figcaption { margin:0 0 6px; }
+    .mkt-ext-frame { display:block; width:100%; height:300px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+    .mkt-src-label { display:inline-block; padding:1px 7px; border:1px solid var(--line); border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--muted); }
+    .mkt-ext-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:8px; margin:8px 0 0; padding:0; list-style:none; }
+    .mkt-ext-card { padding:8px 10px; border:1px solid var(--line); border-radius:6px; font-size:12px; }
+    .mkt-ext-card a { font-weight:800; }
+    .mkt-ext-card p { margin:4px 0 0; color:var(--muted); font-size:11px; }
     #network-pane { padding:6px 0 18px; }
     #network-pane[hidden], #grid[hidden] { display:none; }
     .network-note { margin:0 0 10px; color:var(--muted); font-size:12px; }
@@ -382,6 +402,11 @@
     .journey-story-cta:hover { border-color:var(--accent); color:var(--accent); }
     .journey-story-cta:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
     .journey-story-cta.is-chrome { border-style:dashed; color:#8a6d1c; }
+    .journey-story-cta.is-touring { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
+    @media (prefers-reduced-motion:no-preference) {
+      .journey-story-cta.is-touring { animation:journey-cta-pulse 1.4s ease-in-out infinite; }
+      @keyframes journey-cta-pulse { 0%,100% { opacity:1; box-shadow:0 0 0 2px var(--accent); } 50% { opacity:.55; box-shadow:0 0 0 5px var(--accent); } }
+    }
     .journey-story-end { flex:0 0 auto; align-self:center; padding:0 10px; }
     .journey-story-gap { display:inline-block; padding:4px 10px; border:1px dashed #9b1c1c; border-radius:999px; color:#9b1c1c; font-size:11px; font-weight:800; white-space:nowrap; }
     @media (prefers-reduced-motion:no-preference) {
@@ -424,6 +449,19 @@
     .met-table td.met-filecell { position:sticky; left:0; z-index:1; background:var(--paper); }
     .met-table tbody tr:hover td.met-filecell { background:#eef1f4; }
     .met-table tbody tr.is-selected td.met-filecell { background:#eef1f4; }
+    /* Metrics hover hardening: the shared hintPopover primitive dims every
+       hint popover backdrop page-wide, so hovering a metrics cell used to
+       grey the whole page. Metrics-anchored tips carry data-met-hint (set in
+       renderMetricsRows and metRollupCell) and opt their backdrops out here,
+       leaving only the row stripe above. Row paint stays on cells, sticky
+       first column included. */
+    div[data-met-hint]::backdrop { background:transparent; }
+    /* Metrics charts: static report-only aggregates above the table. No
+       animation by design, so reduced motion needs no extra gating. */
+    .met-chart-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin-top:8px; }
+    .met-bar-row { display:grid; grid-template-columns:104px minmax(0,1fr) auto; gap:8px; align-items:center; font-size:11px; margin-top:5px; }
+    .met-bar-num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .met-strip { display:block; width:100%; height:auto; margin-top:4px; }
     .met-statusbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; }
     .met-statusbar .network-note { margin:0; flex:1 1 auto; min-width:min(300px,100%); }
     .met-cols { margin:8px 0 0; padding:8px 12px; background:var(--paper); border:1px solid var(--line); border-radius:8px; font-size:12px; }
@@ -654,6 +692,46 @@
                 <ul class="mkt-legend" id="mkt-reach-legend"></ul>
               </div>
               <p class="network-note" id="mkt-reach-note">Steps to booking.html over content edges.</p>
+            </div>
+          </div>
+          <div class="mkt-stack">
+            <div class="mkt-panel">
+              <h3 class="network-cta-head">CTA coverage by section</h3>
+              <ol class="mkt-bars" id="mkt-cta-bars"><li class="network-note">CTA coverage renders when the link graph loads.</li></ol>
+              <p class="network-note" id="mkt-cta-note">Share of pages per section with a body-copy link to booking.html. Booking page excluded. Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.</p>
+            </div>
+            <div class="mkt-panel">
+              <h3 class="network-cta-head">Authority spread</h3>
+              <ol class="mkt-bars" id="mkt-auth-bars"><li class="network-note">Authority spread renders when the link graph loads.</li></ol>
+              <p class="network-note" id="mkt-auth-note">Pages bucketed by inbound body-copy links, src build sources excluded. Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.</p>
+            </div>
+            <div class="mkt-panel">
+              <h3 class="network-cta-head">Orphan to hub flow</h3>
+              <div id="mkt-flow"><p class="network-note">Orphan to hub flow renders when the link graph loads.</p></div>
+              <p class="network-note" id="mkt-flow-note">Each flow links orphans to the suggested same-section hub, index.html where no hub exists. Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.</p>
+            </div>
+            <div class="mkt-panel">
+              <h3 class="network-cta-head">Findings severity board</h3>
+              <ol class="mkt-kpis" id="mkt-sev-board"><li class="mkt-kpi"><span class="mkt-kpi-label">Severity board renders when the link graph loads.</span></li></ol>
+              <p class="network-note" id="mkt-sev-note">Severity counts mirror the findings above; activating a tile pins that severity's pages in the topology. Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.</p>
+            </div>
+            <div class="mkt-panel">
+              <h3 class="network-cta-head">Top site terms</h3>
+              <ol class="mkt-bars" id="mkt-terms"><li class="network-note">Top terms render when page metrics load.</li></ol>
+              <p class="network-note" id="mkt-terms-note">Site-wide term frequency from page-metrics.json, counts matched to live link-graph pages; activating a term pins the pages that carry it. Topology shows wiring, not traffic behavior. No behavioral data exists because GA origins are banned by the repo quality gate.</p>
+            </div>
+            <div class="mkt-panel">
+              <h3 class="network-cta-head">Live demand and performance (third-party)</h3>
+              <p class="network-note">Live third-party data, not our measurement. Nothing below is a Ravonics traffic claim.</p>
+              <figure class="mkt-ext-fig">
+                <figcaption><span class="mkt-src-label">Source: Google Trends (live embed)</span></figcaption>
+                <iframe class="mkt-ext-frame" id="mkt-trends" title="Google Trends interest for CMMC, HUBZone and SBIR in the US, past 12 months" src="https://trends.google.com/trends/embed/explore/TIMESERIES?req=%7B%22comparisonItem%22%3A%5B%7B%22keyword%22%3A%22CMMC%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22HUBZone%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%2C%7B%22keyword%22%3A%22SBIR%22%2C%22geo%22%3A%22US%22%2C%22time%22%3A%22today%2012-m%22%7D%5D%2C%22category%22%3A0%2C%22property%22%3A%22%22%7D&amp;tz=-240" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                <p class="network-note">Live third-party data, not our measurement. If the chart is blank, trends.google.com is unreachable or blocked. <a href="https://trends.google.com/trends/explore?geo=US&amp;q=CMMC,HUBZone,SBIR" target="_blank" rel="noopener">Open the live Trends chart</a>.</p>
+              </figure>
+              <ul class="mkt-ext-cards">
+                <li class="mkt-ext-card"><a href="https://pagespeed.web.dev/analysis?url=https://ravonics.com/" target="_blank" rel="noopener">PageSpeed Insights: ravonics.com</a> <span class="mkt-src-label">Source: Google (live link)</span><p>Live lab plus CrUX field data on Google's side. Link only: no keyless embed exists, and scores are never hardcoded here.</p></li>
+                <li class="mkt-ext-card"><a href="https://search.google.com/test/rich-results?url=https://ravonics.com/" target="_blank" rel="noopener">Rich Results Test: ravonics.com</a> <span class="mkt-src-label">Source: Google (live link)</span><p>Live structured-data check on Google's side. Link only: results need an interactive run, so none are quoted here.</p></li>
+              </ul>
             </div>
           </div>
         </section>
@@ -1287,6 +1365,7 @@
       };
       if (sharePreview && previewSwap && previewSwap.finished && typeof previewSwap.finished.then === "function") previewSwap.finished.then(clearShareNames, clearShareNames);
       else if (sharePreview) clearShareNames();
+      if (sharePreview && previewSwap && previewSwap.ready && typeof previewSwap.ready.catch === "function") previewSwap.ready.catch(() => {});
       previewImage.onload = () => {
         previewImage.classList.add("is-sharp");
         previewImage.classList.remove("is-swapping");
@@ -2811,6 +2890,332 @@
       } catch { /* private mode: deltas unavailable this visit */ }
     }
 
+    // Dashboard wave: section CTA coverage, authority spread, orphan-to-hub
+    // flow, severity board, and top terms. All static div/inline-SVG visuals,
+    // zero deps, computed from the shared graph plus a private page-metrics
+    // fetch for terms only. Every visual keeps the click-to-pin topology
+    // wiring (mktFocusFile/mktFocusFiles) and the verbatim honesty legend on
+    // its note. No animation is added, so REDUCED_MOTION needs no extra
+    // gating here; pinning reuses the already-gated network highlight path.
+    function mktBarRow(label, count, max, describedBy, pin) {
+      const row = document.createElement("li");
+      row.className = "mkt-bar-row";
+      const name = document.createElement("span");
+      name.textContent = label;
+      const track = document.createElement("span");
+      track.className = "mkt-bar-track";
+      const fill = document.createElement("span");
+      fill.className = "mkt-bar-fill";
+      fill.style.width = `${max > 0 ? Math.round((count / max) * 100) : 0}%`;
+      track.append(fill);
+      const num = document.createElement("span");
+      num.className = "mkt-bar-count";
+      num.textContent = String(count);
+      if (!pin || !pin.files.length) { row.append(name, track, num); return row; }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mkt-bar-btn";
+      if (describedBy) btn.setAttribute("aria-describedby", describedBy);
+      btn.setAttribute("aria-label", pin.label);
+      btn.append(name, track, num);
+      btn.addEventListener("click", () => mktFocusFiles(pin.files, pin.key));
+      row.append(btn);
+      return row;
+    }
+
+    // CTA coverage: per-section share of pages with a body-copy edge to
+    // booking.html. The bar shows the covered share; the pin targets the
+    // actionable missing set. Booking page excluded (it cannot convert to
+    // itself over body copy in any honest reading).
+    function mktRenderCta(live, edges) {
+      const host = document.querySelector("#mkt-cta-bars");
+      if (!host) return;
+      const bookers = new Set();
+      for (const [from, to] of edges) {
+        if (to === "booking.html" && from !== "booking.html") bookers.add(from);
+      }
+      const bySection = new Map();
+      for (const node of live) {
+        if (node.file === "booking.html" || String(node.file).startsWith("src/")) continue;
+        const section = mktSectionOf(node.file);
+        if (!bySection.has(section)) bySection.set(section, []);
+        bySection.get(section).push(node.file);
+      }
+      host.replaceChildren();
+      if (!bySection.size) {
+        const li = document.createElement("li");
+        li.className = "network-note";
+        li.textContent = "CTA coverage UNMEASURED: no convertible pages in the link graph.";
+        host.append(li);
+        return;
+      }
+      for (const [section, files] of [...bySection.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+        const missing = files.filter((file) => !bookers.has(file));
+        const covered = files.length - missing.length;
+        host.append(mktBarRow(
+          `${section} ${covered}/${files.length}`,
+          covered,
+          Math.max(1, files.length),
+          "mkt-cta-note",
+          missing.length
+            ? {
+              files: missing,
+              key: `cta-${section}`,
+              label: `${section}: ${covered} of ${files.length} pages link booking in body. Activate to pin the ${missing.length} missing pages in the topology.`
+            }
+            : null
+        ));
+      }
+    }
+
+    // Authority spread: live marketing pages bucketed by inbound body-copy
+    // links. Buckets pin their pages like the depth bars do.
+    function mktRenderAuthority(live, indeg) {
+      const host = document.querySelector("#mkt-auth-bars");
+      if (!host) return;
+      const marketing = live.filter((node) => !String(node.file).startsWith("src/"));
+      const buckets = [
+        ["0 inbound", marketing.filter((node) => (indeg.get(node.file) || 0) === 0)],
+        ["1-2 inbound", marketing.filter((node) => { const d = indeg.get(node.file) || 0; return d >= 1 && d <= 2; })],
+        ["3-5 inbound", marketing.filter((node) => { const d = indeg.get(node.file) || 0; return d >= 3 && d <= 5; })],
+        ["6+ inbound", marketing.filter((node) => (indeg.get(node.file) || 0) >= 6)]
+      ];
+      host.replaceChildren();
+      const max = Math.max(1, ...buckets.map(([, nodes]) => nodes.length));
+      for (const [label, nodes] of buckets) {
+        const files = nodes.map((node) => node.file);
+        host.append(mktBarRow(
+          label,
+          nodes.length,
+          max,
+          "mkt-auth-note",
+          files.length
+            ? {
+              files,
+              key: `auth-${label}`,
+              label: `${label}: ${nodes.length} pages. Activate to pin these pages in the topology.`
+            }
+            : null
+        ));
+      }
+    }
+
+    // Orphan-to-hub flow: orphans grouped by suggested hub, drawn as an
+    // inline SVG. Line weight scales with orphan count. Hub groups are
+    // keyboard-operable (tabindex + role=button + Enter/Space) and pin their
+    // orphan set. Capped at 8 hubs; the rest stay listed in the findings.
+    function mktRenderFlow(orphanFiles, indeg) {
+      const host = document.querySelector("#mkt-flow");
+      if (!host) return;
+      host.replaceChildren();
+      const focusable = orphanFiles.filter((file) => !String(file).startsWith("src/"));
+      if (!focusable.length) {
+        const note = document.createElement("p");
+        note.className = "network-note";
+        note.textContent = "No orphans: every captured page has inbound body links.";
+        host.append(note);
+        return;
+      }
+      const groups = new Map();
+      for (const file of focusable) {
+        const hub = mktHubFor(file, indeg) || "index.html";
+        if (!groups.has(hub)) groups.set(hub, []);
+        groups.get(hub).push(file);
+      }
+      const ranked = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1));
+      const shown = ranked.slice(0, 8);
+      const rest = ranked.length - shown.length;
+      const NS = "http://www.w3.org/2000/svg";
+      const rowH = 30;
+      const top = 8;
+      const W = 640;
+      const svg = document.createElementNS(NS, "svg");
+      svg.setAttribute("viewBox", `0 0 ${W} ${top * 2 + shown.length * rowH}`);
+      svg.classList.add("mkt-flow-svg");
+      svg.setAttribute("role", "group");
+      svg.setAttribute("aria-label", `Orphan to hub flow: ${focusable.length} orphans across ${ranked.length} hubs. Wiring, not traffic.`);
+      const maxCount = Math.max(1, ...shown.map(([, files]) => files.length));
+      shown.forEach(([hub, files], i) => {
+        const y = top + i * rowH + rowH / 2;
+        const g = document.createElementNS(NS, "g");
+        g.classList.add("mkt-flow-hub");
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("role", "button");
+        g.setAttribute("aria-label", `${hub}: ${files.length} orphan${files.length === 1 ? "" : "s"}. Activate to pin these pages in the topology.`);
+        const title = document.createElementNS(NS, "title");
+        title.textContent = `${files.length} orphan${files.length === 1 ? "" : "s"} to ${hub}: ${files.join(", ")}`;
+        const line = document.createElementNS(NS, "line");
+        line.setAttribute("x1", "118");
+        line.setAttribute("x2", "372");
+        line.setAttribute("y1", String(y));
+        line.setAttribute("y2", String(y));
+        line.setAttribute("stroke-width", String(2 + Math.round((files.length / maxCount) * 8)));
+        line.classList.add("mkt-flow-line");
+        const count = document.createElementNS(NS, "text");
+        count.setAttribute("x", "8");
+        count.setAttribute("y", String(y + 4));
+        count.classList.add("mkt-flow-count");
+        count.textContent = `${files.length} orphan${files.length === 1 ? "" : "s"}`;
+        const box = document.createElementNS(NS, "rect");
+        box.setAttribute("x", "372");
+        box.setAttribute("y", String(y - 10));
+        box.setAttribute("width", "180");
+        box.setAttribute("height", "20");
+        box.setAttribute("rx", "10");
+        box.classList.add("mkt-flow-box");
+        const name = document.createElementNS(NS, "text");
+        name.setAttribute("x", "382");
+        name.setAttribute("y", String(y + 4));
+        name.classList.add("mkt-flow-text");
+        name.textContent = hub.length > 30 ? `${hub.slice(0, 29)}…` : hub;
+        g.append(title, line, count, box, name);
+        const pin = () => mktFocusFiles(files, `flow-${hub}`);
+        g.addEventListener("click", pin);
+        g.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); pin(); }
+        });
+        svg.append(g);
+      });
+      host.append(svg);
+      if (rest > 0) {
+        const note = document.createElement("p");
+        note.className = "network-note";
+        note.textContent = `${rest} more hub${rest === 1 ? "" : "s"} listed in the orphan finding above.`;
+        host.append(note);
+      }
+    }
+
+    // Severity board: the 7 findings grouped by MKT_SEV level. Tiles reuse
+    // the KPI tile styles plus the severity inset bars; activating a tile
+    // pins the union of that severity's pages.
+    function mktRenderSeverity() {
+      const host = document.querySelector("#mkt-sev-board");
+      if (!host) return;
+      host.replaceChildren();
+      for (const level of ["high", "medium", "low"]) {
+        const entries = MKT_SEV
+          .map((sev, index) => (sev.level === level ? mktLastReport[index] : null))
+          .filter(Boolean);
+        const pnums = MKT_SEV
+          .map((sev, index) => (sev.level === level ? `P${index + 1}` : null))
+          .filter(Boolean);
+        const files = [...new Set(entries.flatMap((entry) => entry.files || []))]
+          .filter((file) => !String(file).startsWith("src/"));
+        const tile = document.createElement("li");
+        tile.className = `mkt-kpi mkt-sev-${level}`;
+        const badge = document.createElement("span");
+        badge.className = `mkt-sev-badge mkt-sev-badge-${level}`;
+        badge.textContent = level[0].toUpperCase() + level.slice(1);
+        const num = document.createElement("span");
+        num.className = "mkt-kpi-num";
+        num.textContent = String(entries.length);
+        const label = document.createElement("span");
+        label.className = "mkt-kpi-label";
+        label.textContent = "Findings";
+        const sub = document.createElement("span");
+        sub.className = "mkt-kpi-sub";
+        sub.textContent = pnums.length ? pnums.join(", ") : "none";
+        const note = document.createElement("span");
+        note.className = "mkt-kpi-note";
+        note.textContent = `${files.length} page${files.length === 1 ? "" : "s"}`;
+        if (!files.length) { tile.append(badge, num, label, sub, note); host.append(tile); continue; }
+        const pin = document.createElement("button");
+        pin.type = "button";
+        pin.className = "mkt-sev-pin";
+        pin.setAttribute("aria-label", `${level} severity: ${pnums.join(", ")}, ${files.length} pages. Activate to pin these pages in the topology.`);
+        pin.append(badge, num, label, sub, note);
+        pin.addEventListener("click", () => mktFocusFiles(files, `sev-${level}`));
+        tile.append(pin);
+        host.append(tile);
+      }
+    }
+
+    // Top terms: site-wide term frequency from page-metrics.json, matched
+    // client-side to live link-graph pages. Private fetch (never touches the
+    // Metrics tab's loader state) so a failure here degrades to an honest
+    // UNMEASURED note instead of zeros-as-data or a blank strip.
+    let mktMetricsData = null;
+    let mktMetricsPromise = null;
+    function mktEnsureMetrics() {
+      if (mktMetricsData) return Promise.resolve(mktMetricsData);
+      if (mktMetricsPromise) return mktMetricsPromise;
+      mktMetricsPromise = fetch("page-metrics.json")
+        .then((response) => {
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return response.json();
+        })
+        .then((data) => {
+          mktMetricsData = data;
+          return data;
+        })
+        .catch((error) => {
+          mktMetricsPromise = null;
+          throw error;
+        });
+      return mktMetricsPromise;
+    }
+
+    function mktPageTerms(page) {
+      const set = new Set();
+      const add = (text) => String(text || "").toLowerCase().split(/[^a-z0-9]+/).forEach((word) => { if (word) set.add(word); });
+      ((page.keywords || {}).meta || []).forEach(add);
+      ((page.keywords || {}).h1h2Top || []).forEach((row) => add(row.term));
+      ((page.keywords || {}).mainTop || []).forEach((row) => add(row.term));
+      return set;
+    }
+
+    function mktRenderTerms() {
+      const host = document.querySelector("#mkt-terms");
+      if (!host) return;
+      mktEnsureMetrics()
+        .then((data) => {
+          if (currentView !== "marketing") return;
+          const terms = [...(data.siteTerms || [])]
+            .sort((a, b) => b.pages - a.pages)
+            .slice(0, 12);
+          const liveSet = new Set(
+            mktLiveNodes().filter((node) => !String(node.file).startsWith("src/")).map((node) => node.file)
+          );
+          const pages = data.pages || [];
+          host.replaceChildren();
+          if (!terms.length) {
+            const li = document.createElement("li");
+            li.className = "network-note";
+            li.textContent = "Top terms UNMEASURED: page-metrics.json carries no site terms.";
+            host.append(li);
+            return;
+          }
+          const max = Math.max(1, ...terms.map((entry) => entry.pages));
+          for (const entry of terms) {
+            const word = String(entry.term || "").toLowerCase();
+            const files = pages
+              .filter((page) => liveSet.has(page.file) && mktPageTerms(page).has(word))
+              .map((page) => page.file);
+            host.append(mktBarRow(
+              word,
+              files.length,
+              max,
+              "mkt-terms-note",
+              files.length
+                ? {
+                  files,
+                  key: `term-${word}`,
+                  label: `Term ${word}: ${files.length} pages. Activate to pin these pages in the topology.`
+                }
+                : null
+            ));
+          }
+        })
+        .catch((error) => {
+          if (currentView !== "marketing") return;
+          host.replaceChildren();
+          const li = document.createElement("li");
+          li.className = "network-note";
+          li.textContent = `Top terms UNMEASURED: page-metrics.json failed to load (${error.message}). No term counts are shown rather than zeros.`;
+          host.append(li);
+        });
+    }
+
     function renderMarketing() {
       const kpis = document.querySelector("#mkt-kpis");
       const findings = document.querySelector("#mkt-findings");
@@ -2840,12 +3245,21 @@
       }
       const directPct = live.length ? Math.round((direct / live.length) * 100) : 0;
 
+      const mktDistIdx = mktDistFrom("index.html");
+      const mktDeep = live.filter((node) => {
+        const d = mktDistIdx.get(node.file);
+        return d === undefined || d >= 3;
+      }).length;
+      const mktHubs = live.filter((node) => (indeg.get(node.file) || 0) >= 5).length;
+
       kpis.replaceChildren(
         mktKpi(live.length, "Pages", "numbered captures", "2 are src/* build sources"),
         mktKpi(edges.length, "Content edges", "body-copy links", "chrome links excluded"),
         mktKpi(orphanFiles.length, "Orphans", `of ${orphanDenom} pages, zero inbound body links`, mktIncludeSrc ? "src/* build sources included" : "excludes 2 src/* build sources"),
         mktKpi(reach2, "Reach booking in 2 clicks", `of ${live.length} pages`, `${directPct}% direct (${direct} link booking in body)`),
-        mktKpi(cta.length, "CTAs tracked", "inbound targets", "content plus chrome indegree above zero")
+        mktKpi(cta.length, "CTAs tracked", "inbound targets", "content plus chrome indegree above zero"),
+        mktKpi(mktHubs, "Hubs", "5+ inbound body links", "wiring concentration, not traffic"),
+        mktKpi(mktDeep, "Beyond 2 clicks", "from index, unreached included", "body-copy depth, not traffic")
       );
       mktLastMeta = { generatedAt: networkGraph.generatedAt || "", pages: live.length, edges: edges.length };
       mktAnimateKpis(kpis);
@@ -3031,6 +3445,12 @@
       const reachNote = document.querySelector("#mkt-reach-note");
       if (reachNote) reachNote.textContent = "Steps to booking.html over content edges. Booking page excluded.";
 
+      mktRenderCta(live, edges);
+      mktRenderAuthority(live, indeg);
+      mktRenderFlow(orphanFiles, indeg);
+      mktRenderSeverity();
+      mktRenderTerms();
+
       if (findings.parentElement) mktRenderExport(findings.parentElement);
       mktApplyDeltas(kpis, {
         generatedAt: networkGraph.generatedAt || "",
@@ -3082,10 +3502,17 @@
       return { red: 0, amber: 1, ok: 2, excluded: 3 }[page.rollup] ?? 4;
     }
 
+    // Layout display name: the builder template taxonomy (layout.template)
+    // with a fallback to the legacy header variant, so older metrics
+    // payloads keep rendering the same column without further changes.
+    function metLayout(page) {
+      return (page.layout && page.layout.template) || page.layout.headerVariant;
+    }
+
     const MET_COLS = [
       { key: "file", label: "File", value: (p) => p.file.toLowerCase(), text: (p) => p.file, mono: true },
       { key: "section", label: "Section", value: (p) => p.section.toLowerCase(), text: (p) => p.section },
-      { key: "layout", label: "Layout", value: (p) => p.layout.headerVariant, text: (p) => p.layout.headerVariant, mono: true },
+      { key: "layout", label: "Layout", value: (p) => metLayout(p).toLowerCase(), text: (p) => metLayout(p), mono: true },
       { key: "imgs", label: "Imgs", num: true, value: (p) => p.media.imgTotal, text: (p) => String(p.media.imgTotal) },
       { key: "alt", label: "Alt %", num: true, value: (p) => metAltPct(p) ?? -1, text: (p) => { const v = metAltPct(p); return v === null ? "n/a" : v.toFixed(1); } },
       { key: "title", label: "Title len", num: true, value: (p) => p.seo.titleLen, text: (p) => String(p.seo.titleLen) },
@@ -3181,6 +3608,23 @@
       return set;
     }
 
+    // Metrics hint wrapper: the shared hintPopover primitive dims the whole
+    // page behind every hint popover backdrop. Tagging metrics-anchored tips
+    // lets metrics-scoped CSS opt those backdrops out, so hovering a metrics
+    // cell or rollup marker highlights only its row. Hover and keyboard focus
+    // share the same show path, so both stay page-safe. Falls back to a
+    // plain title tooltip where the Popover API is missing.
+    function metHint(anchor, text) {
+      if (typeof hintPopover !== "function") {
+        if (anchor) anchor.title = text;
+        return null;
+      }
+      const tip = hintPopover(anchor, text);
+      if (tip) tip.setAttribute("data-met-hint", "");
+      else if (anchor && !anchor.title) anchor.title = text;
+      return tip;
+    }
+
     function metRollupCell(page) {
       const frag = document.createDocumentFragment();
       const dot = document.createElement("span");
@@ -3191,8 +3635,8 @@
       label.textContent = page.rollup;
       if (reasons.length) {
         const why = reasons.join("; ");
-        if (typeof hintPopover === "function") { hintPopover(dot, why); hintPopover(label, why); }
-        else { dot.title = why; label.title = why; }
+        metHint(dot, why);
+        metHint(label, why);
       }
       frag.append(dot, label);
       if (page.rollup === "excluded") {
@@ -3356,7 +3800,7 @@
             if (c.mono) td.classList.add("met-file");
             if (c.key === "file") td.classList.add("met-filecell");
             const tip = metCellTip(c.key, page);
-            if (tip && typeof hintPopover === "function") hintPopover(td, tip);
+            if (tip) metHint(td, tip);
             metBarCell(td, c.key, page);
           }
           tr.append(td);
@@ -3430,7 +3874,7 @@
       const meta = document.createElement("p");
       meta.className = "network-note";
       const reasons = (page.rollupReasons || []).filter(Boolean);
-      meta.textContent = `Page ${page.number}, section ${page.section}, layout ${page.layout.headerVariant}, rollup ${page.rollup}${reasons.length ? ` (${reasons.join("; ")})` : ""}.`;
+      meta.textContent = `Page ${page.number}, section ${page.section}, layout ${metLayout(page)}, rollup ${page.rollup}${reasons.length ? ` (${reasons.join("; ")})` : ""}.`;
       box.append(meta);
       const h2s = page.seo.h2Texts || [];
       metDetailBlock(box, `Headings: H1 ${page.seo.h1Count}, H2 ${page.seo.h2Count}`, h2s.length ? h2s : ["No H2 headings on this page."]);
@@ -3456,6 +3900,178 @@
       if (notes.length) metDetailBlock(box, "Notes", notes);
     }
 
+    // Metrics charts: pure markup and inline SVG aggregates computed
+    // client-side from the metrics payload, zero dependencies. Every visual
+    // is aria-hidden decoration with the same numbers as text beside it, so
+    // keyboard and screen-reader access rest on the text, never the drawing.
+    // Static render only, no animation, so reduced motion needs no extra
+    // gating. Charts sit above the table wrap and never touch the sticky
+    // header or sticky first-column rules. Report-only aggregates for creator
+    // triage; the site quality gate owns pass and fail.
+    const MET_CHART_COLORS = ["#9d3026", "#1f6f8b", "#8a6d1c", "#66717d", "#1c7a3d", "#7a3d6e", "#c3cfd9"];
+    const SVGNS = "http://www.w3.org/2000/svg";
+
+    function metChartPanel(title, note) {
+      const panel = document.createElement("div");
+      panel.className = "mkt-panel";
+      const head = document.createElement("h3");
+      head.className = "network-cta-head";
+      head.textContent = title;
+      const sub = document.createElement("p");
+      sub.className = "network-note";
+      sub.textContent = note;
+      panel.append(head, sub);
+      return panel;
+    }
+
+    function metBarRow(label, count, total, color) {
+      const row = document.createElement("div");
+      row.className = "met-bar-row";
+      const name = document.createElement("span");
+      name.textContent = label;
+      const track = document.createElement("span");
+      track.className = "mkt-bar-track";
+      track.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("span");
+      fill.className = "mkt-bar-fill";
+      fill.style.width = `${total ? Math.round((count / total) * 100) : 0}%`;
+      if (color) fill.style.background = color;
+      track.append(fill);
+      const num = document.createElement("span");
+      num.className = "met-bar-num";
+      num.textContent = `${count} of ${total} pages`;
+      row.append(name, track, num);
+      return row;
+    }
+
+    function metStripSvg(values, max, lo, hi) {
+      const W = 320;
+      const TOP = 6;
+      const LANE = 14;
+      const svg = document.createElementNS(SVGNS, "svg");
+      svg.setAttribute("viewBox", `0 0 ${W} 30`);
+      svg.classList.add("met-strip");
+      svg.setAttribute("aria-hidden", "true");
+      const band = document.createElementNS(SVGNS, "rect");
+      band.setAttribute("x", String((lo / max) * W));
+      band.setAttribute("y", String(TOP));
+      band.setAttribute("width", String(((hi - lo) / max) * W));
+      band.setAttribute("height", String(LANE));
+      band.setAttribute("fill", "#c3cfd9");
+      svg.append(band);
+      values.forEach((entry, index) => {
+        const tick = document.createElementNS(SVGNS, "line");
+        const at = Math.max(0.75, Math.min(W - 0.75, (Math.min(entry, max) / max) * W));
+        tick.setAttribute("x1", at.toFixed(1));
+        tick.setAttribute("x2", at.toFixed(1));
+        tick.setAttribute("y1", String(TOP - 3 + ((index * 7) % 7)));
+        tick.setAttribute("y2", String(TOP + LANE + 3));
+        tick.setAttribute("stroke", entry >= lo && entry <= hi ? "#1c7a3d" : "#9b1c1c");
+        tick.setAttribute("stroke-width", "1.5");
+        svg.append(tick);
+      });
+      return svg;
+    }
+
+    function renderMetricsCharts(body, pages) {
+      const total = pages.length;
+      const head = document.createElement("h2");
+      head.className = "network-cta-head";
+      head.textContent = "Charts";
+      const note = document.createElement("p");
+      note.className = "network-note";
+      note.textContent = "Report-only aggregates for creator triage; the site quality gate owns pass and fail. Charts are decoration: every number also appears as text.";
+      body.append(head, note);
+      const grid = document.createElement("div");
+      grid.className = "met-chart-grid";
+
+      const altPanel = metChartPanel("Alt text coverage", "Pages by image alt completeness. Report-only; the site quality gate owns pass and fail.");
+      const altBuckets = [["100%", 0], ["90 to 99.9%", 0], ["Below 90%", 0], ["No images", 0]];
+      for (const page of pages) {
+        const imgs = page.media.imgTotal || 0;
+        if (!imgs) altBuckets[3][1] += 1;
+        else {
+          const pct = metAltPct(page) || 0;
+          if (pct === 100) altBuckets[0][1] += 1;
+          else if (pct >= 90) altBuckets[1][1] += 1;
+          else altBuckets[2][1] += 1;
+        }
+      }
+      altBuckets.forEach(([label, count], index) => {
+        altPanel.append(metBarRow(label, count, total, MET_CHART_COLORS[index % MET_CHART_COLORS.length]));
+      });
+      grid.append(altPanel);
+
+      const wordsPanel = metChartPanel("Main-body word counts", "Pages per word-count band. Magnitudes for creator triage only.");
+      const wordBands = [[200, "Under 200"], [400, "200 to 399"], [600, "400 to 599"], [900, "600 to 899"], [Infinity, "900 plus"]];
+      const wordCounts = wordBands.map(() => 0);
+      for (const page of pages) {
+        const words = page.seo.wordCountMain || 0;
+        wordCounts[wordBands.findIndex(([edge]) => words < edge)] += 1;
+      }
+      wordBands.forEach(([, label], index) => {
+        wordsPanel.append(metBarRow(label, wordCounts[index], total, MET_CHART_COLORS[index % MET_CHART_COLORS.length]));
+      });
+      grid.append(wordsPanel);
+
+      const stripPanel = metChartPanel("Title and description lengths", "Advisory bands mirror the builder amber thresholds: title 30 to 70 chars, description 120 to 320. Ticks inside a band show green, outside show red. Report-only.");
+      const titles = pages.map((page) => page.seo.titleLen || 0);
+      const descs = pages.map((page) => page.seo.descLen || 0);
+      const titleIn = titles.filter((len) => len >= 30 && len <= 70).length;
+      const descIn = descs.filter((len) => len >= 120 && len <= 320).length;
+      const titleLane = document.createElement("p");
+      titleLane.className = "network-note";
+      titleLane.textContent = `Title length in chars: ${titleIn} of ${total} pages inside 30 to 70.`;
+      stripPanel.append(titleLane, metStripSvg(titles, 100, 30, 70));
+      const descLane = document.createElement("p");
+      descLane.className = "network-note";
+      descLane.textContent = `Description length in chars: ${descIn} of ${total} pages inside 120 to 320.`;
+      stripPanel.append(descLane, metStripSvg(descs, 400, 120, 320));
+      grid.append(stripPanel);
+
+      const secPanel = metChartPanel("Pages by section", "Share of metric records per site section. Report-only.");
+      const secCounts = new Map();
+      for (const page of pages) secCounts.set(page.section, (secCounts.get(page.section) || 0) + 1);
+      const secEntries = [...secCounts.entries()].sort((a, b) => b[1] - a[1]);
+      const wrap = document.createElement("div");
+      wrap.className = "mkt-donut-wrap";
+      const donut = document.createElement("div");
+      donut.className = "mkt-donut";
+      donut.setAttribute("aria-hidden", "true");
+      let acc = 0;
+      const stops = secEntries.map(([, count], index) => {
+        const start = (acc / total) * 100;
+        acc += count;
+        return `${MET_CHART_COLORS[index % MET_CHART_COLORS.length]} ${start.toFixed(1)}% ${((acc / total) * 100).toFixed(1)}%`;
+      });
+      donut.style.background = stops.length ? `conic-gradient(${stops.join(", ")})` : "#eef1f4";
+      const hole = document.createElement("div");
+      hole.className = "mkt-donut-hole";
+      hole.textContent = `${total} pages`;
+      donut.append(hole);
+      wrap.append(donut);
+      const legend = document.createElement("ul");
+      legend.className = "mkt-legend";
+      secEntries.forEach(([label, count], index) => {
+        const row = document.createElement("li");
+        const dot = document.createElement("span");
+        dot.className = "mkt-dot";
+        dot.style.background = MET_CHART_COLORS[index % MET_CHART_COLORS.length];
+        dot.setAttribute("aria-hidden", "true");
+        const text = document.createElement("span");
+        const bold = document.createElement("b");
+        bold.textContent = String(count);
+        text.append(bold, ` ${label}`);
+        row.append(dot, text);
+        legend.append(row);
+      });
+      wrap.append(legend);
+      secPanel.append(wrap);
+      grid.append(secPanel);
+
+      body.append(grid);
+    }
+
     function renderMetricsStatic() {
       const body = document.querySelector("#metrics-body");
       if (!body || !metricsData || metricsStaticBuilt) return;
@@ -3470,7 +4086,7 @@
       let imgBad = 0;
       let ogPages = 0;
       for (const page of pages) {
-        layouts.set(page.layout.headerVariant, (layouts.get(page.layout.headerVariant) || 0) + 1);
+        layouts.set(metLayout(page), (layouts.get(metLayout(page)) || 0) + 1);
         imgTotal += page.media.imgTotal || 0;
         imgBad += (page.media.imgMissingAlt || 0) + (page.media.imgEmptyAlt || 0);
         if (page.seo.ogCount > 0) ogPages += 1;
@@ -3485,7 +4101,7 @@
       kpis.setAttribute("aria-label", "Page metrics counters");
       kpis.append(
         mktKpi(pages.length, "Pages", "numbered metric records", excludedCount ? `${excludedCount} are src build sources` : ""),
-        mktKpi(layouts.size, "Layouts", "distinct header variants", topLayout ? `${topLayout[1]} use ${topLayout[0]}` : ""),
+        mktKpi(layouts.size, "Layouts", "distinct page templates", topLayout ? `${topLayout[1]} use ${topLayout[0]}` : ""),
         mktKpi(`${altPct}%`, "Alt coverage", `${imgBad} missing or empty of ${imgTotal} imgs`, ""),
         mktKpi(`${ogPages} of ${pages.length}`, "OG coverage", "pages with og tags", ""),
         mktKpi(amber, "Amber pages", `${red} red`, "report-only triage, not pass or fail")
@@ -3562,6 +4178,8 @@
         chips.append(item);
       }
       body.append(chipHead, chips);
+
+      renderMetricsCharts(body, pages);
 
       const tableHead = document.createElement("h2");
       tableHead.className = "network-cta-head";
@@ -4128,6 +4746,24 @@
       terminal.textContent = `Terminal check: ends at ${last}, ${last === "booking.html" ? "a conversion" : "no conversion"}. ${journey.terminalNote}`;
     }
 
+    // Spotlight gap note: honest narration for hops with no verified link,
+    // reusing the exact gap-marker wording built by journeyStoryHop, so the
+    // caption and the live region never imply continuity across a missing
+    // hop. Steps beside healthy hops return an empty string, leaving the
+    // caption on the bare rationale text.
+    function journeyStepGapNote(journey, sets, index) {
+      if (!journey || !sets || !Array.isArray(journey.steps)) return "";
+      const steps = journey.steps;
+      const notes = [];
+      if (index > 0 && journeyHopKind(sets, steps[index - 1], steps[index]) === "missing") {
+        notes.push(`No link: ${basenameOf(steps[index - 1])} to ${basenameOf(steps[index])}`);
+      }
+      if (index + 1 < steps.length && journeyHopKind(sets, steps[index], steps[index + 1]) === "missing") {
+        notes.push(`No link: ${basenameOf(steps[index])} to ${basenameOf(steps[index + 1])}`);
+      }
+      return notes.join(" ");
+    }
+
     function journeyShowStep(next, options) {
       const journey = currentJourney();
       if (!journey) return;
@@ -4141,9 +4777,9 @@
       const caption = document.querySelector("#journey-caption");
       const prev = document.querySelector("#journey-prev");
       const nextBtn = document.querySelector("#journey-next");
+      const sets = networkGraph ? journeyZoneSets() : null;
       if (dots) {
         dots.replaceChildren();
-        const sets = networkGraph ? journeyZoneSets() : null;
         journey.steps.forEach((step, index) => {
           const item = document.createElement("li");
           const dot = document.createElement("button");
@@ -4183,7 +4819,14 @@
         });
       }
       if (label) label.textContent = `Step ${journeyStep + 1} of ${journey.steps.length}`;
-      if (caption) caption.textContent = (journey.rationale || [])[journeyStep] || file;
+      // Spotlight narration: the caption swaps to this step's rationale from
+      // journeys.json, with an honest gap note appended when a neighboring
+      // hop has no verified link. The live region announces the same line
+      // prefixed with the step count, so tour and manual steps speak alike.
+      const stepRationale = (journey.rationale || [])[journeyStep] || file;
+      const stepGapNote = journeyStepGapNote(journey, sets, journeyStep);
+      const stepCaption = stepGapNote ? `${stepRationale} ${stepGapNote}` : stepRationale;
+      if (caption) caption.textContent = stepCaption;
       const focusPrev = document.activeElement === prev;
       const focusNext = document.activeElement === nextBtn;
       if (prev) prev.disabled = journeyStep === 0;
@@ -4201,9 +4844,14 @@
         applyJourneyHighlight();
         const leaf = journeyLeafByFile.get(file);
         if (leaf) selectNetworkLeaf(leaf);
-        else selectByFile(file, false, {});
+        else selectByFile(file, false, { announce: false });
         updateJourneyStory();
         writeJourneyHash();
+        // Spotlight speaks last inside the one camera call: the step count
+        // plus rationale lands after the preview plumbing, so tour and
+        // manual steps announce the journey step instead of the grid page
+        // line the preview would otherwise write here.
+        if (srStatus) srStatus.textContent = `Step ${journeyStep + 1} of ${journey.steps.length}: ${stepCaption}`;
       });
       // A swap superseded by a newer one rejects its transition promises;
       // swallow those here so rapid steps (notably the tour) never surface
@@ -4711,6 +5359,19 @@
         }
         if (active) activeLi = li;
       });
+      // Spotlight chip pulse: light the outgoing CTA chip for the active
+      // step, the chip right after the active card whose label reads Step N
+      // they click. A missing hop renders a gap marker with no chip, and
+      // the last step has no outgoing hop at all, so both pulse nothing.
+      // Skipped under reduced motion, where the ring above carries the step.
+      story.querySelectorAll(".journey-story-cta.is-touring").forEach((chip) => chip.classList.remove("is-touring"));
+      if (!REDUCED_MOTION && activeLi) {
+        const nextHop = activeLi.nextElementSibling;
+        const chip = nextHop && nextHop.classList.contains("journey-story-hop")
+          ? nextHop.querySelector(".journey-story-cta")
+          : null;
+        if (chip) chip.classList.add("is-touring");
+      }
       if (activeLi && journeyViewMode === JOURNEY_VIEW_STORY && !story.hidden) {
         if (REDUCED_MOTION) activeLi.scrollIntoView({ block: "nearest", inline: "center" });
         else activeLi.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });

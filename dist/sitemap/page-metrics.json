@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-08T21:12:43.457Z",
+  "generatedAt": "2026-09-09T02:28:49.946Z",
   "base": "https://ravonics.com",
   "comment": "LIMITS (a11y is report-only, never fail-graded): contrast ratios, focus order, keyboard traps, and screen-reader quality are NOT statically computable from HTML and are intentionally absent. altShortReview flags alt text shorter than 8 characters as \"review\", not failure. Rollups are informational magnitudes for creator/SEO triage, not site-quality.mjs gates.",
   "pages": [
@@ -9,6 +9,7 @@
       "section": "Top level",
       "url": "https://ravonics.com/booking.html",
       "layout": {
+        "template": "form-intake",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -198,6 +199,7 @@
       "section": "capabilities",
       "url": "https://ravonics.com/capabilities/ai.html",
       "layout": {
+        "template": "capability-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -410,6 +412,7 @@
       "section": "capabilities",
       "url": "https://ravonics.com/capabilities/autonomous-systems.html",
       "layout": {
+        "template": "capability-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -620,6 +623,7 @@
       "section": "capabilities",
       "url": "https://ravonics.com/capabilities/computer-vision.html",
       "layout": {
+        "template": "capability-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -830,6 +834,7 @@
       "section": "capabilities",
       "url": "https://ravonics.com/capabilities/computing.html",
       "layout": {
+        "template": "capability-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -1040,6 +1045,7 @@
       "section": "capabilities",
       "url": "https://ravonics.com/capabilities/cryptography.html",
       "layout": {
+        "template": "capability-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -1250,6 +1256,7 @@
       "section": "capabilities",
       "url": "https://ravonics.com/capabilities/integration.html",
       "layout": {
+        "template": "capability-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -1460,6 +1467,7 @@
       "section": "capabilities",
       "url": "https://ravonics.com/capabilities/intelligence.html",
       "layout": {
+        "template": "capability-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -1670,6 +1678,7 @@
       "section": "capabilities",
       "url": "https://ravonics.com/capabilities/quantum.html",
       "layout": {
+        "template": "capability-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -1880,6 +1889,7 @@
       "section": "capabilities",
       "url": "https://ravonics.com/capabilities/robotics.html",
       "layout": {
+        "template": "capability-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -2094,6 +2104,7 @@
       "section": "capabilities",
       "url": "https://ravonics.com/capabilities/tactical-comms.html",
       "layout": {
+        "template": "capability-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -2304,6 +2315,7 @@
       "section": "company",
       "url": "https://ravonics.com/company/about.html",
       "layout": {
+        "template": "company-profile",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -2507,6 +2519,7 @@
       "section": "company",
       "url": "https://ravonics.com/company/careers.html",
       "layout": {
+        "template": "text-led",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -2710,6 +2723,7 @@
       "section": "company",
       "url": "https://ravonics.com/company/certifications.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -2910,6 +2924,7 @@
       "section": "company",
       "url": "https://ravonics.com/company/doing-business.html",
       "layout": {
+        "template": "data-reference",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 7,
@@ -2994,7 +3009,7 @@
           "PostalAddress",
           "PropertyValue"
         ],
-        "wordCountMain": 916
+        "wordCountMain": 920
       },
       "keywords": {
         "meta": [
@@ -3051,7 +3066,7 @@
             "count": 2
           }
         ],
-        "mainWords": 916,
+        "mainWords": 920,
         "mainTop": [
           {
             "term": "ravonics",
@@ -3125,6 +3140,7 @@
       "section": "company",
       "url": "https://ravonics.com/company/partnerships.html",
       "layout": {
+        "template": "section-hub",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 6,
@@ -3329,6 +3345,7 @@
       "section": "company",
       "url": "https://ravonics.com/company/team.html",
       "layout": {
+        "template": "company-profile",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -3527,6 +3544,7 @@
       "section": "Top level",
       "url": "https://ravonics.com/contact.html",
       "layout": {
+        "template": "form-contact",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -3730,6 +3748,7 @@
       "section": "Top level",
       "url": "https://ravonics.com/index.html",
       "layout": {
+        "template": "home-showcase",
         "headerVariant": "rv-site-header",
         "hasMainContent": true,
         "sectionCount": 16,
@@ -3970,6 +3989,7 @@
       "section": "industries",
       "url": "https://ravonics.com/industries/defense.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -4179,6 +4199,7 @@
       "section": "industries",
       "url": "https://ravonics.com/industries/federal.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -4382,6 +4403,7 @@
       "section": "industries",
       "url": "https://ravonics.com/industries/intelligence.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -4587,6 +4609,7 @@
       "section": "industries",
       "url": "https://ravonics.com/industries/research.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 5,
@@ -4796,6 +4819,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/ai-ethics-defense.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -5002,6 +5026,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/autonomous-swarm.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -5210,6 +5235,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/blog-single.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -5419,6 +5445,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/blog.html",
       "layout": {
+        "template": "listing-index",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -5617,6 +5644,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/cmmc-first-award.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -5829,6 +5857,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/digital-twin-multidomain.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -6035,6 +6064,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/edge-ai-hardware-evaluation.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -6239,6 +6269,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/edge-computing-tactical.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -6447,6 +6478,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/federal-cloud-fedramp.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -6655,6 +6687,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/gallery.html",
       "layout": {
+        "template": "gallery-led",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 2,
@@ -6844,6 +6877,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/hyperspectral-sensor-fusion.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -7054,6 +7088,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/innovation.html",
       "layout": {
+        "template": "listing-index",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -7250,6 +7285,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/jadc2-integration.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -7454,6 +7490,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/jadc2-interoperability-perspective.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -7660,6 +7697,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/perspectives.html",
       "layout": {
+        "template": "listing-index",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -7858,6 +7896,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/post-quantum-cryptography.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -8066,6 +8105,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/pqc-federal-architecture.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -8283,6 +8323,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/quantum-defense-optimization.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -8491,6 +8532,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/quantum-threat-pqc-migration.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -8703,6 +8745,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/swarm-coordination-concepts.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -8909,6 +8952,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/tactical-edge-ai.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -9115,6 +9159,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/testimonials.html",
       "layout": {
+        "template": "text-led",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -9317,6 +9362,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/zero-trust-federal.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -9523,6 +9569,7 @@
       "section": "insights",
       "url": "https://ravonics.com/insights/zero-trust-mandates-perspective.html",
       "layout": {
+        "template": "article",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -9729,6 +9776,7 @@
       "section": "Top level",
       "url": "https://ravonics.com/privacy.html",
       "layout": {
+        "template": "legal-longform",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,
@@ -9921,6 +9969,7 @@
       "section": "solutions",
       "url": "https://ravonics.com/solutions/ai-platforms.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -10123,6 +10172,7 @@
       "section": "solutions",
       "url": "https://ravonics.com/solutions/cloud-native.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -10325,6 +10375,7 @@
       "section": "solutions",
       "url": "https://ravonics.com/solutions/cloud.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -10527,6 +10578,7 @@
       "section": "solutions",
       "url": "https://ravonics.com/solutions/digital-transformation.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -10729,6 +10781,7 @@
       "section": "solutions",
       "url": "https://ravonics.com/solutions/hud-systems.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -10931,6 +10984,7 @@
       "section": "solutions",
       "url": "https://ravonics.com/solutions/jadc2.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -11135,6 +11189,7 @@
       "section": "solutions",
       "url": "https://ravonics.com/solutions/zero-trust.html",
       "layout": {
+        "template": "service-detail",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 4,
@@ -11337,6 +11392,7 @@
       "section": "src",
       "url": "https://ravonics.com/company/doing-business.html",
       "layout": {
+        "template": "pdf-source",
         "headerVariant": "none",
         "hasMainContent": false,
         "sectionCount": 0,
@@ -11411,6 +11467,7 @@
       "section": "src",
       "url": "https://ravonics.com/company/about.html",
       "layout": {
+        "template": "pdf-source",
         "headerVariant": "none",
         "hasMainContent": false,
         "sectionCount": 0,
@@ -11494,6 +11551,7 @@
       "section": "Top level",
       "url": "https://ravonics.com/terms.html",
       "layout": {
+        "template": "legal-longform",
         "headerVariant": "header-static",
         "hasMainContent": true,
         "sectionCount": 3,

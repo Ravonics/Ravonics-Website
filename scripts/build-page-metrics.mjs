@@ -128,6 +128,35 @@ function sectionOf(file) {
   return slash === -1 ? 'Top level' : file.slice(0, slash);
 }
 
+// Page-template taxonomy (evidence-derived, report-only): the old Layout
+// column read headerVariant, which 55 of 58 pages share, so every row looked
+// identical. These rules key off main-zone structure sampled across all 58
+// manifest pages, ordered most-specific first so form, table, and article
+// markers beat raw section and image counts. Names describe the template
+// family honestly (hero-led detail vs longform article vs ledgers), never a
+// quality verdict. Thresholds cite the observed clusters: booking inputs=25
+// (next busiest 6), doing-business tables=2 (next 1), article pages carry
+// <article> with grids=5, gallery holds 12 content images with h2=0,
+// capabilities pair h2=18-20 with 2 sections, index alone reaches 10+.
+function templateOf(signals) {
+  const { hasMain, sections, forms, inputs, tables, articles, imgs, h2, grids, words } = signals;
+  if (!hasMain) return 'pdf-source';
+  if (sections >= 8) return 'home-showcase';
+  if (inputs >= 10) return 'form-intake';
+  if (tables >= 2) return 'data-reference';
+  if (forms >= 1) return 'form-contact';
+  if (articles >= 1) return 'article';
+  if (imgs >= 10 && h2 === 0) return 'gallery-led';
+  if (sections === 3 && h2 >= 4 && h2 <= 8 && imgs >= 4) return 'listing-index';
+  if (h2 >= 15 && sections === 2) return 'capability-detail';
+  if (imgs >= 4 && h2 >= 6 && h2 <= 10 && grids >= 10) return 'service-detail';
+  if (sections === 4 && h2 <= 4) return 'company-profile';
+  if (sections >= 5) return 'section-hub';
+  if (imgs === 0 && words >= 800) return 'legal-longform';
+  if (imgs === 0) return 'text-led';
+  return 'standard';
+}
+
 function first(html, expression) {
   return html.match(expression)?.[1]?.trim() || '';
 }
@@ -350,6 +379,28 @@ const pages = manifest.map((entry) => {
   const mainTokens = tokensOf(mainText);
   const mainTop = topTerms(mainTokens, MAIN_TOP_CAP);
   const h1h2Top = topTerms(tokensOf(stripTags([...h1Texts, ...h2Texts].join(' '))), H1H2_TOP_CAP);
+  // Main-zone structural signals for the template taxonomy (whole-document
+  // counts would mix footer chrome such as the six footer h2s into every
+  // page, so the taxonomy zones exactly like the media splits above).
+  const mainSections = (mainHtml.match(/<section\b/gi) || []).length;
+  const mainForms = (mainHtml.match(/<form\b/gi) || []).length;
+  const mainInputs = (mainHtml.match(INPUT_PATTERN) || []).length;
+  const mainTables = (mainHtml.match(/<table\b/gi) || []).length;
+  const mainArticles = (mainHtml.match(/<article\b/gi) || []).length;
+  const mainGrids = (mainHtml.match(/\bcol-(?:lg|md|sm|xl)-/gi) || []).length;
+  const mainH2 = (mainHtml.match(/<h2\b/gi) || []).length;
+  const template = templateOf({
+    hasMain,
+    sections: mainSections,
+    forms: mainForms,
+    inputs: mainInputs,
+    tables: mainTables,
+    articles: mainArticles,
+    imgs: contentStats.total,
+    h2: mainH2,
+    grids: mainGrids,
+    words: mainTokens.length
+  });
 
   const sectionAttrs = [...html.matchAll(SECTION_PATTERN)].map((match) => match[1]);
   const sectionClasses = [
@@ -372,6 +423,7 @@ const pages = manifest.map((entry) => {
     url: entry.url,
     ...(entry.redirect ? { redirect: entry.redirect } : {}),
     layout: {
+      template,
       headerVariant: headerVariantOf(html),
       hasMainContent: hasMain,
       sectionCount: sectionAttrs.length,
@@ -531,8 +583,10 @@ fs.writeFileSync(OUT, `${JSON.stringify(output, null, 2)}\n`);
 // Sanity summary (expected: header-static=55 rv-site-header=1 none=2,
 // imgMissingAlt=0 site-wide, title dups=0, twitter 0/58).
 const variantCounts = {};
+const templateCounts = {};
 for (const page of pages) {
   variantCounts[page.layout.headerVariant] = (variantCounts[page.layout.headerVariant] ?? 0) + 1;
+  templateCounts[page.layout.template] = (templateCounts[page.layout.template] ?? 0) + 1;
 }
 const missingAltSiteWide = pages.reduce((sum, page) => sum + page.media.imgMissingAlt, 0);
 const emptyAltSiteWide = pages.reduce((sum, page) => sum + page.media.imgEmptyAlt, 0);
@@ -542,6 +596,12 @@ console.log(`Page metrics: ${pages.length} pages -> ${OUT}`);
 console.log(
   `headerVariants: ${Object.entries(variantCounts)
     .map(([variant, count]) => `${variant}=${count}`)
+    .join(' ')}`
+);
+console.log(
+  `templates: ${Object.entries(templateCounts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([template, count]) => `${template}=${count}`)
     .join(' ')}`
 );
 console.log(`imgMissingAlt site-wide: ${missingAltSiteWide} (empty: ${emptyAltSiteWide})`);
