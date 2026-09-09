@@ -2669,8 +2669,11 @@
     // then pin the file. Src build sources have no topology node, so their
     // rows render as plain text with no focus button.
     function mktFocusFile(file) {
+      // Single-file pin also loads the preview through the shared Screens plumbing. Load first, then switch views, so the entry swap owns the only live view transition and a rapid pin never orphans one.
+      selectByFile(file, false, {});
       setView("network");
       pinNetwork(file);
+      if (isPreviewCollapsed()) applyPreviewCollapsed(false, false);
       const node = networkStage.querySelector(`.network-node[data-file="${CSS.escape(file)}"]`);
       if (node) node.focus({ preventScroll: true });
     }
@@ -2927,6 +2930,8 @@
         const svg = networkStage.querySelector("svg.network-svg");
         if (svg && typeof toggleNetworkRange === "function") {
           toggleNetworkRange(`mkt:${label || "bucket"}`, list);
+          // Multi-file range pins open the pane but keep the current preview: a range has no single page to show.
+          if (isPreviewCollapsed()) applyPreviewCollapsed(false, false);
           const first = networkStage.querySelector(`.network-node[data-file="${CSS.escape(list[0])}"]`);
           if (first) first.focus({ preventScroll: true });
         }
@@ -4159,6 +4164,8 @@
           tr.append(td);
         }
         const open = () => {
+          // Row activation also opens the preview pane with the standard slide, then loads this page through the shared Screens plumbing.
+          if (isPreviewCollapsed()) applyPreviewCollapsed(false, false);
           selectByFile(page.file, false, { writeHash: "push" });
           tbody.querySelectorAll("tr.is-selected").forEach((row) => row.classList.remove("is-selected"));
           tr.classList.add("is-selected");
@@ -4916,6 +4923,8 @@
       button.textContent = file;
       button.setAttribute("aria-label", `${file}. Activate to preview this page.`);
       button.addEventListener("click", () => {
+        // Chip taps reopen a manually collapsed pane, then load through the shared preview plumbing.
+        if (isPreviewCollapsed()) applyPreviewCollapsed(false, false);
         const leaf = journeyLeafByFile.get(file);
         if (leaf) selectNetworkLeaf(leaf);
         else selectByFile(file, false, {});
@@ -5120,6 +5129,8 @@
     function journeyShowStep(next, options) {
       const journey = currentJourney();
       if (!journey) return;
+      // A step advance reopens a manually collapsed pane with the standard slide, so the driven preview stays visible.
+      if (isPreviewCollapsed()) applyPreviewCollapsed(false, false);
       // The autoplay tick passes { tour: true }; every other caller is a
       // manual step, so a running tour pauses before the step lands.
       if (!(options && options.tour)) stopJourneyTour(false);
@@ -6202,6 +6213,24 @@
       }
     }
 
+    // Row preview: a row tap opens a manually collapsed pane with the
+    // standard slide. Site-page routes load through the shared Screens
+    // plumbing without touching the address bar, so an #ops deep link
+    // survives the click. External or empty routes keep the current
+    // preview and only open the pane.
+    function opsFileForRoute(route) {
+      if (!route || route.charAt(0) !== "/") return null;
+      const path = String(route).split(/[?#]/)[0].replace(/^\/+/, "");
+      return path || "index.html";
+    }
+    function opsPreviewRoute(index) {
+      const row = OPS_ROWS[index];
+      if (!row) return;
+      if (isPreviewCollapsed()) applyPreviewCollapsed(false, false);
+      const file = opsFileForRoute(row[4]);
+      if (file) selectByFile(file, false, { writeHash: "none" });
+    }
+
     function opsRevealIndex(index, move) {
       const row = OPS_ROWS[index];
       if (!row) return false;
@@ -6512,7 +6541,16 @@
           const tr = document.createElement("tr");
           tr.dataset.idx = String(index);
           tr.id = `ops-${slug}`;
-          tr.tabIndex = -1;
+          tr.tabIndex = 0;
+          // Row tap and Enter/Space load the evidence route preview. Control taps (copy, details) keep their own behavior.
+          tr.addEventListener("click", (event) => {
+            if (event.target.closest("button, summary, input, select, textarea")) return;
+            opsPreviewRoute(index);
+          });
+          tr.addEventListener("keydown", (event) => {
+            if (event.target !== tr) return;
+            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); opsPreviewRoute(index); }
+          });
           const st = document.createElement("td");
           st.append(opsStatusCell(row[2]));
           const req = document.createElement("td");
