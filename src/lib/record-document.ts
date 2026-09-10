@@ -69,14 +69,10 @@ function recordTabLink(item: RecordPage, current: boolean): string {
 
 function recordSimpleMenu(group: (typeof RECORD_TAB_GROUPS)[number], page: RecordPage): string {
   const rows = RECORD_PAGES.filter((item) => item.group === group.id)
-    .map(
-      (item) =>
-        `${recordTabLink(item, item.slug === page.slug)}\n      <p>${escapeHtml(item.description)}</p>`
-    )
+    .map((item) => recordTabLink(item, item.slug === page.slug))
     .join('\n');
   return [
     `<div class="record-tab-menu" id="record-menu-${group.id}" hidden>`,
-    `  <p class="record-tab-menu-intro">${recordIcon(group.icon, { className: 'record-nav-icon' })}<span>${escapeHtml(group.description)}</span></p>`,
     '<ol>',
     rows,
     '</ol>',
@@ -86,10 +82,7 @@ function recordSimpleMenu(group: (typeof RECORD_TAB_GROUPS)[number], page: Recor
 
 function recordInspectMenu(page: RecordPage): string {
   const entries = RECORD_PAGES.filter((item) => item.group === 'inspect')
-    .map(
-      (item) =>
-        `    <li><a href="${item.route}"${item.slug === page.slug ? ' aria-current="page"' : ''}>${recordIcon(item.icon, { className: 'record-nav-icon' })}<span>${escapeHtml(item.label)}</span></a><p>${escapeHtml(item.description)}</p></li>`
-    )
+    .map((item) => recordTabLink(item, item.slug === page.slug))
     .join('\n');
   return [
     '<div class="record-tab-menu record-tab-menu--mega" id="record-menu-inspect" hidden>',
