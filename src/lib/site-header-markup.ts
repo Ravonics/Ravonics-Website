@@ -30,9 +30,6 @@ export function createSiteHeaderMarkup(route = '/'): string {
             </summary>
             <div id="rv-mega-mission" class="rv-mega-panel" role="region" aria-label="Capabilities mega menu">
               <div class="rv-mega-panel-inner">
-                <div class="rv-mega-intro">
-                  <a class="rv-mega-feature" href="/sitemap/">View the full capability map <span aria-hidden="true">↗</span></a>
-                </div>
                 <div class="rv-mega-groups">
                   <section class="rv-mega-group" aria-labelledby="rv-cap-intelligence">
                     <h3 id="rv-cap-intelligence">Intelligence &amp; autonomy</h3>
@@ -62,6 +59,7 @@ export function createSiteHeaderMarkup(route = '/'): string {
                     </ul>
                   </section>
                 </div>
+                <div class="rv-mega-bottom" aria-label="Capability index"><a href="/sitemap/">View the full capability map</a></div>
               </div>
             </div>
           </details>
