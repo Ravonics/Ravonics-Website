@@ -105,7 +105,7 @@ function formatDateTime(value: string | undefined): string {
 const captureDateLabel = captureTimes.length
   ? captureTimes.length === 1
     ? formatDateTime(captureTimes[0])
-    : `${formatDateTime(captureTimes[0])} — ${formatDateTime(captureTimes[captureTimes.length - 1])}`
+    : `${formatDateTime(captureTimes[0])} - ${formatDateTime(captureTimes[captureTimes.length - 1])}`
   : 'Date unavailable';
 const manifestDateLabel = formatDateTime(meta.generatedAt);
 const capturedCount = statusTotals.captured;

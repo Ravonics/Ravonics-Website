@@ -615,10 +615,10 @@ const signalEnd = signalScope?.timePeriod?.end ?? '2026-09-09';
                       </small>
                     </th>
                     <td>{page.section}</td>
-                    <td>{page.layout.hasMainContent ? formatInteger(page.seo.wordCountMain) : '—'}</td>
+                    <td>{page.layout.hasMainContent ? formatInteger(page.seo.wordCountMain) : '-'}</td>
                     <td>
                       <strong>
-                        {page.layout.hasMainContent ? formatInteger(page.media.imgContent) : '—'} content
+                        {page.layout.hasMainContent ? formatInteger(page.media.imgContent) : '-'} content
                       </strong>
                       <small>
                         {formatInteger(page.media.imgTotal)} total · {formatInteger(page.media.imgHero)} hero
@@ -787,12 +787,12 @@ const signalEnd = signalScope?.timePeriod?.end ?? '2026-09-09';
                   <th scope="row">{section.name}</th>
                   <td>{formatInteger(section.capturedPages)}</td>
                   <td>{formatInteger(section.mainPages)}</td>
-                  <td>{section.mainPages ? formatInteger(section.words) : '—'}</td>
-                  <td>{section.averageWords === null ? '—' : formatDecimal(section.averageWords)}</td>
-                  <td>{section.mainPages ? formatInteger(section.contentImages) : '—'}</td>
+                  <td>{section.mainPages ? formatInteger(section.words) : '-'}</td>
+                  <td>{section.averageWords === null ? '-' : formatDecimal(section.averageWords)}</td>
+                  <td>{section.mainPages ? formatInteger(section.contentImages) : '-'}</td>
                   <td>
                     {section.averageContentImages === null
-                      ? '—'
+                      ? '-'
                       : formatDecimal(section.averageContentImages)}
                   </td>
                   <td>{formatInteger(section.sections)}</td>
