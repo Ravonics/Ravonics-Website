@@ -1,0 +1,91 @@
+{
+  "mode": "targeted_remediation",
+  "startedAt": "2026-09-09T21:04:02Z",
+  "scope": "All twelve /record/ routes, retained viewer, navigation, metadata, and relevant tests",
+  "audience": [
+    "capture managers",
+    "contracting officers",
+    "growth leaders",
+    "executives"
+  ],
+  "userConstraints": [
+    "Static factual report; substantive information inline",
+    "No filler, theory, note taking, or question prompts",
+    "Preserve screenshot archive",
+    "No corporate past performance or financials; honest future record framework",
+    "GitHub Pages compatible, no backend requirement",
+    "Astra high judge, Luna workers, independent final verification",
+    "Show final result in Firefox Xorg VT8; reserve an hour for thorough work"
+  ],
+  "acceptance": [
+    "Every section contains attributable company facts, source artifacts, measured website data, or essential concise status limitations",
+    "Independent agency findings separated from company assertions",
+    "No invented credentials, awards, readiness scores, revenue, team size, or support for third-party claims",
+    "All native routes, navigation, anchors, metadata and legacy redirects agree",
+    "Useful static HTML without JavaScript; preserved Screens functionality",
+    "Production build, canonical checks, browser/a11y/visual inspection, independent judge and verifier"
+  ],
+  "ownership": {
+    "company_content": [
+      "Facts.astro",
+      "Leadership.astro"
+    ],
+    "evidence_content": [
+      "Federal.astro",
+      "Verify.astro",
+      "Files.astro",
+      "Ops.astro"
+    ],
+    "appendix_content": [
+      "Marketing.astro",
+      "Journeys.astro",
+      "Nav.astro",
+      "Metrics.astro",
+      "Style.astro",
+      "Screens.astro"
+    ],
+    "report_shell": [
+      "src/lib/record-document.ts",
+      "RecordDocument.astro",
+      "record.css",
+      "dist/record/index.html"
+    ],
+    "report_tests": [
+      "tests/record-room.spec.ts",
+      "tests/record-enhancement.spec.ts",
+      "tests/record-factual-report.spec.ts"
+    ],
+    "primary": [
+      "src/data/record-pages.ts",
+      "integration",
+      "research",
+      "delivery records"
+    ]
+  },
+  "gates": {
+    "editorial_initial": "Initial filler and attribution findings rejected; replaced before approval",
+    "implementation": "Complete: all twelve routes and two PDFs",
+    "review": "Astra high editorial approval; independent technical corrections under final review",
+    "verification": "Fresh full-suite verification at delivery commit 9c8f35d in progress",
+    "delivery": "Private GitLab MR3 open; no protected merge or production publication"
+  },
+  "baseline": "output/record-factual-report/baseline",
+  "decisions": [
+    "Repurpose generic investigation workflows as company findings",
+    "Omit conflicting legal-name PII per publication guard; public founder name Sean Hackney",
+    "Preserve source screenshot assets and manifest",
+    "Keep original /record URLs while making labels and headings factual"
+  ],
+  "delivery": {
+    "checkout": "/tmp/ravonics-record-delivery-20260909",
+    "branch": "delivery/record-factual-report-20260909",
+    "commit": "9c8f35d9b8de1cda07d2fea28b7c7597e38efe8f",
+    "mergeRequest": "https://git.developerdojo.org/Ravonics/Ravonics-Website/-/merge_requests/3",
+    "pipeline": "https://git.developerdojo.org/Ravonics/Ravonics-Website/-/pipelines/57787",
+    "launchSequence": {
+      "ref": "v0.2.5",
+      "commit": "7b817a720e9d89217ab74c08e8223909f51d8e26",
+      "consumerLint": "pass; 150 templates"
+    }
+  }
+}

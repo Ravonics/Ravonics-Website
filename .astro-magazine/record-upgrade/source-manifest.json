@@ -1,0 +1,43 @@
+{
+  "recorded_at": "2026-09-09T13:01:50.148082+00:00",
+  "release": {
+    "schemaVersion": 1,
+    "siteVersion": "2026.08.22",
+    "sourceCommit": "d3d28050be654ad075bd4dced4b2230d2691f311",
+    "artifactSha256": "74a3ed78ece969d2a74ba9ba05d9ca2dec46a6de88efea14053b5a4253e8fdb6"
+  },
+  "note": "Working-tree source hashes supplement the existing HEAD commit recorded by build provenance. No commit or publish was requested.",
+  "files": {
+    "dist/record/index.html": "72514fb7da9a8f9adce5355108f4122875e4bd207e8c2843cbf3c54db8d60e39",
+    "package.json": "19f26bb6b1c1083ae9bf963850425ecb4444b192fdbfef4d43acd590977be081",
+    "rss.xml": "1a70994a84b0f7bbd565ec5a2237b2493f4e3524654830adaf08ff7ac1eca482",
+    "scripts/build-site.mjs": "077e022c172b2c459d762e0327bcc9bee47a95a409817c0930e54f0d17b5cdc7",
+    "scripts/ingest-record-public-data.mjs": "61f9e2521213a13a1d799818f94130d2065f74620d0a58510777b1bd0da05d77",
+    "scripts/site-routes.mjs": "4d885ba78bfbbbe713172207f4c6fc8aaa631d8aeb249d57cdc0bb7e6f6fb776",
+    "sitemap.xml": "877d919576fd8544552115d3c51f9aac69cce2cf9c279f988169e359651c18db",
+    "src/components/record/RecordDocument.astro": "1bac6a12b6fa909bc9e05e483081c96d8adf817dba501f81597e07795a265191",
+    "src/components/record/pages/Facts.astro": "b39883e04692bff746fd04609a627c2abf852f5078232b816414d0589b05bc09",
+    "src/components/record/pages/Federal.astro": "a14f123973024de5faede3e55e8b1cc55ced267284797527d8b37a9245869145",
+    "src/components/record/pages/Files.astro": "c099d18b345cfc6e7ae9568e90c3fe00ddab0e411dd1f925b73268195267da75",
+    "src/components/record/pages/Journeys.astro": "df78dbad54a41cffbf860e41aba28f6005b3d0443bd220963fd86ff49383a2c8",
+    "src/components/record/pages/Leadership.astro": "610bade0ec088a688f050ae87d15f88ccf81e6a1416bdb16ca7bd6257edc4be4",
+    "src/components/record/pages/Marketing.astro": "db2309935b16d0c8c4c54a8df88d94d3668655161e33337998db9da79e25324c",
+    "src/components/record/pages/Metrics.astro": "740eb66d51d46385fae554cd981239a1812bd03294b9dd1b0a4e9f01eea732ce",
+    "src/components/record/pages/Nav.astro": "05fd393dcca1363b87f4aa73ef3b9637d56c4a66ee8075785df63e4e9ffa89e2",
+    "src/components/record/pages/Ops.astro": "b49b4cff8f7cfd24b3e7a491e17813308462ecf0c9c3ebd18639ef910f771a0c",
+    "src/components/record/pages/Screens.astro": "164ee81c1046b7c1d783a1960a865b5db0465acfc4fbfe12c4daa799ba694eaf",
+    "src/components/record/pages/Style.astro": "5824b12fbe72e10671e8d6856ae2c4534666e485f53f1ff0d38dec91de30cb44",
+    "src/components/record/pages/Verify.astro": "94059f6ab0179664cfb8aec618e809ffc613f31cda35bb322a30e95d6ad2734b",
+    "src/data/record-pages.ts": "fe26563bc98e514e9bae636d01731785bd0e59d7b619e46f4a4baeb36e2f99fa",
+    "src/data/record-public-data.json": "f6ddbfb40241742ba9bbf88bb96de4679b513c97e338949a0ee606e86a632a86",
+    "src/lib/record-document.ts": "e8ba36b192b31ee126f4f30137dd95e39d980b52b59564a912ccf6989fce3e6f",
+    "src/lib/record-freshness.ts": "0f348c942e789b5ed9891719d86f9aa2f05b4a48420084f4949eff1755736e6e",
+    "src/pages/record/[slug]/index.astro": "4f217c5f62f824e9f16deec5124fe3696698b3885d5e604514acb91179c60333",
+    "src/pages/record/index.astro": "4ad41d980915624f24dd60dc8ff70f3039dc1d6e358a3728795b1cf41f5a9c0f",
+    "src/styles/record.css": "ea2772f11215b8375335725afbf149302968bc4d4ba1e15900321e82d839044b",
+    "tests/record-freshness.test.mjs": "594d497bf24ab77b95f6c5da389386d9c2425fa4eb1701089804663a206e7cbd",
+    "tests/record-public-data.test.mjs": "a13e982c180de8d3f9308b70e83660866de7b2ee703b9384309e0d9a1e22c71c",
+    "tests/record-room.spec.ts": "ece9d7f5aeeab5428ac6dbc2d2bea4a23f07d06381d265fba8e48937d11276bd",
+    "tests/site.spec.ts": "a37e7e25706a0c6db578d24086f2086e703e7a12f607e88e46425e4a438852d8"
+  }
+}

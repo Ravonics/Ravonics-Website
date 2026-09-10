@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-09-09T12:01:58.947Z",
+  "snapshotStatus": "verified",
+  "freshness": {
+    "maxAgeDays": 30,
+    "generatedAt": "2026-09-09T12:01:58.947Z",
+    "checkedAt": "2026-09-09T12:01:58.947Z",
+    "staleAfter": "2026-10-09T12:01:58.947Z",
+    "status": "fresh"
+  },
+  "scope": {
+    "title": "Federal policy and research signals for AI, quantum, and autonomy",
+    "timePeriod": {
+      "start": "2023-01-01",
+      "end": "2026-09-09"
+    },
+    "units": "documents",
+    "interpretation": "Counts show Federal Register documents matching the listed full-text terms. They are public context for the sectors Ravonics discusses, not evidence of Ravonics work, awards, customers, or endorsements."
+  },
+  "ingestion": {
+    "mode": "build-time-committed-snapshot",
+    "runtimeNetwork": false,
+    "maxRequests": 3,
+    "maxRecordsPerSource": 5,
+    "timeoutMs": 8000,
+    "failurePolicy": "A failed source stays visible as unavailable with its error. Partial responses retain counts and valid records while declaring the dropped or errored portion."
+  },
+  "visualization": {
+    "type": "horizontal-bars",
+    "metric": "count",
+    "unit": "documents",
+    "series": [
+      {
+        "id": "federal-register-artificial-intelligence",
+        "label": "artificial intelligence",
+        "value": 914,
+        "status": "ok"
+      },
+      {
+        "id": "federal-register-quantum-computing",
+        "label": "quantum computing",
+        "value": 109,
+        "status": "ok"
+      },
+      {
+        "id": "federal-register-autonomous-systems",
+        "label": "autonomous systems",
+        "value": 365,
+        "status": "ok"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "federal-register-artificial-intelligence",
+      "name": "Federal Register document search",
+      "publisher": "Office of the Federal Register / GPO",
+      "kind": "public-records",
+      "access": "keyless-public-api",
+      "documentationUrl": "https://www.federalregister.gov/developers/documentation/api/v1",
+      "datasetUrl": "https://www.federalregister.gov/",
+      "apiUrl": "https://www.federalregister.gov/api/v1/documents.json?format=json&order=newest&per_page=5&conditions%5Bpublication_date%5D%5Bgte%5D=2023-01-01&conditions%5Bpublication_date%5D%5Blte%5D=2026-09-09&conditions%5Bterm%5D=artificial+intelligence",
+      "query": {
+        "fullTextTerm": "artificial intelligence",
+        "order": "newest",
+        "perPage": 5
+      },
+      "timePeriod": {
+        "start": "2023-01-01",
+        "end": "2026-09-09"
+      },
+      "units": "documents",
+      "hardLimit": {
+        "maxRequests": 3,
+        "maxRecords": 5,
+        "timeoutMs": 8000
+      },
+      "limitations": [
+        "A full-text match describes the Federal Register document, not Ravonics activity or a company relationship.",
+        "Only the count and the newest bounded sample are captured in this snapshot; the API result set is larger when the count exceeds the sample.",
+        "FederalRegister.gov identifies its XML rendition as an informational resource; verify legal or procurement conclusions against the linked official record."
+      ],
+      "retrievedAt": "2026-09-09T12:01:58.947Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "count": 914,
+      "records": [
+        {
+          "documentNumber": "2026-18370",
+          "title": "Securing the United States Bulk-Power System",
+          "type": "Notice",
+          "publicationDate": "2026-09-09",
+          "url": "https://www.federalregister.gov/documents/2026/09/09/2026-18370/securing-the-united-states-bulk-power-system",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-09-09/pdf/2026-18370.pdf",
+          "agencies": ["Energy Department"],
+          "abstract": "Consistent with the Executive order of August 26, 2026, Declaring a National Emergency to Secure the United States Bulk-Power System, the Department of Energy (DOE or the Department) is seeking information from industry and other stakeholders to inform DOE actions to implement the Executive order. Specifically, DOE seeks information regarding the scope of co"
+        },
+        {
+          "documentNumber": "2026-18366",
+          "title": "Improving the Effectiveness of the Robocall Mitigation Database; Call Authentication Trust Anchor; Advanced Methods To Target and Eliminate Unlawful Robocalls",
+          "type": "Proposed Rule",
+          "publicationDate": "2026-09-09",
+          "url": "https://www.federalregister.gov/documents/2026/09/09/2026-18366/improving-the-effectiveness-of-the-robocall-mitigation-database-call-authentication-trust-anchor",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-09-09/pdf/2026-18366.pdf",
+          "agencies": ["Federal Communications Commission"],
+          "abstract": "In this document, the Federal Communications Commission (Commission) proposes steps to strengthen the reliability, integrity, and effectiveness of the Robocall Mitigation Database (RMD or Database) as a core component of its illegal-call prevention framework. The Commission proposed measures aim to ensure that RMD filings are accurate, complete, and current,"
+        },
+        {
+          "documentNumber": "2026-18304",
+          "title": "Agency Information Collection Activities; Submission to the Office of Management and Budget (OMB) for Review and Approval; Comment Request; Business Trends and Outlook Survey",
+          "type": "Notice",
+          "publicationDate": "2026-09-09",
+          "url": "https://www.federalregister.gov/documents/2026/09/09/2026-18304/agency-information-collection-activities-submission-to-the-office-of-management-and-budget-omb-for",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-09-09/pdf/2026-18304.pdf",
+          "agencies": ["Commerce Department", "Census Bureau"],
+          "abstract": null
+        },
+        {
+          "documentNumber": "2026-18303",
+          "title": "Agency Information Collection Activities; Submission to the Office of Management and Budget (OMB) for Review and Approval; Comment Request; NTIA Internet Use Survey",
+          "type": "Notice",
+          "publicationDate": "2026-09-09",
+          "url": "https://www.federalregister.gov/documents/2026/09/09/2026-18303/agency-information-collection-activities-submission-to-the-office-of-management-and-budget-omb-for",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-09-09/pdf/2026-18303.pdf",
+          "agencies": ["Commerce Department", "National Telecommunications and Information Administration"],
+          "abstract": "The Department of Commerce, in accordance with the Paperwork Reduction Act of 1995 (PRA), invites the general public and other Federal agencies to comment on proposed, and continuing information collections, which helps us assess the impact of our information collection requirements and minimize the public's reporting burden. The purpose of this notice is to"
+        },
+        {
+          "documentNumber": "2026-18293",
+          "title": "Self-Regulatory Organizations; Financial Industry Regulatory Authority, Inc.; Notice of Filing of a Proposed Rule Change To Amend FINRA Rules 0150 (Application of Rules to Exempted Securities Except Municipal Securities), 2165 (Financial Exploitation of Specified Adults) and 4512 (Customer Account Information) and To Adopt FINRA Rule 2166 (Temporary Delays for Suspected Fraud)",
+          "type": "Notice",
+          "publicationDate": "2026-09-09",
+          "url": "https://www.federalregister.gov/documents/2026/09/09/2026-18293/self-regulatory-organizations-financial-industry-regulatory-authority-inc-notice-of-filing-of-a",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-09-09/pdf/2026-18293.pdf",
+          "agencies": ["Securities and Exchange Commission"],
+          "abstract": null
+        }
+      ],
+      "parse": {
+        "droppedRecords": 0,
+        "apiErrors": 0,
+        "emptyNonZeroPage": false,
+        "countMismatch": false
+      },
+      "error": null
+    },
+    {
+      "id": "federal-register-quantum-computing",
+      "name": "Federal Register document search",
+      "publisher": "Office of the Federal Register / GPO",
+      "kind": "public-records",
+      "access": "keyless-public-api",
+      "documentationUrl": "https://www.federalregister.gov/developers/documentation/api/v1",
+      "datasetUrl": "https://www.federalregister.gov/",
+      "apiUrl": "https://www.federalregister.gov/api/v1/documents.json?format=json&order=newest&per_page=5&conditions%5Bpublication_date%5D%5Bgte%5D=2023-01-01&conditions%5Bpublication_date%5D%5Blte%5D=2026-09-09&conditions%5Bterm%5D=quantum+computing",
+      "query": {
+        "fullTextTerm": "quantum computing",
+        "order": "newest",
+        "perPage": 5
+      },
+      "timePeriod": {
+        "start": "2023-01-01",
+        "end": "2026-09-09"
+      },
+      "units": "documents",
+      "hardLimit": {
+        "maxRequests": 3,
+        "maxRecords": 5,
+        "timeoutMs": 8000
+      },
+      "limitations": [
+        "A full-text match describes the Federal Register document, not Ravonics activity or a company relationship.",
+        "Only the count and the newest bounded sample are captured in this snapshot; the API result set is larger when the count exceeds the sample.",
+        "FederalRegister.gov identifies its XML rendition as an informational resource; verify legal or procurement conclusions against the linked official record."
+      ],
+      "retrievedAt": "2026-09-09T12:01:58.947Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "count": 109,
+      "records": [
+        {
+          "documentNumber": "2026-16209",
+          "title": "Radiology Devices; Reclassification of Digital Breast Tomosynthesis System",
+          "type": "Proposed Rule",
+          "publicationDate": "2026-08-10",
+          "url": "https://www.federalregister.gov/documents/2026/08/10/2026-16209/radiology-devices-reclassification-of-digital-breast-tomosynthesis-system",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-08-10/pdf/2026-16209.pdf",
+          "agencies": ["Health and Human Services Department", "Food and Drug Administration"],
+          "abstract": "The Food and Drug Administration (FDA) is proposing to reclassify digital breast tomosynthesis (DBT) systems, product code OTE, which are postamendments class III devices, from class III (premarket approval) into class II (special controls), subject to premarket notification. FDA is also proposing a new device classification regulation with the name \"Digital"
+        },
+        {
+          "documentNumber": "2026-14439",
+          "title": "Establishing a Fixed Time Period of Admission and an Extension of Stay Procedure for Nonimmigrant Academic Students, Exchange Visitors, and Representatives of Foreign Information Media",
+          "type": "Rule",
+          "publicationDate": "2026-07-17",
+          "url": "https://www.federalregister.gov/documents/2026/07/17/2026-14439/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-07-17/pdf/2026-14439.pdf",
+          "agencies": ["Homeland Security Department"],
+          "abstract": "The Department of Homeland Security (DHS) is amending its regulations to change the admission period in the F, J, and I classifications from duration of status to an admission for a fixed time period, and additional changes to admission and extension requirements. This final rule will provide additional protections and oversight of these nonimmigrant categor"
+        },
+        {
+          "documentNumber": "2026-13486",
+          "title": "Implementing Voluntary Agreements Under the Defense Production Act",
+          "type": "Notice",
+          "publicationDate": "2026-07-06",
+          "url": "https://www.federalregister.gov/documents/2026/07/06/2026-13486/implementing-voluntary-agreements-under-the-defense-production-act",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-07-06/pdf/2026-13486.pdf",
+          "agencies": ["Energy Department"],
+          "abstract": "On October 23, 2025, the Department of Energy held a public meeting to discuss the development of voluntary agreements and plans of action under the Defense Production Act. As part of that meeting, a draft voluntary agreement was released to the accompanying docket and published in the Federal Register for comment. This notice publishes the \"Nuclear Fuel Cyc"
+        },
+        {
+          "documentNumber": "2026-12910",
+          "title": "Ushering in the Next Frontier of Quantum Innovation",
+          "type": "Presidential Document",
+          "publicationDate": "2026-06-25",
+          "url": "https://www.federalregister.gov/documents/2026/06/25/2026-12910/ushering-in-the-next-frontier-of-quantum-innovation",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-06-25/pdf/2026-12910.pdf",
+          "agencies": ["Executive Office of the President"],
+          "abstract": null
+        },
+        {
+          "documentNumber": "2026-10698",
+          "title": "Proposal Review Panel for Physics; Committee Renewal",
+          "type": "Notice",
+          "publicationDate": "2026-05-29",
+          "url": "https://www.federalregister.gov/documents/2026/05/29/2026-10698/proposal-review-panel-for-physics-committee-renewal",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-05-29/pdf/2026-10698.pdf",
+          "agencies": ["National Science Foundation"],
+          "abstract": "The National Science Foundation (NSF) is renewing the committee for Proposal Review Panel for Physics."
+        }
+      ],
+      "parse": {
+        "droppedRecords": 0,
+        "apiErrors": 0,
+        "emptyNonZeroPage": false,
+        "countMismatch": false
+      },
+      "error": null
+    },
+    {
+      "id": "federal-register-autonomous-systems",
+      "name": "Federal Register document search",
+      "publisher": "Office of the Federal Register / GPO",
+      "kind": "public-records",
+      "access": "keyless-public-api",
+      "documentationUrl": "https://www.federalregister.gov/developers/documentation/api/v1",
+      "datasetUrl": "https://www.federalregister.gov/",
+      "apiUrl": "https://www.federalregister.gov/api/v1/documents.json?format=json&order=newest&per_page=5&conditions%5Bpublication_date%5D%5Bgte%5D=2023-01-01&conditions%5Bpublication_date%5D%5Blte%5D=2026-09-09&conditions%5Bterm%5D=autonomous+systems",
+      "query": {
+        "fullTextTerm": "autonomous systems",
+        "order": "newest",
+        "perPage": 5
+      },
+      "timePeriod": {
+        "start": "2023-01-01",
+        "end": "2026-09-09"
+      },
+      "units": "documents",
+      "hardLimit": {
+        "maxRequests": 3,
+        "maxRecords": 5,
+        "timeoutMs": 8000
+      },
+      "limitations": [
+        "A full-text match describes the Federal Register document, not Ravonics activity or a company relationship.",
+        "Only the count and the newest bounded sample are captured in this snapshot; the API result set is larger when the count exceeds the sample.",
+        "FederalRegister.gov identifies its XML rendition as an informational resource; verify legal or procurement conclusions against the linked official record."
+      ],
+      "retrievedAt": "2026-09-09T12:01:58.947Z",
+      "status": "ok",
+      "httpStatus": 200,
+      "count": 365,
+      "records": [
+        {
+          "documentNumber": "2026-16982",
+          "title": "Wagner-Peyser Act Employment Service Staffing",
+          "type": "Rule",
+          "publicationDate": "2026-08-20",
+          "url": "https://www.federalregister.gov/documents/2026/08/20/2026-16982/wagner-peyser-act-employment-service-staffing",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/pdf/2026-16982.pdf",
+          "agencies": ["Labor Department", "Employment and Training Administration"],
+          "abstract": "The U.S. Department of Labor (DOL or the Department) is removing the requirement that States use State merit staff to provide Wagner-Peyser Employment Service (ES) services. This final rule allows States to use the staffing model that provides the required services with the most efficient and cost-effective model for their State."
+        },
+        {
+          "documentNumber": "2026-16979",
+          "title": "Adjusting Imports of Unmanned Aircraft Systems and Unmanned Aircraft Systems Components Into the United States",
+          "type": "Presidential Document",
+          "publicationDate": "2026-08-19",
+          "url": "https://www.federalregister.gov/documents/2026/08/19/2026-16979/adjusting-imports-of-unmanned-aircraft-systems-and-unmanned-aircraft-systems-components-into-the",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-08-19/pdf/2026-16979.pdf",
+          "agencies": ["Executive Office of the President"],
+          "abstract": null
+        },
+        {
+          "documentNumber": "2026-16776",
+          "title": "America's Great Corridors of Commerce; Request for Information",
+          "type": "Notice",
+          "publicationDate": "2026-08-18",
+          "url": "https://www.federalregister.gov/documents/2026/08/18/2026-16776/americas-great-corridors-of-commerce-request-for-information",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-08-18/pdf/2026-16776.pdf",
+          "agencies": ["Transportation Department", "Office of the Secretary"],
+          "abstract": "Significant and immediate investment in linear utility infrastructure is essential to meet the surging energy needs of critical manufacturing and emerging technologies that drive America's security, prosperity, and global leadership. Highway and rail transportation assets represent significant linear rights-of-way (ROWs) that have traditionally been reserved"
+        },
+        {
+          "documentNumber": "2026-15659",
+          "title": "Seeking Comment on Prohibiting the Importation and Marketing of Certain Foreign-Produced Military-Grade Uncrewed Aircraft Systems (UAS) and UAS Critical Components for Non-U.S. Government, Including Those With Swarming Capabilities",
+          "type": "Notice",
+          "publicationDate": "2026-08-03",
+          "url": "https://www.federalregister.gov/documents/2026/08/03/2026-15659/seeking-comment-on-prohibiting-the-importation-and-marketing-of-certain-foreign-produced",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-08-03/pdf/2026-15659.pdf",
+          "agencies": ["Federal Communications Commission"],
+          "abstract": "In this document, the Public Safety and Homeland Security Bureau (PSHSB) and the Office of Engineering and Technology (OET) seek comment on proposing to prohibit the continued importation and marketing of certain military-grade foreign-made UAS and UAS critical components that are found on the Federal Communications Commission's (FCC) Covered List. Through t"
+        },
+        {
+          "documentNumber": "2026-15485",
+          "title": "Zoox-Grant of Temporary Exemption From Portions of Various Requirements of the Federal Motor Vehicle Safety Standards for an Automated Driving System-Equipped Vehicle",
+          "type": "Notice",
+          "publicationDate": "2026-07-31",
+          "url": "https://www.federalregister.gov/documents/2026/07/31/2026-15485/zoox-grant-of-temporary-exemption-from-portions-of-various-requirements-of-the-federal-motor-vehicle",
+          "pdfUrl": "https://www.govinfo.gov/content/pkg/FR-2026-07-31/pdf/2026-15485.pdf",
+          "agencies": ["Transportation Department", "National Highway Traffic Safety Administration"],
+          "abstract": "NHTSA is granting an exemption to Zoox, Inc. (Zoox) to allow it to manufacture and deploy commercially a passenger car, which is equipped with an Automated Driving System (ADS), that does not comply with certain requirements in the Federal Motor Vehicle Safety Standards (FMVSS). Specifically, NHTSA grants Zoox an exemption for its Zoox sedan from certain req"
+        }
+      ],
+      "parse": {
+        "droppedRecords": 0,
+        "apiErrors": 0,
+        "emptyNonZeroPage": false,
+        "countMismatch": false
+      },
+      "error": null
+    }
+  ],
+  "socialDiscovery": {
+    "status": "unavailable",
+    "scope": "discovery-only",
+    "reason": "No authorized social API credentials are available in this build. Public hashtag pages are links for human review; no volume, sentiment, or company activity is inferred from them.",
+    "sources": [
+      {
+        "platform": "X",
+        "apiStatus": "requires-bearer-token-and-access-plan",
+        "documentationUrl": "https://docs.x.com/x-api/posts/search-recent-posts",
+        "discoveryLinks": [
+          {
+            "query": "#ravonics",
+            "url": "https://x.com/search?q=%23ravonics&src=typed_query"
+          },
+          {
+            "query": "#quantum",
+            "url": "https://x.com/search?q=%23quantum&src=typed_query"
+          },
+          {
+            "query": "#artificialintelligence",
+            "url": "https://x.com/search?q=%23artificialintelligence&src=typed_query"
+          },
+          {
+            "query": "#autonomoussystems",
+            "url": "https://x.com/search?q=%23autonomoussystems&src=typed_query"
+          }
+        ]
+      },
+      {
+        "platform": "Instagram",
+        "apiStatus": "requires-authorized-graph-api-access",
+        "documentationUrl": "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-hashtag-search",
+        "discoveryLinks": [
+          {
+            "query": "#ravonics",
+            "url": "https://www.instagram.com/explore/tags/ravonics/"
+          },
+          {
+            "query": "#quantum",
+            "url": "https://www.instagram.com/explore/tags/quantum/"
+          },
+          {
+            "query": "#artificialintelligence",
+            "url": "https://www.instagram.com/explore/tags/artificialintelligence/"
+          },
+          {
+            "query": "#autonomoussystems",
+            "url": "https://www.instagram.com/explore/tags/autonomoussystems/"
+          }
+        ]
+      }
+    ],
+    "limitations": [
+      "Hashtag pages can contain broad topic activity and do not establish that a post concerns Ravonics LLC.",
+      "No scraping, access-control bypass, fabricated posts, or sentiment labels are used."
+    ]
+  }
+}

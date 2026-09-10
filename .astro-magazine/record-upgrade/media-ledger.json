@@ -1,0 +1,88 @@
+[
+  {
+    "component": "Facts.astro",
+    "inline_media_ids": [
+      "facts-identity-pathway"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  },
+  {
+    "component": "Federal.astro",
+    "inline_media_ids": [
+      "federal-source-question-map"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  },
+  {
+    "component": "Files.astro",
+    "inline_media_ids": [
+      "record-files-selection-path"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  },
+  {
+    "component": "Journeys.astro",
+    "inline_media_ids": [
+      "record-journeys-route-comparison"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  },
+  {
+    "component": "Leadership.astro",
+    "inline_media_ids": [
+      "record-leadership-ecosystem-map"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  },
+  {
+    "component": "Marketing.astro",
+    "inline_media_ids": [
+      "record-marketing-topic-activity",
+      "record-marketing-signal-lanes"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  },
+  {
+    "component": "Metrics.astro",
+    "inline_media_ids": [
+      "record-metrics-section-comparison"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  },
+  {
+    "component": "Nav.astro",
+    "inline_media_ids": [
+      "record-nav-section-connection-map"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  },
+  {
+    "component": "Ops.astro",
+    "inline_media_ids": [
+      "record-ops-evidence-ladder"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  },
+  {
+    "component": "Screens.astro",
+    "inline_media_ids": [
+      "record-screens-coverage"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  },
+  {
+    "component": "Style.astro",
+    "inline_media_ids": [
+      "record-style-palette",
+      "record-style-component-anatomy"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  },
+  {
+    "component": "Verify.astro",
+    "inline_media_ids": [
+      "verify-evidence-chain"
+    ],
+    "method": "Native HTML/CSS/SVG or original capture asset; page evidence note identifies source and text equivalent."
+  }
+]

@@ -1,0 +1,259 @@
+{
+  "generatedAt": "2026-09-09",
+  "method": "built-in image_gen",
+  "purpose": "Route-specific editorial illustrations for the Record Room. These images depict research workflows and public-information concepts; they are AI-generated illustrations, not documentary evidence, agency seals, certificates, or representations of Ravonics people or facilities.",
+  "assets": [
+    {
+      "route": "facts",
+      "file": "images/record/facts.webp",
+      "small_file": "images/record/facts-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial illustration of a quiet evidence desk prepared for public-record research.",
+      "alt": "A wooden archive desk with a blank folder, reference cards, books, and a reading lamp."
+    },
+    {
+      "route": "leadership",
+      "file": "images/record/leadership.webp",
+      "small_file": "images/record/leadership-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial illustration of a shared decision table prepared for a leadership review.",
+      "alt": "An empty sunlit meeting room with a wooden table, notebooks, chairs, and a ceramic carafe."
+    },
+    {
+      "route": "federal",
+      "file": "images/record/federal.webp",
+      "small_file": "images/record/federal-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial architectural study of a formal civic threshold and public access.",
+      "alt": "Stone steps and fluted columns around the bronze entrance of an imagined civic building."
+    },
+    {
+      "route": "verify",
+      "file": "images/record/verify.webp",
+      "small_file": "images/record/verify-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial illustration of comparing a source against a second source.",
+      "alt": "A magnifying glass resting on blank gridded sheets beside a pencil and paperweights."
+    },
+    {
+      "route": "files",
+      "file": "images/record/files.webp",
+      "small_file": "images/record/files-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial illustration of durable file stewardship and retrieval.",
+      "alt": "Shelves of archive boxes and folders beside a wooden reading table."
+    },
+    {
+      "route": "marketing",
+      "file": "images/record/marketing.webp",
+      "small_file": "images/record/marketing-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial illustration of turning evidence into useful public communication.",
+      "alt": "A cork planning board with blank cards and a calendar grid above an editorial workbench."
+    },
+    {
+      "route": "journeys",
+      "file": "images/record/journeys.webp",
+      "small_file": "images/record/journeys-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial illustration of a reader\u2019s route through a large record room.",
+      "alt": "Directional arrow signs marking different paths through a library corridor."
+    },
+    {
+      "route": "nav",
+      "file": "images/record/nav.webp",
+      "small_file": "images/record/nav-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial illustration of relationships between destinations in a public information system.",
+      "alt": "A physical network of connected pins and cords mounted above a wooden console."
+    },
+    {
+      "route": "metrics",
+      "file": "images/record/metrics.webp",
+      "small_file": "images/record/metrics-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial illustration of the instruments and discipline of measurement.",
+      "alt": "Calipers, a pocket watch, and a blank notepad arranged on a dark measurement desk."
+    },
+    {
+      "route": "ops",
+      "file": "images/record/ops.webp",
+      "small_file": "images/record/ops-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial illustration of readiness as a visible, maintained practice.",
+      "alt": "A workshop bench with organized hand tools, a clipboard, and coiled cable."
+    },
+    {
+      "route": "screens",
+      "file": "images/record/screens.webp",
+      "small_file": "images/record/screens-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial illustration of comparing captured views of a public website over time.",
+      "alt": "An overhead view of a contact sheet containing blank page-layout cards on a dark workbench."
+    },
+    {
+      "route": "style",
+      "file": "images/record/style.webp",
+      "small_file": "images/record/style-small.webp",
+      "dimensions": {
+        "large": [
+          1200,
+          800
+        ],
+        "small": [
+          600,
+          400
+        ],
+        "original": [
+          1536,
+          1024
+        ]
+      },
+      "caption": "An editorial illustration of the record room\u2019s visual language through paper, type, and material.",
+      "alt": "Paper shape studies, color samples, books, and drawing tools arranged on a design desk."
+    }
+  ]
+}

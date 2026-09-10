@@ -1,0 +1,91 @@
+---
+import type { RecordPageSlug } from '../../data/record-pages';
+import media from '../../data/record-media.json';
+
+interface Props {
+  page: RecordPageSlug;
+  caption: string;
+  eager?: boolean;
+}
+
+const { page, caption, eager = false } = Astro.props;
+// The reviewed media ledger owns factual image descriptions. Page captions
+// explain editorial relevance without inventing subjects in the photograph.
+const asset = media.assets.find((item) => item.route === page);
+if (!asset) throw new Error(`Missing Record Room scene metadata: ${page}`);
+const alt = asset.alt;
+---
+
+<figure class="record-scene" data-media-id={`record-scene-${page}`}>
+  <img
+    src={`/images/record/${page}.webp`}
+    srcset={`/images/record/${page}-small.webp 600w, /images/record/${page}.webp 1200w`}
+    sizes="(max-width: 700px) 92vw, 45vw"
+    width="1200"
+    height="800"
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+  <figcaption>
+    <span class="record-scene-label">Illustrated field note</span>
+    <span>{caption}</span>
+    <small>AI-generated editorial scene.</small>
+  </figcaption>
+</figure>
+
+<style>
+  .record-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: stretch;
+    margin: 20px 0;
+    overflow: hidden;
+    border: 1px solid #c7d2dc;
+    border-radius: 12px;
+    background: #edf2f6;
+    color: #18324b;
+  }
+  .record-scene img {
+    width: 100%;
+    height: 100%;
+    min-height: 160px;
+    max-height: 260px;
+    object-fit: cover;
+    aspect-ratio: 3 / 2;
+  }
+  .record-scene figcaption {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    padding: clamp(16px, 2.5vw, 28px);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .record-scene-label {
+    color: #315576;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .record-scene small {
+    color: #435a6e;
+    font-size: 11px;
+  }
+  @media (max-width: 540px) {
+    .record-scene {
+      grid-template-columns: 1fr;
+    }
+    .record-scene img {
+      height: auto;
+      min-height: 0;
+      max-height: 200px;
+    }
+    .record-scene figcaption {
+      gap: 6px;
+      padding: 14px;
+    }
+  }
+</style>

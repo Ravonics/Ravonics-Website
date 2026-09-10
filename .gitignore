@@ -14,3 +14,7 @@ build/
 coverage/
 playwright-report/
 test-results/
+
+# QA/ephemeral artifacts — never track
+output/
+.playwright-cli/

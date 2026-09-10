@@ -1,0 +1,123 @@
+{
+  "mode": "targeted_remediation",
+  "scope": "/record/ twelve pages",
+  "status": "pass",
+  "baseline_checks": {
+    "check": {
+      "status": "pass",
+      "log": "/tmp/record-baseline-check.log",
+      "note": "one pre-existing unused count hint in insights/index.astro"
+    },
+    "lint": {
+      "status": "pass",
+      "log": "/tmp/record-baseline-lint.log"
+    },
+    "routes": {
+      "status": "pass",
+      "command": "npm run routes:check",
+      "note": "229 live routes; retained viewer controls present"
+    },
+    "journeys": {
+      "status": "pass",
+      "command": "npm run journeys:check",
+      "note": "9 journeys / 32 steps / 5 personas / 73 graph nodes"
+    },
+    "media": {
+      "status": "pass",
+      "command": "npm run media:check",
+      "note": "66 entries,66 unique IDs;67 substitutions"
+    },
+    "format": {
+      "status": "unknown",
+      "note": "format command overlapped new Facts and ingestion writes; not a clean baseline. Only those new files were flagged; rerun after authors finish.",
+      "log": "/tmp/record-baseline-format.log"
+    }
+  },
+  "protected_hashes": {
+    "index.html": "0d5c198d36f4efa5168fa2a48f2f3f2912385deba79856dfa3b6e9d59e211d12",
+    "css/style.css": "0986c44358d7020457210e5f4e67d13298db21edc8cd50baa724000c90a173e2",
+    "src/styles/editorial-publication.css": "e7f3c77b8ae2e9b542bf964a2cf4a7a73e70e600208b35297eb51b34c6e3cb7a",
+    "images/team/1.avif": "dcf5e59bae85b796252ed10d707b22c8a4010b10900be2e014ae67dc63619f64",
+    "scripts/site-quality.mjs": "c1c76fa94e7f7141e18c1019cbb1520e444474282c090b3ca924310c1eeffedc",
+    "dist/record/index.html": "882f53ff557c437639baa4dfa1c5b51c4793b1d8746555bba9a22f19568b0697",
+    "dist/record/manifest.json": "4d2208dd7b7023e20c6ecb5bcc87da286054764bdb33f47bb8445923db59c04c",
+    "dist/record/graph.json": "d06a3a72c8e94c2671b769fae29b4764681176d3b6f584c43966a260823ad3a6",
+    "dist/record/page-metrics.json": "862db14332a52afdf456fe9c9775e8ec2afc34fbc38ec3f7ef90ac27599c0caf"
+  },
+  "next_action": "Review the implemented working tree. A future publish must first reconcile the owning branch and pipeline to build/publish build/site, then obtain protected publication authorization. Separate About/report contrast fixes are described in validation.md.",
+  "completed_components_pending_review": [],
+  "public_data": {
+    "status": "pass",
+    "scope": "ingestion, source tests, freshness tests, page integration and browser failure states",
+    "evidence": ".astro-magazine/record-upgrade/public-data.md"
+  },
+  "candidate_routes": 12,
+  "candidate_site_routes": 240,
+  "completed_components": [
+    "Facts",
+    "Federal",
+    "Files",
+    "Journeys",
+    "Leadership",
+    "Marketing",
+    "Metrics",
+    "Nav",
+    "Ops",
+    "Screens",
+    "Style",
+    "Verify"
+  ],
+  "validation": {
+    "focused_browser": {
+      "status": "pass",
+      "tests": 39,
+      "log": "/tmp/record-accepted-browser.log"
+    },
+    "visual": {
+      "status": "pass",
+      "page_viewport_checks": 72,
+      "report": "output/record-upgrade/final/report.json",
+      "reflow": "output/record-upgrade/final/reflow.json"
+    },
+    "review": {
+      "status": "pass",
+      "note": "Independent focused re-reviews closed initialization and journey state findings."
+    },
+    "broad_browser": {
+      "status": "baseline_exceptions",
+      "passed": 261,
+      "failed_in_integration_run": 12,
+      "remaining_non_record_failures": 9,
+      "note": "Three Record failures resolved by final focused run; About plus eight report pages have independently established baseline contrast failures."
+    },
+    "artifact_gates": {
+      "status": "pass",
+      "commands": [
+        "npm run check",
+        "npm run lint",
+        "npm run format:check",
+        "npm test",
+        "npm run journeys:check",
+        "npm run media:check",
+        "npm run routes:check",
+        "npm run site:check",
+        "npm run release:check"
+      ],
+      "route_count": 240
+    },
+    "accessibility": {
+      "status": "pass",
+      "routes": 12,
+      "violations": 0,
+      "report": "output/record-upgrade/final/axe-integration.json"
+    }
+  },
+  "artifact": {
+    "schemaVersion": 1,
+    "siteVersion": "2026.08.22",
+    "sourceCommit": "d3d28050be654ad075bd4dced4b2230d2691f311",
+    "artifactSha256": "74a3ed78ece969d2a74ba9ba05d9ca2dec46a6de88efea14053b5a4253e8fdb6"
+  },
+  "generated_evidence": "Canonical build refreshed PDF hashes, build identities and review timestamps. All other fields of the eight pre-existing brief metadata files match their pre-task backups.",
+  "scope_note": "Record upgrade accepted; unrelated whole-site accessibility baseline exceptions remain."
+}
