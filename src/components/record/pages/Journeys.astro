@@ -1,5 +1,6 @@
 ---
 import RecordIcon from '../RecordIcon.astro';
+import RecordScene from '../RecordScene.astro';
 
 interface DecisionBrief {
   id: string;
@@ -89,6 +90,11 @@ const briefs: DecisionBrief[] = [
       }
     </nav>
   </header>
+
+  <RecordScene
+    page="journeys"
+    caption="An editorial illustration of a reader’s route through a large record room."
+  />
 
   <section
     class="record-journeys__section"

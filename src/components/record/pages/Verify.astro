@@ -1,5 +1,6 @@
 ---
 import RecordIcon from '../RecordIcon.astro';
+import RecordScene from '../RecordScene.astro';
 
 const reviewed = 'September 9, 2026';
 
@@ -88,6 +89,11 @@ const evidenceRows = [
       >
     </div>
   </header>
+
+  <RecordScene
+    page="verify"
+    caption="An editorial illustration of comparing a source against a second source."
+  />
 
   <section class="verify-report__section" id="verify-worksheet" aria-labelledby="verify-worksheet-title">
     <p class="verify-report__label"><RecordIcon name="calendar" size={14} /> Source dates</p>

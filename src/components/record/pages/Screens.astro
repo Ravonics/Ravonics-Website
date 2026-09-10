@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import RecordIcon from '../RecordIcon.astro';
+import RecordScene from '../RecordScene.astro';
 
 interface ManifestEntry {
   file: string;
@@ -220,6 +221,11 @@ const comparisonSnapshot = `Capture snapshot: ${captureDateLabel} · ${entries.l
     <a href="#screens-compare">Compare two captured pages <RecordIcon name="arrow" size={14} /></a>
     <a href="#screens-gallery">Open the retained viewer <RecordIcon name="explore" size={14} /></a>
   </nav>
+
+  <RecordScene
+    page="screens"
+    caption="An editorial illustration of comparing captured views of a public website over time."
+  />
 
   <section
     class="record-screens__compare record-screens__section"

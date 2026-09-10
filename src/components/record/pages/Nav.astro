@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import RecordIcon from '../RecordIcon.astro';
+import RecordScene from '../RecordScene.astro';
 
 interface GraphNode {
   file: string;
@@ -179,6 +180,11 @@ const chromeEdgeCount = chromeEdges.length;
       <strong>Open Metrics <RecordIcon name="arrow" size={15} /></strong>
     </a>
   </nav>
+
+  <RecordScene
+    page="nav"
+    caption="An editorial illustration of relationships between destinations in a public information system."
+  />
 
   <section
     class="record-nav__section record-nav__explorer"

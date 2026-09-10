@@ -1,6 +1,7 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
+import RecordScene from '../RecordScene.astro';
 
 const channels = [
   {
@@ -87,6 +88,11 @@ const metadataRecords = metadataSources.map(({ source, route }) => {
       </dl>
     </aside>
   </header>
+
+  <RecordScene
+    page="marketing"
+    caption="An editorial illustration of turning evidence into useful public communication."
+  />
 
   <section
     class="record-marketing__section record-marketing__position"

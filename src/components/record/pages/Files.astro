@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import RecordIcon from '../RecordIcon.astro';
+import RecordScene from '../RecordScene.astro';
 
 const companyDocuments = [
   {
@@ -80,6 +81,11 @@ function countPdfPages(bytes: Uint8Array) {
       >
     </div>
   </header>
+
+  <RecordScene
+    page="files"
+    caption="An editorial illustration of durable file stewardship and retrieval."
+  />
 
   <section class="files-report__section" aria-labelledby="files-quick-start-title">
     <p class="files-report__label"><RecordIcon name="document" size={14} /> Company artifacts</p>

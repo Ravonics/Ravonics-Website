@@ -1,6 +1,7 @@
 ---
 import RecordIcon from '../RecordIcon.astro';
 import RecordAwardLookup from '../RecordAwardLookup.astro';
+import RecordScene from '../RecordScene.astro';
 const reportDate = 'September 9, 2026';
 const companyFacts = [
   ['Legal name', 'Ravonics LLC'],
@@ -78,6 +79,11 @@ const codes = [
       <span><strong>SBA HUBZone Certified</strong></span>
     </div>
   </header>
+
+  <RecordScene
+    page="federal"
+    caption="An editorial architectural study of a formal civic threshold and public access."
+  />
 
   <section class="federal-report__section" aria-labelledby="map-title">
     <p class="federal-report__label"><RecordIcon name="facts" size={14} /> Entity profile</p>

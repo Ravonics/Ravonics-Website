@@ -1,6 +1,7 @@
 ---
 import RecordIcon from '../RecordIcon.astro';
 import metricsData from '../../../../dist/record/page-metrics.json';
+import RecordScene from '../RecordScene.astro';
 
 type JsonRecord = Record<string, unknown>;
 
@@ -402,6 +403,11 @@ const inventorySections = [...new Set(pages.map((page) => page.section))];
         <div><dt>Source edition</dt><dd>{sourceTimestamp.split('T')[0]}</dd></div>
       </dl>
     </aside>
+
+    <RecordScene
+      page="metrics"
+      caption="An editorial illustration of the instruments and discipline of measurement."
+    />
   </div>
 
   <div class="record-metrics__rule" aria-hidden="true"></div>

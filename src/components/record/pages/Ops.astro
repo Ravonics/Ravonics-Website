@@ -1,5 +1,6 @@
 ---
 import RecordIcon from '../RecordIcon.astro';
+import RecordScene from '../RecordScene.astro';
 const reportDate = 'September 9, 2026';
 
 const readinessRows = [
@@ -94,6 +95,11 @@ const futureFramework = [
       >
     </div>
   </header>
+
+  <RecordScene
+    page="ops"
+    caption="An editorial illustration of readiness as a visible, maintained practice."
+  />
 
   <section class="ops-report__section" id="ops-handoff" aria-labelledby="ops-handoff-title">
     <p class="ops-report__label"><RecordIcon name="briefcase" size={14} /> Business readiness register</p>
