@@ -1,0 +1,211 @@
+name: Publish gh-pages
+
+# Manual, ADDITIVE publication of built output onto the live gh-pages branch.
+#
+# Why this shape:
+#   * The build runs in CI (npm run build). This workflow never builds locally.
+#   * Publication is additive. The live gh-pages tree is taken exactly as it is
+#     and the generated Record Room routes plus the assets they reference are
+#     added on top. The tree is never replaced -- downloads/briefs/ and
+#     sitemap/ exist only on gh-pages and are produced by no build in this repo.
+#   * workflow_dispatch ONLY. Publication is an explicit operator act, never a
+#     side effect of a push, a pull request, or a schedule.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Build, stage, and verify, but stop before committing or pushing.
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-gh-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build in CI and publish additively to gh-pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 26
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install proxy dependencies
+        run: npm ci --prefix proxy
+
+      - name: Build the site in CI
+        run: npm run build
+
+      - name: Verify the publish artifact is clean and provenance-bound
+        run: ./scripts/verify-ghpages-clean.sh build/site
+
+      - name: Verify release provenance
+        run: npm run release:check
+
+      - name: Check out the live gh-pages tree
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: ghpages
+          fetch-depth: 0
+
+      - name: Record the previous gh-pages SHA
+        id: before
+        run: echo "sha=$(git -C ghpages rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Additively stage the Record Room and its dependencies
+        run: |
+          set -euo pipefail
+          # Only these prefixes are ever written. A fresh build produces each of
+          # them; if one is absent the build changed shape and we stop rather
+          # than publish a partially-styled site.
+          paths=(
+            "record"         # the 12 Record Room routes (directory URLs)
+            "assets"         # hashed CSS/JS bundles the Record routes reference
+            "images/record"  # per-route hero imagery (11 routes reference these)
+            "images/press"   # press imagery referenced by record/style
+          )
+          for path in "${paths[@]}"; do
+            if [ ! -d "build/site/${path}" ]; then
+              echo "::error::Build output is missing '${path}' -- copy list is stale."
+              exit 1
+            fi
+            mkdir -p "ghpages/${path}"
+            # 'src/.' merges contents into the destination instead of nesting a
+            # second copy of the directory beneath it on re-publish.
+            cp -a "build/site/${path}/." "ghpages/${path}/"
+            echo "staged ${path}: $(find "ghpages/${path}" -type f | wc -l) files present"
+          done
+
+      - name: Assert every asset the Record Room references resolves
+        run: |
+          set -euo pipefail
+          GH_PAGES_ROOT=ghpages RECORD_SOURCE=build/site/record python3 - <<'PY'
+          import html
+          import os
+          import re
+          import sys
+
+          root = os.environ["GH_PAGES_ROOT"]
+          source = os.environ["RECORD_SOURCE"]
+          pattern = re.compile(r'(?:href|src)="(/[^"#?]*)"')
+
+          refs = set()
+          for dirpath, _dirnames, filenames in os.walk(source):
+              for name in filenames:
+                  if not name.endswith(".html"):
+                      continue
+                  with open(os.path.join(dirpath, name), encoding="utf-8", errors="replace") as handle:
+                      for match in pattern.finditer(handle.read()):
+                          ref = html.unescape(match.group(1))
+                          # Skip protocol-relative URLs (//host/path).
+                          if not ref.startswith("//"):
+                              refs.add(ref)
+
+          missing = []
+          for ref in sorted(refs):
+              candidate = os.path.join(root, ref.lstrip("/"))
+              # A directory URL is satisfied by its index.html.
+              if os.path.isfile(candidate) or os.path.isfile(os.path.join(candidate, "index.html")):
+                  continue
+              missing.append(ref)
+
+          print(f"Record Room same-origin references checked: {len(refs)}")
+          if missing:
+              print(f"::error::Unresolved references after staging: {len(missing)}")
+              for ref in missing:
+                  print(f"   MISSING: {ref}")
+              sys.exit(1)
+          print("All Record Room references resolve against the merged tree.")
+          PY
+
+      - name: Assert the publish is additive
+        run: |
+          set -euo pipefail
+          git -C ghpages add -A
+          echo "=== git status --short (staged) ==="
+          git -C ghpages status --short
+          echo "=== end status ==="
+          python3 - <<'PY'
+          import re
+          import subprocess
+          import sys
+
+          allowed = ("record/", "assets/", "images/record/", "images/press/")
+          status = subprocess.run(
+              ["git", "-C", "ghpages", "status", "--short"],
+              check=True, capture_output=True, text=True
+          ).stdout
+
+          problems = []
+          changed = 0
+          for line in status.splitlines():
+              if not line.strip():
+                  continue
+              changed += 1
+              code, path = line[:2], line[3:].strip()
+              # Renames and copies render as "old -> new"; judge the destination.
+              if " -> " in path:
+                  path = path.split(" -> ", 1)[1].strip()
+              path = path.strip('"')
+              if "D" in code:
+                  problems.append(f"DELETION: {line.strip()}")
+              elif not path.startswith(allowed):
+                  problems.append(f"OUTSIDE ALLOWED PREFIX: {line.strip()}")
+
+          print(f"changed entries: {changed}")
+          if problems:
+              print(f"::error::Publish is not additive -- {len(problems)} problem(s)")
+              for problem in problems:
+                  print(f"   {problem}")
+              sys.exit(1)
+          print("Additive check passed: no deletions, no writes outside the allowed prefixes.")
+          PY
+
+      - name: Commit and fast-forward gh-pages
+        if: ${{ inputs.dry_run == false }}
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          BEFORE_SHA: ${{ steps.before.outputs.sha }}
+        run: |
+          set -euo pipefail
+          git -C ghpages \
+            -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Publish Record Room from ${SOURCE_SHA:0:7}
+
+          Additive publish: record/ routes plus the assets and imagery they
+          reference. Generated in CI from ${SOURCE_SHA}."
+          # Fast-forward only. gh-pages has allow_force_pushes=false, so a
+          # non-fast-forward push is rejected by branch protection anyway.
+          git -C ghpages push origin HEAD:refs/heads/gh-pages
+
+      - name: Summarise
+        env:
+          BEFORE_SHA: ${{ steps.before.outputs.sha }}
+        run: |
+          set -euo pipefail
+          echo "=== publish summary ==="
+          echo "previous gh-pages SHA : ${BEFORE_SHA}"
+          echo "new      gh-pages SHA : $(git -C ghpages rev-parse HEAD)"
+          echo "source commit         : ${{ github.sha }}"
+          echo "dry_run               : ${{ inputs.dry_run }}"
+          echo "files added           : $(git -C ghpages diff --name-only --diff-filter=A "${BEFORE_SHA}" HEAD | wc -l)"
+          echo "files changed (total) : $(git -C ghpages diff --name-only "${BEFORE_SHA}" HEAD | wc -l)"
+          echo "record/ files          : $(git -C ghpages ls-tree -r --name-only HEAD | grep -c '^record/')"
+          echo "downloads/briefs files : $(git -C ghpages ls-tree -r --name-only HEAD | grep -c '^downloads/briefs/')"
+          echo "sitemap/ files         : $(git -C ghpages ls-tree -r --name-only HEAD | grep -c '^sitemap/')"
