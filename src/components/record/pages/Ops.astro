@@ -7,51 +7,61 @@ const readinessRows = [
   [
     'Corporate identity',
     'Government record',
+    'current',
     'West Virginia Secretary of State organization 613119: domestic for-profit LLC; filing/effective January 13, 2026; principal office 313 Walnut St, Ravenswood, WV 26164.'
   ],
   [
     'Federal registration',
     'Current public status',
+    'current',
     'SAM.gov registered (Active); UEI YCBDVKN1A9G7; CAGE 20DS8. The SBA profile checked September 9, 2026 showed SAM registration Active.'
   ],
   [
     'Small-business program',
     'Current public status',
+    'current',
     'SBA HUBZone Certified; profile checked September 9, 2026, last updated September 1, 2026; entrance date June 22, 2026.'
   ],
   [
     'Classification',
     'Profile discrepancy retained',
+    'discrepancy',
     'Eight NAICS displayed in the SBA profile: 541512 primary, 518210, 541330, 541511, 541513, 541519, 541690, and 611420. NAICS 541715 is listed in Ravonics materials but was absent from that profile check. PSC set: AC11, AC12, DA10, DG10, DJ10, DK10, R408, R425.'
   ],
   [
     'Contract vehicles and set-asides',
     'No current vehicle asserted',
+    'absent',
     'No GSA Schedule, IDIQ, or additional set-aside certification is recorded as held. GSA MAS and related vehicle language remains roadmap context.'
   ],
   [
     'SBA profile fields',
     'Not provided',
+    'absent',
     'Bonding levels: Not Provided. Quality-assurance standards: Not Provided. Performance history: Not Provided. Exporter status: Not an exporter. Displayed NAICS small-business indicators are self-reported fields.'
   ],
   [
     'Corporate past performance',
     'No corporate past performance (company-confirmed)',
+    'absent',
     'Ravonics LLC has no corporate past performance. Founder career history and partner maturity remain separately attributed.'
   ],
   [
     'Financial record',
     'Not published',
+    'absent',
     'No public financials, revenue, rates, headcount, balance-sheet values, or contract ceiling figures are available in this report.'
   ],
   [
     'Security posture',
     'Roadmap and design practices',
+    'roadmap',
     'Zero-trust architecture patterns and control mapping are described. Ravonics is pursuing CMMC alignment and building toward NIST 800-171 practices; no certification is asserted.'
   ],
   [
     'Facility clearance',
     'Intent only',
+    'roadmap',
     'Ravonics intends to pursue Facility Clearance sponsorship when sponsored; no facility clearance is held.'
   ]
 ] as const;
@@ -113,12 +123,12 @@ const futureFramework = [
           ></thead
         ><tbody
           >{
-            readinessRows.map(([area, status, finding]) => (
+            readinessRows.map(([area, status, state, finding]) => (
               <tr>
                 <>
                   <th scope="row">{area}</th>
                   <td>
-                    <span class="ops-report__status">{status}</span>
+                    <span class={`ops-report__status ops-report__status--${state}`}>{status}</span>
                   </td>
                   <td>{finding}</td>
                 </>
@@ -343,9 +353,30 @@ const futureFramework = [
     width: 24%;
   }
   .ops-report__status {
-    color: var(--op-blue);
-    font-size: 12px;
+    display: inline-block;
+    max-width: 100%;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    font-size: 11px;
     font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.45;
+  }
+  .ops-report__status--current {
+    color: #1c4e66;
+    background: #e2ecf2;
+  }
+  .ops-report__status--discrepancy {
+    color: #8a2721;
+    background: #f7e9e7;
+  }
+  .ops-report__status--roadmap {
+    color: #6f5016;
+    background: #f3ecd9;
+  }
+  .ops-report__status--absent {
+    color: #4d5861;
+    background: #eef0f2;
   }
   .ops-report__subheading {
     margin: 24px 0 8px;

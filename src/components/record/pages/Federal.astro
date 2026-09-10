@@ -192,13 +192,17 @@ const codes = [
         >
         <tbody>
           <tr
-            ><th scope="row">SAM registration</th><td><strong>Registered &amp; Active</strong></td><td
+            ><th scope="row">SAM registration</th><td
+              class="federal-report__statement federal-report__statement--held"
+              ><strong>Registered &amp; Active</strong></td
+            ><td
               >Public wording is “SAM.gov registered (Active)”; the agency record controls at transaction
               time.</td
             ></tr
           >
           <tr
             ><th scope="row">SBA HUBZone</th><td
+              class="federal-report__statement federal-report__statement--held"
               ><strong>SBA HUBZone Certified</strong>; entrance June 22, 2026</td
             ><td
               >Certification is shown in the SBA profile checked September 9, 2026. No public end date is
@@ -207,21 +211,25 @@ const codes = [
           >
           <tr
             ><th scope="row">Set-aside certifications</th><td
+              class="federal-report__statement federal-report__statement--absent"
               >No additional set-aside certification is listed</td
             ><td>HUBZone status is recorded separately; no other certification is inferred.</td></tr
           >
           <tr
             ><th scope="row">Security alignment</th><td
+              class="federal-report__statement federal-report__statement--roadmap"
               >Pursuing CMMC alignment; building toward NIST 800-171 practices</td
             ><td>Roadmap language; no CMMC or NIST certification/compliance is asserted.</td></tr
           >
           <tr
-            ><th scope="row">Facility Clearance</th><td>Intent to pursue sponsorship</td><td
-              >Forward-looking intent; no facility clearance is held.</td
-            ></tr
+            ><th scope="row">Facility Clearance</th><td
+              class="federal-report__statement federal-report__statement--roadmap"
+              >Intent to pursue sponsorship</td
+            ><td>Forward-looking intent; no facility clearance is held.</td></tr
           >
           <tr
             ><th scope="row">Acquisition role</th><td
+              class="federal-report__statement federal-report__statement--neutral"
               >Prime, subcontractor, or technical team member described in the capability statement</td
             ><td>A potential role is not an award, vehicle, or past-performance record.</td></tr
           >
@@ -440,6 +448,18 @@ const codes = [
       Menlo,
       monospace;
     white-space: nowrap;
+  }
+  .federal-report__statement--held {
+    background: #eaf2f6;
+  }
+  .federal-report__statement--roadmap {
+    background: #f7f0dd;
+  }
+  .federal-report__statement--absent {
+    background: #f2f3f5;
+  }
+  .federal-report__statement--neutral {
+    background: #eceff4;
   }
   .federal-report__source-note {
     color: var(--fr-muted);

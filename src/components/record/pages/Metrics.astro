@@ -1,6 +1,7 @@
 ---
 import RecordIcon from '../RecordIcon.astro';
 import metricsData from '../../../../dist/record/page-metrics.json';
+import publicSignals from '../../../data/record-public-data.json';
 import RecordScene from '../RecordScene.astro';
 
 type JsonRecord = Record<string, unknown>;
@@ -345,6 +346,11 @@ const reviewCounts = pages.reduce<Record<ReviewLane, number>>(
   { 'review-first': 0, 'review-next': 0, context: 0, 'no-cue': 0 }
 );
 const inventorySections = [...new Set(pages.map((page) => page.section))];
+const signalSeries = (publicSignals.visualization?.series ?? []).slice().sort((a, b) => b.value - a.value);
+const signalMaximum = Math.max(1, ...signalSeries.map((series) => series.value));
+const signalScope = publicSignals.scope;
+const signalStart = signalScope?.timePeriod?.start ?? '2023-01-01';
+const signalEnd = signalScope?.timePeriod?.end ?? '2026-09-09';
 ---
 
 <section class="record-metrics" aria-labelledby="record-metrics-title">
@@ -945,6 +951,80 @@ const inventorySections = [...new Set(pages.map((page) => page.section))];
         >Read public discovery signals in Marketing <span aria-hidden="true">↗</span></a
       >
     </nav>
+  </section>
+
+  <section
+    class="record-metrics__section record-metrics__signals"
+    id="record-metrics-federal-signals"
+    aria-labelledby="record-metrics-federal-signals-title"
+  >
+    <div class="record-metrics__section-heading record-metrics__section-heading--wide">
+      <p class="record-metrics__label">
+        <RecordIcon name="layers" size={15} /> External signals register
+      </p>
+      <h2 id="record-metrics-federal-signals-title">Federal Register documents by topic.</h2>
+      <p>
+        This figure reads a separate source register, not the captured-page inventory above. It counts Federal
+        Register documents published {signalStart} to {signalEnd} whose full text matches each listed term. The
+        counts are public context for the sectors Ravonics discusses, not evidence of Ravonics work, awards, customers,
+        or endorsements.
+      </p>
+    </div>
+
+    <figure
+      class="record-metrics__figure"
+      data-media-id="record-metrics-federal-signal-counts"
+      data-media-role="comparison-chart"
+    >
+      <div class="record-metrics__chart-head">
+        <p>Bar length is relative to the largest count in this snapshot.</p>
+        <p class="record-metrics__signals-source">
+          Source: Federal Register document search · Office of the Federal Register / GPO
+        </p>
+      </div>
+
+      <div
+        class="record-metrics__signals-chart"
+        aria-label="Federal Register document counts by full-text term"
+      >
+        {
+          signalSeries.length ? (
+            signalSeries.map((series) => (
+              <div class="record-metrics__signals-row">
+                <span class="record-metrics__signals-label">{series.label}</span>
+                <span class="record-metrics__bar-track" aria-hidden="true">
+                  <span
+                    class="record-metrics__bar record-metrics__signals-bar"
+                    style={`--metrics-bar-width: ${barWidth(series.value, signalMaximum)}%`}
+                  />
+                </span>
+                <span class="record-metrics__signals-value">
+                  {formatInteger(series.value)} <small>documents</small>
+                </span>
+              </div>
+            ))
+          ) : (
+            <p class="record-metrics__empty">No Federal Register counts are available in this source.</p>
+          )
+        }
+      </div>
+
+      <figcaption>
+        <strong>Text equivalent.</strong>
+        {
+          signalSeries.length
+            ? signalSeries
+                .map((series) => `${series.label}: ${formatInteger(series.value)} documents`)
+                .join('; ')
+            : 'No Federal Register counts are available.'
+        }
+        <span class="record-metrics__signals-caption">
+          Counts show Federal Register documents matching the listed full-text terms from {signalStart} to {
+            signalEnd
+          }. They are public context, not evidence of Ravonics work, awards, customers, or endorsements.
+        </span>
+      </figcaption>
+    </figure>
   </section>
 
   <section
@@ -1688,6 +1768,55 @@ const inventorySections = [...new Set(pages.map((page) => page.section))];
     font-variant-numeric: tabular-nums;
   }
 
+  .record-metrics__signals-source {
+    text-align: right;
+  }
+
+  .record-metrics__signals-chart {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1rem 0.35rem;
+  }
+
+  .record-metrics__signals-row {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 10.5rem) minmax(0, 1fr) auto;
+    gap: 0.8rem;
+    align-items: center;
+  }
+
+  .record-metrics__signals-label {
+    color: var(--record-metrics-ink);
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .record-metrics__signals-bar {
+    background: var(--record-metrics-red);
+  }
+
+  .record-metrics__signals-value {
+    color: var(--record-metrics-ink);
+    font-size: 0.86rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .record-metrics__signals-value small {
+    display: inline-block;
+    margin-inline-start: 0.22rem;
+    color: var(--record-metrics-muted);
+    font-size: 0.66rem;
+    font-weight: 600;
+  }
+
+  .record-metrics__signals-caption {
+    display: block;
+    margin-block-start: 0.5rem;
+  }
+
   .record-metrics__figure figcaption {
     padding-block-start: 0.85rem;
     border-top: 1px solid var(--record-metrics-line);
@@ -1996,6 +2125,30 @@ const inventorySections = [...new Set(pages.map((page) => page.section))];
 
     .record-metrics__bar-line {
       grid-template-columns: 2.9rem minmax(0, 1fr) 2.7rem;
+    }
+
+    .record-metrics__signals-source {
+      text-align: left;
+    }
+
+    .record-metrics__signals-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: 0.3rem;
+    }
+
+    .record-metrics__signals-row .record-metrics__bar-track {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .record-metrics__signals-value {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .record-metrics__signals-label {
+      grid-column: 1;
+      grid-row: 1;
     }
 
     .record-metrics__finding-grid,

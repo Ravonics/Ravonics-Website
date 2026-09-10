@@ -2,6 +2,31 @@
 import RecordIcon from '../RecordIcon.astro';
 import RecordScene from '../RecordScene.astro';
 
+const paletteGroups = [
+  {
+    title: 'Public site theme',
+    colors: [
+      { name: 'Primary', hex: '#93242A', role: 'action fills and emphasis' },
+      { name: 'Secondary', hex: '#D98F4E', role: 'warm companion accent' },
+      { name: 'Heading', hex: '#181D24', role: 'display and heading ink' },
+      { name: 'Body', hex: '#5D6371', role: 'long-form copy' },
+      { name: 'Dark field', hex: '#101010', role: 'dark sections and footer' },
+      { name: 'Light field', hex: '#F8F9FA', role: 'light backgrounds' }
+    ]
+  },
+  {
+    title: 'Record Room shell',
+    colors: [
+      { name: 'Accent', hex: '#9D3026', role: 'links and focus state' },
+      { name: 'Ink', hex: '#17212B', role: 'reading text' },
+      { name: 'Muted', hex: '#66717D', role: 'captions and metadata' },
+      { name: 'Rule', hex: '#CBD1D8', role: 'boundaries and tables' },
+      { name: 'Canvas', hex: '#EEF1F4', role: 'shell background' },
+      { name: 'Paper', hex: '#FFFFFF', role: 'cards and reading panels' }
+    ]
+  }
+] as const;
+
 const contrastPairs = [
   ['Maroon on white', '#93242A', '#FFFFFF', '8.3:1', 'Primary actions and emphasis'],
   ['White on maroon', '#FFFFFF', '#93242A', '8.3:1', 'Reversed action controls'],
@@ -97,26 +122,30 @@ const pressAssets = [
       <p>Hex values are the durable reference when display, print, or color vision changes the appearance.</p>
     </div>
     <div class="record-style__palette-grid">
-      <article>
-        <h3>Public site theme</h3><dl>
-          <div><dt>Primary</dt><dd><code>#93242A</code> · action fills and emphasis</dd></div>
-          <div><dt>Secondary</dt><dd><code>#D98F4E</code> · warm companion accent</dd></div>
-          <div><dt>Heading</dt><dd><code>#181D24</code> · display and heading ink</dd></div>
-          <div><dt>Body</dt><dd><code>#5D6371</code> · long-form copy</dd></div>
-          <div><dt>Dark field</dt><dd><code>#101010</code> · dark sections and footer</dd></div>
-          <div><dt>Light field</dt><dd><code>#F8F9FA</code> · light backgrounds</dd></div>
-        </dl>
-      </article>
-      <article>
-        <h3>Record Room shell</h3><dl>
-          <div><dt>Accent</dt><dd><code>#9D3026</code> · links and focus state</dd></div>
-          <div><dt>Ink</dt><dd><code>#17212B</code> · reading text</dd></div>
-          <div><dt>Muted</dt><dd><code>#66717D</code> · captions and metadata</dd></div>
-          <div><dt>Rule</dt><dd><code>#CBD1D8</code> · boundaries and tables</dd></div>
-          <div><dt>Canvas</dt><dd><code>#EEF1F4</code> · shell background</dd></div>
-          <div><dt>Paper</dt><dd><code>#FFFFFF</code> · cards and reading panels</dd></div>
-        </dl>
-      </article>
+      {
+        paletteGroups.map((group) => (
+          <article>
+            <>
+              <h3>{group.title}</h3>
+              <dl>
+                {group.colors.map((color) => (
+                  <div class="record-style__palette-row">
+                    <span
+                      class="record-style__chip"
+                      style={`background-color: ${color.hex}`}
+                      aria-hidden="true"
+                    />
+                    <dt>{color.name}</dt>
+                    <dd>
+                      <code>{color.hex}</code> · {color.role}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          </article>
+        ))
+      }
     </div>
   </section>
 
@@ -449,10 +478,20 @@ const pressAssets = [
   }
   .record-style__palette-grid dl div {
     display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: 8px;
-    padding: 8px 0;
+    grid-template-columns: 1.25rem 6rem 1fr;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 0;
     border-top: 1px solid var(--line);
+  }
+  .record-style__chip {
+    width: 15px;
+    height: 15px;
+    border-radius: 3px;
+    box-shadow:
+      inset 0 0 0 1px rgba(23, 33, 43, 0.22),
+      inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+    flex: none;
   }
   .record-style__palette-grid dt {
     color: var(--muted);

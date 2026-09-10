@@ -8,6 +8,7 @@ const evidenceRows = [
   {
     kind: 'Corporate identity',
     status: 'Government record',
+    state: 'current',
     source: 'West Virginia Secretary of State',
     finding:
       'Organization 613119 is Ravonics LLC, a domestic for-profit LLC. Filing/effective date: January 13, 2026. Charter county: Jackson. Principal office: 313 Walnut St, Ravenswood, WV 26164.',
@@ -16,6 +17,7 @@ const evidenceRows = [
   {
     kind: 'Federal entity identity',
     status: 'SBA profile checked Sep 9, 2026',
+    state: 'current',
     source: 'SBA profile / SAM status field',
     finding:
       'Legal name Ravonics LLC; UEI YCBDVKN1A9G7; CAGE 20DS8. The SBA profile checked September 9, 2026 showed SAM registration Active; the public wording used here is “SAM.gov registered (Active).”',
@@ -24,6 +26,7 @@ const evidenceRows = [
   {
     kind: 'Small-business program',
     status: 'SBA profile checked Sep 9, 2026',
+    state: 'current',
     source: 'SBA HUBZone profile',
     finding:
       'The profile was last updated September 1, 2026 and showed SAM registration Active plus a current HUBZone certification with entrance date June 22, 2026. Public wording: “SBA HUBZone Certified.”',
@@ -32,6 +35,7 @@ const evidenceRows = [
   {
     kind: 'Classification',
     status: 'SBA profile discrepancy retained',
+    state: 'discrepancy',
     source: 'SBA profile and company materials',
     finding:
       'The SBA profile checked September 9, 2026 displayed eight NAICS: 541512 (primary), 518210, 541330, 541511, 541513, 541519, 541690, and 611420. Ravonics materials also list 541715, which was not displayed in that profile check. PSC: AC11, AC12, DA10, DG10, DJ10, DK10, R408, R425.',
@@ -40,6 +44,7 @@ const evidenceRows = [
   {
     kind: 'Corporate past performance',
     status: 'No corporate past performance (company-confirmed)',
+    state: 'absent',
     source: 'Ravonics Relevant Experience Statement',
     finding:
       'Ravonics confirms it has no corporate past performance. Sean Hackney’s prior-role career record and affiliated partner-product maturity are explicitly attributed to those sources, not to Ravonics contract history.',
@@ -48,6 +53,7 @@ const evidenceRows = [
   {
     kind: 'Financial record',
     status: 'Not published',
+    state: 'absent',
     source: 'Public company record',
     finding:
       'No Ravonics revenue, rates, headcount, balance-sheet values, contract ceilings, or other financial figures are published in this Record Room. No zero values are inferred.',
@@ -56,6 +62,7 @@ const evidenceRows = [
   {
     kind: 'Security and compliance',
     status: 'Roadmap language',
+    state: 'roadmap',
     source: 'Security & Compliance Roadmap',
     finding:
       'Ravonics is pursuing CMMC alignment, building toward NIST 800-171 practices, and intends to pursue Facility Clearance sponsorship. These are plans; no CMMC, NIST, FedRAMP, ITAR, or AS9100 certification is asserted.',
@@ -64,6 +71,7 @@ const evidenceRows = [
   {
     kind: 'Founder credential',
     status: 'Individual attribution',
+    state: 'attribution',
     source: 'About and leadership records',
     finding:
       'Sean Hackney is the founder and executive principal / chief AI officer. The published profile states an active U.S. Public Trust and Microsoft Azure Solutions Architect Expert and AWS Solutions Architect – Professional certifications; they are individual credentials.',
@@ -136,7 +144,9 @@ const evidenceRows = [
                 <>
                   <th scope="row">{row.kind}</th>
                   <td>
-                    <span class="verify-report__status">{row.status}</span>
+                    <span class={`verify-report__status verify-report__status--${row.state}`}>
+                      {row.status}
+                    </span>
                   </td>
                   <td>
                     <a
@@ -348,10 +358,33 @@ const evidenceRows = [
   }
   .verify-report__status {
     display: inline-block;
-    color: var(--vr-blue);
+    max-width: 100%;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
+    line-height: 1.45;
+  }
+  .verify-report__status--current {
+    color: #1c4e66;
+    background: #e2ecf2;
+  }
+  .verify-report__status--discrepancy {
+    color: #8a2721;
+    background: #f7e9e7;
+  }
+  .verify-report__status--absent {
+    color: #4d5861;
+    background: #eef0f2;
+  }
+  .verify-report__status--roadmap {
+    color: #6f5016;
+    background: #f3ecd9;
+  }
+  .verify-report__status--attribution {
+    color: #43536b;
+    background: #e8ebf0;
   }
   .verify-report__boundary-grid {
     margin-top: 18px;
