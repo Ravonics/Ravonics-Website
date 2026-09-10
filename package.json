@@ -24,11 +24,12 @@
     "site:check": "node scripts/site-quality.mjs",
     "qa:visual": "npm run build && node scripts/qa-screenshots.mjs",
     "proxy:smoke": "node scripts/verify-proxy.mjs",
-    "test": "npm run test:proxy",
+    "test": "npm run test:proxy && npm run test:record-data",
     "test:proxy": "npm --prefix proxy test",
     "test:browser": "playwright test",
     "test:journeys": "playwright test tests/customer-journeys.spec.ts",
-    "test:all": "npm run check && npm run lint && npm run format:check && npm run routes:check && npm run journeys:check && npm run media:check && npm test && npm run site:check && npm run test:browser"
+    "test:all": "npm run check && npm run lint && npm run format:check && npm run routes:check && npm run journeys:check && npm run media:check && npm test && npm run site:check && npm run test:browser",
+    "test:record-data": "node --test tests/record-public-data.test.mjs tests/record-freshness.test.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.19",
