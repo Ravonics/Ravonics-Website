@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import fs from 'node:fs/promises';
-import { createReadStream } from 'node:fs';
+import { createReadStream, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import http from 'node:http';
 import path from 'node:path';
@@ -77,7 +77,12 @@ function runPdf(url, target) {
 function pageCount(file) {
   const result = spawnSync('pdfinfo', [file], { encoding: 'utf8' });
   const pages = result.stdout?.match(/^Pages:\s+(\d+)/m)?.[1];
-  return pages ? Number.parseInt(pages, 10) : null;
+  if (pages) return Number.parseInt(pages, 10);
+  // poppler is not installed (CI runs unprivileged in the Playwright image):
+  // count page objects in the PDF itself.
+  const raw = readFileSync(file).toString('latin1');
+  const count = (raw.match(/\/Type\s*\/Page(?![a-zA-Z])/g) || []).length;
+  return count || null;
 }
 
 function runTool(command, args) {
@@ -207,7 +212,11 @@ try {
     await runPdf(`${origin}${route}`, target);
     const pages = pageCount(target);
     if (pages !== 36) throw new Error(`${brief.id} PDF has ${pages || 0} pages; expected 36.`);
-    await recordEvidence(brief, target, pages);
+    // Review evidence (text extraction, page rasters, contact sheet) needs
+    // poppler and ImageMagick and only rewrites local .astro-magazine files, so
+    // CI, which has neither, sets RAVONICS_SKIP_PDF_EVIDENCE=1. The page-count
+    // gate above still applies.
+    if (process.env.RAVONICS_SKIP_PDF_EVIDENCE !== '1') await recordEvidence(brief, target, pages);
     console.log(`${brief.id}: ${pages} pages -> ${path.relative(ROOT, target)}`);
   }
 } finally {

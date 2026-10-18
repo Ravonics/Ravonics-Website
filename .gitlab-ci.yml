@@ -26,6 +26,7 @@ variables:
   SITE_IMAGE: "mcr.microsoft.com/playwright:v1.62.1-noble"
   # The repository carries a large working tree; history is never needed.
   GIT_DEPTH: "1"
+  RAVONICS_SKIP_PDF_EVIDENCE: "1"
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
   npm_config_fund: "false"
   npm_config_update_notifier: "false"
@@ -50,12 +51,11 @@ variables:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
-# The editorial PDF build needs poppler (pdfinfo/pdftotext/pdftoppm), ImageMagick
-# (montage) and a Chromium. The Playwright image ships only the last, so install
-# the rest and point the build at Playwright's Chromium via CHROME_BIN.
+# The editorial PDF build needs a Chromium: point it at Playwright's via
+# CHROME_BIN. The runner is unprivileged (no apt), so poppler/ImageMagick are not
+# available; the build counts PDF pages itself and skips the local-only review
+# evidence (RAVONICS_SKIP_PDF_EVIDENCE=1).
 .site-prepare: &site-prepare
-  - apt-get update -qq
-  - DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends poppler-utils imagemagick
   - npm ci
   - npm ci --prefix proxy
   - export CHROME_BIN="$(node -e "process.stdout.write(require('@playwright/test').chromium.executablePath())")"
