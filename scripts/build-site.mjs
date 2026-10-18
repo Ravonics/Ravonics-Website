@@ -125,6 +125,23 @@ try {
     await fs.cp(path.join(ROOT, directory), path.join(staging, directory), { recursive: true });
   }
   await copyFontAssets(staging);
+  // Live Record Room, visual sitemap and their hashed assets. These were
+  // published to gh-pages by hand before CI publishing (FocusApiary/infrastructure#524)
+  // and are carried verbatim until the Record Room source on MR !3 is
+  // reviewed and replaces them.
+  const overlayRoot = path.join(ROOT, 'live-overlay');
+  const overlayConflicts = [];
+  for (const file of await listFiles(overlayRoot)) {
+    const exists = await fs.access(path.join(staging, file)).then(
+      () => true,
+      () => false
+    );
+    if (exists) overlayConflicts.push(file);
+  }
+  if (overlayConflicts.length) {
+    throw new Error(`live-overlay would overwrite generated output: ${overlayConflicts.join(', ')}`);
+  }
+  await fs.cp(overlayRoot, staging, { recursive: true });
   for (const file of [
     'CNAME',
     'robots.txt',

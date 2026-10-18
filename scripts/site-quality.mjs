@@ -5,6 +5,7 @@ import path from 'node:path';
 import { collectLiveRoutes, ROOT } from './site-routes.mjs';
 
 const routes = collectLiveRoutes();
+const declaredRoutes = new Set(routes.map((page) => page.route));
 const errors = [];
 const localReferencePattern = /((?:src|href|poster|data-src|data-bgimage))\s*=\s*["']([^"']+)["']/gi;
 const placeholderVerificationPattern = /\b(?:PLACEHOLDER_VERIFICATION_CODE|G-XXXXXXXXXX)\b/gi;
@@ -112,8 +113,10 @@ for (const page of routes) {
   while ((match = localReferencePattern.exec(html))) {
     for (const reference of referencesFor(match[1], match[2])) {
       if (!isLocal(reference) || reference.endsWith('/')) continue;
+      const cleanReference = reference.split(/[?#]/, 1)[0];
       const resolved = resolveReference(page, reference);
-      if (resolved.startsWith(ROOT + path.sep) && !fs.existsSync(resolved)) {
+      const resolvesToGeneratedRoute = cleanReference.startsWith('/') && declaredRoutes.has(cleanReference);
+      if (resolved.startsWith(ROOT + path.sep) && !fs.existsSync(resolved) && !resolvesToGeneratedRoute) {
         errors.push(`${page.source}: missing local reference ${reference}`);
       }
     }
