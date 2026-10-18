@@ -60,14 +60,25 @@ function runPdf(url, target) {
         '--headless',
         '--disable-gpu',
         '--no-sandbox',
+        '--disable-dev-shm-usage',
+        '--no-first-run',
+        '--disable-background-networking',
+        '--disable-component-update',
+        '--disable-sync',
         '--no-pdf-header-footer',
         `--print-to-pdf=${target}`,
         url
       ],
       { stdio: 'inherit' }
     );
-    child.once('error', reject);
+    // A browser that prints but never exits must fail the build, not hang it.
+    const timer = setTimeout(() => child.kill('SIGKILL'), 120_000);
+    child.once('error', (error) => {
+      clearTimeout(timer);
+      reject(error);
+    });
     child.once('close', (status) => {
+      clearTimeout(timer);
       if (status === 0) resolve();
       else reject(new Error(`Could not render ${url} to PDF.`));
     });
