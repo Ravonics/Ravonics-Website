@@ -6,6 +6,8 @@ export const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const SITE_ORIGIN = 'https://ravonics.com';
 const ROOT_PAGES = new Set(['index.html', 'contact.html', 'booking.html', 'privacy.html', 'terms.html']);
 const LIVE_DIRECTORIES = ['capabilities', 'solutions', 'industries', 'company', 'insights'];
+// Published routes that ravonics.com has always left out of sitemap.xml.
+const SITEMAP_EXCLUDED_ROUTES = new Set(['/sitemap.html']);
 
 function editorialCorpus() {
   const file = path.join(ROOT, 'src/data/editorial-corpus.json');
@@ -51,6 +53,32 @@ export function routeFor(relative) {
   return relative === 'index.html' ? '/' : `/${relative}`;
 }
 
+// The Record Room ships verbatim from live-overlay/ (see scripts/build-site.mjs),
+// so its routes come from the overlay tree rather than from a page source.
+function overlayRecordRoutes() {
+  const base = path.join(ROOT, 'live-overlay', 'record');
+  if (!fs.existsSync(base)) return [];
+  const routes = [];
+  const walk = (directory, route) => {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (entry.isDirectory()) walk(path.join(directory, entry.name), `${route}${entry.name}/`);
+      else if (entry.name === 'index.html') routes.push(route);
+    }
+  };
+  walk(base, '/record/');
+  return routes.map((route) => ({
+    source: `live-overlay${route}index.html`,
+    route,
+    kind: 'record',
+    title: '',
+    description: '',
+    canonical: `${SITE_ORIGIN}${route}`,
+    html: '',
+    editorial: true,
+    overlay: true
+  }));
+}
+
 export function collectLiveRoutes() {
   const legacyRoutes = [
     ...htmlFiles('', true),
@@ -84,7 +112,9 @@ export function collectLiveRoutes() {
     editorial: true,
     feed: page.feed
   }));
-  return [...legacyRoutes, ...editorialRoutes].sort((left, right) => left.route.localeCompare(right.route));
+  return [...legacyRoutes, ...editorialRoutes, ...overlayRecordRoutes()].sort((left, right) =>
+    left.route.localeCompare(right.route)
+  );
 }
 
 export function xmlEscape(value) {
@@ -102,9 +132,9 @@ export function xmlEscape(value) {
 }
 
 export function sitemapXml(routes = collectLiveRoutes()) {
-  const urls = routes.map(
-    (page) => `  <url>\n    <loc>${xmlEscape(`${SITE_ORIGIN}${page.route}`)}</loc>\n  </url>`
-  );
+  const urls = routes
+    .filter((page) => !SITEMAP_EXCLUDED_ROUTES.has(page.route))
+    .map((page) => `  <url>\n    <loc>${xmlEscape(`${SITE_ORIGIN}${page.route}`)}</loc>\n  </url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 

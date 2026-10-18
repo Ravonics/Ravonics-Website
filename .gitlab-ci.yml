@@ -2,6 +2,168 @@ include:
   - project: 'DroidOpsInc/launch-sequence'
     ref: v0.2.5
     file: '/pipelines/static-site.yml'
+
+# ravonics.com is served from the GitHub `gh-pages` branch. GitLab `gh-pages`
+# is the publish source of truth: the site:publish job below fast-forwards it
+# from `main`, and git-mirror-sync (DroidOpsInc/nebula tools/git-mirror-sync,
+# fast-forward only, every 5 minutes) carries it to GitHub, where Pages deploys.
+# Hand publishing is retired (scripts/PUBLISH-GUARD.md,
+# FocusApiary/infrastructure#524). The template's `mirror` job stays inert: it
+# has no GitHub token and would force-push.
+stages:
+  - preflight
+  - verify
+  - deploy
+  - publish
+  - mirror
+
 variables:
   GITHUB_REPO: "Ravonics/Ravonics-Website"
   SITE_DIR: "."
+  # The Playwright image ships Node, git, bash and the Chromium build that
+  # matches @playwright/test (it also renders the editorial PDFs during the
+  # build). Keep the tag equal to the @playwright/test version in package.json.
+  SITE_IMAGE: "mcr.microsoft.com/playwright:v1.62.1-noble"
+  # The repository carries a large working tree; history is never needed.
+  GIT_DEPTH: "1"
+  RAVONICS_SKIP_PDF_EVIDENCE: "1"
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  npm_config_fund: "false"
+  npm_config_update_notifier: "false"
+
+.site-job:
+  image: ${SITE_IMAGE}
+  # Infrastructure flakes (runner_system_failure, clone EOF) are retried; a real
+  # script failure is not.
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+      - scheduler_failure
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# The editorial PDF build needs a Chromium: point it at Playwright's via
+# CHROME_BIN. The runner is unprivileged (no apt), so poppler/ImageMagick are not
+# available; the build counts PDF pages itself and skips the local-only review
+# evidence (RAVONICS_SKIP_PDF_EVIDENCE=1).
+.site-prepare: &site-prepare
+  - npm ci
+  - npm ci --prefix proxy
+  - export CHROME_BIN="$(node -e "process.stdout.write(require('@playwright/test').chromium.executablePath())")"
+  - test -x "${CHROME_BIN}"
+
+# Source assurance: type check, lint, format, route/journey/media/site checks,
+# proxy and record-data tests, dependency audit and the Playwright route
+# contract (a11y, CSP, forms) against a fresh build.
+site:test:
+  extends: .site-job
+  stage: verify
+  script:
+    - *site-prepare
+    - npm audit --audit-level=high
+    - CI=true npm run test:all
+
+# Build the exact artifact that will be published, gate it with the publish
+# guard and the release-provenance check, and hand it to site:publish.
+site:build:
+  extends: .site-job
+  stage: verify
+  script:
+    - *site-prepare
+    - npm run build
+    - ./scripts/verify-ghpages-clean.sh build/site
+    - npm run release:check
+  artifacts:
+    name: ravonics-site-$CI_COMMIT_SHORT_SHA
+    expire_in: 1 day
+    paths:
+      - build/site/
+
+# Commit the artifact to GitLab gh-pages as a normal fast-forward commit.
+# - Only on main, only after site:test and site:build pass.
+# - Uses RAVONICS_GHPAGES_TOKEN (project access token, Developer,
+#   write_repository; AKV omlab-secrets/ravonics-website-ghpages-token; masked,
+#   protected). It is passed through GIT_ASKPASS, never in a URL or git config.
+# - Never forces. If gh-pages moved since the clone, the push is rejected and the
+#   job fails; rerun it (or fix the divergence) rather than overwrite.
+# - sourceCommit in the manifest is the GitLab main SHA this pipeline built.
+site:publish:
+  extends: .site-job
+  stage: publish
+  needs:
+    - job: site:test
+      artifacts: false
+    - job: site:build
+      artifacts: true
+  resource_group: ravonics-ghpages
+  variables:
+    RAVONICS_EXPECTED_SOURCE: $CI_COMMIT_SHA
+  script:
+    - |
+      set -eu
+      : "${RAVONICS_GHPAGES_TOKEN:?RAVONICS_GHPAGES_TOKEN must be a protected masked project variable}"
+      test "${CI_COMMIT_BRANCH:-}" = "${CI_DEFAULT_BRANCH}"
+      test -f build/site/.well-known/ravonics-release.json
+      test -f build/site/CNAME
+
+      # Re-verify the artifact against this commit before it goes anywhere.
+      ./scripts/verify-ghpages-clean.sh build/site
+
+      askpass="$(mktemp)"
+      trap 'rm -f "${askpass}"' EXIT
+      cat > "${askpass}" <<'ASKPASS'
+      #!/bin/sh
+      case "$1" in
+        *Username*) printf '%s\n' 'oauth2' ;;
+        *) printf '%s\n' "${RAVONICS_GHPAGES_TOKEN}" ;;
+      esac
+      ASKPASS
+      chmod 700 "${askpass}"
+      export GIT_ASKPASS="${askpass}" GIT_TERMINAL_PROMPT=0
+
+      repo_url="${CI_SERVER_URL}/${CI_PROJECT_PATH}.git"
+      publish_dir="$(mktemp -d)"
+      git clone --quiet --depth 1 --single-branch --branch gh-pages "${repo_url}" "${publish_dir}"
+      base_sha="$(git -C "${publish_dir}" rev-parse HEAD)"
+      git -C "${publish_dir}" config user.name "ravonics-website-ci"
+      git -C "${publish_dir}" config user.email "ci-ghpages-publish@${CI_SERVER_HOST}"
+
+      # Replace the tree with the artifact; the history stays append-only.
+      git -C "${publish_dir}" rm -r -q --ignore-unmatch -- .
+      git -C "${publish_dir}" clean -fdxq
+      cp -a build/site/. "${publish_dir}/"
+      git -C "${publish_dir}" add --all -- .
+
+      if git -C "${publish_dir}" diff --cached --quiet; then
+        echo "gh-pages already contains this artifact (${base_sha})"
+        exit 0
+      fi
+
+      # The staged tree is exactly what will be served; guard it too.
+      ./scripts/verify-ghpages-clean.sh "${publish_dir}"
+
+      git -C "${publish_dir}" commit --quiet \
+        -m "chore(gh-pages): publish ${CI_COMMIT_SHORT_SHA} from ${CI_DEFAULT_BRANCH}" \
+        -m "Source: ${CI_PROJECT_URL}/-/commit/${CI_COMMIT_SHA}" \
+        -m "Pipeline: ${CI_PIPELINE_URL}"
+      test "$(git -C "${publish_dir}" rev-parse HEAD^)" = "${base_sha}"
+
+      # Normal push (no --force): rejected if gh-pages moved. ci.skip avoids a
+      # pointless pipeline on gh-pages.
+      git -C "${publish_dir}" push --quiet -o ci.skip origin HEAD:refs/heads/gh-pages
+
+      new_sha="$(git -C "${publish_dir}" rev-parse HEAD)"
+      remote_sha="$(git ls-remote "${repo_url}" refs/heads/gh-pages | awk 'NF {print $1; exit}')"
+      test "${remote_sha}" = "${new_sha}"
+      echo "Published ${CI_COMMIT_SHA} to gh-pages as ${new_sha} (was ${base_sha})"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
