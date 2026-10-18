@@ -55,7 +55,7 @@ async function startStaticServer(root) {
 function runPdf(url, target) {
   return new Promise((resolve, reject) => {
     const child = spawn(
-      'google-chrome',
+      process.env.CHROME_BIN || 'google-chrome',
       [
         '--headless',
         '--disable-gpu',

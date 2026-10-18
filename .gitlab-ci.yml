@@ -50,6 +50,17 @@ variables:
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
 
+# The editorial PDF build needs poppler (pdfinfo/pdftotext/pdftoppm), ImageMagick
+# (montage) and a Chromium. The Playwright image ships only the last, so install
+# the rest and point the build at Playwright's Chromium via CHROME_BIN.
+.site-prepare: &site-prepare
+  - apt-get update -qq
+  - DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends poppler-utils imagemagick
+  - npm ci
+  - npm ci --prefix proxy
+  - export CHROME_BIN="$(node -e "process.stdout.write(require('@playwright/test').chromium.executablePath())")"
+  - test -x "${CHROME_BIN}"
+
 # Source assurance: type check, lint, format, route/journey/media/site checks,
 # proxy and record-data tests, dependency audit and the Playwright route
 # contract (a11y, CSP, forms) against a fresh build.
@@ -57,8 +68,7 @@ site:test:
   extends: .site-job
   stage: verify
   script:
-    - npm ci
-    - npm ci --prefix proxy
+    - *site-prepare
     - npm audit --audit-level=high
     - CI=true npm run test:all
 
@@ -68,8 +78,7 @@ site:build:
   extends: .site-job
   stage: verify
   script:
-    - npm ci
-    - npm ci --prefix proxy
+    - *site-prepare
     - npm run build
     - ./scripts/verify-ghpages-clean.sh build/site
     - npm run release:check
