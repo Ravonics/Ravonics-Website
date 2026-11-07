@@ -23,6 +23,10 @@ const KNOWN_CONTRAST_DEBT = new Set([
 test.describe('published route contract', () => {
   for (const route of routes) {
     test(route.route, async ({ page }) => {
+      // Record Room overlay pages ship verbatim and are large (/record/nav/ is
+      // 1.6 MB, ~11k elements); a full axe pass on them can exceed the 60 s
+      // default on the shared MR runners. Give only those routes 3x the budget.
+      test.slow(route.overlay === true, 'large verbatim Record Room overlay page');
       // Accessibility assertions should inspect the settled document, not a
       // partially transparent animation frame from the legacy theme.
       await page.emulateMedia({ reducedMotion: 'reduce' });
