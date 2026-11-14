@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Static HTML marketing site for **Ravonics LLC** (defense/federal tech contractor), deployed to `ravonics.com`. Built on a **purchased Bootstrap "designesia" template**. Pure HTML + CSS + vanilla JS — no framework, no `package.json`, no build step. To preview, open an HTML file directly or serve the directory statically.
+Static HTML marketing site for **Ravonics LLC** (defense/federal tech contractor), deployed to `ravonics.com`. Built on a **purchased Bootstrap "designesia" template**: the pages are HTML + CSS + vanilla JS, and an Astro build (`npm run build`, output `build/site`) assembles the published artifact. See `README.md` for the build, tests and CI publishing.
 
 ## THE IRON RULE: copy-only edits
 
