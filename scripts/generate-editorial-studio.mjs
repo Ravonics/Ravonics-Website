@@ -1652,6 +1652,30 @@ const staticRoutes = [
     feed: false
   },
   {
+    route: '/trust.html',
+    kind: 'legal',
+    title: 'Trust center | Ravonics',
+    description:
+      'Ravonics LLC registrations, security posture, data handling for website forms, accessibility conformance and vulnerability disclosure in one place.',
+    feed: false
+  },
+  {
+    route: '/security-policy.html',
+    kind: 'legal',
+    title: 'Vulnerability disclosure policy | Ravonics',
+    description:
+      'How to report a security vulnerability in ravonics.com to Ravonics LLC, what is in scope, and what we ask of researchers.',
+    feed: false
+  },
+  {
+    route: '/accessibility-conformance.html',
+    kind: 'legal',
+    title: 'Accessibility conformance report (draft) | Ravonics',
+    description:
+      'Draft Section 508 / WCAG 2.1 AA accessibility conformance report (VPAT 2.x format) for the ravonics.com public website.',
+    feed: false
+  },
+  {
     route: '/sitemap.html',
     kind: 'insight',
     title: 'Visual sitemap | Ravonics Publication',

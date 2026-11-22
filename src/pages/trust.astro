@@ -1,0 +1,84 @@
+---
+import MagazineLayout from '../components/MagazineLayout.astro';
+import { getEditorialNavItems } from '../lib/editorial';
+import { getLivePages, getPublicationRouteGroups } from '../lib/site-pages';
+
+const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItems());
+const related = [
+  { label: 'Trust center', route: '/trust.html' },
+  { label: 'Vulnerability disclosure', route: '/security-policy.html' },
+  { label: 'Accessibility conformance', route: '/accessibility-conformance.html' },
+  { label: 'Privacy', route: '/privacy.html' }
+];
+---
+
+<MagazineLayout
+  pageTitle="Trust center"
+  pageDescription="Ravonics LLC registrations, security posture, data handling for website forms, accessibility conformance and vulnerability disclosure in one place."
+  canonical="https://ravonics.com/trust.html"
+  kind="legal"
+  kindLabel="Trust"
+  readerJob="Check who Ravonics is, how the site handles your data, and how to report a problem."
+  route="/trust.html"
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  heroImage="/images/og-image.avif"
+  hasInteraction={false}
+>
+  <article class="publication-utility">
+    <p class="editorial-kicker">Trust center · Ravonics LLC</p>
+    <h2>Who we are</h2>
+    <ul>
+      <li>Ravonics LLC, 313 Walnut St, Ravenswood, WV 26164. Founded 2026.</li><li>
+        SAM.gov registered (Active). UEI YCBDVKN1A9G7. CAGE Code 20DS8.
+      </li><li>
+        SBA HUBZone Certified, verifiable through SAM.gov and the SBA Dynamic Small Business Search.
+      </li><li>NAICS 541512, 541330, 541715.</li>
+    </ul>
+    <h2>Security posture</h2>
+    <ul>
+      <li>
+        Certifications held: SBA HUBZone only. NIST SP 800-171 alignment is underway and a CMMC assessment is
+        planned; Ravonics holds no CMMC certification and no FedRAMP authorization.
+      </li><li>Our founder holds an active U.S. Public Trust. We do not perform classified work.</li><li>
+        This website is a static site served over HTTPS. Its pages carry a Content-Security-Policy, and every
+        change passes automated quality, accessibility and dependency-audit checks before it is published.
+      </li><li>
+        Do not send classified, controlled unclassified (CUI) or export-controlled information through this
+        website or its forms.
+      </li>
+    </ul>
+    <h2>Data handling for website forms</h2>
+    <p>
+      Browsing the site sets no tracking or advertising cookies. We receive information only when you submit
+      the contact form, the RFP / RFI intake form or the capability update form:
+    </p>
+    <ul>
+      <li>
+        What we collect: your name, organization, role, email and phone, your message, and for the RFP / RFI
+        form the solicitation details and any documents you attach.
+      </li><li>
+        How it travels: over HTTPS to a Ravonics-operated intake service in Microsoft Azure, which checks the
+        submission with Cloudflare Turnstile and rate limits, then records it as a business inquiry in our
+        customer relationship management system.
+      </li><li>
+        Who sees it: only the Ravonics staff responding to your inquiry. We do not sell or share it for
+        marketing. The
+        <a href="/privacy.html">privacy policy</a> has the full terms, including retention and your choices.
+      </li>
+    </ul>
+    <h2>Accessibility</h2>
+    <p>
+      We build to WCAG 2.1 AA and Section 508. Our <a href="/accessibility-conformance.html"
+        >draft accessibility conformance report</a
+      > lists each success criterion, its status and the evidence behind it, including the known gaps we are fixing.
+    </p>
+    <h2>Report a vulnerability</h2>
+    <p>
+      Our <a href="/security-policy.html">vulnerability disclosure policy</a> explains how to report a security
+      issue and what to expect. The machine-readable contact is at
+      <a href="/.well-known/security.txt">/.well-known/security.txt</a>.
+    </p>
+  </article>
+</MagazineLayout>

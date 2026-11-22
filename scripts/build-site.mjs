@@ -154,6 +154,12 @@ try {
   ]) {
     await fs.copyFile(path.join(ROOT, file), path.join(staging, file));
   }
+  // RFC 9116 vulnerability disclosure contact (Ravonics/Ravonics-Website#11).
+  await fs.mkdir(path.join(staging, '.well-known'), { recursive: true });
+  await fs.copyFile(
+    path.join(ROOT, '.well-known', 'security.txt'),
+    path.join(staging, '.well-known', 'security.txt')
+  );
 
   // Public form endpoints contain no secrets. The publish script injects the
   // same proxy-only contract into the generated pages as the existing release

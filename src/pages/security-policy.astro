@@ -1,0 +1,72 @@
+---
+import MagazineLayout from '../components/MagazineLayout.astro';
+import { getEditorialNavItems } from '../lib/editorial';
+import { getLivePages, getPublicationRouteGroups } from '../lib/site-pages';
+
+const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItems());
+const related = [
+  { label: 'Trust center', route: '/trust.html' },
+  { label: 'Vulnerability disclosure', route: '/security-policy.html' },
+  { label: 'Accessibility conformance', route: '/accessibility-conformance.html' },
+  { label: 'Privacy', route: '/privacy.html' }
+];
+---
+
+<MagazineLayout
+  pageTitle="Vulnerability disclosure policy"
+  pageDescription="How to report a security vulnerability in ravonics.com to Ravonics LLC, what is in scope, and what we ask of researchers."
+  canonical="https://ravonics.com/security-policy.html"
+  kind="legal"
+  kindLabel="Security"
+  readerJob="Report a suspected vulnerability in a Ravonics public website safely."
+  route="/security-policy.html"
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  heroImage="/images/og-image.avif"
+  hasInteraction={false}
+>
+  <article class="publication-utility">
+    <p class="editorial-kicker">Vulnerability disclosure · ravonics.com</p>
+    <h2>Report a vulnerability</h2>
+    <p>
+      If you believe you have found a security vulnerability in a Ravonics public website, email
+      <a href="mailto:contact@ravonics.com">contact@ravonics.com</a> with "Security" in the subject line. Our machine-readable
+      contact record is published at
+      <a href="/.well-known/security.txt">/.well-known/security.txt</a> (RFC 9116).
+    </p>
+    <p>Helpful reports include:</p>
+    <ul>
+      <li>The affected URL and a description of the issue and its likely impact.</li><li>
+        Steps to reproduce it, with any request, payload or screenshot needed to follow them.
+      </li><li>How we can reach you for follow-up questions, and whether you would like public credit.</li>
+    </ul>
+    <h2>Scope</h2>
+    <ul>
+      <li>In scope: ravonics.com and its pages, files and public forms.</li><li>
+        Out of scope: third-party services the site links to or embeds, denial-of-service testing, social
+        engineering, physical testing, and findings from automated scanners without a demonstrated impact.
+      </li>
+    </ul>
+    <h2>Guidelines for good-faith research</h2>
+    <ul>
+      <li>
+        Do not access, change or delete data that is not yours; stop and report as soon as you reach any.
+      </li><li>
+        Do not degrade the site or its forms for other visitors, and do not submit test data through the lead
+        forms beyond what a report needs.
+      </li><li>Give us reasonable time to fix an issue before you disclose it publicly.</li><li>
+        Do not send classified, controlled unclassified (CUI) or export-controlled information to us through
+        any public channel.
+      </li>
+    </ul>
+    <h2>What you can expect from us</h2>
+    <ul>
+      <li>
+        We acknowledge each report, keep you informed while we investigate, and tell you when it is resolved.
+      </li><li>
+        We will not pursue or support legal action against research that follows this policy in good faith.
+      </li><li>We do not run a paid bug bounty program.</li>
+    </ul>
+  </article>
+</MagazineLayout>
