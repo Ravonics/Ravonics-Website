@@ -31,6 +31,16 @@ variables:
   npm_config_fund: "false"
   npm_config_update_notifier: "false"
 
+# The template's `lint` job runs PREFLIGHT_COMMANDS, which this project leaves
+# empty (the real checks run in site:test), so it needs no source. It still
+# cloned the ~180 MiB tree at depth 1. On the shared runner that clone lands on
+# the Wi-Fi-bridged talos-cpu-worker-12/13 (FocusApiary/infrastructure#844) and
+# was cut after ~610 s (curl 18/56, early EOF), which turned main red:
+# pipelines 162985 and 163092 (Ravonics/Ravonics-Website#18).
+lint:
+  variables:
+    GIT_STRATEGY: none
+
 .site-job:
   image: ${SITE_IMAGE}
   # Infrastructure flakes (runner_system_failure, clone EOF) are retried; a real
