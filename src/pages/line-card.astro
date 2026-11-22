@@ -1,0 +1,145 @@
+---
+import MagazineLayout from '../components/MagazineLayout.astro';
+import pastPerformanceData from '../data/past-performance.json';
+import { getEditorialNavItems } from '../lib/editorial';
+import { lineCardSections, parsePastPerformance, type PastPerformanceEntry } from '../lib/past-performance';
+import { getLivePages, getPublicationRouteGroups } from '../lib/site-pages';
+
+const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItems());
+const related = [
+  { label: 'Doing business with Ravonics', route: '/company/doing-business.html' },
+  { label: 'Security and compliance roadmap', route: '/company/certifications.html' },
+  { label: 'Partner ecosystem', route: '/company/partnerships.html' },
+  { label: 'Submit an RFP / RFI', route: '/booking.html' }
+];
+
+// The build fails here, with every invalid field listed, if the record is wrong.
+const record = parsePastPerformance(pastPerformanceData);
+const sections = lineCardSections(record);
+const pages = getLivePages();
+const titleFor = (route: string) =>
+  pages.find((page) => page.route === route)?.title.split(/\s+[|–—-]\s+/)[0] ?? route;
+const competencies = pages
+  .filter((page) => page.kind === 'capability')
+  .map((page) => ({ route: page.route, title: titleFor(page.route) }));
+const period = (entry: PastPerformanceEntry) =>
+  [entry.periodOfPerformance.start ?? '', entry.periodOfPerformance.end ?? ''].filter(Boolean).join(' to ');
+
+// One Service per supported capability, each tied to the evidence behind it.
+const evidenced = new Map<string, PastPerformanceEntry[]>();
+for (const entry of [...sections.corporate, ...sections.founderCareer, ...sections.partner]) {
+  for (const route of entry.capabilities) evidenced.set(route, [...(evidenced.get(route) ?? []), entry]);
+}
+const lineCardSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Ravonics capability line card',
+  itemListElement: [...evidenced.entries()].map(([route, entries], index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Service',
+      name: titleFor(route),
+      url: `https://ravonics.com${route}`,
+      provider: { '@id': 'https://ravonics.com/#organization' },
+      areaServed: { '@type': 'Country', name: 'United States' },
+      additionalProperty: [
+        {
+          '@type': 'PropertyValue',
+          propertyID: 'NAICS',
+          value: [...new Set(entries.flatMap((entry) => entry.naics))].join(', ')
+        },
+        ...entries.map((entry) => ({
+          '@type': 'PropertyValue',
+          propertyID: `Evidence (${entry.entity})`,
+          value: entry.title
+        }))
+      ]
+    }
+  }))
+};
+---
+
+<MagazineLayout
+  pageTitle="Capability line card | Ravonics"
+  pageDescription="Ravonics LLC capability line card: identifiers, core competencies, differentiators and evidence, generated from the company's past-performance record."
+  canonical="https://ravonics.com/line-card.html"
+  kind="company"
+  kindLabel="Line card"
+  readerJob="Size up Ravonics for a federal requirement on one page."
+  route="/line-card.html"
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  heroImage="/images/og-image.avif"
+  schemaMarkup={`<script type="application/ld+json">${JSON.stringify(lineCardSchema).replace(/</g, '\\u003c')}</script>`}
+>
+  <article class="publication-utility">
+    <p class="editorial-kicker">Line card · generated from the evidence record</p>
+    <h2>Company data</h2>
+    <ul>
+      <li>Ravonics LLC · 313 Walnut St, Ravenswood, WV 26164 · Founded 2026</li><li>
+        SAM.gov registered (Active) · UEI YCBDVKN1A9G7 · CAGE Code 20DS8
+      </li><li>SBA HUBZone Certified · Primary NAICS 541512, 541330, 541715</li><li>
+        Contact: <a href="mailto:contact@ravonics.com">contact@ravonics.com</a>
+      </li>
+    </ul>
+    <h2>Core competencies</h2>
+    <ul>
+      {
+        competencies.map((competency) => (
+          <li>
+            <a href={competency.route}>{competency.title}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <h2>Differentiators</h2>
+    <ul>
+      <li>SBA HUBZone Certified small business in Ravenswood, West Virginia.</li><li>
+        Federal sales, compliance and contracting bridge for a partner ecosystem of mature product companies.
+      </li><li>Applied physics and AI research bench through partner INSTAR Lab.</li><li>
+        Architectures designed to align with NIST SP 800-171; CMMC assessment planned.
+      </li>
+    </ul>
+    <h2>Past performance</h2>
+    {
+      sections.corporate.length === 0 ? (
+        <p>
+          Ravonics LLC was founded in 2026 and has no corporate past performance yet. The founder's career and
+          our partners' references below are attributed to them, not to Ravonics.
+        </p>
+      ) : (
+        <ul>
+          {sections.corporate.map((entry) => (
+            <li>
+              <strong>{entry.title}</strong>
+              {entry.agency ? ` · ${entry.agency}` : ''}
+              {period(entry) ? ` · ${period(entry)}` : ''}: {entry.summary}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <h2>Founder career</h2>
+    <ul>
+      {
+        sections.founderCareer.map((entry) => (
+          <li>
+            <strong>{entry.title}.</strong> {entry.summary}
+          </li>
+        ))
+      }
+    </ul>
+    <h2>Partner references</h2>
+    <ul>
+      {
+        sections.partner.map((entry) => (
+          <li>
+            <strong>{entry.holder}:</strong> {entry.summary}
+          </li>
+        ))
+      }
+    </ul>
+  </article>
+</MagazineLayout>

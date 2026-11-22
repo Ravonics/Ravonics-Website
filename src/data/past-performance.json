@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "founder-ai-ml-career",
+      "entity": "founder-career",
+      "holder": "Sean Hackney",
+      "awardType": "career",
+      "title": "Founder career: computer science and AI/ML engineering",
+      "agency": null,
+      "periodOfPerformance": {
+        "start": null,
+        "end": "present"
+      },
+      "value": null,
+      "naics": [
+        "541512",
+        "541715"
+      ],
+      "capabilities": [
+        "/capabilities/ai.html",
+        "/solutions/ai-platforms.html",
+        "/solutions/cloud.html"
+      ],
+      "summary": "Sean Hackney's personal career: 30+ years in computer science and 20+ years in AI/ML engineering. Microsoft Certified Azure Solutions Architect Expert and AWS Certified Solutions Architect - Professional. Holds an active U.S. Public Trust. This is the founder's own history, not Ravonics past performance.",
+      "evidence": [],
+      "public": true
+    },
+    {
+      "id": "partner-devsecops-platform",
+      "entity": "partner",
+      "holder": "Droid Ops Inc",
+      "awardType": "reference",
+      "title": "Partner reference: secure DevSecOps delivery platform",
+      "agency": null,
+      "periodOfPerformance": {
+        "start": null,
+        "end": "present"
+      },
+      "value": null,
+      "naics": [
+        "541512",
+        "541511"
+      ],
+      "capabilities": [
+        "/capabilities/integration.html",
+        "/solutions/cloud-native.html",
+        "/solutions/digital-transformation.html"
+      ],
+      "summary": "Droid Ops Inc operates a production secure DevSecOps platform spanning 20+ applications on live Kubernetes, with signed builds, SBOMs, and NIST 800-53-aligned controls. Ravonics brings it to federal programs as the partner federal sales and compliance bridge.",
+      "evidence": [],
+      "public": true
+    },
+    {
+      "id": "partner-research-bench",
+      "entity": "partner",
+      "holder": "INSTAR Lab",
+      "awardType": "reference",
+      "title": "Partner reference: applied physics and AI research bench",
+      "agency": null,
+      "periodOfPerformance": {
+        "start": null,
+        "end": "present"
+      },
+      "value": null,
+      "naics": [
+        "541715"
+      ],
+      "capabilities": [
+        "/capabilities/quantum.html",
+        "/capabilities/cryptography.html",
+        "/capabilities/ai.html"
+      ],
+      "summary": "INSTAR Lab, a 501(c)(3) research partner, provides a physics research bench (PhD and MS physicists) supporting applied research in post-quantum cryptography readiness aligned to NIST FIPS 203, 204 and 205, and SBIR/STTR pursuits.",
+      "evidence": [],
+      "public": true
+    }
+  ]
+}
