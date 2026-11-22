@@ -67,6 +67,15 @@ variables:
 site:test:
   extends: .site-job
   stage: verify
+  # Four Chromium workers running axe over 250+ routes, plus the built site and
+  # node_modules on the runner's memory-backed /builds, outgrew the default 5Gi
+  # pod limit (OOMKilled as runner_system_failure on pipelines 162441, 162474).
+  # Opt in per the runner contract (request >= limit / 2) and move HOME/TMPDIR,
+  # where Playwright keeps browser profiles and traces, onto disk.
+  variables:
+    KUBERNETES_MEMORY_REQUEST: "4Gi"
+    KUBERNETES_MEMORY_LIMIT: "8Gi"
+    CI_TMP_ON_DISK: "true"
   script:
     - *site-prepare
     - npm audit --audit-level=high
