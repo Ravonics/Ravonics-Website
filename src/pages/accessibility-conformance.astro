@@ -1,0 +1,92 @@
+---
+import MagazineLayout from '../components/MagazineLayout.astro';
+import { getEditorialNavItems } from '../lib/editorial';
+import { getLivePages, getPublicationRouteGroups } from '../lib/site-pages';
+
+import { acrCriteria, acrEvaluatedOn } from '../data/accessibility-conformance';
+
+const navigation = getPublicationRouteGroups(getLivePages(), getEditorialNavItems());
+const related = [
+  { label: 'Trust center', route: '/trust.html' },
+  { label: 'Vulnerability disclosure', route: '/security-policy.html' },
+  { label: 'Accessibility conformance', route: '/accessibility-conformance.html' },
+  { label: 'Privacy', route: '/privacy.html' }
+];
+const counts = acrCriteria.reduce<Record<string, number>>((tally, criterion) => {
+  tally[criterion.conformance] = (tally[criterion.conformance] ?? 0) + 1;
+  return tally;
+}, {});
+---
+
+<MagazineLayout
+  pageTitle="Accessibility conformance report (draft)"
+  pageDescription="Draft Section 508 / WCAG 2.1 AA accessibility conformance report (VPAT 2.x format) for the ravonics.com public website."
+  canonical="https://ravonics.com/accessibility-conformance.html"
+  kind="legal"
+  kindLabel="Accessibility"
+  readerJob="See how ravonics.com conforms to WCAG 2.1 AA and Section 508, and on what evidence."
+  route="/accessibility-conformance.html"
+  socialImage="/images/og-image.avif"
+  navigation={navigation}
+  related={related}
+  heroImage="/images/og-image.avif"
+  hasInteraction={false}
+>
+  <article class="publication-utility">
+    <p class="editorial-kicker">VPAT 2.x · WCAG 2.1 edition · Draft</p>
+    <h2>Report scope</h2>
+    <ul>
+      <li>Product: the ravonics.com public website (all published routes).</li><li>
+        Standards: WCAG 2.1 Level A and AA, which Section 508 (36 CFR 1194) incorporates for web content.
+      </li><li>
+        Evaluated: {acrEvaluatedOn}. Contact: <a href="mailto:contact@ravonics.com">contact@ravonics.com</a>.
+      </li>
+    </ul>
+    <h2>Evaluation methods</h2>
+    <p>
+      Every change to the site runs a route contract in continuous integration: each published route is loaded
+      in Chromium and checked with axe-core for WCAG A and AA rules, a single main landmark and h1, a page
+      title, broken images and horizontal overflow. Criteria marked Not Evaluated still need a manual review
+      with keyboard and screen-reader testing. This report is a draft until that review is complete; it will
+      not claim more than the evidence shows.
+    </p>
+    <p>
+      Summary: {
+        Object.entries(counts)
+          .map(([conformance, count]) => `${count} ${conformance}`)
+          .join(' · ')
+      } across {acrCriteria.length} Level A and AA success criteria.
+    </p>
+    <h2>WCAG 2.1 Level A and AA</h2>
+    <table>
+      <caption>Conformance by success criterion</caption>
+      <thead>
+        <tr
+          ><th scope="col">Criterion</th><th scope="col">Level</th><th scope="col">Conformance</th><th
+            scope="col">Remarks</th
+          ></tr
+        >
+      </thead>
+      <tbody>
+        {
+          acrCriteria.map((criterion) => (
+            <tr>
+              <th scope="row">
+                {criterion.id} {criterion.name}
+              </th>
+              <td>{criterion.level}</td>
+              <td>{criterion.conformance}</td>
+              <td>{criterion.remarks}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <h2>Report a barrier</h2>
+    <p>
+      If something on this site is hard to use with your assistive technology, email
+      <a href="mailto:contact@ravonics.com">contact@ravonics.com</a> with the page and what happened, and we will
+      provide the information in another format while we fix it.
+    </p>
+  </article>
+</MagazineLayout>
