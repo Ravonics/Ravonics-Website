@@ -1,0 +1,47 @@
+/* #14 contrast option B: "Dark cover".
+   Root cause on the eight /reports/ pages: the report cover is a <header>, and the
+   template's global rule header { background: var(--bg-dark-1) } (css/style.css)
+   paints it #101010, while MagazineLayout forces dark text on the content slot
+   with !important. Option B keeps that dark band as a deliberate masthead and
+   lightens everything on it. Page numbers keep the brand amber, set on a dark
+   chip. The about-page fact labels stay a quiet grey, at the lightest grey that
+   still passes. Every pair below is at least 4.5:1 (WCAG 2.2 AA).
+   Not linked by any page: the owner picks A or B on Ravonics/Ravonics-Website#14. */
+
+/* Report cover on #101010: h2 #f4f7ff (17.8:1), text #c9ced6 (12.0:1),
+   kicker #ff9aa0 (9.4:1), download link #ffb4b8 (11.3:1) */
+.magazine-shell #content .content-slot header.brief-cover {
+  background: #101010;
+  border-radius: 0.75rem;
+  padding: 1.5rem 1.75rem;
+}
+.magazine-shell #content .content-slot header.brief-cover h2 {
+  color: #f4f7ff !important;
+}
+.magazine-shell #content .content-slot header.brief-cover p {
+  color: #c9ced6 !important;
+}
+.magazine-shell #content .content-slot header.brief-cover p strong {
+  color: #ffffff !important;
+}
+.magazine-shell #content .content-slot header.brief-cover .editorial-kicker {
+  color: #ff9aa0 !important;
+}
+.magazine-shell #content .content-slot header.brief-cover .brief-download {
+  color: #ffb4b8 !important;
+}
+
+/* Page numbers: brand amber #ffc66d on a #181d24 chip (10.9:1) */
+.magazine-shell #content .content-slot .brief-page-number {
+  background: #181d24;
+  border-radius: 0.25rem;
+  color: #ffc66d !important;
+  padding: 0 0.35em;
+}
+
+/* About page facts: #6b7079 on #ffffff (5.0:1), regular weight */
+#content .op-5.fs-15 {
+  opacity: 1;
+  color: #6b7079;
+  font-weight: 400;
+}

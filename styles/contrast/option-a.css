@@ -1,0 +1,36 @@
+/* #14 contrast option A: "Light cover".
+   Root cause on the eight /reports/ pages: the report cover is a <header>, and the
+   template's global rule header { background: var(--bg-dark-1) } (css/style.css)
+   paints it #101010, while MagazineLayout forces dark text (#181d24, #5f636b) on
+   the content slot with !important. Option A gives the cover back the white page
+   the text was designed for and keeps the brand maroon for the kicker and the
+   download link. The about-page fact labels lose their 50% opacity and use the
+   template's body grey. Every pair below is at least 4.5:1 (WCAG 2.2 AA).
+   Not linked by any page: the owner picks A or B on Ravonics/Ravonics-Website#14. */
+
+/* Report cover on #ffffff: h2 #181d24 (16.9:1), text #3f444c (9.8:1), maroon #93242a (8.3:1) */
+.magazine-shell #content .content-slot header.brief-cover {
+  background: #ffffff;
+}
+.magazine-shell #content .content-slot header.brief-cover h2 {
+  color: #181d24 !important;
+}
+.magazine-shell #content .content-slot header.brief-cover p,
+.magazine-shell #content .content-slot header.brief-cover p strong {
+  color: #3f444c !important;
+}
+.magazine-shell #content .content-slot header.brief-cover .editorial-kicker,
+.magazine-shell #content .content-slot header.brief-cover .brief-download {
+  color: #93242a !important;
+}
+
+/* Page numbers: amber darkened to #8a5a00 on #ffffff (5.9:1) */
+.magazine-shell #content .content-slot .brief-page-number {
+  color: #8a5a00 !important;
+}
+
+/* About page facts: label at full opacity, #5f636b on #ffffff (6.0:1) */
+#content .op-5.fs-15 {
+  opacity: 1;
+  color: #5f636b;
+}
