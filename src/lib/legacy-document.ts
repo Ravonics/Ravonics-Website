@@ -1,5 +1,11 @@
+import pastPerformanceData from '../data/past-performance.json';
+import { parsePastPerformance } from './past-performance';
+import { completeServiceSchemas } from './service-schema';
 import { createSiteHeaderMarkup } from './site-header-markup';
 import { sitewideSchemaMarkup } from './structured-data';
+
+// Parsed once per build; an invalid record fails the build with every problem listed.
+const pastPerformance = parsePastPerformance(pastPerformanceData);
 
 const HEADER_PATTERN = /<header\b[\s\S]*?<\/header>/i;
 const SITE_HEADER_STYLESHEET_PATTERN = /\s*<link\b[^>]+href=["'][^"']*site-header\.css[^"']*["'][^>]*>/gi;
@@ -13,7 +19,7 @@ const SITE_HEADER_SCRIPT_PATTERN =
  * mega menu is ready, and Astro remains the route/build orchestrator.
  */
 export function renderLegacyDocument(document: string, route: string): string {
-  let output = document
+  let output = completeServiceSchemas(document, route, pastPerformance)
     .replace(HEADER_PATTERN, createSiteHeaderMarkup(route))
     .replace(SITE_HEADER_STYLESHEET_PATTERN, '')
     .replace(SITE_HEADER_SCRIPT_PATTERN, '')
