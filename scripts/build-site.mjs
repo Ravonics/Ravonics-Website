@@ -5,6 +5,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { ROOT } from './site-routes.mjs';
 import { artifactDigest, currentSourceCommit, RELEASE_MANIFEST_PATH } from './release-provenance.mjs';
+import { writeConciergeCorpus } from './build-concierge-corpus.mjs';
 
 const output = path.join(ROOT, 'build', 'site');
 const buildRoot = path.dirname(output);
@@ -176,12 +177,17 @@ try {
   // fonts, and endpoint-injected HTML that will be promoted to production.
   run('node', ['scripts/build-editorial-pdfs.mjs', staging], { stdio: 'inherit' });
   await fs.writeFile(path.join(staging, '.nojekyll'), '');
+  // Concierge corpus (ADR 0001): cut from the finished staging tree, so it holds
+  // only what this release publishes. An internal name in any page fails the build.
+  const conciergeCorpus = await writeConciergeCorpus(staging);
+  console.log(`Concierge corpus: ${conciergeCorpus.chunks} chunks from ${conciergeCorpus.pages} routes`);
 
   const releaseManifest = {
     schemaVersion: 1,
     siteVersion: sitePackage.version,
     sourceCommit: currentSourceCommit(ROOT),
-    artifactSha256: await artifactDigest(staging)
+    artifactSha256: await artifactDigest(staging),
+    conciergeCorpusSha256: conciergeCorpus.sha256
   };
   const releaseManifestFile = path.join(staging, RELEASE_MANIFEST_PATH);
   await fs.mkdir(path.dirname(releaseManifestFile), { recursive: true });

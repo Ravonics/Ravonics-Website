@@ -3,7 +3,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT } from './site-routes.mjs';
+import crypto from 'node:crypto';
 import { artifactDigest, currentSourceCommit, RELEASE_MANIFEST_PATH } from './release-provenance.mjs';
+import { CONCIERGE_CORPUS_PATH } from './build-concierge-corpus.mjs';
 
 const target = path.resolve(process.argv[2] || path.join(ROOT, 'build', 'site'));
 const manifestFile = path.join(target, RELEASE_MANIFEST_PATH);
@@ -29,6 +31,17 @@ if (!/^[a-f0-9]{64}$/.test(manifest.artifactSha256) || manifest.artifactSha256 !
   );
 }
 
+// The concierge answers only from the corpus whose digest the release records.
+const corpusBody = await fs.readFile(path.join(target, CONCIERGE_CORPUS_PATH)).catch((error) => {
+  throw new Error(`Release has no concierge corpus at ${CONCIERGE_CORPUS_PATH}: ${error.message}`);
+});
+const corpusDigest = crypto.createHash('sha256').update(corpusBody).digest('hex');
+if (manifest.conciergeCorpusSha256 !== corpusDigest) {
+  throw new Error(
+    `Concierge corpus digest mismatch: manifest ${manifest.conciergeCorpusSha256}, computed ${corpusDigest}`
+  );
+}
+
 console.log(
   JSON.stringify(
     {
@@ -36,7 +49,8 @@ console.log(
       target,
       siteVersion: manifest.siteVersion,
       sourceCommit: manifest.sourceCommit,
-      artifactSha256: actualDigest
+      artifactSha256: actualDigest,
+      conciergeCorpusSha256: corpusDigest
     },
     null,
     2

@@ -47,7 +47,7 @@ Topic queue, in priority order:
 - Every claim matches `.build-spec.md` (UEI, CAGE, NAICS, "SBA HUBZone Certified" with no end
   date, "SAM.gov registered (Active)" with no expiration date).
 - No corporate past performance is claimed; founder and partner history is attributed.
-- No internal product or code names (see `FORBIDDEN_PUBLIC_NAMES`).
+- No internal product or code names (see `FORBIDDEN_PUBLIC_NAMES` in `src/lib/public-guardrails.ts`).
 - No certification beyond SBA HUBZone is claimed as held; CMMC, FedRAMP and others are roadmap.
 - Sources are linked; the post names its author.
 - The post links to the relevant capability page and to `/line-card.html`.

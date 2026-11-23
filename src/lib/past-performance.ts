@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { findForbiddenNames } from './public-guardrails.ts';
 
 /**
  * Past-performance and capability evidence record (Ravonics/Ravonics-Website#13).
@@ -23,27 +24,6 @@ export const REGISTERED_NAICS = [
   '541519',
   '541690',
   '611420'
-] as const;
-
-/** Internal product and code names the public site must never print (.copy-rewrite-protocol.md). */
-export const FORBIDDEN_PUBLIC_NAMES = [
-  'Mission Control',
-  'Dream Track',
-  'Dream Advisor',
-  'Dream Dash',
-  'Droid-Agent',
-  'Growth-Agent',
-  'Launch-Agent',
-  'GPU Router',
-  'Blade',
-  'Viper World',
-  'Viper Sight',
-  'Hypercraft',
-  'Buck-lab',
-  'ORBITAL',
-  'A.N.D.R.O.I.D.',
-  'HardMagic',
-  'FocusApiary'
 ] as const;
 
 const yearMonth = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'use YYYY or YYYY-MM');
@@ -151,8 +131,7 @@ function forbiddenNameProblems(data: unknown): string[] {
   const entries = (data as { entries?: unknown } | null)?.entries;
   if (!Array.isArray(entries)) return [];
   return entries.flatMap((entry, index) => {
-    const text = JSON.stringify(entry).toLowerCase();
-    return FORBIDDEN_PUBLIC_NAMES.filter((name) => text.includes(name.toLowerCase())).map(
+    return findForbiddenNames(JSON.stringify(entry)).map(
       (name) => `  entries.${index}: internal name "${name}" must not appear in the public record`
     );
   });
