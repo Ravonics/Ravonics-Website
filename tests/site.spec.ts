@@ -20,9 +20,61 @@ const KNOWN_CONTRAST_DEBT = new Set([
   '/reports/zero-trust-and-cui-boundaries.html'
 ]);
 
-// Temporary discovery switch for the first CI run of the WCAG evidence checks.
-const DISCOVER = true;
-const KNOWN_REFLOW_DEBT = new Set<string>([]);
+// Template pages that scroll sideways at 320 CSS pixels (WCAG 1.4.10), measured
+// in CI on 2026-11-22. The overflow comes from the purchased template's own CSS:
+// Bootstrap `row gx-5` gutters wider than the 320px container padding, owl
+// carousel stages, per-letter animated headings, and fixed-width gallery and
+// testimonial columns. Fixing it is a template CSS change, which the copy-only
+// rule reserves for the owner (Ravonics/Ravonics-Website#11). Every other route,
+// including every publication page, must reflow.
+const KNOWN_REFLOW_DEBT = new Set([
+  '/',
+  '/booking.html',
+  '/capabilities/ai.html',
+  '/capabilities/autonomous-systems.html',
+  '/capabilities/computer-vision.html',
+  '/capabilities/computing.html',
+  '/capabilities/cryptography.html',
+  '/capabilities/integration.html',
+  '/capabilities/intelligence.html',
+  '/capabilities/quantum.html',
+  '/capabilities/robotics.html',
+  '/capabilities/tactical-comms.html',
+  '/company/about.html',
+  '/company/certifications.html',
+  '/industries/defense.html',
+  '/industries/federal.html',
+  '/industries/intelligence.html',
+  '/industries/research.html',
+  '/insights/ai-ethics-defense.html',
+  '/insights/autonomous-swarm.html',
+  '/insights/blog-single.html',
+  '/insights/cmmc-first-award.html',
+  '/insights/digital-twin-multidomain.html',
+  '/insights/edge-ai-hardware-evaluation.html',
+  '/insights/edge-computing-tactical.html',
+  '/insights/federal-cloud-fedramp.html',
+  '/insights/gallery.html',
+  '/insights/hyperspectral-sensor-fusion.html',
+  '/insights/jadc2-integration.html',
+  '/insights/jadc2-interoperability-perspective.html',
+  '/insights/post-quantum-cryptography.html',
+  '/insights/pqc-federal-architecture.html',
+  '/insights/quantum-defense-optimization.html',
+  '/insights/quantum-threat-pqc-migration.html',
+  '/insights/swarm-coordination-concepts.html',
+  '/insights/tactical-edge-ai.html',
+  '/insights/testimonials.html',
+  '/insights/zero-trust-federal.html',
+  '/insights/zero-trust-mandates-perspective.html',
+  '/solutions/ai-platforms.html',
+  '/solutions/cloud-native.html',
+  '/solutions/cloud.html',
+  '/solutions/digital-transformation.html',
+  '/solutions/hud-systems.html',
+  '/solutions/jadc2.html',
+  '/solutions/zero-trust.html'
+]);
 
 test.describe('published route contract', () => {
   for (const route of routes) {
@@ -94,30 +146,16 @@ test.describe('published route contract', () => {
 
       // WCAG 1.4.10 Reflow: at 320 CSS pixels the page must not scroll sideways.
       // Inner scroll regions (data tables) are allowed; the page itself is not.
-      await page.setViewportSize({ width: 320, height: 640 });
-      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve(undefined))));
-      const reflowWidth = await page.evaluate(() =>
-        Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
-      );
-      if (DISCOVER) {
-        if (reflowWidth > 321) {
-          const origins = await page.evaluate(() =>
-            [...document.querySelectorAll<HTMLElement>('body *')]
-              .filter((element) => {
-                const right = element.getBoundingClientRect().right;
-                const parent = element.parentElement;
-                return right > 321 && (!parent || parent.getBoundingClientRect().right <= 321);
-              })
-              .slice(0, 4)
-              .map(
-                (element) =>
-                  `${element.tagName.toLowerCase()}.${[...element.classList].join('.')} ${Math.round(element.getBoundingClientRect().right)}`
-              )
-          );
-          console.log(`A11Y-REFLOW ${route.route} ${reflowWidth} ${JSON.stringify(origins)}`);
-        }
-      } else if (!KNOWN_REFLOW_DEBT.has(route.route)) {
-        expect(reflowWidth, `${route.route} page width at a 320px viewport`).toBeLessThanOrEqual(321);
+      // Polled, because the publication canvas re-lays out after its resize handler.
+      if (!KNOWN_REFLOW_DEBT.has(route.route)) {
+        await page.setViewportSize({ width: 320, height: 640 });
+        await expect
+          .poll(
+            () =>
+              page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)),
+            { message: `${route.route} page width at a 320px viewport`, timeout: 5_000 }
+          )
+          .toBeLessThanOrEqual(321);
       }
     });
   }
@@ -273,15 +311,21 @@ test.describe('published route contract', () => {
 // routes a buyer uses to reach us, Tab must reach every visible control (2.1.1),
 // focus must leave the page after the last one (2.1.2, no trap), and each
 // focused control must look different from its resting state (2.4.7).
-const KEYBOARD_ROUTES = [
-  '/',
-  '/contact.html',
-  '/booking.html',
-  '/company/doing-business.html',
-  '/insights.html',
-  '/trust.html',
-  '/accessibility-conformance.html'
-];
+//
+// Focus visible is partial today: the template stylesheet (css/style.css) sets
+// `a { outline: none }` on every page, so most links and some buttons show no focus
+// change; the header, mega menus and form text fields do. Restoring it is a CSS change the
+// copy-only rule reserves for the owner (Ravonics/Ravonics-Website#11), so the
+// count measured on 2026-11-22 is a ceiling: it may only go down.
+const KEYBOARD_ROUTES: Record<string, number> = {
+  '/': 43,
+  '/contact.html': 32,
+  '/booking.html': 24,
+  '/company/doing-business.html': 27,
+  '/insights.html': 34,
+  '/trust.html': 20,
+  '/accessibility-conformance.html': 18
+};
 const FOCUSABLE =
   'a[href], area[href], button, input, select, textarea, summary, iframe, [tabindex], [contenteditable="true"]';
 
@@ -293,7 +337,7 @@ interface FocusStep {
 }
 
 test.describe('keyboard operation', () => {
-  for (const route of KEYBOARD_ROUTES) {
+  for (const [route, focusDebt] of Object.entries(KEYBOARD_ROUTES)) {
     test(route, async ({ page }) => {
       test.slow(true, 'walks every control with the keyboard');
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -397,15 +441,12 @@ test.describe('keyboard operation', () => {
       }
       const unreached = controls.flatMap((label, index) => (visited.has(index) ? [] : [label]));
 
-      if (DISCOVER) {
-        console.log(
-          `A11Y-KBD ${JSON.stringify({ route, controls: controls.length, leftPage, unreached, unindicated })}`
-        );
-        return;
-      }
       expect(leftPage, `${route}: focus leaves the page after the last control`).toBe(true);
       expect(unreached, `${route}: controls Tab never reaches`).toEqual([]);
-      expect(unindicated, `${route}: controls with no visible focus indicator`).toEqual([]);
+      expect(
+        unindicated.length,
+        `${route}: controls with no visible focus indicator (ceiling ${focusDebt}): ${unindicated.join(', ')}`
+      ).toBeLessThanOrEqual(focusDebt);
     });
   }
 });

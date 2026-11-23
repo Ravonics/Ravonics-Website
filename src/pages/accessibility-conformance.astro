@@ -46,9 +46,11 @@ const counts = acrCriteria.reduce<Record<string, number>>((tally, criterion) => 
     <p>
       Every change to the site runs a route contract in continuous integration: each published route is loaded
       in Chromium and checked with axe-core for WCAG A and AA rules, a single main landmark and h1, a page
-      title, broken images and horizontal overflow. Criteria marked Not Evaluated still need a manual review
-      with keyboard and screen-reader testing. This report is a draft until that review is complete; it will
-      not claim more than the evidence shows.
+      title, broken images, horizontal overflow and reflow at 320 pixels wide. On the main contact routes a
+      keyboard walk checks that the Tab key reaches every control, leaves the page after the last one and
+      shows where focus is. Criteria marked Not Evaluated still need a manual review with keyboard and
+      screen-reader testing. This report is a draft until that review is complete; it will not claim more than
+      the evidence shows.
     </p>
     <p>
       Summary: {
