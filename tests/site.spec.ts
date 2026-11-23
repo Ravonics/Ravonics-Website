@@ -100,7 +100,22 @@ test.describe('published route contract', () => {
         Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
       );
       if (DISCOVER) {
-        if (reflowWidth > 321) console.log(`A11Y-REFLOW ${route.route} ${reflowWidth}`);
+        if (reflowWidth > 321) {
+          const origins = await page.evaluate(() =>
+            [...document.querySelectorAll<HTMLElement>('body *')]
+              .filter((element) => {
+                const right = element.getBoundingClientRect().right;
+                const parent = element.parentElement;
+                return right > 321 && (!parent || parent.getBoundingClientRect().right <= 321);
+              })
+              .slice(0, 4)
+              .map(
+                (element) =>
+                  `${element.tagName.toLowerCase()}.${[...element.classList].join('.')} ${Math.round(element.getBoundingClientRect().right)}`
+              )
+          );
+          console.log(`A11Y-REFLOW ${route.route} ${reflowWidth} ${JSON.stringify(origins)}`);
+        }
       } else if (!KNOWN_REFLOW_DEBT.has(route.route)) {
         expect(reflowWidth, `${route.route} page width at a 320px viewport`).toBeLessThanOrEqual(321);
       }
