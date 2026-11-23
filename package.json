@@ -21,11 +21,12 @@
     "site:check": "node scripts/site-quality.mjs",
     "qa:visual": "npm run build && node scripts/qa-screenshots.mjs",
     "proxy:smoke": "node scripts/verify-proxy.mjs",
-    "test": "npm run test:proxy && npm run test:security-txt && npm run test:past-performance && npm run test:service-schema",
+    "test": "npm run test:proxy && npm run test:security-txt && npm run test:past-performance && npm run test:service-schema && npm run test:concierge",
     "test:security-txt": "node --test tests/security-txt.test.mjs",
     "test:proxy": "npm --prefix proxy test",
     "test:past-performance": "node --test tests/past-performance.test.mjs",
     "test:service-schema": "node --test tests/service-schema.test.mjs",
+    "test:concierge": "node --test tests/concierge-guardrails.test.mjs",
     "test:browser": "playwright test",
     "test:journeys": "playwright test tests/customer-journeys.spec.ts",
     "test:all": "npm run check && npm run lint && npm run format:check && npm run routes:check && npm run media:check && npm test && npm run site:check && npm run test:browser"
