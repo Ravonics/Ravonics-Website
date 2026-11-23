@@ -16434,6 +16434,13 @@
       "feed": false
     },
     {
+      "route": "/line-card.html",
+      "kind": "company",
+      "title": "Capability line card | Ravonics",
+      "description": "Ravonics LLC capability line card: identifiers, core competencies, differentiators and evidence, generated from the company's past-performance record.",
+      "feed": false
+    },
+    {
       "route": "/sitemap.html",
       "kind": "insight",
       "title": "Visual sitemap | Ravonics Publication",
@@ -16559,6 +16566,13 @@
       "kind": "legal",
       "title": "Accessibility conformance report (draft) | Ravonics",
       "description": "Draft Section 508 / WCAG 2.1 AA accessibility conformance report (VPAT 2.x format) for the ravonics.com public website.",
+      "feed": false
+    },
+    {
+      "route": "/line-card.html",
+      "kind": "company",
+      "title": "Capability line card | Ravonics",
+      "description": "Ravonics LLC capability line card: identifiers, core competencies, differentiators and evidence, generated from the company's past-performance record.",
       "feed": false
     },
     {

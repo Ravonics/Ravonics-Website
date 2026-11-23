@@ -1676,6 +1676,14 @@ const staticRoutes = [
     feed: false
   },
   {
+    route: '/line-card.html',
+    kind: 'company',
+    title: 'Capability line card | Ravonics',
+    description:
+      "Ravonics LLC capability line card: identifiers, core competencies, differentiators and evidence, generated from the company's past-performance record.",
+    feed: false
+  },
+  {
     route: '/sitemap.html',
     kind: 'insight',
     title: 'Visual sitemap | Ravonics Publication',
