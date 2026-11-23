@@ -137,9 +137,9 @@ export const acrCriteria: ConformanceCriterion[] = [
     id: '1.4.10',
     name: 'Reflow',
     level: 'AA',
-    conformance: 'Not Evaluated',
+    conformance: 'Partially Supports',
     remarks:
-      'Automated: every route is checked for horizontal overflow at desktop width. 320-pixel reflow review pending.'
+      'Automated: every route is loaded at 320 CSS pixels wide. Publication pages, contact, doing business, trust and this report reflow without sideways scrolling. 46 older template pages (capabilities, solutions, industries, most insights articles, the home and RFP pages) scroll sideways by 3 to 900 pixels because of template grid gutters, carousels and fixed-width galleries; a fix is planned.'
   },
   {
     id: '1.4.11',
@@ -166,16 +166,17 @@ export const acrCriteria: ConformanceCriterion[] = [
     id: '2.1.1',
     name: 'Keyboard',
     level: 'A',
-    conformance: 'Not Evaluated',
+    conformance: 'Supports',
     remarks:
-      'Automated: the publication mega menu is tested for keyboard operation. Full keyboard review pending.'
+      'Automated: on the home, contact, RFP, doing business, insights, trust and this report pages, the Tab key reaches every visible link, button and form field, and the publication mega menu opens from the keyboard. Manual review of the remaining pages pending.'
   },
   {
     id: '2.1.2',
     name: 'No Keyboard Trap',
     level: 'A',
-    conformance: 'Not Evaluated',
-    remarks: 'Manual review pending, including the video dialog.'
+    conformance: 'Supports',
+    remarks:
+      'Automated: on the same pages, focus moves past the last control and out of the page. Manual review of the home page overview video player pending.'
   },
   {
     id: '2.1.4',
@@ -254,8 +255,9 @@ export const acrCriteria: ConformanceCriterion[] = [
     id: '2.4.7',
     name: 'Focus Visible',
     level: 'AA',
-    conformance: 'Not Evaluated',
-    remarks: 'Manual review pending.'
+    conformance: 'Partially Supports',
+    remarks:
+      'Automated: the site header, navigation menus and form text fields show a focus indicator. Most in-page and footer links, and some buttons, show no visible change when focused, because the site stylesheet removes the link outline; a fix is planned.'
   },
   {
     id: '2.5.1',
