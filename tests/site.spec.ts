@@ -20,6 +20,10 @@ const KNOWN_CONTRAST_DEBT = new Set([
   '/reports/zero-trust-and-cui-boundaries.html'
 ]);
 
+// Temporary discovery switch for the first CI run of the WCAG evidence checks.
+const DISCOVER = true;
+const KNOWN_REFLOW_DEBT = new Set<string>([]);
+
 test.describe('published route contract', () => {
   for (const route of routes) {
     test(route.route, async ({ page }) => {
@@ -87,6 +91,19 @@ test.describe('published route contract', () => {
       expect(blockingViolations, `${route.route} critical/serious/moderate accessibility violations`).toEqual(
         []
       );
+
+      // WCAG 1.4.10 Reflow: at 320 CSS pixels the page must not scroll sideways.
+      // Inner scroll regions (data tables) are allowed; the page itself is not.
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => resolve(undefined))));
+      const reflowWidth = await page.evaluate(() =>
+        Math.max(document.documentElement.scrollWidth, document.body.scrollWidth)
+      );
+      if (DISCOVER) {
+        if (reflowWidth > 321) console.log(`A11Y-REFLOW ${route.route} ${reflowWidth}`);
+      } else if (!KNOWN_REFLOW_DEBT.has(route.route)) {
+        expect(reflowWidth, `${route.route} page width at a 320px viewport`).toBeLessThanOrEqual(321);
+      }
     });
   }
 
@@ -234,4 +251,146 @@ test.describe('published route contract', () => {
     }
     await context.close();
   });
+});
+
+// Keyboard evidence for the accessibility conformance report
+// (src/data/accessibility-conformance.ts, Ravonics/Ravonics-Website#11): on the
+// routes a buyer uses to reach us, Tab must reach every visible control (2.1.1),
+// focus must leave the page after the last one (2.1.2, no trap), and each
+// focused control must look different from its resting state (2.4.7).
+const KEYBOARD_ROUTES = [
+  '/',
+  '/contact.html',
+  '/booking.html',
+  '/company/doing-business.html',
+  '/insights.html',
+  '/trust.html',
+  '/accessibility-conformance.html'
+];
+const FOCUSABLE =
+  'a[href], area[href], button, input, select, textarea, summary, iframe, [tabindex], [contenteditable="true"]';
+
+interface FocusStep {
+  kind: 'document' | 'control' | 'other';
+  index?: number;
+  label: string;
+  indicated?: boolean;
+}
+
+test.describe('keyboard operation', () => {
+  for (const route of KEYBOARD_ROUTES) {
+    test(route, async ({ page }) => {
+      test.slow(true, 'walks every control with the keyboard');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(route, { waitUntil: 'load' });
+      // Settle every state change at once so the focused style is read in full.
+      await page.addStyleTag({
+        content: '*, *::before, *::after { transition: none !important; animation: none !important; }'
+      });
+
+      const controls = await page.evaluate((selector) => {
+        const describe = (element: HTMLElement): string => {
+          const text = (element.getAttribute('aria-label') || element.textContent || '')
+            .replace(/\s+/g, ' ')
+            .trim();
+          const id = element.id ? `#${element.id}` : '';
+          return `${element.tagName.toLowerCase()}${id} "${text.slice(0, 40)}"`;
+        };
+        const focusStyle = (element: Element): string => {
+          const own = getComputedStyle(element);
+          const parts = [
+            'outline-style',
+            'outline-width',
+            'outline-color',
+            'box-shadow',
+            'background-color',
+            'color',
+            'border-top-color',
+            'border-bottom-color',
+            'text-decoration-line'
+          ].map((property) => own.getPropertyValue(property));
+          for (const pseudo of ['::before', '::after']) {
+            const generated = getComputedStyle(element, pseudo);
+            parts.push(
+              ...['content', 'background-color', 'opacity', 'transform', 'width', 'border-bottom-color'].map(
+                (property) => generated.getPropertyValue(property)
+              )
+            );
+          }
+          return parts.join('|');
+        };
+        const radioGroups = new Set<string>();
+        const candidates = [...document.querySelectorAll<HTMLElement>(selector)].filter((element) => {
+          if (element.tabIndex < 0 || element.matches(':disabled') || element.closest('[inert]'))
+            return false;
+          if (element instanceof HTMLInputElement && element.type === 'hidden') return false;
+          if (
+            !element.checkVisibility({ visibilityProperty: true }) ||
+            element.getClientRects().length === 0
+          ) {
+            return false;
+          }
+          // Tab stops once per radio group.
+          if (element instanceof HTMLInputElement && element.type === 'radio' && element.name) {
+            if (radioGroups.has(element.name)) return false;
+            radioGroups.add(element.name);
+          }
+          return true;
+        });
+        candidates.forEach((element, index) => {
+          element.dataset.kbdIndex = String(index);
+          element.dataset.kbdRest = focusStyle(element);
+        });
+        (window as unknown as { rvFocusStyle: (element: Element) => string }).rvFocusStyle = focusStyle;
+        (window as unknown as { rvDescribe: (element: HTMLElement) => string }).rvDescribe = describe;
+        return candidates.map(describe);
+      }, FOCUSABLE);
+
+      const visited = new Set<number>();
+      const unindicated: string[] = [];
+      let leftPage = false;
+      for (let step = 0; step < controls.length * 2 + 20; step += 1) {
+        await page.keyboard.press('Tab');
+        const focus: FocusStep = await page.evaluate(() => {
+          const active = document.activeElement as HTMLElement | null;
+          if (!active || active === document.body || active === document.documentElement) {
+            return { kind: 'document', label: 'document' };
+          }
+          const helpers = window as unknown as {
+            rvFocusStyle: (element: Element) => string;
+            rvDescribe: (element: HTMLElement) => string;
+          };
+          const label = helpers.rvDescribe(active);
+          if (active.dataset.kbdIndex === undefined) return { kind: 'other', label };
+          return {
+            kind: 'control',
+            index: Number(active.dataset.kbdIndex),
+            label,
+            indicated: helpers.rvFocusStyle(active) !== active.dataset.kbdRest
+          };
+        });
+        if (focus.kind === 'document') {
+          if (visited.size > 0) {
+            leftPage = true;
+            break;
+          }
+          continue;
+        }
+        if (focus.kind !== 'control' || focus.index === undefined || visited.has(focus.index)) continue;
+        visited.add(focus.index);
+        if (!focus.indicated) unindicated.push(focus.label);
+      }
+      const unreached = controls.flatMap((label, index) => (visited.has(index) ? [] : [label]));
+
+      if (DISCOVER) {
+        console.log(
+          `A11Y-KBD ${JSON.stringify({ route, controls: controls.length, leftPage, unreached, unindicated })}`
+        );
+        return;
+      }
+      expect(leftPage, `${route}: focus leaves the page after the last control`).toBe(true);
+      expect(unreached, `${route}: controls Tab never reaches`).toEqual([]);
+      expect(unindicated, `${route}: controls with no visible focus indicator`).toEqual([]);
+    });
+  }
 });
