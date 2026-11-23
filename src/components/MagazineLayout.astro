@@ -1,6 +1,7 @@
 ---
 import type { RouteSection, RouteSectionNavItem } from '../lib/site-pages';
 import SiteHeader from './SiteHeader.astro';
+import { sitewideSchemaMarkup } from '../lib/structured-data';
 import '../styles/legacy-mega-menu-base.css';
 import '../styles/editorial-publication.css';
 
@@ -43,6 +44,7 @@ const {
 const year = new Date().getFullYear();
 const primaryAction = kind === 'legal' ? '/privacy.html' : '/contact.html';
 const secondaryAction = kind === 'conversion' ? '/booking.html' : '/insights/blog.html';
+const sitewideSchema = sitewideSchemaMarkup(route, pageTitle, `${headMarkup}${schemaMarkup}`);
 const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -89,6 +91,7 @@ const webPageSchema = {
     <Fragment set:html={headMarkup} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
     <Fragment set:html={schemaMarkup} />
+    <Fragment set:html={sitewideSchema} />
     <style>
       :global(*) {
         box-sizing: border-box;

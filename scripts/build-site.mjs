@@ -147,6 +147,7 @@ try {
   for (const file of [
     'CNAME',
     'robots.txt',
+    'llms.txt',
     'sitemap.xml',
     'rss.xml',
     'Ravonics-Capability-Statement.pdf',

@@ -1,4 +1,5 @@
 import { createSiteHeaderMarkup } from './site-header-markup';
+import { sitewideSchemaMarkup } from './structured-data';
 
 const HEADER_PATTERN = /<header\b[\s\S]*?<\/header>/i;
 const SITE_HEADER_STYLESHEET_PATTERN = /\s*<link\b[^>]+href=["'][^"']*site-header\.css[^"']*["'][^>]*>/gi;
@@ -22,7 +23,13 @@ export function renderLegacyDocument(document: string, route: string): string {
     output = output.replace(/(<div\s+id=["']wrapper["'][^>]*>)/i, `${createSiteHeaderMarkup(route)}$1`);
   }
 
-  output = output.replace(/<\/head>/i, '    <link rel="stylesheet" href="/css/site-header.css">\n  </head>');
+  const title = document.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? '';
+  const schemaMarkup = sitewideSchemaMarkup(route, title, document);
+  output = output.replace(
+    /<\/head>/i,
+    () =>
+      `    <link rel="stylesheet" href="/css/site-header.css">\n${schemaMarkup ? `    ${schemaMarkup}\n` : ''}  </head>`
+  );
   output = output.replace(/<\/body>/i, '    <script src="/js/site-header.js" defer></script>\n  </body>');
 
   return output;
