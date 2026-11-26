@@ -1,6 +1,6 @@
 include:
   - project: 'DroidOpsInc/launch-sequence'
-    ref: v0.2.5
+    ref: v0.9.0
     file: '/pipelines/static-site.yml'
 
 # ravonics.com is served from the GitHub `gh-pages` branch. GitLab `gh-pages`
@@ -8,8 +8,10 @@ include:
 # from `main`, and git-mirror-sync (DroidOpsInc/nebula tools/git-mirror-sync,
 # fast-forward only, every 5 minutes) carries it to GitHub, where Pages deploys.
 # Hand publishing is retired (scripts/PUBLISH-GUARD.md,
-# FocusApiary/infrastructure#524). The template's `mirror` job stays inert: it
-# has no GitHub token and would force-push.
+# FocusApiary/infrastructure#524). The template's `mirror` job must not push:
+# since launch-sequence v0.9.0 it fails closed without GITHUB_TOKEN, so
+# GITHUB_MIRROR_EXTERNAL declares that gh-pages reaches GitHub by another route
+# and the job exits 0 without pushing.
 stages:
   - preflight
   - verify
@@ -19,6 +21,7 @@ stages:
 
 variables:
   GITHUB_REPO: "Ravonics/Ravonics-Website"
+  GITHUB_MIRROR_EXTERNAL: "true"
   SITE_DIR: "."
   # The Playwright image ships Node, git, bash and the Chromium build that
   # matches @playwright/test (it also renders the editorial PDFs during the
