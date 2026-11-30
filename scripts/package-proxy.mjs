@@ -137,7 +137,9 @@ async function main() {
       throw new Error(`proxy/package.json has no usable version: ${version}`);
     }
     await fs.writeFile(path.join(outDir, 'proxy.env'), `PROXY_VERSION=${version}\n`);
-    console.log(`Wrote ${path.join(outDir, ZIP_NAME)}: ${entries.length} files, ${zip.length} bytes, version ${version}`);
+    console.log(
+      `Wrote ${path.join(outDir, ZIP_NAME)}: ${entries.length} files, ${zip.length} bytes, version ${version}`
+    );
   } finally {
     await fs.rm(stage, { recursive: true, force: true });
   }

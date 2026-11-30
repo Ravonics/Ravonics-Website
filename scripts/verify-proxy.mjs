@@ -1,9 +1,8 @@
 // The Function App origin answers only Front Door (access restriction with the
 // profile's X-Azure-FDID), so the public Front Door endpoint is the default.
-const base = (process.env.RAVONICS_PROXY_BASE || 'https://ravonicsapi-adcah9bdahb4hca0.z02.azurefd.net/api').replace(
-  /\/$/,
-  ''
-);
+const base = (
+  process.env.RAVONICS_PROXY_BASE || 'https://ravonicsapi-adcah9bdahb4hca0.z02.azurefd.net/api'
+).replace(/\/$/, '');
 const expectedVersion = process.env.RAVONICS_EXPECTED_VERSION || '';
 const expectedCommit = process.env.RAVONICS_EXPECTED_PROXY_COMMIT || '';
 
