@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { collectLiveRoutes } from '../scripts/site-routes.mjs';
+import { loadSchemaVocabulary, SchemaValidator } from '../src/lib/schema-vocabulary';
 
 const routes = collectLiveRoutes();
+const schemaValidator = new SchemaValidator(loadSchemaVocabulary());
 
 // Known colour-contrast debt on pages that are live today. Fixing it changes
 // how the live site looks, so it needs an owner design decision and is tracked
@@ -109,23 +111,27 @@ test.describe('published route contract', () => {
       expect(hasHorizontalOverflow, `${route.route} horizontal overflow`).toBe(false);
 
       if (route.overlay !== true) {
-        // Structured data (#10): every block parses, the Organization entity is on
-        // every route, and every route below the home page has a BreadcrumbList.
-        const schemaTypes = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
-          scripts.flatMap((script) => {
-            const parsed: unknown = JSON.parse(script.textContent || '');
-            const nodes = Array.isArray(parsed) ? parsed : [parsed];
-            return nodes.flatMap((node) => {
-              const entry = node as { '@type'?: unknown; '@graph'?: unknown };
-              const graph = Array.isArray(entry['@graph'])
-                ? (entry['@graph'] as Array<{ '@type'?: unknown }>)
-                : [entry];
-              return graph.flatMap((item) =>
-                Array.isArray(item['@type']) ? item['@type'] : [item['@type']]
-              );
-            });
-          })
-        );
+        // Structured data (#10): every block parses and validates against the
+        // schema.org vocabulary (src/lib/schema-vocabulary.ts), the Organization
+        // entity is on every route, and every route below the home page has a
+        // BreadcrumbList.
+        const schemaBlocks = await page
+          .locator('script[type="application/ld+json"]')
+          .evaluateAll((scripts) => scripts.map((script): unknown => JSON.parse(script.textContent || '')));
+        expect(
+          schemaBlocks.flatMap((block, index) => schemaValidator.validate(block, `block ${index + 1}`)),
+          `${route.route} JSON-LD against schema.org ${schemaValidator.version}`
+        ).toEqual([]);
+        const schemaTypes = schemaBlocks.flatMap((parsed) => {
+          const nodes = Array.isArray(parsed) ? parsed : [parsed];
+          return nodes.flatMap((node) => {
+            const entry = node as { '@type'?: unknown; '@graph'?: unknown };
+            const graph = Array.isArray(entry['@graph'])
+              ? (entry['@graph'] as Array<{ '@type'?: unknown }>)
+              : [entry];
+            return graph.flatMap((item) => (Array.isArray(item['@type']) ? item['@type'] : [item['@type']]));
+          });
+        });
         expect(schemaTypes, `${route.route} Organization JSON-LD`).toContain('Organization');
         if (route.route !== '/') {
           expect(schemaTypes, `${route.route} BreadcrumbList JSON-LD`).toContain('BreadcrumbList');
