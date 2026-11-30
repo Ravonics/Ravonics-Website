@@ -22,6 +22,7 @@ Ravonics partners with Droid Ops Inc, Dream Limited, Viper Dynamics, and the INS
 - **Media:** AVIF images, self-hosted cinematic MP4 hero
 - **Forms:** Azure Functions lead proxy (`proxy/`: Turnstile check, per-IP rate limit) → Logic Apps → Dynamics 365
 - **Tests:** Playwright route and customer-journey specs (`tests/`), axe accessibility checks, proxy unit tests
+- **Structured data:** every JSON-LD block is validated against a pinned schema.org vocabulary (`src/data/schema-vocabulary.json`; refresh it with `npm run schema:vocabulary -- --version <v> --sha256 <hex>`), in `npm test` for page sources and by `npm run schema:check` on the built artifact
 - **Security:** Content-Security-Policy, Cloudflare Turnstile CSP verification
 
 ## Quick Start
@@ -72,7 +73,7 @@ static-site template) runs on merge requests and on `main`:
 1. `site:test` runs `npm audit --audit-level=high` and `npm run test:all`.
 2. `site:build` runs `npm run build`, then
    [the publish guard](scripts/PUBLISH-GUARD.md) (`scripts/verify-ghpages-clean.sh`)
-   and `npm run release:check` on `build/site`.
+   the structured-data gate (`npm run schema:check`) and `npm run release:check` on `build/site`.
 3. `site:publish` (on `main`) fast-forwards GitLab `gh-pages` with that artifact,
    never forcing. git-mirror-sync carries `gh-pages` to GitHub, where Pages serves
    ravonics.com.

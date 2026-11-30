@@ -103,6 +103,9 @@ site:build:
     - *site-prepare
     - npm run build
     - ./scripts/verify-ghpages-clean.sh build/site
+    # Every JSON-LD block of the artifact against the pinned schema.org
+    # vocabulary (Ravonics/Ravonics-Website#10).
+    - npm run schema:check
     - npm run release:check
   artifacts:
     name: ravonics-site-$CI_COMMIT_SHORT_SHA
