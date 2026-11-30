@@ -155,3 +155,49 @@
     init();
   }
 }());
+
+/*
+ * Campaign attribution (ADR 0002 §3, Ravonics/Ravonics-Website#9).
+ * On the first page view of a browser session, keep the allowlisted UTM
+ * parameters, the landing path and the external referrer host in
+ * sessionStorage. js/form-endpoints.js appends them to the lead endpoints at
+ * submit time; the proxy re-validates every value. No cookie, no third party,
+ * nothing leaves the browser except with a form the visitor submits.
+ */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'ravonics.attribution.v1';
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var MAX_LENGTH = 100;
+  var OWN_HOSTS = ['ravonics.com', 'www.ravonics.com'];
+
+  function clean(value) {
+    // eslint-disable-next-line no-control-regex
+    return String(value || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, MAX_LENGTH);
+  }
+
+  try {
+    var storage = window.sessionStorage;
+    if (!storage || storage.getItem(STORAGE_KEY) !== null) return;
+
+    var attribution = {};
+    var params = new URLSearchParams(window.location.search);
+    UTM_KEYS.forEach(function (key) {
+      var value = clean(params.get(key));
+      if (value) attribution[key] = value;
+    });
+    var landing = clean(window.location.pathname);
+    if (landing) attribution.landing_path = landing;
+    if (document.referrer) {
+      var referrerHost = new URL(document.referrer).hostname.toLowerCase();
+      if (referrerHost && OWN_HOSTS.indexOf(referrerHost) === -1) {
+        attribution.referrer_host = clean(referrerHost);
+      }
+    }
+    storage.setItem(STORAGE_KEY, JSON.stringify(attribution));
+  } catch (err) {
+    // Storage disabled or a malformed referrer: attribution is best-effort and
+    // must never break the page or a form submission.
+  }
+}());
