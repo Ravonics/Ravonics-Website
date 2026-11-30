@@ -189,3 +189,141 @@ site:publish:
       echo "Published ${CI_COMMIT_SHA} to gh-pages as ${new_sha} (was ${base_sha})"
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+
+# ---------------------------------------------------------------------------
+# Lead-capture proxy delivery (ADR 0002, Ravonics/Ravonics-Website#9).
+#
+# proxy:package builds the Functions zip on every MR or main push that touches
+# the proxy. On main, proxy:deploy signs in to Entra with this pipeline's GitLab
+# OIDC token (federated credential on the app registration
+# gitlab-ravonics-website-proxy-deploy, declared in Ravonics/Ravonics-
+# Infrastructure infra/identity.bicep, subject
+# project_path:Ravonics/Ravonics-Website:ref_type:branch:ref:main). No client
+# secret exists anywhere. The identity holds Website Contributor on the
+# Function App and nothing else. proxy:smoke then proves through Front Door
+# that the deployed commit is live and that CORS, JSON validation and Turnstile
+# enforcement behave; it never creates a lead.
+# Everything below is a public identifier, not a secret.
+# ---------------------------------------------------------------------------
+.proxy-changes: &proxy-changes
+  - proxy/**/*
+  - scripts/package-proxy.mjs
+  - scripts/verify-proxy.mjs
+  - .gitlab-ci.yml
+
+.proxy-target:
+  variables:
+    AZURE_TENANT_ID: "2febe90d-872e-4e31-b1ee-7898aac0159c"
+    AZURE_SUBSCRIPTION_ID: "6e60a8fd-9992-4ff7-8a3e-db96b4dfed4f"
+    RAVONICS_PROXY_DEPLOY_CLIENT_ID: "6422a91a-752a-4dfe-bcd5-d2585b056ce8"
+    RAVONICS_PROXY_RESOURCE_GROUP: "FocusPass"
+    RAVONICS_PROXY_APP: "ravonics-lead-proxy"
+    RAVONICS_PROXY_BASE: "https://ravonicsapi-adcah9bdahb4hca0.z02.azurefd.net/api"
+
+proxy:package:
+  extends: .site-job
+  stage: verify
+  script:
+    - npm ci --prefix proxy
+    - npm --prefix proxy test
+    - node scripts/package-proxy.mjs dist-proxy
+    - cp scripts/verify-proxy.mjs dist-proxy/verify-proxy.mjs
+  artifacts:
+    name: ravonics-lead-proxy-$CI_COMMIT_SHORT_SHA
+    expire_in: 7 days
+    paths:
+      - dist-proxy/
+    reports:
+      dotenv: dist-proxy/proxy.env
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: *proxy-changes
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+      changes: *proxy-changes
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web"
+
+proxy:deploy:
+  extends: .proxy-target
+  stage: deploy
+  image: mcr.microsoft.com/azure-cli:2.93.0
+  needs:
+    - job: site:test
+      artifacts: false
+    - job: proxy:package
+      artifacts: true
+  resource_group: ravonics-lead-proxy-prod
+  environment:
+    name: production/lead-proxy
+    url: $RAVONICS_PROXY_BASE/health
+  id_tokens:
+    AZURE_ID_TOKEN:
+      aud: api://AzureADTokenExchange
+  variables:
+    GIT_STRATEGY: none
+    AZURE_CONFIG_DIR: $CI_PROJECT_DIR/.azure
+    AZURE_CORE_COLLECT_TELEMETRY: "false"
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - scheduler_failure
+  script:
+    - |
+      set -eu
+      test "${CI_COMMIT_BRANCH:-}" = "${CI_DEFAULT_BRANCH}"
+      test -s dist-proxy/ravonics-lead-proxy.zip
+      : "${PROXY_VERSION:?proxy:package did not export PROXY_VERSION}"
+      az login --service-principal \
+        --username "${RAVONICS_PROXY_DEPLOY_CLIENT_ID}" \
+        --tenant "${AZURE_TENANT_ID}" \
+        --federated-token "${AZURE_ID_TOKEN}" \
+        --allow-no-subscriptions --output none
+      az account set --subscription "${AZURE_SUBSCRIPTION_ID}"
+      # Kudu basic auth is off; config-zip uses the Entra token of this login.
+      az functionapp deployment source config-zip \
+        --resource-group "${RAVONICS_PROXY_RESOURCE_GROUP}" \
+        --name "${RAVONICS_PROXY_APP}" \
+        --src dist-proxy/ravonics-lead-proxy.zip \
+        --output none
+      # Stamp what is now running; /health reports it and proxy:smoke checks it.
+      az functionapp config appsettings set \
+        --resource-group "${RAVONICS_PROXY_RESOURCE_GROUP}" \
+        --name "${RAVONICS_PROXY_APP}" \
+        --settings "SERVICE_COMMIT=${CI_COMMIT_SHA}" "SERVICE_VERSION=${PROXY_VERSION}" \
+        --output none
+      echo "Deployed ${CI_COMMIT_SHA} (version ${PROXY_VERSION}) to ${RAVONICS_PROXY_APP}"
+    - az logout || true
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+      changes: *proxy-changes
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web"
+
+proxy:smoke:
+  extends: .proxy-target
+  stage: deploy
+  image: ${SITE_IMAGE}
+  needs:
+    - job: proxy:deploy
+      artifacts: false
+    - job: proxy:package
+      artifacts: true
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - |
+      set -eu
+      # The app restarts after the settings change; give it a bounded window
+      # to report this commit before failing the pipeline.
+      attempt=1
+      until RAVONICS_EXPECTED_PROXY_COMMIT="${CI_COMMIT_SHA}" node dist-proxy/verify-proxy.mjs; do
+        if [ "${attempt}" -ge 20 ]; then
+          echo "proxy:smoke: ${CI_COMMIT_SHA} not verified through Front Door after ${attempt} attempts" >&2
+          exit 1
+        fi
+        attempt=$((attempt + 1))
+        sleep 15
+      done
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+      changes: *proxy-changes
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web"

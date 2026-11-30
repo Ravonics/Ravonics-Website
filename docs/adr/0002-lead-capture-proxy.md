@@ -110,18 +110,39 @@ secret; the app picks it up on its next reference refresh.
 - D365 gains campaign attribution with no change to the copy-only template pages.
 - ADR 0001's `/api/concierge` route ships through the same job.
 
-## What needs a person
+## Implementation record (2026-11-29, #9)
 
-1. **Import `Ravonics/Ravonics-Infrastructure` into GitLab.** It is private on GitHub,
-   and the import needs a GitHub credential with read access to it (the Commander or the repository
-   owner).
-2. **One-time Entra bootstrap.** Create the deploy app registration, its federated credential
-   for `Ravonics/Ravonics-Website` `main`, and the role assignment. This needs an Azure account
-   allowed to create app registrations in the tenant. It should be an idempotent script in the
-   infrastructure repository, run once by that person.
+The two steps first marked "needs a person" were done by the agent under the Autonomy Ladder:
 
-Until both exist, the proxy stays as deployed (it works and protects the SAS URLs), and
-the code items above (`proxy:deploy`, attribution, edge rule) wait on them.
+1. **Repository import.** `Ravonics/Ravonics-Infrastructure` is in GitLab (private, Ravonics group),
+   pushed from an existing clone with full history. GitHub becomes its mirror.
+2. **Entra bootstrap.** Declared as code in `infra/identity.bicep` (Microsoft Graph Bicep extension) in
+   that repository and applied once from an operator `az` session: two app registrations with GitLab
+   federated credentials on `main` and no password credentials. `gitlab-ravonics-website-proxy-deploy`
+   holds Website Contributor on the Function App only; `gitlab-ravonics-infrastructure-deploy` holds the
+   roles that repository's pipeline needs to apply its declarations. Re-running the template is a no-op.
+
+Decisions taken while implementing, which refine the sections above:
+
+- **Edge rate limit.** The Front Door profile and its WAF policy are owned by
+  `FocusApiary/infrastructure` (Terraform), not by the Ravonics repository. Its policy already carries a
+  custom rate-limit rule on `/api/lead/` (20 requests per minute per client IP) and a bad-bot user-agent
+  rule, answering with the policy's block status, 403. That rule is the declared edge limit; a second
+  declaration here would fight it. The 429 contract stays at the function (5 per minute per instance,
+  with `Retry-After`), which is the layer the forms and the smoke check observe.
+- **Health alerting.** The in-cluster synthetic checks (FocusApiary/infrastructure runbook
+  `intake-synthetic-checks`) already probe health, the tokenless-POST refusal and the origin lock
+  hourly and alert to operations, so no second health probe is declared. The Application Insights
+  alert rules for `upstream_failed` and for 429 or captcha spikes live in the infrastructure repository.
+- **Attribution into D365.** The proxy forwards `lead_source`, the `utm_*` values, `landing_path` and
+  `referrer_host`. The intake Logic Apps append them as an attribution block to the lead description,
+  so no Dataverse schema change is needed. The Logic App definitions are declared in the infrastructure
+  repository, which also declares a staging intake that composes the same lead body and returns it
+  without writing to D365; end-to-end attribution tests use that path, never the production intake.
+- **The capture runs from `js/site-header.js`,** the shared header script every page already loads,
+  rather than inline markup, so no page HTML changes.
+- **Packaging** uses `scripts/package-proxy.mjs` (Node only; the CI image has no `zip`), and the
+  smoke check runs from the package artifact so the deploy and verify jobs need no repository clone.
 
 ## Alternatives considered
 

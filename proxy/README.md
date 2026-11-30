@@ -88,7 +88,28 @@ is set by `functionAppConfig` at app creation/update time; do not add the legacy
 `FUNCTIONS_WORKER_RUNTIME` or `WEBSITE_NODE_DEFAULT_VERSION` settings to the
 production app.
 
-## Deploy (zip deploy, no Core Tools required)
+## Deploy: GitLab CI on merge to main
+
+Production deploys only from GitLab CI (ADR 0002). A merge to `main` that
+touches `proxy/`, `scripts/package-proxy.mjs`, `scripts/verify-proxy.mjs` or
+`.gitlab-ci.yml` runs:
+
+1. `proxy:package`: proxy tests, then `scripts/package-proxy.mjs` builds the
+   zip (production dependencies only, deterministic bytes).
+2. `proxy:deploy`: signs in to Entra with the pipeline's GitLab OIDC token
+   (federated credential on `gitlab-ravonics-website-proxy-deploy`, declared in
+   Ravonics/Ravonics-Infrastructure `infra/identity.bicep`; no secret exists),
+   runs `config-zip`, then stamps `SERVICE_COMMIT` and `SERVICE_VERSION`.
+3. `proxy:smoke`: `scripts/verify-proxy.mjs` through Front Door must report
+   the merged commit, the CORS contract, JSON validation and Turnstile
+   enforcement (a tokenless POST is refused with `captcha_missing`; no lead is
+   ever created).
+
+To redeploy without a code change, run a pipeline on `main` from the GitLab UI
+or API (`web` source). The section below is the original bootstrap of the
+Function App, kept as reference; do not hand-deploy code with it.
+
+## Bootstrap reference (one-time app creation, not for code deploys)
 
 ```bash
 SUB=6e60a8fd-9992-4ff7-8a3e-db96b4dfed4f

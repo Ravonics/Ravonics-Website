@@ -83,14 +83,30 @@ const STRIP_FIELDS = ['cf_turnstile_token', 'turnstile_token', HONEYPOT_FIELD];
 // Valid logical form names.
 const VALID_FORMS = ['contact', 'booking', 'capability_update'];
 
+// Campaign attribution (ADR 0002 §3). The site appends these keys to the form
+// endpoint URL as query parameters; only this allowlist is read, each value is
+// plain text of at most ATTRIBUTION_MAX_LENGTH characters, and the client can
+// never set them (or lead_source) through the JSON body.
+const ATTRIBUTION_KEYS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'landing_path',
+  'referrer_host'
+];
+const ATTRIBUTION_MAX_LENGTH = 100;
+const SERVER_ATTRIBUTION_FIELDS = ['lead_source'].concat(ATTRIBUTION_KEYS);
+
 // ---------------------------------------------------------------------------
 // In-memory per-IP sliding-window rate limiter.
 //
-// Adequate for a single-instance Consumption plan handling a low-traffic
-// marketing site. It is intentionally best-effort: if the platform scales out
-// or recycles the worker, the worst case is a slightly more permissive limit,
-// never a dropped lead. (A durable limiter would use Table Storage / Redis; not
-// warranted for this volume.)
+// Second layer only. The authoritative, instance-independent limit is the Front
+// Door WAF rule RateLimitRavonicsLead on /api/lead/ (FocusApiary/infrastructure
+// terraform/environments/focushive/frontdoor-ravonics.tf; ADR 0002 §2). This
+// one is per warm instance: if the platform scales out or recycles the worker,
+// the worst case is a slightly more permissive limit, never a dropped lead.
 // ---------------------------------------------------------------------------
 
 const rateState = new Map(); // ip -> number[] (timestamps, ms)
@@ -287,6 +303,59 @@ function looksLikeSpam(payload) {
 }
 
 /**
+ * Read the allowlisted campaign attribution from the request URL's query
+ * string. Unknown keys are ignored; control characters and angle brackets are
+ * removed; each value is trimmed and cut to ATTRIBUTION_MAX_LENGTH. Never
+ * throws: an unparseable URL yields no attribution.
+ */
+function readAttribution(requestUrl) {
+  const attribution = {};
+  let params;
+  try {
+    params = new URL(String(requestUrl || '')).searchParams;
+  } catch {
+    return attribution;
+  }
+  for (const key of ATTRIBUTION_KEYS) {
+    const raw = params.get(key);
+    if (raw === null) {
+      continue;
+    }
+    // eslint-disable-next-line no-control-regex
+    const value = raw.replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, ATTRIBUTION_MAX_LENGTH);
+    if (value) {
+      attribution[key] = value;
+    }
+  }
+  return attribution;
+}
+
+/**
+ * Build the payload forwarded to the Logic App: the client payload minus the
+ * anti-abuse plumbing and any client-supplied attribution, plus the
+ * server-side attribution (lead_source is always the resolved form).
+ */
+function buildForwardedPayload(payload, form, attribution, receivedAtMs, ip) {
+  const forwarded = {};
+  for (const k of Object.keys(payload)) {
+    if (STRIP_FIELDS.indexOf(k) === -1 && SERVER_ATTRIBUTION_FIELDS.indexOf(k) === -1 && k !== 'form') {
+      forwarded[k] = payload[k];
+    }
+  }
+  forwarded.lead_source = form;
+  for (const key of ATTRIBUTION_KEYS) {
+    if (attribution && typeof attribution[key] === 'string' && attribution[key]) {
+      forwarded[key] = attribution[key];
+    }
+  }
+  forwarded.proxy_form = form;
+  forwarded.proxy_source = 'lead-proxy';
+  forwarded.proxy_received_utc = new Date(receivedAtMs).toISOString();
+  forwarded.proxy_client_ip = ip;
+  return forwarded;
+}
+
+/**
  * Forward the cleaned payload to a Logic App callback URL and normalise the
  * result. Never throws; returns a structured outcome so the caller can map it
  * to a clean client response and we never silently drop a lead.
@@ -447,6 +516,7 @@ async function handleLead(formFromRoute, request, context) {
   const spamReason = looksLikeSpam(payload);
   if (spamReason) {
     context.warn('Spam heuristic (' + spamReason + ') from ' + ip + ' on form ' + form + '; dropping.');
+    logEvent(context, 'lead.completed', { correlation_id: correlationId, form, outcome: 'spam_rejected' });
     // Return a generic validation error rather than revealing the heuristic.
     return respond(
       422,
@@ -480,6 +550,9 @@ async function handleLead(formFromRoute, request, context) {
   const token = payload.cf_turnstile_token || payload.turnstile_token || '';
   const captcha = await verifyTurnstile(token, ip, context);
   if (!captcha.ok) {
+    // captcha_missing / captcha_failed / captcha_verify_unreachable /
+    // captcha_misconfigured: the alert rules in Ravonics-Infrastructure count these.
+    logEvent(context, 'lead.completed', { correlation_id: correlationId, form, outcome: captcha.reason });
     const status =
       captcha.reason === 'captcha_verify_unreachable' || captcha.reason === 'captcha_misconfigured'
         ? 503
@@ -498,18 +571,8 @@ async function handleLead(formFromRoute, request, context) {
   }
 
   // --- Build the forwarded payload ----------------------------------------
-  // Strip plumbing fields; add server-side lead-source attribution.
-  const forwarded = {};
-  for (const k of Object.keys(payload)) {
-    if (STRIP_FIELDS.indexOf(k) === -1 && k !== 'form') {
-      forwarded[k] = payload[k];
-    }
-  }
-  // Attribution: record that this lead came through the proxy and which form.
-  forwarded.proxy_form = form;
-  forwarded.proxy_source = 'lead-proxy';
-  forwarded.proxy_received_utc = new Date(now).toISOString();
-  forwarded.proxy_client_ip = ip;
+  // Strip plumbing fields; add server-side lead-source and campaign attribution.
+  const forwarded = buildForwardedPayload(payload, form, readAttribution(request.url), now, ip);
 
   // --- Forward -------------------------------------------------------------
   const result = await forwardToLogicApp(targetUrl, forwarded, context);
@@ -585,4 +648,13 @@ app.http('health', {
   }
 });
 
-module.exports = { handleLead, looksLikeSpam, checkRateLimit, verifyTurnstile, correlationIdFor };
+module.exports = {
+  handleLead,
+  looksLikeSpam,
+  checkRateLimit,
+  verifyTurnstile,
+  correlationIdFor,
+  readAttribution,
+  buildForwardedPayload,
+  ATTRIBUTION_KEYS
+};
