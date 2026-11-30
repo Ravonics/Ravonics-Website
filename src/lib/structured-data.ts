@@ -38,10 +38,13 @@ export const organizationSchema: JsonLd = {
     { '@type': 'PropertyValue', propertyID: 'CAGE Code', value: '20DS8' }
   ],
   naics: '541512, 541330, 541715',
-  hasCredential: {
-    '@type': 'EducationalOccupationalCredential',
-    credentialCategory: 'SBA HUBZone Certification',
-    recognizedBy: { '@type': 'GovernmentOrganization', name: 'U.S. Small Business Administration' },
+  // schema.org Certification carries validFrom; EducationalOccupationalCredential
+  // does not (validator.schema.org flagged it on the live site, #10). No end date
+  // is published (.build-spec.md HUBZone rule).
+  hasCertification: {
+    '@type': 'Certification',
+    name: 'SBA HUBZone Certification',
+    issuedBy: { '@type': 'GovernmentOrganization', name: 'U.S. Small Business Administration' },
     validFrom: '2026-06-22'
   },
   contactPoint: {

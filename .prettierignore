@@ -1,4 +1,7 @@
 build/
+# Written into the CI workspace by launch-sequence's license-source job (v0.9.0+)
+# and handed to site:test as an artifact; it is not a source file of this repo.
+license-flags.json
 dist/
 node_modules/
 proxy/node_modules/
