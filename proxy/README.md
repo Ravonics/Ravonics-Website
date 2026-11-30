@@ -79,8 +79,8 @@ their existing `mailto:` fallback.
 | `RATE_LIMIT_MAX`            | `5`                                                          |
 | `RATE_LIMIT_WINDOW_MS`      | `60000`                                                      |
 | `ALLOWED_ORIGINS`           | `https://ravonics.com,https://www.ravonics.com`             |
-| `SERVICE_VERSION`            | deployed release identifier (non-secret)                    |
-| `SERVICE_COMMIT`             | immutable source commit deployed (non-secret)               |
+| `SERVICE_VERSION`            | fallback release identifier when the zip has no build-info  |
+| `SERVICE_COMMIT`             | fallback source commit when the zip has no build-info       |
 
 Never commit a real `local.settings.json`. Use `local.settings.json.example` as
 a template for local runs (`func start`). On Flex Consumption, the Node runtime
@@ -95,15 +95,25 @@ touches `proxy/`, `scripts/package-proxy.mjs`, `scripts/verify-proxy.mjs` or
 `.gitlab-ci.yml` runs:
 
 1. `proxy:package`: proxy tests, then `scripts/package-proxy.mjs` builds the
-   zip (production dependencies only, deterministic bytes).
-2. `proxy:deploy`: signs in to Entra with the pipeline's GitLab OIDC token
-   (federated credential on `gitlab-ravonics-website-proxy-deploy`, declared in
-   Ravonics/Ravonics-Infrastructure `infra/identity.bicep`; no secret exists),
-   runs `config-zip`, then stamps `SERVICE_COMMIT` and `SERVICE_VERSION`.
+   zip (production dependencies only, deterministic bytes) with a
+   `build-info.json` naming the commit and version. `/health` reports those,
+   ahead of the `SERVICE_*` app settings, so the package proves what runs.
+2. `proxy:deploy`: launch-sequence `.deploy:azure-function`. It runs on the
+   scoped `azure-deploy` runner, signs in as a certificate service principal
+   (FocusApiary/infrastructure ADR 0005; certificate in Key Vault, mounted by
+   External Secrets; Website Contributor on this app only), publishes the zip
+   to the Flex Consumption SCM endpoint and waits for `/health` through
+   Front Door. GitLab OIDC federation is not used: git.developerdojo.org's
+   discovery is Ziti-only, so Entra cannot validate its tokens.
 3. `proxy:smoke`: `scripts/verify-proxy.mjs` through Front Door must report
    the merged commit, the CORS contract, JSON validation and Turnstile
    enforcement (a tokenless POST is refused with `captcha_missing`; no lead is
    ever created).
+
+Both deploy jobs are off until the deploy identity and runner exist
+(FocusApiary/infrastructure#1221): `RAVONICS_PROXY_CI_DEPLOY` in
+`.gitlab-ci.yml` is `disabled`, and a one-line MR sets it to `enabled`. Until
+then `proxy:package` still tests and packages every change.
 
 To redeploy without a code change, run a pipeline on `main` from the GitLab UI
 or API (`web` source). The section below is the original bootstrap of the

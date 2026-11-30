@@ -8,7 +8,10 @@
  * staging directory, installs production dependencies there with `npm ci
  * --omit=dev`, and writes <out-dir>/ravonics-lead-proxy.zip plus
  * <out-dir>/proxy.env (PROXY_VERSION=<package version>, a GitLab dotenv
- * report). Tests, local settings and the README never enter the zip.
+ * report). The zip carries build-info.json ({commit, version}; commit from
+ * CI_COMMIT_SHA, "local" outside CI), which /health reports, so the deployed
+ * package proves its own commit. Tests, local settings and the README never
+ * enter the zip.
  *
  * The zip is written here rather than with zip(1) because the CI image has no
  * zip binary and no package manager. Entries are sorted and carry a fixed
@@ -114,6 +117,18 @@ async function main() {
     for (const item of INCLUDE) {
       await fs.cp(path.join(PROXY, item), path.join(stage, item), { recursive: true });
     }
+    const { version } = JSON.parse(await fs.readFile(path.join(PROXY, 'package.json'), 'utf8'));
+    if (!/^[0-9A-Za-z.+-]{1,64}$/.test(String(version || ''))) {
+      throw new Error(`proxy/package.json has no usable version: ${version}`);
+    }
+    const ciCommit = process.env.CI_COMMIT_SHA || '';
+    if (ciCommit && !/^[0-9a-f]{7,64}$/.test(ciCommit)) {
+      throw new Error(`CI_COMMIT_SHA is not a commit id: ${ciCommit}`);
+    }
+    await fs.writeFile(
+      path.join(stage, 'build-info.json'),
+      `${JSON.stringify({ commit: ciCommit || 'local', version })}\n`
+    );
     execFileSync('npm', ['ci', '--omit=dev', '--ignore-scripts', '--no-audit', '--no-fund'], {
       cwd: stage,
       stdio: 'inherit'
@@ -129,13 +144,12 @@ async function main() {
     if (!entries.some((e) => e.name.startsWith('node_modules/@azure/functions/'))) {
       throw new Error('package is missing the @azure/functions runtime dependency');
     }
+    if (!entries.some((e) => e.name === 'build-info.json')) {
+      throw new Error('package is missing build-info.json');
+    }
     const zip = buildZip(entries);
     await fs.mkdir(outDir, { recursive: true });
     await fs.writeFile(path.join(outDir, ZIP_NAME), zip);
-    const { version } = JSON.parse(await fs.readFile(path.join(PROXY, 'package.json'), 'utf8'));
-    if (!/^[0-9A-Za-z.+-]{1,64}$/.test(String(version || ''))) {
-      throw new Error(`proxy/package.json has no usable version: ${version}`);
-    }
     await fs.writeFile(path.join(outDir, 'proxy.env'), `PROXY_VERSION=${version}\n`);
     console.log(
       `Wrote ${path.join(outDir, ZIP_NAME)}: ${entries.length} files, ${zip.length} bytes, version ${version}`

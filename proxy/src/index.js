@@ -35,10 +35,47 @@
 
 const { app } = require('@azure/functions');
 const { randomUUID } = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const packageVersion = require('../package.json').version;
-const SERVICE_VERSION = process.env.SERVICE_VERSION || packageVersion || 'dev';
-const SERVICE_COMMIT = process.env.SERVICE_COMMIT || 'unknown';
+
+const BUILD_INFO_VALUE = /^[0-9A-Za-z.+-]{1,64}$/;
+
+/**
+ * What /health reports as running. proxy:package writes build-info.json into
+ * the deployment zip, so the package names its own commit. It wins over the
+ * SERVICE_* app settings, which outlive a redeploy and would otherwise go stale.
+ */
+function resolveBuildInfo(fileInfo, env, pkgVersion) {
+  const pick = (value) => (typeof value === 'string' && BUILD_INFO_VALUE.test(value) ? value : '');
+  const info = fileInfo || {};
+  return {
+    version: pick(info.version) || pick(env.SERVICE_VERSION) || pick(pkgVersion) || 'dev',
+    commit: pick(info.commit) || pick(env.SERVICE_COMMIT) || 'unknown'
+  };
+}
+
+function loadBuildInfoFile(file = path.join(__dirname, '..', 'build-info.json')) {
+  let raw;
+  try {
+    raw = fs.readFileSync(file, 'utf8');
+  } catch (err) {
+    if (err && err.code === 'ENOENT') return null; // local runs and tests have no package stamp
+    console.warn(`build-info: cannot read ${file}: ${err && err.message}`);
+    return null;
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    console.warn(`build-info: ${file} is not valid JSON: ${err.message}`);
+    return null;
+  }
+}
+
+const BUILD_INFO = resolveBuildInfo(loadBuildInfoFile(), process.env, packageVersion);
+const SERVICE_VERSION = BUILD_INFO.version;
+const SERVICE_COMMIT = BUILD_INFO.commit;
 
 // ---------------------------------------------------------------------------
 // Configuration (all from App Settings / environment)
@@ -656,5 +693,7 @@ module.exports = {
   correlationIdFor,
   readAttribution,
   buildForwardedPayload,
+  resolveBuildInfo,
+  loadBuildInfoFile,
   ATTRIBUTION_KEYS
 };

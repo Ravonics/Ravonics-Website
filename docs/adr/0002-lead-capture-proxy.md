@@ -62,10 +62,9 @@ second runtime and secret store and fix none of the gaps.
   `config-zip` deploy. It sets `SERVICE_COMMIT=$CI_COMMIT_SHA` and `SERVICE_VERSION`, then runs
   `npm run proxy:smoke` with `RAVONICS_EXPECTED_PROXY_COMMIT=$CI_COMMIT_SHA`. The job fails
   unless the health endpoint reports the commit it just shipped.
-- **Azure sign-in uses workload identity federation**: a GitLab CI ID token
-  (`id_tokens`, audience `api://AzureADTokenExchange`) is exchanged with an Entra
-  federated credential scoped to this project's `main` branch. No client secret is stored in CI.
-  The deploying identity has Website Contributor on the Function App only.
+- **Azure sign-in uses a certificate service principal** (superseded from workload identity
+  federation, see the implementation record): no credential is stored in CI. The deploying identity
+  has Website Contributor on the Function App only.
 - After that, the hand-deploy section of `proxy/README.md` becomes the bootstrap reference only.
 
 ### 2. Make the rate limit authoritative at the edge
@@ -116,11 +115,21 @@ The two steps first marked "needs a person" were done by the agent under the Aut
 
 1. **Repository import.** `Ravonics/Ravonics-Infrastructure` is in GitLab (private, Ravonics group),
    pushed from an existing clone with full history. GitHub becomes its mirror.
-2. **Entra bootstrap.** Declared as code in `infra/identity.bicep` (Microsoft Graph Bicep extension) in
-   that repository and applied once from an operator `az` session: two app registrations with GitLab
-   federated credentials on `main` and no password credentials. `gitlab-ravonics-website-proxy-deploy`
-   holds Website Contributor on the Function App only; `gitlab-ravonics-infrastructure-deploy` holds the
-   roles that repository's pipeline needs to apply its declarations. Re-running the template is a no-op.
+2. **Entra bootstrap: federation replaced by ADR 0005.** The first attempt declared two app
+   registrations with GitLab federated credentials. Its first main pipeline failed with
+   `AADSTS501661: Request to External OIDC endpoint failed`: Entra fetches the issuer's discovery
+   document from the public internet, and git.developerdojo.org's discovery and JWKS stay Ziti-only by
+   Admiral ruling (FocusApiary/infrastructure!1260). Both registrations and all their role assignments
+   were removed the same day. The fleet pattern for CI sign-in to Azure is FocusApiary/infrastructure
+   ADR 0005: a certificate service principal declared in that repository's Terraform, its certificate in
+   Key Vault `omlab-secrets` with automated rotation, delivered by External Secrets to a scoped
+   in-cluster runner (tag `azure-deploy`, protected refs only). launch-sequence
+   `.deploy:azure-function` consumes it. The Ravonics instance is requested in
+   FocusApiary/infrastructure#1221; `proxy:deploy` extends that job and stays switched off by
+   `RAVONICS_PROXY_CI_DEPLOY` until the runner exists.
+3. **Infrastructure apply.** Until the same pattern covers Ravonics-Infrastructure, an operator applies
+   its merged `main` exactly as committed (`docs/deploy.md` there), recording the deployment name on the
+   item. The intake workflows, staging twins and alerts were applied that way (`ravonics-main-20261130`).
 
 Decisions taken while implementing, which refine the sections above:
 
@@ -141,6 +150,9 @@ Decisions taken while implementing, which refine the sections above:
   without writing to D365; end-to-end attribution tests use that path, never the production intake.
 - **The capture runs from `js/site-header.js`,** the shared header script every page already loads,
   rather than inline markup, so no page HTML changes.
+- **The package names its own commit.** `build-info.json` in the zip is what `/health` reports, ahead of
+  the `SERVICE_*` app settings, so a stale setting can never vouch for new code and the deploy needs
+  no settings write.
 - **Packaging** uses `scripts/package-proxy.mjs` (Node only; the CI image has no `zip`), and the
   smoke check runs from the package artifact so the deploy and verify jobs need no repository clone.
 
@@ -151,6 +163,7 @@ Decisions taken while implementing, which refine the sections above:
   dependency and latency to every submit. The Front Door WAF rule gives a global limit with no
   new component.
 - **Client secret in a CI variable for Azure sign-in:** rejected. It is a long-lived credential to
-  rotate and to leak; federation removes it.
+  rotate and to leak; the certificate identity (rotated in Key Vault, mounted only on a protected
+  runner) removes it.
 - **Edit the form pages to send UTM fields:** violates the copy-only rule; the endpoint-URL
   approach needs no page change.

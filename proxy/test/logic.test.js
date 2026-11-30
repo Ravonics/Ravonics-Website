@@ -264,3 +264,29 @@ test('buildForwardedPayload: strips plumbing and client attribution, adds server
     proxy_client_ip: '203.0.113.9'
   });
 });
+
+test('build info from the package wins over stale app settings', () => {
+  const info = proxy.resolveBuildInfo(
+    { commit: 'abc1234def', version: '2026.11.29' },
+    { SERVICE_COMMIT: 'old0000', SERVICE_VERSION: '2026.01.01' },
+    '2026.08.22'
+  );
+  assert.deepStrictEqual(info, { commit: 'abc1234def', version: '2026.11.29' });
+});
+
+test('build info falls back to app settings, then the package version', () => {
+  assert.deepStrictEqual(proxy.resolveBuildInfo(null, { SERVICE_COMMIT: 'feed123' }, '2026.08.22'), {
+    commit: 'feed123',
+    version: '2026.08.22'
+  });
+  assert.deepStrictEqual(proxy.resolveBuildInfo(null, {}, undefined), { commit: 'unknown', version: 'dev' });
+});
+
+test('build info ignores malformed values', () => {
+  const info = proxy.resolveBuildInfo({ commit: '<script>', version: 42 }, {}, '2026.08.22');
+  assert.deepStrictEqual(info, { commit: 'unknown', version: '2026.08.22' });
+});
+
+test('a missing build-info.json reads as none', () => {
+  assert.strictEqual(proxy.loadBuildInfoFile('/nonexistent/build-info.json'), null);
+});
