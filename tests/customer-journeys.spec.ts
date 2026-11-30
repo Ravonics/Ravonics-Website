@@ -29,13 +29,17 @@ async function fulfillJson(route: Route, status = 200) {
 
 function captureLead(form: string, status = 200) {
   const submitted: SubmittedPayload[] = [];
-  const pattern = `**/api/lead/${form}`;
+  const urls: URL[] = [];
+  // The endpoint carries the session's campaign attribution as a query string
+  // (ADR 0002 section 3), so match the path with or without one.
+  const pattern = new RegExp(`/api/lead/${form}(?:\\?|$)`);
   const handler = async (route: Route) => {
     const postData = route.request().postData();
+    urls.push(new URL(route.request().url()));
     submitted.push(postData ? (JSON.parse(postData) as SubmittedPayload) : {});
     await fulfillJson(route, status);
   };
-  return { submitted, pattern, handler };
+  return { submitted, urls, pattern, handler };
 }
 
 test.describe('customer lead journeys', () => {
@@ -60,6 +64,33 @@ test.describe('customer lead journeys', () => {
       emailaddress1: 'ada@example.gov',
       cf_turnstile_token: 'playwright-turnstile-token',
       company_website: ''
+    });
+  });
+
+  test('contact journey carries the landing campaign attribution to the proxy', async ({ page }) => {
+    const capture = captureLead('contact');
+    await page.route(capture.pattern, capture.handler);
+    await blockTurnstile(page);
+    // First page view of the session lands with a campaign link; the visitor
+    // then navigates to the contact form.
+    await page.goto('/index.html?utm_source=linkedin&utm_medium=social&utm_campaign=sbir-26&gclid=ignored');
+    await page.goto('/contact.html?utm_source=overwritten');
+
+    await page.fill('#name', 'Attribution Check');
+    await page.fill('#email', 'attribution@example.gov');
+    await page.fill('#phone', '+1 304 555 0103');
+    await page.fill('#message', 'Synthetic attribution journey.');
+    await completeTurnstile(page);
+    await page.locator('#send_message').click();
+
+    await expect(page.locator('#contact_success_message')).toBeVisible();
+    expect(capture.urls).toHaveLength(1);
+    const query = Object.fromEntries(capture.urls[0].searchParams);
+    expect(query).toEqual({
+      utm_source: 'linkedin',
+      utm_medium: 'social',
+      utm_campaign: 'sbir-26',
+      landing_path: '/index.html'
     });
   });
 
@@ -141,7 +172,7 @@ test.describe('customer lead journeys', () => {
 
   test('contact journey shows validation before posting when CAPTCHA is incomplete', async ({ page }) => {
     let requestCount = 0;
-    await page.route('**/api/lead/contact', async (route) => {
+    await page.route(/\/api\/lead\/contact(?:\?|$)/, async (route) => {
       requestCount += 1;
       await route.abort();
     });

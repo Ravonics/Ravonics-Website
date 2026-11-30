@@ -118,12 +118,45 @@ cat > "${ENDPOINTS_FILE}" <<EOF
  * lead-capture proxy paths; Logic App credentials never reach the browser.
  * careers is intentionally absent (no backend) so that form stays on its
  * mailto fallback.
+ *
+ * Each endpoint is a getter: the forms read it at submit time, so it carries
+ * the session's campaign attribution (stored by js/site-header.js, ADR 0002
+ * section 3) as query parameters. The proxy accepts only the allowlisted keys.
  */
-window.RAVONICS_FORM_ENDPOINTS = {
-  contact: "${CONTACT_URL}",
-  booking: "${BOOKING_URL}",
-  capability_update: "${CAPABILITY_URL}"
-};
+(function () {
+  'use strict';
+  var base = {
+    contact: "${CONTACT_URL}",
+    booking: "${BOOKING_URL}",
+    capability_update: "${CAPABILITY_URL}"
+  };
+  var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'landing_path', 'referrer_host'];
+
+  function attributionQuery() {
+    try {
+      var stored = JSON.parse(window.sessionStorage.getItem('ravonics.attribution.v1') || '{}');
+      var params = new URLSearchParams();
+      KEYS.forEach(function (key) {
+        if (typeof stored[key] === 'string' && stored[key]) params.set(key, stored[key].slice(0, 100));
+      });
+      var query = params.toString();
+      return query ? '?' + query : '';
+    } catch (err) {
+      return '';
+    }
+  }
+
+  var endpoints = {};
+  Object.keys(base).forEach(function (form) {
+    Object.defineProperty(endpoints, form, {
+      enumerable: true,
+      get: function () {
+        return base[form] + attributionQuery();
+      }
+    });
+  });
+  window.RAVONICS_FORM_ENDPOINTS = endpoints;
+}());
 EOF
 
 echo "Wrote ${ENDPOINTS_FILE}" >&2

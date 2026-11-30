@@ -2,6 +2,9 @@ include:
   - project: 'DroidOpsInc/launch-sequence'
     ref: v0.9.0
     file: '/pipelines/static-site.yml'
+  - project: 'DroidOpsInc/launch-sequence'
+    ref: v0.9.0
+    file: '/jobs/deploy-azure-function.yml'
 
 # ravonics.com is served from the GitHub `gh-pages` branch. GitLab `gh-pages`
 # is the publish source of truth: the site:publish job below fast-forwards it
@@ -30,6 +33,8 @@ variables:
   # The repository carries a large working tree; history is never needed.
   GIT_DEPTH: "1"
   RAVONICS_SKIP_PDF_EVIDENCE: "1"
+  # Lead proxy CI deploy switch (see "Lead-capture proxy delivery" below).
+  RAVONICS_PROXY_CI_DEPLOY: "disabled"
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
   npm_config_fund: "false"
   npm_config_update_notifier: "false"
@@ -189,3 +194,110 @@ site:publish:
       echo "Published ${CI_COMMIT_SHA} to gh-pages as ${new_sha} (was ${base_sha})"
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+
+# ---------------------------------------------------------------------------
+# Lead-capture proxy delivery (ADR 0002, Ravonics/Ravonics-Website#9).
+#
+# proxy:package builds the Functions zip on every MR or main push that touches
+# the proxy; the zip carries build-info.json naming its commit, which /health
+# reports. On protected main, proxy:deploy publishes it with launch-sequence
+# .deploy:azure-function: a certificate service principal (FocusApiary/
+# infrastructure ADR 0005, Website Contributor on the Function App only) whose
+# certificate the scoped `azure-deploy` runner mounts from Key Vault through
+# External Secrets. No credential lives in GitLab, and GitLab OIDC federation
+# cannot work (git.developerdojo.org discovery is Ziti-only). proxy:smoke then
+# proves through Front Door that the merged commit is live and that CORS, JSON
+# validation and Turnstile enforcement behave; it never creates a lead.
+#
+# RAVONICS_PROXY_CI_DEPLOY stays "disabled" until that identity and runner
+# exist (FocusApiary/infrastructure#1221); a one-line MR then sets "enabled".
+# Everything below is a public identifier, not a secret.
+# ---------------------------------------------------------------------------
+.proxy-changes: &proxy-changes
+  - proxy/**/*
+  - scripts/package-proxy.mjs
+  - scripts/verify-proxy.mjs
+  - .gitlab-ci.yml
+
+.proxy-target:
+  variables:
+    RAVONICS_PROXY_BASE: "https://ravonicsapi-adcah9bdahb4hca0.z02.azurefd.net/api"
+
+proxy:package:
+  extends: .site-job
+  stage: verify
+  script:
+    - npm ci --prefix proxy
+    - npm --prefix proxy test
+    - node scripts/package-proxy.mjs dist-proxy
+    - cp scripts/verify-proxy.mjs dist-proxy/verify-proxy.mjs
+  artifacts:
+    name: ravonics-lead-proxy-$CI_COMMIT_SHORT_SHA
+    expire_in: 7 days
+    paths:
+      - dist-proxy/
+    reports:
+      dotenv: dist-proxy/proxy.env
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: *proxy-changes
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+      changes: *proxy-changes
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web"
+
+proxy:deploy:
+  extends: .deploy:azure-function
+  needs:
+    - job: site:test
+      artifacts: false
+    - job: proxy:package
+      artifacts: true
+  environment:
+    name: production/lead-proxy
+    url: https://ravonicsapi-adcah9bdahb4hca0.z02.azurefd.net/api/health
+  variables:
+    AZURE_FUNCTION_APP: "ravonics-lead-proxy"
+    AZURE_FUNCTION_RESOURCE_GROUP: "FocusPass"
+    AZURE_FUNCTION_SUBSCRIPTION_ID: "6e60a8fd-9992-4ff7-8a3e-db96b4dfed4f"
+    AZURE_FUNCTION_ZIP: "dist-proxy/ravonics-lead-proxy.zip"
+    AZURE_FUNCTION_HEALTH_URL: "https://ravonicsapi-adcah9bdahb4hca0.z02.azurefd.net/api/health"
+  # Replaces the template's rules: the same protected-main condition, plus the
+  # declared switch and the proxy change filter.
+  rules:
+    - if: $RAVONICS_PROXY_CI_DEPLOY != "enabled"
+      when: never
+    - if: $CI_COMMIT_REF_PROTECTED == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+      changes: *proxy-changes
+    - if: $CI_COMMIT_REF_PROTECTED == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web"
+
+proxy:smoke:
+  extends: .proxy-target
+  stage: deploy
+  image: ${SITE_IMAGE}
+  needs:
+    - job: proxy:deploy
+      artifacts: false
+    - job: proxy:package
+      artifacts: true
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - |
+      set -eu
+      # Flex Consumption swaps instances after a publish; give it a bounded
+      # window to report this commit before failing the pipeline.
+      attempt=1
+      until RAVONICS_EXPECTED_PROXY_COMMIT="${CI_COMMIT_SHA}" node dist-proxy/verify-proxy.mjs; do
+        if [ "${attempt}" -ge 20 ]; then
+          echo "proxy:smoke: ${CI_COMMIT_SHA} not verified through Front Door after ${attempt} attempts" >&2
+          exit 1
+        fi
+        attempt=$((attempt + 1))
+        sleep 15
+      done
+  rules:
+    - if: $RAVONICS_PROXY_CI_DEPLOY != "enabled"
+      when: never
+    - if: $CI_COMMIT_REF_PROTECTED == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"
+      changes: *proxy-changes
+    - if: $CI_COMMIT_REF_PROTECTED == "true" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web"

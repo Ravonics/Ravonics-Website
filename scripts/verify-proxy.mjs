@@ -1,7 +1,8 @@
-const base = (process.env.RAVONICS_PROXY_BASE || 'https://ravonics-lead-proxy.azurewebsites.net/api').replace(
-  /\/$/,
-  ''
-);
+// The Function App origin answers only Front Door (access restriction with the
+// profile's X-Azure-FDID), so the public Front Door endpoint is the default.
+const base = (
+  process.env.RAVONICS_PROXY_BASE || 'https://ravonicsapi-adcah9bdahb4hca0.z02.azurefd.net/api'
+).replace(/\/$/, '');
 const expectedVersion = process.env.RAVONICS_EXPECTED_VERSION || '';
 const expectedCommit = process.env.RAVONICS_EXPECTED_PROXY_COMMIT || '';
 
@@ -104,6 +105,22 @@ if (malformed.status !== 400) fail(`malformed JSON: expected 400, received ${mal
 const malformedBody = await expectJson(malformed, 'malformed JSON');
 if (malformedBody.error !== 'invalid_json') fail('malformed JSON: unexpected error contract');
 
+// Turnstile is enforced server-side: a well-formed submission without a token
+// is refused before anything is forwarded, so this check never creates a lead.
+const noCaptcha = await fetch(`${base}/lead/contact`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', Origin: 'https://ravonics.com' },
+  body: JSON.stringify({ description: 'proxy smoke check: no captcha token, never forwarded' })
+});
+if (noCaptcha.status === 429) {
+  // The limiter answered first; that also means nothing was forwarded.
+  console.warn('no-captcha check: rate limited (429), Turnstile not exercised on this run');
+} else {
+  if (noCaptcha.status !== 403) fail(`no captcha: expected 403, received ${noCaptcha.status}`);
+  const noCaptchaBody = await expectJson(noCaptcha, 'no captcha');
+  if (noCaptchaBody.error !== 'captcha_missing') fail('no captcha: expected captcha_missing');
+}
+
 console.log(
   JSON.stringify(
     {
@@ -118,7 +135,8 @@ console.log(
         'cors-preflight-both-origins',
         'cors-rejects-untrusted-preflight',
         'cors-rejects-untrusted-post',
-        'malformed-json'
+        'malformed-json',
+        'turnstile-required'
       ]
     },
     null,

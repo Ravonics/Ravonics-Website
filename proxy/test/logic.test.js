@@ -48,7 +48,7 @@ try {
   }
 }
 
-const { handleLead, looksLikeSpam, checkRateLimit, verifyTurnstile } = proxy;
+const { handleLead, looksLikeSpam, checkRateLimit, verifyTurnstile, readAttribution, buildForwardedPayload } = proxy;
 
 function testContext() {
   return { warn() {}, error() {} };
@@ -204,4 +204,89 @@ test('verifyTurnstile: missing secret fails closed without network access', asyn
 
   assert.deepStrictEqual(result, { ok: false, reason: 'captcha_misconfigured' });
   assert.strictEqual(messages.length, 1);
+});
+
+test('readAttribution: reads only the allowlisted campaign keys', function () {
+  const attribution = readAttribution(
+    'https://example.test/api/lead/contact?utm_source=linkedin&utm_medium=social&utm_campaign=sbir-26' +
+      '&utm_term=autonomy&utm_content=post-a&landing_path=%2Finsights.html&referrer_host=www.linkedin.com' +
+      '&lead_source=spoofed&gclid=abc'
+  );
+  assert.deepStrictEqual(attribution, {
+    utm_source: 'linkedin',
+    utm_medium: 'social',
+    utm_campaign: 'sbir-26',
+    utm_term: 'autonomy',
+    utm_content: 'post-a',
+    landing_path: '/insights.html',
+    referrer_host: 'www.linkedin.com'
+  });
+});
+
+test('readAttribution: strips markup and control characters and caps length', function () {
+  const long = 'x'.repeat(250);
+  const attribution = readAttribution(
+    'https://example.test/api/lead/contact?utm_source=%3Cscript%3Eads%3C%2Fscript%3E%0A&utm_campaign=' + long + '&utm_medium=%20%20'
+  );
+  assert.strictEqual(attribution.utm_source, 'scriptads/script');
+  assert.strictEqual(attribution.utm_campaign.length, 100);
+  assert.strictEqual('utm_medium' in attribution, false);
+});
+
+test('readAttribution: an unparseable URL yields no attribution', function () {
+  assert.deepStrictEqual(readAttribution('not a url'), {});
+  assert.deepStrictEqual(readAttribution(undefined), {});
+});
+
+test('buildForwardedPayload: strips plumbing and client attribution, adds server attribution', function () {
+  const forwarded = buildForwardedPayload(
+    {
+      form: 'contact',
+      firstname: 'Test',
+      cf_turnstile_token: 'token',
+      company_website: '',
+      lead_source: 'spoofed',
+      utm_source: 'spoofed-in-body'
+    },
+    'contact',
+    { utm_source: 'newsletter', landing_path: '/contact.html' },
+    Date.UTC(2026, 10, 30, 12, 0, 0),
+    '203.0.113.9'
+  );
+  assert.deepStrictEqual(forwarded, {
+    firstname: 'Test',
+    lead_source: 'contact',
+    utm_source: 'newsletter',
+    landing_path: '/contact.html',
+    proxy_form: 'contact',
+    proxy_source: 'lead-proxy',
+    proxy_received_utc: '2026-11-30T12:00:00.000Z',
+    proxy_client_ip: '203.0.113.9'
+  });
+});
+
+test('build info from the package wins over stale app settings', () => {
+  const info = proxy.resolveBuildInfo(
+    { commit: 'abc1234def', version: '2026.11.29' },
+    { SERVICE_COMMIT: 'old0000', SERVICE_VERSION: '2026.01.01' },
+    '2026.08.22'
+  );
+  assert.deepStrictEqual(info, { commit: 'abc1234def', version: '2026.11.29' });
+});
+
+test('build info falls back to app settings, then the package version', () => {
+  assert.deepStrictEqual(proxy.resolveBuildInfo(null, { SERVICE_COMMIT: 'feed123' }, '2026.08.22'), {
+    commit: 'feed123',
+    version: '2026.08.22'
+  });
+  assert.deepStrictEqual(proxy.resolveBuildInfo(null, {}, undefined), { commit: 'unknown', version: 'dev' });
+});
+
+test('build info ignores malformed values', () => {
+  const info = proxy.resolveBuildInfo({ commit: '<script>', version: 42 }, {}, '2026.08.22');
+  assert.deepStrictEqual(info, { commit: 'unknown', version: '2026.08.22' });
+});
+
+test('a missing build-info.json reads as none', () => {
+  assert.strictEqual(proxy.loadBuildInfoFile('/nonexistent/build-info.json'), null);
 });
