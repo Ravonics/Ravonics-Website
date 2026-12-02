@@ -1,4 +1,5 @@
 import pastPerformanceData from '../data/past-performance.json';
+import { addTrustFooterLinks } from './legacy-footer';
 import { parsePastPerformance } from './past-performance';
 import { completeServiceSchemas } from './service-schema';
 import { createSiteHeaderMarkup } from './site-header-markup';
@@ -19,7 +20,7 @@ const SITE_HEADER_SCRIPT_PATTERN =
  * mega menu is ready, and Astro remains the route/build orchestrator.
  */
 export function renderLegacyDocument(document: string, route: string): string {
-  let output = completeServiceSchemas(document, route, pastPerformance)
+  let output = addTrustFooterLinks(completeServiceSchemas(document, route, pastPerformance))
     .replace(HEADER_PATTERN, createSiteHeaderMarkup(route))
     .replace(SITE_HEADER_STYLESHEET_PATTERN, '')
     .replace(SITE_HEADER_SCRIPT_PATTERN, '')

@@ -322,12 +322,14 @@ test.describe('published route contract', () => {
 // `a { outline: none }` on every page, so most links and some buttons show no focus
 // change; the header, mega menus and form text fields do. Restoring it is a CSS change the
 // copy-only rule reserves for the owner (Ravonics/Ravonics-Website#11), so the
-// count measured on 2026-11-22 is a ceiling: it may only go down.
+// count measured on 2026-11-22 is a ceiling: it may only go down. The four legacy-footer
+// routes carry +3 since 2026-12-02 for the Trust Center, Security and Accessibility footer
+// links (src/lib/legacy-footer.ts), which inherit the same template outline rule.
 const KEYBOARD_ROUTES: Record<string, number> = {
-  '/': 43,
-  '/contact.html': 32,
-  '/booking.html': 24,
-  '/company/doing-business.html': 27,
+  '/': 46,
+  '/contact.html': 35,
+  '/booking.html': 27,
+  '/company/doing-business.html': 30,
   '/insights.html': 34,
   '/trust.html': 20,
   '/accessibility-conformance.html': 18
