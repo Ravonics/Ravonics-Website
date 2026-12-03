@@ -15,9 +15,11 @@ capability evidence comes from three sources, kept apart in
 The build reads the record, rejects any invalid entry (wrong holder for the entity, an
 unregistered NAICS code, an internal product name, a corporate entry with no evidence),
 and generates `/line-card.html` and its Service JSON-LD from it. `npm test` runs the same
-checks.
+checks. Every field and the attribution rule are in `docs/past-performance.md`.
 
 ## Adding evidence
+
+Follow the steps in `docs/past-performance.md`. In short:
 
 1. Add an entry to `src/data/past-performance.json`. Use `"public": false` until the owner
    clears it for the website.
