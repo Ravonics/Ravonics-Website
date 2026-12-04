@@ -27,6 +27,7 @@ This site contains capability descriptions, a technical publication (articles an
 
 - [Advanced AI platforms](https://ravonics.com/capabilities/ai.html)
 - [Autonomous systems](https://ravonics.com/capabilities/autonomous-systems.html)
+- [Capability line card](https://ravonics.com/line-card.html): one-page capability line card generated from the past-performance record
 - [Computer vision and sensor fusion](https://ravonics.com/capabilities/computer-vision.html)
 - [High-performance and edge computing](https://ravonics.com/capabilities/computing.html)
 - [Post-quantum cryptography](https://ravonics.com/capabilities/cryptography.html)
