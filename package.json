@@ -25,7 +25,7 @@
     "test": "npm run test:proxy && npm run test:security-txt && npm run test:past-performance && npm run test:service-schema && npm run test:schema-vocabulary && npm run test:concierge && npm run test:legacy-footer",
     "test:security-txt": "node --test tests/security-txt.test.mjs",
     "test:proxy": "npm --prefix proxy test",
-    "test:past-performance": "node --test tests/past-performance.test.mjs tests/past-performance-doc.test.mjs",
+    "test:past-performance": "node --test tests/past-performance.test.mjs tests/past-performance-doc.test.mjs tests/llms-line-card.test.mjs",
     "test:service-schema": "node --test tests/service-schema.test.mjs",
     "test:schema-vocabulary": "node --test tests/schema-vocabulary.test.mjs",
     "test:concierge": "node --test tests/concierge-guardrails.test.mjs",
