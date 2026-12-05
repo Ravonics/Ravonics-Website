@@ -326,10 +326,11 @@ test.describe('published route contract', () => {
 // routes carry +3 since 2026-12-02 for the Trust Center, Security and Accessibility footer
 // links (src/lib/legacy-footer.ts), which inherit the same template outline rule. The
 // Capability line card footer link (Ravonics/Ravonics-Website#20) adds +1 on the same routes
-// that carry the legacy subfooter; '/' also shows its skip link on some runs (+1 more).
+// that carry the legacy subfooter (/, /contact.html, /booking.html, /company/doing-business.html);
+// '/' also shows its skip link on some runs (+1 more).
 const KEYBOARD_ROUTES: Record<string, number> = {
   '/': 48,
-  '/contact.html': 35,
+  '/contact.html': 36,
   '/booking.html': 28,
   '/company/doing-business.html': 31,
   '/insights.html': 34,
