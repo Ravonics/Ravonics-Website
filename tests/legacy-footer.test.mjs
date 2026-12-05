@@ -53,3 +53,15 @@ test('a page without the subfooter line is returned unchanged', () => {
   const markup = '<html><body><footer><p>No subfooter here</p></footer></body></html>';
   assert.equal(addTrustFooterLinks(markup), markup);
 });
+
+test('every live legacy footer links the capability line card once, and the link is idempotent', async () => {
+  const pages = await livePages();
+  for (const page of pages) {
+    const source = await readFile(new URL(page, root), 'utf8');
+    if (!subfooterOf(source).includes('Visual Sitemap</a>')) continue;
+    const once = addTrustFooterLinks(source);
+    const footer = subfooterOf(once);
+    assert.equal(footer.split('href="/line-card.html"').length - 1, 1, `${page}: /line-card.html in footer`);
+    assert.equal(addTrustFooterLinks(once), once, `${page}: transform is idempotent`);
+  }
+});

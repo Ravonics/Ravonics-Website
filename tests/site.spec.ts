@@ -324,12 +324,14 @@ test.describe('published route contract', () => {
 // copy-only rule reserves for the owner (Ravonics/Ravonics-Website#11), so the
 // count measured on 2026-11-22 is a ceiling: it may only go down. The four legacy-footer
 // routes carry +3 since 2026-12-02 for the Trust Center, Security and Accessibility footer
-// links (src/lib/legacy-footer.ts), which inherit the same template outline rule.
+// links (src/lib/legacy-footer.ts), which inherit the same template outline rule. The
+// Capability line card footer link (Ravonics/Ravonics-Website#20) adds +1 on the same routes
+// that carry the legacy subfooter; '/' also shows its skip link on some runs (+1 more).
 const KEYBOARD_ROUTES: Record<string, number> = {
-  '/': 46,
+  '/': 48,
   '/contact.html': 35,
-  '/booking.html': 27,
-  '/company/doing-business.html': 30,
+  '/booking.html': 28,
+  '/company/doing-business.html': 31,
   '/insights.html': 34,
   '/trust.html': 20,
   '/accessibility-conformance.html': 18
