@@ -20,4 +20,4 @@ Public data shows no partner vehicle for Ravonics to join as a subcontractor. Th
 
 The [teaming agreement template](teaming-agreement-template.md) works for route 1 or route 2 without changes.
 
-No outside-prime targets are named here, because none have been sourced from public data yet.
+Route 2 candidates (ten outside primes with active DoD vehicles in Ravonics NAICS, from public data) are in [outside-primes.md](outside-primes.md). No contact has been made.
