@@ -1,34 +1,45 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+_Last verified: 2026-12-06._
 
-## What this is
+Ravonics LLC public website (ravonics.com), owned by the Ravonics unit. Static HTML pages on a paid Bootstrap template, an Astro build that assembles the published artifact, and an Azure Functions lead-capture proxy in `proxy/`.
 
-Static HTML marketing site for **Ravonics LLC** (defense/federal tech contractor), deployed to `ravonics.com`. Built on a **purchased Bootstrap "designesia" template**: the pages are HTML + CSS + vanilla JS, and an Astro build (`npm run build`, output `build/site`) assembles the published artifact. See `README.md` for the build, tests and CI publishing.
+Fleet standards and the ownership statement: `hypervoid/hyperharness`, `src/hyperharness/prompts/ownership.md`. Not copied here.
 
-## THE IRON RULE: copy-only edits
+## First minute
 
-This is a paid template. The layout, CSS, and per-element character budgets are deliberate and **paid for**. We are doing a **copywriting pass only** — edit human-readable **text nodes** and meta/JSON-LD text *values* only.
+- Read `README.md` (quick start, publishing) and `.build-spec.md` (canonical facts). Use their exact values.
+- Work in a worktree off `origin/main`. Changes land by MR to `main`; never push `main` or `gh-pages` directly.
+- Agents do not build locally. CI builds and tests (see Pipeline).
 
-**FORBIDDEN** (this got a prior attempt rejected): any `<style>`/CSS change, any new/edited `class`/`id`, adding/removing any DOM element, changing the number of cards/slots/testimonials/team members, changing Bootstrap grid classes (`col-lg-*`, `row`), changing `<img src>`/icons/link structure, or changing an element's text length by more than ~±15%.
+## Layout
 
-Acceptance gate: a structural fingerprint (counts of `<div`, `class=`, `<style`, `col-`) must stay identical per file. Text-only edits leave it unchanged. Full rules: @.copy-rewrite-protocol.md
+- Root HTML, `capabilities/`, `solutions/`, `industries/`, `company/`, `insights/`: live pages.
+- `src/`: Astro routes and data. `src/data/past-performance.json` is validated by `src/lib/past-performance.ts`.
+- `proxy/`: Azure Functions lead proxy (Node 24) with its own lockfile: `npm ci --prefix proxy`.
+- `template/`: the untouched vendor template, reference only. `_preview-*.html` and `styles/*.html` are experiments, not production.
+- `scripts/`: build, QA and publish guard (`scripts/PUBLISH-GUARD.md`). `tests/`: `node --test` suites and Playwright.
+- `build/site/`: generated artifact. Never commit it.
 
-## Canonical facts
+## Pipeline and commands
 
-`@.build-spec.md` is the single source of truth for all verified identifiers and claims. Use those exact values everywhere (footers, contact page, JSON-LD) — no paraphrase or abbreviation. Key compliance constraints:
-- **HUBZone**: **SBA HUBZone certified** (June 22, 2026 - June 22, 2029; internal dates). PUBLIC phrasing is "SBA HUBZone Certified" with NO end date printed (same rule as SAM.gov expiration; verifiable via SAM.gov/DSBS). Keep JSON-LD validFrom; omit validThrough.
-- **SAM.gov**: phrase as "SAM.gov registered (Active)"; do NOT print the expiration date publicly.
-- No fabricated testimonials, team faces, or `aggregateRating`. The build-spec lists fabricated identifiers (old UEI/CAGE/DUNS) that must not reappear.
+- `.gitlab-ci.yml` includes DroidOpsInc/launch-sequence v0.9.0: `pipelines/static-site.yml` and `jobs/deploy-azure-function.yml`.
+- Jobs: `lint`, `site:test` (`npm audit --audit-level=high`, then `CI=true npm run test:all`), `site:build` (`npm run build`, then `npm run release:check` on `build/site`), `site:publish`, `proxy:package`, `proxy:deploy`, `proxy:smoke`.
+- `.github/workflows/site-quality.yml` runs `npm run test:all` on Node 26 and the production build on Node 24.
+- Publish: `site:publish` fast-forwards GitLab `gh-pages` from `main`; git-mirror-sync carries it to GitHub Pages. No Argo CD application: the site has no cluster delivery (`orbital.yaml`: `delivery.live: none`).
+- Lead proxy: `proxy:deploy` targets the `production/lead-proxy` environment and stays off while `RAVONICS_PROXY_CI_DEPLOY` is `disabled`, as it is in `.gitlab-ci.yml` today.
+- Secrets live in masked CI variables (for example `RAVONICS_GHPAGES_TOKEN`). Never write a value into the repo or an MR.
 
-## Directories — not all are live
+## Traps
 
-- Root + `capabilities/ solutions/ industries/ company/ insights/` — live production pages.
-- `template/` — pristine untouched vendor template (freight/logistics demo). Reference only, never the live site; excluded from crawlers.
-- `_preview-*.html` and `styles/*.html` — color-scheme experiments, not production. The active scheme in `index.html` is `css/colors/scheme-01.css`.
+- `booking.html` posts to the D365 intake through the proxy and a Logic App. Preserve that integration.
+- Legacy template pages take copy-only edits. Follow `.copy-rewrite-protocol.md`: no CSS, `class`/`id` or DOM changes, and an identical structural fingerprint.
+- Public facts: print "SBA HUBZone Certified" with no end date, and "SAM.gov registered (Active)" with no expiration date.
+- No fabricated testimonials, team faces, `aggregateRating`, or old UEI/CAGE/DUNS values.
+- Founder career is never company past performance; partner entries are attributed to the partner (`docs/publishing-cadence.md`).
 
-## Workflow
+## Decisions
 
-- **No local builds.** CI is the GitLab `DroidOpsInc/launch-sequence` static-site pipeline.
-- **Commit locally; do NOT push upstream without explicit approval.**
-- `booking.html` is wired to a D365 lead intake via a Logic App — preserve that integration when editing.
+- ADR 0001 (Proposed): on-site concierge, grounded only in published site content.
+- ADR 0002 (Accepted): the lead-capture proxy stays an Azure Function, delivered by GitOps.
+- `docs/publishing-cadence.md`: capability evidence sources (`corporate`, `founder-career`, `partner`).
