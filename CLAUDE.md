@@ -1,34 +1,38 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Ravonics LLC marketing site (ravonics.com): static HTML on a purchased Bootstrap "designesia" template, owned by the Ravonics group.
 
-## What this is
+_Last verified: 2026-12-06._
 
-Static HTML marketing site for **Ravonics LLC** (defense/federal tech contractor), deployed to `ravonics.com`. Built on a **purchased Bootstrap "designesia" template**: the pages are HTML + CSS + vanilla JS, and an Astro build (`npm run build`, output `build/site`) assembles the published artifact. See `README.md` for the build, tests and CI publishing.
+Fleet standards are in the hyperharness docs; they are not copied here. `README.md` covers the build, tests and CI publishing.
 
 ## THE IRON RULE: copy-only edits
 
-This is a paid template. The layout, CSS, and per-element character budgets are deliberate and **paid for**. We are doing a **copywriting pass only** — edit human-readable **text nodes** and meta/JSON-LD text *values* only.
-
-**FORBIDDEN** (this got a prior attempt rejected): any `<style>`/CSS change, any new/edited `class`/`id`, adding/removing any DOM element, changing the number of cards/slots/testimonials/team members, changing Bootstrap grid classes (`col-lg-*`, `row`), changing `<img src>`/icons/link structure, or changing an element's text length by more than ~±15%.
-
-Acceptance gate: a structural fingerprint (counts of `<div`, `class=`, `<style`, `col-`) must stay identical per file. Text-only edits leave it unchanged. Full rules: @.copy-rewrite-protocol.md
+The template is paid for. Edit only human-readable text nodes and meta/JSON-LD text values. Forbidden: any `<style>` or CSS change, any new or edited `class`/`id`, adding or removing a DOM element, changing card, slot or team counts, Bootstrap grid classes (`col-lg-*`, `row`), `<img src>`, icons or link structure, or text length by more than about 15%. Gate: the structural fingerprint (counts of `<div`, `class=`, `<style`, `col-`) stays identical per file. Full rules: `.copy-rewrite-protocol.md`.
 
 ## Canonical facts
 
-`@.build-spec.md` is the single source of truth for all verified identifiers and claims. Use those exact values everywhere (footers, contact page, JSON-LD) — no paraphrase or abbreviation. Key compliance constraints:
-- **HUBZone**: **SBA HUBZone certified** (June 22, 2026 - June 22, 2029; internal dates). PUBLIC phrasing is "SBA HUBZone Certified" with NO end date printed (same rule as SAM.gov expiration; verifiable via SAM.gov/DSBS). Keep JSON-LD validFrom; omit validThrough.
-- **SAM.gov**: phrase as "SAM.gov registered (Active)"; do NOT print the expiration date publicly.
-- No fabricated testimonials, team faces, or `aggregateRating`. The build-spec lists fabricated identifiers (old UEI/CAGE/DUNS) that must not reappear.
+`.build-spec.md` is the single source for verified identifiers and claims; use its exact values. Key constraints:
+- HUBZone: public phrasing is "SBA HUBZone Certified" with no end date printed. Keep JSON-LD `validFrom`; omit `validThrough`.
+- SAM.gov: "SAM.gov registered (Active)"; never print the expiration date.
+- No fabricated testimonials, team faces or `aggregateRating`. Old UEI/CAGE/DUNS values must not reappear.
 
-## Directories — not all are live
+## Layout
 
-- Root + `capabilities/ solutions/ industries/ company/ insights/` — live production pages.
-- `template/` — pristine untouched vendor template (freight/logistics demo). Reference only, never the live site; excluded from crawlers.
-- `_preview-*.html` and `styles/*.html` — color-scheme experiments, not production. The active scheme in `index.html` is `css/colors/scheme-01.css`.
+- Root HTML and `capabilities/`, `solutions/`, `industries/`, `company/`, `insights/` are the live site.
+- `template/` is the pristine vendor template: reference only, never published.
+- `_preview-*.html` and `styles/*.html` are colour-scheme experiments. The live scheme is `css/colors/scheme-01.css`.
+- `scripts/build-site.mjs` (`npm run build`) writes the published artifact to `build/site`.
+- `booking.html` posts to the D365 lead intake through `proxy/` (Azure Function) and a Logic App. Keep that wiring when editing; the proxy source is `proxy/src/index.js`.
 
-## Workflow
+## Build, test, ship
 
-- **No local builds.** CI is the GitLab `DroidOpsInc/launch-sequence` static-site pipeline.
-- **Commit locally; do NOT push upstream without explicit approval.**
-- `booking.html` is wired to a D365 lead intake via a Logic App — preserve that integration when editing.
+- Local: `npm run build`, `npm run check`, `npm run lint`, `npm test`, `npm run test:browser`. Full set: `npm run test:all`.
+- CI: `.gitlab-ci.yml` includes `DroidOpsInc/launch-sequence` `/pipelines/static-site.yml` (pinned v0.9.0) and `/jobs/deploy-azure-function.yml`. Repo jobs: `lint`, `site:test`, `site:build`, `site:publish`, `proxy:package`, `proxy:deploy`, `proxy:smoke`.
+- Deploy: `site:publish` fast-forwards GitLab `gh-pages` from `main`, and ravonics.com is served from GitHub `gh-pages`, which reaches GitHub by an external route (`GITHUB_MIRROR_EXTERNAL`). In this repo's CI, `site:publish` is the only job that pushes `gh-pages`.
+- Git: push feature branches only. Ship by MR into `main`. Never push to `main` or `gh-pages` directly.
+
+## Binding decisions
+
+- ADR 0001 `on-site-concierge`: Proposed. Going live waits on the owner approvals listed in that ADR.
+- ADR 0002 `lead-capture-proxy`: Accepted.
