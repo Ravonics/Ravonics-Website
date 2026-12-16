@@ -1,0 +1,219 @@
+/* Site concierge (ADR 0003). Everything is scoped to .rv-concierge and taken out
+   of the page flow, so no page layout changes. Colours follow site-header.css. */
+.rv-concierge,
+.rv-concierge * {
+  box-sizing: border-box;
+}
+
+.rv-concierge {
+  --rv-c-bg: #0a1528;
+  --rv-c-raised: #14233d;
+  --rv-c-line: #6f87ad;
+  --rv-c-ink: #f4f7fb;
+  --rv-c-muted: #c6d3e6;
+  --rv-c-accent: #f2b562;
+  --rv-c-focus: #9bd8ff;
+  position: fixed;
+  right: 20px;
+  bottom: 72px; /* above the template's back-to-top button */
+  z-index: 1019;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.rv-concierge button,
+.rv-concierge input {
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.rv-concierge button {
+  min-height: 44px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.rv-concierge :focus-visible {
+  outline: 3px solid var(--rv-c-focus);
+  outline-offset: 2px;
+}
+
+.rv-concierge-launcher {
+  padding: 0 1.1rem;
+  color: var(--rv-c-ink);
+  background: var(--rv-c-bg);
+  border: 1px solid var(--rv-c-line);
+  border-radius: 22px;
+  box-shadow: 0 6px 20px rgb(1 7 16 / 0.35);
+  font-weight: 600;
+}
+
+.rv-concierge-launcher:hover {
+  background: var(--rv-c-raised);
+}
+
+.rv-concierge-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(440px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 1.25rem;
+  overflow: hidden;
+  color: var(--rv-c-ink);
+  background: var(--rv-c-bg);
+  border: 0;
+  border-left: 1px solid var(--rv-c-line);
+}
+
+.rv-concierge-panel[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.rv-concierge-panel::backdrop {
+  background: rgb(1 7 16 / 0.55);
+}
+
+.rv-concierge-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rv-concierge .rv-concierge-title {
+  margin: 0;
+  color: var(--rv-c-ink);
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.rv-concierge-close,
+.rv-concierge-example {
+  padding: 0.4rem 0.9rem;
+  color: var(--rv-c-ink);
+  background: var(--rv-c-raised);
+  border: 1px solid var(--rv-c-line);
+  border-radius: 8px;
+}
+
+.rv-concierge .rv-concierge-notice {
+  margin: 0;
+  color: var(--rv-c-muted);
+  font-size: 0.875rem;
+}
+
+.rv-concierge-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.rv-concierge-examples {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 4px;
+}
+
+.rv-concierge-example {
+  text-align: left;
+}
+
+.rv-concierge-turn {
+  padding: 0 4px 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.rv-concierge-turn p {
+  margin: 0 0 0.75rem;
+  color: var(--rv-c-ink);
+}
+
+.rv-concierge-turn .rv-concierge-question {
+  padding: 0.6rem 0.8rem;
+  background: var(--rv-c-raised);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.rv-concierge-turn blockquote {
+  margin: 0 0 0.25rem;
+  padding: 0 0 0 0.8rem;
+  color: var(--rv-c-ink);
+  background: none;
+  border: 0;
+  border-left: 3px solid var(--rv-c-accent);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.rv-concierge a.rv-concierge-source {
+  display: block;
+  margin-bottom: 1rem;
+  padding-left: calc(0.8rem + 3px);
+  color: var(--rv-c-accent);
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
+.rv-concierge a.rv-concierge-send {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.9rem;
+  color: #07101f;
+  background: var(--rv-c-accent);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rv-concierge-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 0.6rem;
+}
+
+.rv-concierge-label {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--rv-c-ink);
+  font-weight: 600;
+}
+
+.rv-concierge .rv-concierge-input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0 0.75rem;
+  color: #07101f;
+  background: #fff;
+  border: 1px solid var(--rv-c-line);
+  border-radius: 8px;
+}
+
+.rv-concierge-submit {
+  padding: 0 1.2rem;
+  color: #07101f;
+  background: var(--rv-c-accent);
+  border: 0;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+@media print {
+  .rv-concierge {
+    display: none;
+  }
+}
