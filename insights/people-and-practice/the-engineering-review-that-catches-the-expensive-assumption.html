@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; font-src 'self' data:; connect-src 'self'; base-uri 'self'">
     <title>The engineering review that catches the expensive assumption</title>
     <meta name="description" content="The best review questions test assumptions about users, data, authority, failure, and evidence before implementation hardens them.">
     <meta name="author" content="Ravonics LLC">
@@ -231,6 +232,7 @@
     </div>
 
     <script src="/js/magazine-ux.js" defer></script>
+    
     <script src="/js/concierge.js" defer></script>
   </body>
 </html>

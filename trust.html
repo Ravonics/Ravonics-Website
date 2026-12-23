@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; font-src 'self' data:; connect-src 'self'; base-uri 'self'">
     <title>Trust center</title>
     <meta name="description" content="Ravonics LLC registrations, security posture, data handling for website forms, accessibility conformance and vulnerability disclosure in one place.">
     <meta name="author" content="Ravonics LLC">
@@ -202,8 +203,9 @@
         Certifications held: SBA HUBZone only. NIST SP 800-171 alignment is underway and a CMMC assessment is
         planned; Ravonics holds no CMMC certification and no FedRAMP authorization.
       </li><li>Our founder holds an active U.S. Public Trust. We do not perform classified work.</li><li>
-        This website is a static site served over HTTPS. Its pages carry a Content-Security-Policy, and every
-        change passes automated quality, accessibility and dependency-audit checks before it is published.
+        This website is a static site served over HTTPS. The main site and publication pages carry a
+        Content-Security-Policy; the standalone Record Room and visual sitemap pages do not yet. Every change
+        passes automated quality, accessibility and dependency-audit checks before it is published.
       </li><li>
         Do not send classified, controlled unclassified (CUI) or export-controlled information through this
         website or its forms.
@@ -292,6 +294,7 @@
     </div>
 
     <script src="/js/magazine-ux.js" defer></script>
+    
     <script src="/js/concierge.js" defer></script>
   </body>
 </html>

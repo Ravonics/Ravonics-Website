@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; form-action 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; font-src 'self' data:; connect-src 'self'; base-uri 'self'">
     <title>Accessibility conformance report (draft)</title>
     <meta name="description" content="Draft Section 508 / WCAG 2.1 AA accessibility conformance report (VPAT 2.x format) for the ravonics.com public website.">
     <meta name="author" content="Ravonics LLC">
@@ -207,7 +208,7 @@
       the evidence shows.
     </p>
     <p>
-      Summary: 14 Supports · 29 Not Evaluated · 4 Not Applicable · 3 Partially Supports across 50 Level A and AA success criteria.
+      Summary: 14 Supports · 29 Not Evaluated · 3 Not Applicable · 4 Partially Supports across 50 Level A and AA success criteria.
     </p>
     <h2>WCAG 2.1 Level A and AA</h2>
     <table class="article-table">
@@ -375,8 +376,8 @@
                 2.1.4 Character Key Shortcuts
               </th>
               <td>A</td>
-              <td>Not Applicable</td>
-              <td>The site defines no single-character keyboard shortcuts.</td>
+              <td>Partially Supports</td>
+              <td>The main site and publication pages define no single-character keyboard shortcuts. The Record Room pages bind ? and / for the whole page, with no way to turn them off or remap them; their J, K and F keys act only while a card has focus. A fix is planned.</td>
             </tr><tr>
               <th scope="row">
                 2.2.1 Timing Adjustable
@@ -622,6 +623,7 @@
     </div>
 
     <script src="/js/magazine-ux.js" defer></script>
+    
     <script src="/js/concierge.js" defer></script>
   </body>
 </html>
