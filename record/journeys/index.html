@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; form-action 'self'; base-uri 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-hashes' 'sha256-i+SfPvhPpZm+nhbJKzHZSNqbTvVyMVYbv1AYoyZzMjc=' 'sha256-fHimgWuJq8/YT7x2S+YlJgKtLxc8Kq/frVvPWywAnPY=' 'sha256-+PaDR/ZSShU2XXLcVJRoHPDz/CugwWMlYZwDNhtkHxg=' 'sha256-FIgQTCZAeEpSmoMB0p/BJ0rCWh2r3KE1DjMgVBg40AA=' 'sha256-z7KUiE7X/hsZl3+LdwH4sQpvWqSpLjlGLtQwnijD/eQ='; script-src 'self' https://static.cloudflareinsights.com 'sha256-3VvlUavoy77eASZNB8FIQ6daVq7CnwjtjVUuGlsXYwA=' 'sha256-Vv5g665EpP8bJLlmgwGdmO0OFHEAzGi5v4pyGVLTkiI=' 'sha256-ZNBfVbRTAh306ImrSaM/DZhRtyTpO3qjoHyqvrDKkDM='; connect-src 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ravonics company and contracting facts organized for capture managers, contracting officers, growth leaders, and executives.">
   <link rel="canonical" href="https://ravonics.com/record/journeys/">
@@ -570,7 +570,7 @@
           <button class="help-button icon-button" id="keys-help" aria-expanded="false" aria-controls="keys-panel" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span aria-hidden="true">?</span></button>
         </div>
         <div class="help-panel" id="keys-panel" hidden>
-          <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, double-click or <kbd>F</kbd> inspection view, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, <kbd>/</kbd> focuses search, <kbd>Esc</kbd> clears search, <kbd>?</kbd> toggles this panel.</span>
+          <span><kbd>Left</kbd>/<kbd>Right</kbd> move between cards, <kbd>Up</kbd>/<kbd>Down</kbd> move by row, <kbd>J</kbd>/<kbd>K</kbd> next/previous card, <kbd>Enter</kbd> opens the page, double-click or <kbd>F</kbd> inspection view, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, <kbd>/</kbd> focuses search from a card, <kbd>Esc</kbd> clears search, <kbd>?</kbd> on a card toggles this panel.</span>
         </div>
       </div>
       </div>
@@ -901,10 +901,10 @@
     function ensureHintPopoverStyle() {
       if (hintPopoverStyleReady) return;
       hintPopoverStyleReady = true;
-      const style = document.createElement("style");
-      style.setAttribute("data-hint-popover", "");
-      style.textContent = '[popover="hint"]::backdrop{background:rgba(15,23,42,.32)}';
-      document.head.append(style);
+      // A constructed sheet needs no hash in the page's Content-Security-Policy.
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync('[popover="hint"]::backdrop{background:rgba(15,23,42,.32)}');
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
     }
     function hintPopover(anchor, text) {
       if (!anchor || typeof text !== "string" || !text) return null;
@@ -3831,6 +3831,18 @@
 
     sizeSlider.addEventListener("input", () => applyCols(Number(sizeSlider.value), true));
 
+    // Character-key shortcuts act only while the gallery has focus (WCAG 2.1.4).
+    grid.addEventListener("keydown", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === "?") {
+        event.preventDefault();
+        setHelp(helpPanel.hidden);
+      } else if (event.key === "/") {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    });
+
     document.addEventListener("keydown", (event) => {
       if (lightbox.open) return;
       if (event.key === "Escape" && isPreviewMax()) {
@@ -3839,13 +3851,7 @@
         return;
       }
       const inField = event.target.closest("input, select, textarea");
-      if (event.key === "?" && !inField) {
-        event.preventDefault();
-        setHelp(helpPanel.hidden);
-      } else if (event.key === "/" && !inField) {
-        event.preventDefault();
-        searchInput.focus();
-      } else if (event.key === "Escape" && !helpPanel.hidden && !inField) {
+      if (event.key === "Escape" && !helpPanel.hidden && !inField) {
         setHelp(false);
         helpButton.focus();
       } else if (event.key === "Escape" && !inField && networkShown && (networkPinned || networkPath || networkRangeSel)) {
