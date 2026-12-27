@@ -13777,10 +13777,11 @@ footer .subfooter .op-4.fs-11 {
   color: rgba(255, 255, 255, .92);
 }
 
-.company-facts .op-5.fs-15 {
-  opacity: .82;
-  color: var(--heading-font-color);
-  font-weight: 700;
+/* About page fact labels: a quiet grey that still passes contrast, 5:1 on white (#14). */
+#content .op-5.fs-15 {
+  opacity: 1;
+  color: #6b7079;
+  font-weight: 400;
 }
 
 .company-facts .fw-600 {
