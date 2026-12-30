@@ -34,7 +34,9 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ravonics.com/"},{"@type":"ListItem","position":2,"name":"Accessibility conformance report (draft)","item":"https://ravonics.com/accessibility-conformance.html"}]}</script>
   <link rel="stylesheet" href="/assets/MagazineLayout.11Geoto8.css"></head>
   <body data-astro-cid-srbwn3qu>
-    <a class="skip-link" href="#content" data-astro-cid-srbwn3qu>Skip to content</a>
+    <a class="skip-link" href="#content" data-astro-cid-srbwn3qu>
+      Skip to content
+    </a>
 
     <div class="magazine-shell" data-astro-cid-srbwn3qu>
       <header class="rv-site-header" data-site-header>
@@ -166,8 +168,12 @@
           <h1 class="hero-title" data-astro-cid-srbwn3qu>Accessibility conformance report (draft)</h1>
           <p class="hero-summary" data-astro-cid-srbwn3qu>Draft Section 508 / WCAG 2.1 AA accessibility conformance report (VPAT 2.x format) for the ravonics.com public website.</p>
           <div class="hero-actions" data-astro-cid-srbwn3qu>
-            <a class="cta" href="/insights/blog.html" data-astro-cid-srbwn3qu>Read related work</a>
-            <a class="cta cta-secondary" href="/privacy.html" data-astro-cid-srbwn3qu>Engage with team</a>
+            <a class="cta" href="/insights/blog.html" data-astro-cid-srbwn3qu>
+              Read related work
+            </a>
+            <a class="cta cta-secondary" href="/privacy.html" data-astro-cid-srbwn3qu>
+              Engage with team
+            </a>
           </div>
 
           <div class="hero-canvas" role="img" aria-label="Dynamic publication surface visualizing route intelligence" data-astro-cid-srbwn3qu>
@@ -191,9 +197,11 @@
     <p class="editorial-kicker">VPAT 2.x · WCAG 2.1 edition · Draft</p>
     <h2>Report scope</h2>
     <ul>
-      <li>Product: the ravonics.com public website (all published routes).</li><li>
+      <li>Product: the ravonics.com public website (all published routes).</li>
+      <li>
         Standards: WCAG 2.1 Level A and AA, which Section 508 (36 CFR 1194) incorporates for web content.
-      </li><li>
+      </li>
+      <li>
         Evaluated: 2026-11-22. Contact: <a href="mailto:contact@ravonics.com">contact@ravonics.com</a>.
       </li>
     </ul>
@@ -208,373 +216,380 @@
       report is a draft until that review is complete; it will not claim more than the evidence shows.
     </p>
     <p>
-      Summary: 15 Supports · 29 Not Evaluated · 3 Not Applicable · 3 Partially Supports across 50 Level A and AA success criteria.
+      Summary: 
+      15 Supports · 29 Not Evaluated · 3 Not Applicable · 3 Partially Supports 
+      across 50 Level A and AA success criteria.
     </p>
     <h2>WCAG 2.1 Level A and AA</h2>
     <table class="article-table">
       <caption>Conformance by success criterion</caption>
       <thead>
-        <tr><th scope="col">Criterion</th><th scope="col">Level</th><th scope="col">Conformance</th><th scope="col">Remarks</th></tr>
+        <tr>
+          <th scope="col">Criterion</th>
+          <th scope="col">Level</th>
+          <th scope="col">Conformance</th>
+          <th scope="col">Remarks</th>
+        </tr>
       </thead>
       <tbody>
         <tr>
-              <th scope="row">
-                1.1.1 Non-text Content
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>Automated: axe image-alt, input-image-alt, svg-img-alt and role-img-alt pass on every published route. Manual review of alternative-text quality pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.2.1 Audio-only and Video-only (Prerecorded)
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>The home page overview video has an audio track; whether it needs a transcript is pending manual review.</td>
-            </tr><tr>
-              <th scope="row">
-                1.2.2 Captions (Prerecorded)
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>The home page overview video ships an English captions track (WebVTT). Caption accuracy review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.2.3 Audio Description or Media Alternative (Prerecorded)
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Home page overview video: manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.2.4 Captions (Live)
-              </th>
-              <td>AA</td>
-              <td>Not Applicable</td>
-              <td>The site has no live audio or video.</td>
-            </tr><tr>
-              <th scope="row">
-                1.2.5 Audio Description (Prerecorded)
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>Home page overview video: manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.3.1 Info and Relationships
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>Automated: axe list, listitem, definition-list, heading-order, label and table rules pass on every route; each route has one main landmark and one h1. Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.3.2 Meaningful Sequence
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.3.3 Sensory Characteristics
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.3.4 Orientation
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>No orientation lock is set in site CSS; manual verification pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.3.5 Identify Input Purpose
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>Automated: axe autocomplete-valid passes. Manual review of autocomplete coverage on the contact and RFP forms pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.4.1 Use of Color
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Automated: axe link-in-text-block passes. Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.4.2 Audio Control
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>The only media (home page overview video) never autoplays and has native player controls.</td>
-            </tr><tr>
-              <th scope="row">
-                1.4.3 Contrast (Minimum)
-              </th>
-              <td>AA</td>
-              <td>Partially Supports</td>
-              <td>Automated: axe color-contrast passes on every route the automated checks load. Manual review of text over images and of hover and focus states pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.4.4 Resize Text
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.4.5 Images of Text
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.4.10 Reflow
-              </th>
-              <td>AA</td>
-              <td>Partially Supports</td>
-              <td>Automated: every route is loaded at 320 CSS pixels wide. Publication pages, contact, doing business, trust and this report reflow without sideways scrolling. 46 older template pages (capabilities, solutions, industries, most insights articles, the home and RFP pages) scroll sideways by 3 to 900 pixels because of template grid gutters, carousels and fixed-width galleries; a fix is planned.</td>
-            </tr><tr>
-              <th scope="row">
-                1.4.11 Non-text Contrast
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.4.12 Text Spacing
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                1.4.13 Content on Hover or Focus
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>The navigation mega menus open on click or keyboard; manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                2.1.1 Keyboard
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>Automated: on the home, contact, RFP, doing business, insights, trust and this report pages, the Tab key reaches every visible link, button and form field, and the publication mega menu opens from the keyboard. Manual review of the remaining pages pending.</td>
-            </tr><tr>
-              <th scope="row">
-                2.1.2 No Keyboard Trap
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>Automated: on the same pages, focus moves past the last control and out of the page. Manual review of the home page overview video player pending.</td>
-            </tr><tr>
-              <th scope="row">
-                2.1.4 Character Key Shortcuts
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>The main site and publication pages define no single-character keyboard shortcuts. On the Record Room pages and the visual sitemap page (/sitemap/), the ?, /, J, K and F keys act only while a gallery card has focus. Automated keyboard tests check ? and / on the Record Room screens view and on /sitemap/. Re-checked 2026-12-23.</td>
-            </tr><tr>
-              <th scope="row">
-                2.2.1 Timing Adjustable
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending, including the home page carousel.</td>
-            </tr><tr>
-              <th scope="row">
-                2.2.2 Pause, Stop, Hide
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending, including the home page carousel and animations; the site honors reduced-motion preferences.</td>
-            </tr><tr>
-              <th scope="row">
-                2.3.1 Three Flashes or Below Threshold
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                2.4.1 Bypass Blocks
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>Automated: axe bypass and region rules pass; every route has exactly one main landmark.</td>
-            </tr><tr>
-              <th scope="row">
-                2.4.2 Page Titled
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>Automated: axe document-title passes and the route contract requires a non-empty title on every route.</td>
-            </tr><tr>
-              <th scope="row">
-                2.4.3 Focus Order
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                2.4.4 Link Purpose (In Context)
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>Automated: axe link-name passes on every route. Manual review of link text pending.</td>
-            </tr><tr>
-              <th scope="row">
-                2.4.5 Multiple Ways
-              </th>
-              <td>AA</td>
-              <td>Supports</td>
-              <td>Every page is reachable from the primary navigation, the visual sitemap (/sitemap.html) and the XML sitemap.</td>
-            </tr><tr>
-              <th scope="row">
-                2.4.6 Headings and Labels
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                2.4.7 Focus Visible
-              </th>
-              <td>AA</td>
-              <td>Partially Supports</td>
-              <td>Automated: the site header, navigation menus and form text fields show a focus indicator. Most in-page and footer links, and some buttons, show no visible change when focused, because the site stylesheet removes the link outline; a fix is planned.</td>
-            </tr><tr>
-              <th scope="row">
-                2.5.1 Pointer Gestures
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                2.5.2 Pointer Cancellation
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                2.5.3 Label in Name
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Automated: axe label-content-name-mismatch passes. Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                2.5.4 Motion Actuation
-              </th>
-              <td>A</td>
-              <td>Not Applicable</td>
-              <td>No function is operated by device motion.</td>
-            </tr><tr>
-              <th scope="row">
-                3.1.1 Language of Page
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>Automated: axe html-has-lang and html-lang-valid pass on every route (lang=&quot;en&quot;).</td>
-            </tr><tr>
-              <th scope="row">
-                3.1.2 Language of Parts
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                3.2.1 On Focus
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                3.2.2 On Input
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                3.2.3 Consistent Navigation
-              </th>
-              <td>AA</td>
-              <td>Supports</td>
-              <td>One shared site header and navigation is rendered on every route from a single source.</td>
-            </tr><tr>
-              <th scope="row">
-                3.2.4 Consistent Identification
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                3.3.1 Error Identification
-              </th>
-              <td>A</td>
-              <td>Not Evaluated</td>
-              <td>Contact and RFP form error messages: manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                3.3.2 Labels or Instructions
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>Automated: axe label and select-name rules pass on the contact and RFP forms. Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                3.3.3 Error Suggestion
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>Manual review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                3.3.4 Error Prevention (Legal, Financial, Data)
-              </th>
-              <td>AA</td>
-              <td>Not Applicable</td>
-              <td>The forms create no legal commitment or financial transaction and change no stored user data.</td>
-            </tr><tr>
-              <th scope="row">
-                4.1.1 Parsing
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>WCAG 2.2 removed this criterion and treats it as always satisfied for WCAG 2.1 conformance.</td>
-            </tr><tr>
-              <th scope="row">
-                4.1.2 Name, Role, Value
-              </th>
-              <td>A</td>
-              <td>Supports</td>
-              <td>Automated: axe aria-*, button-name and nested-interactive rules pass on every route. Manual screen-reader review pending.</td>
-            </tr><tr>
-              <th scope="row">
-                4.1.3 Status Messages
-              </th>
-              <td>AA</td>
-              <td>Not Evaluated</td>
-              <td>Form submission status messages: manual review pending.</td>
-            </tr>
+            <th scope="row">
+              1.1.1 Non-text Content
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>Automated: axe image-alt, input-image-alt, svg-img-alt and role-img-alt pass on every published route. Manual review of alternative-text quality pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.2.1 Audio-only and Video-only (Prerecorded)
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>The home page overview video has an audio track; whether it needs a transcript is pending manual review.</td>
+          </tr><tr>
+            <th scope="row">
+              1.2.2 Captions (Prerecorded)
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>The home page overview video ships an English captions track (WebVTT). Caption accuracy review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.2.3 Audio Description or Media Alternative (Prerecorded)
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Home page overview video: manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.2.4 Captions (Live)
+            </th>
+            <td>AA</td>
+            <td>Not Applicable</td>
+            <td>The site has no live audio or video.</td>
+          </tr><tr>
+            <th scope="row">
+              1.2.5 Audio Description (Prerecorded)
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>Home page overview video: manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.3.1 Info and Relationships
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>Automated: axe list, listitem, definition-list, heading-order, label and table rules pass on every route; each route has one main landmark and one h1. Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.3.2 Meaningful Sequence
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.3.3 Sensory Characteristics
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.3.4 Orientation
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>No orientation lock is set in site CSS; manual verification pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.3.5 Identify Input Purpose
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>Automated: axe autocomplete-valid passes. Manual review of autocomplete coverage on the contact and RFP forms pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.4.1 Use of Color
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Automated: axe link-in-text-block passes. Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.4.2 Audio Control
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>The only media (home page overview video) never autoplays and has native player controls.</td>
+          </tr><tr>
+            <th scope="row">
+              1.4.3 Contrast (Minimum)
+            </th>
+            <td>AA</td>
+            <td>Partially Supports</td>
+            <td>Automated: axe color-contrast passes on every route the automated checks load. Manual review of text over images and of hover and focus states pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.4.4 Resize Text
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.4.5 Images of Text
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.4.10 Reflow
+            </th>
+            <td>AA</td>
+            <td>Partially Supports</td>
+            <td>Automated: every route is loaded at 320 CSS pixels wide. Publication pages, contact, doing business, trust and this report reflow without sideways scrolling. 46 older template pages (capabilities, solutions, industries, most insights articles, the home and RFP pages) scroll sideways by 3 to 900 pixels because of template grid gutters, carousels and fixed-width galleries; a fix is planned.</td>
+          </tr><tr>
+            <th scope="row">
+              1.4.11 Non-text Contrast
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.4.12 Text Spacing
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              1.4.13 Content on Hover or Focus
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>The navigation mega menus open on click or keyboard; manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              2.1.1 Keyboard
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>Automated: on the home, contact, RFP, doing business, insights, trust and this report pages, the Tab key reaches every visible link, button and form field, and the publication mega menu opens from the keyboard. Manual review of the remaining pages pending.</td>
+          </tr><tr>
+            <th scope="row">
+              2.1.2 No Keyboard Trap
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>Automated: on the same pages, focus moves past the last control and out of the page. Manual review of the home page overview video player pending.</td>
+          </tr><tr>
+            <th scope="row">
+              2.1.4 Character Key Shortcuts
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>The main site and publication pages define no single-character keyboard shortcuts. On the Record Room pages and the visual sitemap page (/sitemap/), the ?, /, J, K and F keys act only while a gallery card has focus. Automated keyboard tests check ? and / on the Record Room screens view and on /sitemap/. Re-checked 2026-12-23.</td>
+          </tr><tr>
+            <th scope="row">
+              2.2.1 Timing Adjustable
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending, including the home page carousel.</td>
+          </tr><tr>
+            <th scope="row">
+              2.2.2 Pause, Stop, Hide
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending, including the home page carousel and animations; the site honors reduced-motion preferences.</td>
+          </tr><tr>
+            <th scope="row">
+              2.3.1 Three Flashes or Below Threshold
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              2.4.1 Bypass Blocks
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>Automated: axe bypass and region rules pass; every route has exactly one main landmark.</td>
+          </tr><tr>
+            <th scope="row">
+              2.4.2 Page Titled
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>Automated: axe document-title passes and the route contract requires a non-empty title on every route.</td>
+          </tr><tr>
+            <th scope="row">
+              2.4.3 Focus Order
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              2.4.4 Link Purpose (In Context)
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>Automated: axe link-name passes on every route. Manual review of link text pending.</td>
+          </tr><tr>
+            <th scope="row">
+              2.4.5 Multiple Ways
+            </th>
+            <td>AA</td>
+            <td>Supports</td>
+            <td>Every page is reachable from the primary navigation, the visual sitemap (/sitemap.html) and the XML sitemap.</td>
+          </tr><tr>
+            <th scope="row">
+              2.4.6 Headings and Labels
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              2.4.7 Focus Visible
+            </th>
+            <td>AA</td>
+            <td>Partially Supports</td>
+            <td>Automated: the site header, navigation menus and form text fields show a focus indicator. Most in-page and footer links, and some buttons, show no visible change when focused, because the site stylesheet removes the link outline; a fix is planned.</td>
+          </tr><tr>
+            <th scope="row">
+              2.5.1 Pointer Gestures
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              2.5.2 Pointer Cancellation
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              2.5.3 Label in Name
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Automated: axe label-content-name-mismatch passes. Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              2.5.4 Motion Actuation
+            </th>
+            <td>A</td>
+            <td>Not Applicable</td>
+            <td>No function is operated by device motion.</td>
+          </tr><tr>
+            <th scope="row">
+              3.1.1 Language of Page
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>Automated: axe html-has-lang and html-lang-valid pass on every route (lang=&quot;en&quot;).</td>
+          </tr><tr>
+            <th scope="row">
+              3.1.2 Language of Parts
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              3.2.1 On Focus
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              3.2.2 On Input
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              3.2.3 Consistent Navigation
+            </th>
+            <td>AA</td>
+            <td>Supports</td>
+            <td>One shared site header and navigation is rendered on every route from a single source.</td>
+          </tr><tr>
+            <th scope="row">
+              3.2.4 Consistent Identification
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              3.3.1 Error Identification
+            </th>
+            <td>A</td>
+            <td>Not Evaluated</td>
+            <td>Contact and RFP form error messages: manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              3.3.2 Labels or Instructions
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>Automated: axe label and select-name rules pass on the contact and RFP forms. Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              3.3.3 Error Suggestion
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>Manual review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              3.3.4 Error Prevention (Legal, Financial, Data)
+            </th>
+            <td>AA</td>
+            <td>Not Applicable</td>
+            <td>The forms create no legal commitment or financial transaction and change no stored user data.</td>
+          </tr><tr>
+            <th scope="row">
+              4.1.1 Parsing
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>WCAG 2.2 removed this criterion and treats it as always satisfied for WCAG 2.1 conformance.</td>
+          </tr><tr>
+            <th scope="row">
+              4.1.2 Name, Role, Value
+            </th>
+            <td>A</td>
+            <td>Supports</td>
+            <td>Automated: axe aria-*, button-name and nested-interactive rules pass on every route. Manual screen-reader review pending.</td>
+          </tr><tr>
+            <th scope="row">
+              4.1.3 Status Messages
+            </th>
+            <td>AA</td>
+            <td>Not Evaluated</td>
+            <td>Form submission status messages: manual review pending.</td>
+          </tr>
       </tbody>
     </table>
     <h2>Report a barrier</h2>
     <p>
       If something on this site is hard to use with your assistive technology, email
-      <a href="mailto:contact@ravonics.com">contact@ravonics.com</a> with the page and what happened, and we will
-      provide the information in another format while we fix it.
+      <a href="mailto:contact@ravonics.com">contact@ravonics.com</a> with the page and what happened, and we
+      will provide the information in another format while we fix it.
     </p>
   </article>
 
@@ -584,14 +599,14 @@
             <h2 class="rail-title" data-astro-cid-srbwn3qu>Contextual routes</h2>
             <ul class="rail-list" data-astro-cid-srbwn3qu>
               <li data-astro-cid-srbwn3qu>
-                    <a href="/trust.html" data-astro-cid-srbwn3qu>Trust center</a>
-                  </li><li data-astro-cid-srbwn3qu>
-                    <a href="/security-policy.html" data-astro-cid-srbwn3qu>Vulnerability disclosure</a>
-                  </li><li data-astro-cid-srbwn3qu>
-                    <a href="/accessibility-conformance.html" data-astro-cid-srbwn3qu>Accessibility conformance</a>
-                  </li><li data-astro-cid-srbwn3qu>
-                    <a href="/privacy.html" data-astro-cid-srbwn3qu>Privacy</a>
-                  </li>
+                  <a href="/trust.html" data-astro-cid-srbwn3qu>Trust center</a>
+                </li><li data-astro-cid-srbwn3qu>
+                  <a href="/security-policy.html" data-astro-cid-srbwn3qu>Vulnerability disclosure</a>
+                </li><li data-astro-cid-srbwn3qu>
+                  <a href="/accessibility-conformance.html" data-astro-cid-srbwn3qu>Accessibility conformance</a>
+                </li><li data-astro-cid-srbwn3qu>
+                  <a href="/privacy.html" data-astro-cid-srbwn3qu>Privacy</a>
+                </li>
             </ul>
 
             <div style="margin-top: 1rem; padding-top: 0.7rem; border-top: 1px solid var(--line);" data-astro-cid-srbwn3qu>
@@ -606,16 +621,14 @@
 
       <footer class="shell-footer" data-astro-cid-srbwn3qu>
         <div class="shell-footer-inner" data-astro-cid-srbwn3qu>
-          <span data-astro-cid-srbwn3qu>© 2026 Ravonics LLC. Publication system generated route /accessibility-conformance.html.</span>
           <span data-astro-cid-srbwn3qu>
-            <a href="/privacy.html" data-astro-cid-srbwn3qu>Privacy</a> ·
-            <a href="/terms.html" data-astro-cid-srbwn3qu>Terms</a> ·
-            <a href="/trust.html" data-astro-cid-srbwn3qu>Trust</a> ·
-            <a href="/security-policy.html" data-astro-cid-srbwn3qu>Security</a> ·
-            <a href="/accessibility-conformance.html" data-astro-cid-srbwn3qu>Accessibility</a> ·
-            <a href="/sitemap.xml" data-astro-cid-srbwn3qu>Sitemap</a> ·
-            <a href="/sitemap/" data-astro-cid-srbwn3qu>Visual Sitemap</a> ·
-            <a href="/insights/blog.html" data-astro-cid-srbwn3qu>Insights</a> ·
+            © 2026 Ravonics LLC. Publication system generated route /accessibility-conformance.html.
+          </span>
+          <span data-astro-cid-srbwn3qu>
+            <a href="/privacy.html" data-astro-cid-srbwn3qu>Privacy</a> ·<a href="/terms.html" data-astro-cid-srbwn3qu>Terms</a> ·
+            <a href="/trust.html" data-astro-cid-srbwn3qu>Trust</a> ·<a href="/security-policy.html" data-astro-cid-srbwn3qu>Security</a> ·
+            <a href="/accessibility-conformance.html" data-astro-cid-srbwn3qu>Accessibility</a> ·<a href="/sitemap.xml" data-astro-cid-srbwn3qu>Sitemap</a> ·
+            <a href="/sitemap/" data-astro-cid-srbwn3qu>Visual Sitemap</a> ·<a href="/insights/blog.html" data-astro-cid-srbwn3qu>Insights</a> ·
             <a href="/contact.html" data-astro-cid-srbwn3qu>Contact</a>
           </span>
         </div>
