@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "siteVersion": "2026.08.22",
-  "sourceCommit": "c940c2b5e08654a318f4d8ab08d03036c4e53b7f",
-  "artifactSha256": "1875f40d8c365f954e99e81e642a9c847df3d45898ace207011a684e2715edcc",
+  "sourceCommit": "ac677773b2129970da6965546c98c1742b076b38",
+  "artifactSha256": "dd53ea8fdcf124997543f5ea64bae6a2c76d5378cbdefa78f1d2685791b0347b",
   "conciergeCorpusSha256": "94a0575d40a6ada653fc5c6886b8bb291e6122cec5ec9f1b7356b0bbd251e176"
 }
