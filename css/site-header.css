@@ -411,35 +411,6 @@ html:has(.rv-site-header) body {
   color: var(--rv-header-ink) !important;
 }
 
-.rv-mega-stats {
-  grid-column: 2;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin-top: 1.35rem;
-}
-
-.rv-mega-stats li {
-  display: grid;
-  gap: 0.18rem;
-  padding: 0.65rem 0.7rem;
-  background: rgba(1, 9, 21, 0.34);
-  border-left: 2px solid rgba(242, 181, 98, 0.72);
-}
-
-.rv-mega-stats strong {
-  color: var(--rv-header-ink);
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.rv-mega-stats span {
-  color: var(--rv-header-muted);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .rv-mobile-actions {
   display: none;
 }
@@ -612,17 +583,8 @@ html:has(.rv-site-header) body {
     min-height: 2.9rem;
   }
 
-  .rv-mega-stats,
   .rv-mega-bottom {
     grid-column: auto;
-  }
-
-  .rv-mega-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 0.1rem;
-  }
-
-  .rv-mega-bottom {
     margin-top: 0.1rem;
   }
 
@@ -884,14 +846,6 @@ html:has(.rv-site-header) body {
 
 .rv-mega-bottom {
   border-top-color: rgba(255, 255, 255, 0.18);
-}
-
-.rv-mega-stats > div {
-  display: grid;
-  gap: 0.18rem;
-  padding: 0.65rem 0.7rem;
-  background: rgba(0, 0, 0, 0.22);
-  border-left: 2px solid rgba(217, 143, 78, 0.72);
 }
 
 @media (min-width: 900px) and (max-width: 1180px) {

@@ -13,7 +13,7 @@ Canonical identifiers and claims (use these exact values):
 - People: Sean Hackney, Founder, President and Chief AI Officer, is the only Ravonics staff member named on this site.
 - Partners: Dream Limited, Droid Ops Inc, Viper Dynamics, and INSTAR Lab (a 501(c)(3) research lab).
 
-This site contains capability descriptions, a technical publication (articles and research reports that interpret public standards and guidance), and contact and RFP intake forms. It does not contain contract awards, customer testimonials, government endorsements, or classified, CUI or export-controlled information.
+This site contains capability descriptions, technical articles that interpret public standards and guidance, and contact and RFP intake forms. It does not contain contract awards, customer testimonials, government endorsements, or classified, CUI or export-controlled information.
 
 ## Company
 
@@ -48,8 +48,7 @@ This site contains capability descriptions, a technical publication (articles an
 
 ## Publication
 
-- [Technical publication](https://ravonics.com/insights.html): articles grouped into topic desks
-- [Research reports](https://ravonics.com/reports.html): long-form briefs with HTML and PDF editions
+- [Technical publication](https://ravonics.com/insights.html): articles and overviews on federal technology
 - [Editorial methodology](https://ravonics.com/methodology.html): how sources, claims and corrections are handled
 
 ## Contact
