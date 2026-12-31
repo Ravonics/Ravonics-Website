@@ -6,7 +6,7 @@ Canonical identifiers and claims (use these exact values):
 
 - Legal name: Ravonics LLC. Address: 313 Walnut St, Ravenswood, WV 26164. Contact: contact@ravonics.com
 - SAM.gov registered (Active). UEI: YCBDVKN1A9G7. CAGE Code: 20DS8. Ravonics has no DUNS number (SAM.gov replaced DUNS with the UEI).
-- Primary NAICS: 541512, 541330, 541715.
+- NAICS: 541512 (primary), 541330, 518210, 541511, 541513, 541519, 541690, 611420.
 - Certifications held: SBA HUBZone Certified, and no other. NIST SP 800-171 alignment is underway and a CMMC assessment is planned; Ravonics holds no CMMC certification, FedRAMP authorization, ITAR registration or AS9100 certification.
 - Clearances: the founder holds an active U.S. Public Trust. Ravonics does not perform classified work and has no SCIF.
 - Ravonics is a new company with no corporate past performance. The founder's 30-year career is the founder's personal track record, not the company's.
